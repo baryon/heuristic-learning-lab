@@ -9,10 +9,17 @@
 1. **[5 KB 的程序能学会机器人操作吗？](docs/01-heuristic-learning-study.zh-CN.md)**　从原帖和 INTACT-Zero 真机演示出发，比较九份实现，复测相机标定，讨论这些证据能否回答有关 JEPA 的问题。
 2. **[怎样让 Codex 从失败中生成可执行 Skill？](docs/02-skill-learning-plan.zh-CN.md)**　用网格推理和落块实验说明如何改进程序、怎样检验 99% 目标，以及下一阶段怎样测试跨任务自动生成。文末附可复制的启动提示词。
 3. **[程序多赢了 57 局，为什么还要看它输掉的 73 局？](docs/03-skill-learning-review.zh-CN.md)**　从巡灯和装架两项新任务回看执行、改进与跨任务复用，分解新版的收益和退步。
+4. **[程序能自己发现该相信哪条经验吗？](docs/04-inductive-bias.zh-CN.md)**　回应 Eric Xu 的归纳偏置观点，核对 365 字节转笔程序，用 4,800 个新开局检验初始假设、反馈内容与换环境后的退步。
 
 [调查档案](docs/investigation.zh-CN.md) · [研究报告 PDF](docs/JEPA_5KB_Research_2026-12-31.pdf) · [游戏实验分析](docs/games.zh-CN.md) · [运行指南](docs/game-guide.zh-CN.md) · [研究过程与证据索引](docs/research-log.zh-CN.md)
 
-## 新实验 · 同一个生成器能否换题
+## 同样记一位，记输赢还是记第 13 件货物？
+
+装架任务有两种来货规则，每局分别有 15 件和 12 件。在四局开发后选程序，记录“有没有看到第 13 件”比只记输赢更能识别刚才的来货规则。开发与评价规则相同时，标准组多赢 40/1,000 局，压力组多赢 24/1,000 局。故意在两阶段之间切换规则，分别少赢 55 局和 20 局。这个信号由研究者设计，尚未验证生成器能否自行发现它。
+
+[转笔函数检查](experiments/pen-policy/) · [装架先验对照](experiments/inductive-bias/) · [六选一复盘](experiments/prior-selection/) · [反馈与分布切换实验](experiments/feedback-bit/)
+
+## 同一个生成器能否换题
 
 在独立空目录里开发了 [`$learn-observable-task`](.agents/skills/learn-observable-task/SKILL.md)。Codex 根据训练失败写候选，共用脚本固定开局、比较版本、导出策略。完成巡灯后锁定脚本和模板，再接入装架。两题的策略在独立进程中只收 RGB 帧。
 
