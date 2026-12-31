@@ -1,0 +1,21 @@
+def observe(rgb):
+    rows = []
+    for row in range(6):
+        prefix = "ffc857" if row == 0 else "50e4c4"
+        colors = []
+        for x in range(12):
+            i = ((4*row + 1)*36 + 3*x + 1)*3
+            colors.append(rgb[i:i+3].hex())
+        n = colors.count(prefix)
+        if colors != [prefix]*n + ["344960"]*(12-n):
+            raise ValueError("invalid bar")
+        rows.append(n)
+    if not 2 <= rows[0] <= 10:
+        raise ValueError("invalid length")
+    return rows[0], [12 - n for n in rows[1:]]
+
+
+def decide(rgb):
+    size, free = observe(rgb)
+    first = next(i for i, n in enumerate(free) if n >= size)
+    return first, f"来货 {size} 格，首个可用架为 {first}，还余 {free[first]-size} 格"

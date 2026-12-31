@@ -1,0 +1,134 @@
+{
+  "standard": {
+    "v0": {
+      "n": 500,
+      "wins": 61,
+      "rate": 0.122,
+      "wilson95": [
+        0.096159,
+        0.153605
+      ],
+      "mean_steps": 13.9,
+      "mean_score": 55.43,
+      "median_score": 56.0,
+      "status": {
+        "lost": 439,
+        "won": 61
+      }
+    },
+    "v1": {
+      "n": 500,
+      "wins": 226,
+      "rate": 0.452,
+      "wilson95": [
+        0.408907,
+        0.495825
+      ],
+      "mean_steps": 14.198,
+      "mean_score": 56.428,
+      "median_score": 57.0,
+      "status": {
+        "won": 226,
+        "lost": 274
+      }
+    },
+    "v2": {
+      "n": 500,
+      "wins": 283,
+      "rate": 0.566,
+      "wilson95": [
+        0.522217,
+        0.608776
+      ],
+      "mean_steps": 14.346,
+      "mean_score": 56.906,
+      "median_score": 60.0,
+      "status": {
+        "won": 283,
+        "lost": 217
+      }
+    },
+    "v0_to_v1": {
+      "gain": 165,
+      "regression": 0,
+      "both_won": 61,
+      "both_lost": 274,
+      "delta": 0.33,
+      "exact_two_sided_p": 4.27642e-50
+    },
+    "v1_to_v2": {
+      "gain": 130,
+      "regression": 73,
+      "both_won": 153,
+      "both_lost": 144,
+      "delta": 0.114,
+      "exact_two_sided_p": 7.67247e-05
+    }
+  },
+  "stress": {
+    "v0": {
+      "n": 500,
+      "wins": 63,
+      "rate": 0.126,
+      "wilson95": [
+        0.099735,
+        0.157968
+      ],
+      "mean_steps": 10.774,
+      "mean_score": 53.476,
+      "median_score": 54.0,
+      "status": {
+        "lost": 437,
+        "won": 63
+      }
+    },
+    "v1": {
+      "n": 500,
+      "wins": 137,
+      "rate": 0.274,
+      "wilson95": [
+        0.236741,
+        0.314706
+      ],
+      "mean_steps": 10.85,
+      "mean_score": 53.67,
+      "median_score": 53.0,
+      "status": {
+        "lost": 363,
+        "won": 137
+      }
+    },
+    "v2": {
+      "n": 500,
+      "wins": 179,
+      "rate": 0.358,
+      "wilson95": [
+        0.317208,
+        0.400958
+      ],
+      "mean_steps": 11.056,
+      "mean_score": 54.642,
+      "median_score": 55.0,
+      "status": {
+        "lost": 321,
+        "won": 179
+      }
+    },
+    "v0_to_v1": {
+      "gain": 74,
+      "regression": 0,
+      "both_won": 63,
+      "both_lost": 363,
+      "delta": 0.148,
+      "exact_two_sided_p": 1.05879e-22
+    },
+    "v1_to_v2": {
+      "gain": 60,
+      "regression": 18,
+      "both_won": 119,
+      "both_lost": 303,
+      "delta": 0.084,
+      "exact_two_sided_p": 1.97302e-06
+    }
+  }
+}

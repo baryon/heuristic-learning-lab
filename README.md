@@ -2,16 +2,34 @@
 
 **让编程智能体从失败中改写程序，再让程序独立完成任务。**
 
-本项目从翁家翌的 [Heuristic Learning 实验](https://trinkle23897.github.io/beating-neural-nets/) 和 [5 KB 机器人挑战](https://x.com/Trinkle23897/status/2138156935421755597) 出发，调查九份公开实现，复测相机标定对控制程序的影响，并在两个原创游戏中检验可执行 Skill 的能力边界。记录截至 2026 年 12 月 31 日。
+本项目从翁家翌的 [Heuristic Learning 实验](https://trinkle23897.github.io/beating-neural-nets/) 和 [5 KB 机器人挑战](https://x.com/Trinkle23897/status/2138156935421755597) 出发，调查九份公开实现，复测相机标定对控制程序的影响，并在两款原创游戏和两项新任务中检验可执行 Skill 的能力边界。记录截至 2026 年 12 月 31 日。
 
 ## 研究正文
 
 1. **[5 KB 的程序能学会机器人操作吗？](docs/01-heuristic-learning-study.zh-CN.md)**　从原帖和 INTACT-Zero 真机演示出发，比较九份实现，复测相机标定，讨论这些证据能否回答有关 JEPA 的问题。
 2. **[怎样让 Codex 从失败中生成可执行 Skill？](docs/02-skill-learning-plan.zh-CN.md)**　用网格推理和落块实验说明如何改进程序、怎样检验 99% 目标，以及下一阶段怎样测试跨任务自动生成。文末附可复制的启动提示词。
+3. **[程序多赢了 57 局，为什么还要看它输掉的 73 局？](docs/03-skill-learning-review.zh-CN.md)**　从巡灯和装架两项新任务回看执行、改进与跨任务复用，分解新版的收益和退步。
 
 [调查档案](docs/investigation.zh-CN.md) · [研究报告 PDF](docs/JEPA_5KB_Research_2026-12-31.pdf) · [游戏实验分析](docs/games.zh-CN.md) · [运行指南](docs/game-guide.zh-CN.md) · [研究过程与证据索引](docs/research-log.zh-CN.md)
 
-## 三个可以复核的发现
+## 新实验 · 同一个生成器能否换题
+
+在独立空目录里开发了 [`$learn-observable-task`](.agents/skills/learn-observable-task/SKILL.md)。Codex 根据训练失败写候选，共用脚本固定开局、比较版本、导出策略。完成巡灯后锁定脚本和模板，再接入装架。两题的策略在独立进程中只收 RGB 帧。
+
+| 新任务 | 首版胜局 → 定版胜局 | 由败转胜 / 由胜转败 | 离线对照 |
+|---|---:|---:|---|
+| 巡灯 · 在 30 步内走完所有灯 | 270/300 → 300/300 | 30 / 0 | [路线分歧](experiments/transfer/beacons/replay.html) |
+| 装架 · 按到货顺序填满五个架子 | 28/300 → 167/300 | 148 / 9 | [三个版本的取舍](experiments/transfer/racks/replay.html) |
+
+在另外 500 局装架标准组对照中，避开单格空隙多赢了 165 局。再加入组合估算，救回 130 局、丢掉 73 局，净增 57 胜。[阅读方法、置信区间和失败复盘](docs/research/transfer.zh-CN.md) · [查看进度](STATUS.md)
+
+```sh
+python3 -ISB tools/verify_transfer.py --smoke
+python3 -ISB .agents/skills/play-beacons/scripts/run.py --task experiments/transfer/beacons/task --episodes 10
+python3 -ISB .agents/skills/play-racks/scripts/run.py --task experiments/transfer/racks/task --episodes 10
+```
+
+## 原研究的三个发现
 
 | 研究问题 | 实测结果 | 证据 |
 |---|---|---|
@@ -39,11 +57,13 @@ python3 -ISB .agents/skills/play-drift-blocks/scripts/play.py --episodes 10 --se
 
 每批在 `runs/` 下产生独立目录。打开 `replay.html` 查看每步选择和结果。省略 `--seed` 生成新开局。有 Tk 和桌面显示时可以加 `--live`。这两套程序只操作随仓库提供的原创环境。
 
-也可以在 Codex 中打开项目，使用仓库内的 [三个 Skill](.agents/skills/)。
+也可以在 Codex 中打开项目，使用仓库内的 [Skill](.agents/skills/)。
 
 - `$play-signal-field 玩 10 局，保留所有失败和回放。`
 - `$play-drift-blocks 连续玩 10 局，每局 80 块，结束后报告分数。`
 - `$improve-game-skill 分析航道拼合的失败，比较两个新候选，保留旧版，在新开局上验证。`
+- `$play-beacons 使用 experiments/transfer/beacons/task 玩 10 局，保存回放。`
+- `$play-racks 使用 experiments/transfer/racks/task 玩 10 局压力组，保留失败。`
 
 ## 复算与重跑
 
@@ -53,12 +73,16 @@ python3 tools/verify.py
 
 # 另在临时目录重跑游戏评测、RGB 检查和落块候选选择，核对结果是否一致
 python3 tools/verify.py --full
+
+# 复算巡灯、装架和独立对照。加 --full 重跑 6,680 条新记录并验证导出包
+python3 -ISB tools/verify_transfer.py
+
+# 检查候选淘汰、续跑、错误处理、重复开局和文件改动
+python3 -ISB experiments/transfer/test_lab.py
 ```
 
 重跑物理仿真需另外取得上游源码并安装 MuJoCo，见[相机实验指南](experiments/camera/README.md)。原始 250 个开局分别在五种设置下运行，统计时应按开局配对。仓库保留本次实验脚本和记录，第三方代码、论文和演示材料通过原始链接引用。
 
 ## 进展与下一步
 
-当前可重复执行两款游戏、重算封存的结果、复现一轮由开发失败引出的策略改动。[研究任务书](prompts/Codex_Heuristic_Learning_Skill_Lab.md) 提出下一项实验，检验同一生成器能否在两个陌生任务上从零生成可执行 Skill。请在新的空工作区使用任务书，避免成品代码进入求解上下文。
-
-当前没有完成通用生成器、任意网页或桌面游戏控制、真机验证或系统级隔离测试。重跑固定候选也不等于模型又完成了一次新的学习。
+当前已在两个自建任务上复用相同的评测和打包流程。两题均由同一会话设计和求解，尚待用独立作者提供的未知任务检验迁移能力。[研究任务书](prompts/Codex_Heuristic_Learning_Skill_Lab.md) 中的完整验收仍在进行。重跑固定候选只复核结果。项目尚未验证任意网页或桌面游戏控制、真机执行和完整系统隔离。
