@@ -1,0 +1,1630 @@
+{
+  "development": {
+    "B": {
+      "experiments": [
+        {
+          "pulls": 16,
+          "h": 16,
+          "r": 10,
+          "distinct": 6
+        },
+        {
+          "pulls": 16,
+          "h": 16,
+          "r": 5,
+          "distinct": 11
+        }
+      ],
+      "changed": [
+        2,
+        3,
+        4,
+        11,
+        12
+      ],
+      "hits": [
+        2,
+        3,
+        4,
+        11,
+        12
+      ],
+      "missing": [],
+      "false": [],
+      "program": {
+        "detected": [
+          2,
+          3,
+          4,
+          11,
+          12
+        ],
+        "early": [],
+        "false": []
+      }
+    },
+    "C": {
+      "experiments": [
+        {
+          "pulls": 16,
+          "h": 16,
+          "r": 12,
+          "distinct": 4
+        },
+        {
+          "pulls": 16,
+          "h": 16,
+          "r": 7,
+          "distinct": 9
+        }
+      ],
+      "changed": [
+        2,
+        3,
+        4,
+        11,
+        12
+      ],
+      "hits": [
+        2,
+        3,
+        4,
+        11,
+        12
+      ],
+      "missing": [],
+      "false": [],
+      "program": {
+        "detected": [
+          2,
+          3,
+          4,
+          11,
+          12
+        ],
+        "early": [],
+        "false": []
+      }
+    }
+  },
+  "initial": {
+    "B1": {
+      "sequences": 3125,
+      "positions": 15625,
+      "errors": 0
+    },
+    "B2": {
+      "sequences": 3125,
+      "positions": 15625,
+      "errors": 0
+    },
+    "C1": {
+      "sequences": 3125,
+      "positions": 15625,
+      "errors": 0
+    },
+    "C2": {
+      "sequences": 3125,
+      "positions": 15625,
+      "errors": 0
+    }
+  },
+  "scores": {
+    "Fixed": {
+      "auto": {
+        "stable": {
+          "score": 18432,
+          "queries": 0,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "hot": {
+          "score": 18432,
+          "queries": 0,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "swap": {
+          "score": 11022,
+          "queries": 0,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 256,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "return": {
+          "score": 15428,
+          "queries": 0,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 256,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "step": {
+          "score": 10666,
+          "queries": 0,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 256,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        }
+      }
+    },
+    "Bank": {
+      "auto": {
+        "stable": {
+          "score": 18432,
+          "queries": 0,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "hot": {
+          "score": 18432,
+          "queries": 0,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "swap": {
+          "score": 16251,
+          "queries": 0,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 3,
+            "early": 0,
+            "detected": 253,
+            "late": 0
+          },
+          "delay": 9
+        },
+        "return": {
+          "score": 15350,
+          "queries": 0,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 48,
+            "early": 0,
+            "detected": 198,
+            "late": 10
+          },
+          "delay": 7.0
+        },
+        "step": {
+          "score": 16462,
+          "queries": 0,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 5,
+            "early": 0,
+            "detected": 251,
+            "late": 0
+          },
+          "delay": 9
+        }
+      }
+    },
+    "B1": {
+      "auto": {
+        "stable": {
+          "score": 18152,
+          "queries": 280,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "hot": {
+          "score": 18137,
+          "queries": 295,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "swap": {
+          "score": 16662,
+          "queries": 638,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 256,
+            "late": 0
+          },
+          "delay": 6.0
+        },
+        "return": {
+          "score": 13106,
+          "queries": 685,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 11,
+            "early": 0,
+            "detected": 240,
+            "late": 5
+          },
+          "delay": 6
+        },
+        "step": {
+          "score": 16789,
+          "queries": 616,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 256,
+            "late": 0
+          },
+          "delay": 7.0
+        }
+      }
+    },
+    "B2": {
+      "auto": {
+        "stable": {
+          "score": 18237,
+          "queries": 195,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "hot": {
+          "score": 18178,
+          "queries": 254,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "swap": {
+          "score": 17051,
+          "queries": 350,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 256,
+            "late": 0
+          },
+          "delay": 6.0
+        },
+        "return": {
+          "score": 13719,
+          "queries": 571,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 15,
+            "early": 0,
+            "detected": 232,
+            "late": 9
+          },
+          "delay": 6
+        },
+        "step": {
+          "score": 16030,
+          "queries": 523,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 2,
+            "early": 0,
+            "detected": 254,
+            "late": 0
+          },
+          "delay": 7.0
+        }
+      },
+      "none": {
+        "stable": {
+          "score": 18432,
+          "queries": 0,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "hot": {
+          "score": 18432,
+          "queries": 0,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "swap": {
+          "score": 16504,
+          "queries": 0,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 1,
+            "early": 0,
+            "detected": 255,
+            "late": 0
+          },
+          "delay": 8
+        },
+        "return": {
+          "score": 13762,
+          "queries": 0,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 33,
+            "early": 0,
+            "detected": 206,
+            "late": 17
+          },
+          "delay": 7
+        },
+        "step": {
+          "score": 15494,
+          "queries": 0,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 2,
+            "early": 0,
+            "detected": 254,
+            "late": 0
+          },
+          "delay": 9.0
+        }
+      },
+      "fixed": {
+        "stable": {
+          "score": 17664,
+          "queries": 768,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "hot": {
+          "score": 17664,
+          "queries": 768,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "swap": {
+          "score": 16505,
+          "queries": 768,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 256,
+            "late": 0
+          },
+          "delay": 6.0
+        },
+        "return": {
+          "score": 13389,
+          "queries": 768,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 6,
+            "early": 0,
+            "detected": 238,
+            "late": 12
+          },
+          "delay": 5.5
+        },
+        "step": {
+          "score": 15549,
+          "queries": 768,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 256,
+            "late": 0
+          },
+          "delay": 6.5
+        }
+      },
+      "yoked": {
+        "stable": {
+          "score": 18237,
+          "queries": 195,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "hot": {
+          "score": 18178,
+          "queries": 254,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "swap": {
+          "score": 16643,
+          "queries": 350,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 1,
+            "early": 0,
+            "detected": 255,
+            "late": 0
+          },
+          "delay": 6
+        },
+        "return": {
+          "score": 13555,
+          "queries": 571,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 17,
+            "early": 0,
+            "detected": 224,
+            "late": 15
+          },
+          "delay": 6
+        },
+        "step": {
+          "score": 15902,
+          "queries": 523,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 1,
+            "early": 0,
+            "detected": 255,
+            "late": 0
+          },
+          "delay": 6
+        }
+      },
+      "random": {
+        "stable": {
+          "score": 18237,
+          "queries": 195,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "hot": {
+          "score": 18178,
+          "queries": 254,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "swap": {
+          "score": 16699,
+          "queries": 350,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 1,
+            "early": 0,
+            "detected": 255,
+            "late": 0
+          },
+          "delay": 7
+        },
+        "return": {
+          "score": 13500,
+          "queries": 571,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 18,
+            "early": 0,
+            "detected": 227,
+            "late": 11
+          },
+          "delay": 6.0
+        },
+        "step": {
+          "score": 15931,
+          "queries": 523,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 256,
+            "late": 0
+          },
+          "delay": 7.0
+        }
+      }
+    },
+    "C1": {
+      "auto": {
+        "stable": {
+          "score": 18377,
+          "queries": 55,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "hot": {
+          "score": 18062,
+          "queries": 370,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "swap": {
+          "score": 15934,
+          "queries": 685,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 256,
+            "late": 0
+          },
+          "delay": 8.5
+        },
+        "return": {
+          "score": 14926,
+          "queries": 670,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 33,
+            "early": 0,
+            "detected": 207,
+            "late": 16
+          },
+          "delay": 8
+        },
+        "step": {
+          "score": 16177,
+          "queries": 596,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 2,
+            "early": 0,
+            "detected": 254,
+            "late": 0
+          },
+          "delay": 9.0
+        }
+      }
+    },
+    "C2": {
+      "auto": {
+        "stable": {
+          "score": 18165,
+          "queries": 267,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "hot": {
+          "score": 18122,
+          "queries": 310,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "swap": {
+          "score": 17236,
+          "queries": 368,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 256,
+            "late": 0
+          },
+          "delay": 5.0
+        },
+        "return": {
+          "score": 15070,
+          "queries": 606,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 7,
+            "early": 0,
+            "detected": 249,
+            "late": 0
+          },
+          "delay": 5
+        },
+        "step": {
+          "score": 15988,
+          "queries": 567,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 1,
+            "early": 0,
+            "detected": 255,
+            "late": 0
+          },
+          "delay": 6
+        }
+      },
+      "none": {
+        "stable": {
+          "score": 18432,
+          "queries": 0,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "hot": {
+          "score": 18432,
+          "queries": 0,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "swap": {
+          "score": 16506,
+          "queries": 0,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 1,
+            "early": 0,
+            "detected": 255,
+            "late": 0
+          },
+          "delay": 8
+        },
+        "return": {
+          "score": 14411,
+          "queries": 0,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 33,
+            "early": 0,
+            "detected": 206,
+            "late": 17
+          },
+          "delay": 7
+        },
+        "step": {
+          "score": 15133,
+          "queries": 0,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 2,
+            "early": 0,
+            "detected": 254,
+            "late": 0
+          },
+          "delay": 9.0
+        }
+      },
+      "fixed": {
+        "stable": {
+          "score": 17664,
+          "queries": 768,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "hot": {
+          "score": 17664,
+          "queries": 768,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "swap": {
+          "score": 16547,
+          "queries": 768,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 256,
+            "late": 0
+          },
+          "delay": 6.0
+        },
+        "return": {
+          "score": 14699,
+          "queries": 768,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 5,
+            "early": 0,
+            "detected": 239,
+            "late": 12
+          },
+          "delay": 6
+        },
+        "step": {
+          "score": 15237,
+          "queries": 768,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 256,
+            "late": 0
+          },
+          "delay": 7.0
+        }
+      },
+      "yoked": {
+        "stable": {
+          "score": 18165,
+          "queries": 267,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "hot": {
+          "score": 18122,
+          "queries": 310,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "swap": {
+          "score": 16649,
+          "queries": 368,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 1,
+            "early": 0,
+            "detected": 255,
+            "late": 0
+          },
+          "delay": 6
+        },
+        "return": {
+          "score": 14556,
+          "queries": 606,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 16,
+            "early": 0,
+            "detected": 227,
+            "late": 13
+          },
+          "delay": 6.0
+        },
+        "step": {
+          "score": 15648,
+          "queries": 567,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 256,
+            "late": 0
+          },
+          "delay": 6.0
+        }
+      },
+      "random": {
+        "stable": {
+          "score": 18165,
+          "queries": 267,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "hot": {
+          "score": 18122,
+          "queries": 310,
+          "errors": 0,
+          "alerts": {
+            "quiet": 256,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 0,
+            "late": 0
+          },
+          "delay": null
+        },
+        "swap": {
+          "score": 16904,
+          "queries": 368,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 256,
+            "late": 0
+          },
+          "delay": 6.0
+        },
+        "return": {
+          "score": 14678,
+          "queries": 606,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 15,
+            "early": 0,
+            "detected": 238,
+            "late": 3
+          },
+          "delay": 6
+        },
+        "step": {
+          "score": 15828,
+          "queries": 567,
+          "errors": 0,
+          "alerts": {
+            "quiet": 0,
+            "false": 0,
+            "miss": 0,
+            "early": 0,
+            "detected": 256,
+            "late": 0
+          },
+          "delay": 6.0
+        }
+      }
+    }
+  },
+  "effects": {
+    "B": {
+      "revision": {
+        "overall": {
+          "mean": 0.31640625,
+          "ci95": [
+            -0.054687499999999986,
+            0.6744791666666667
+          ]
+        },
+        "conditions": {
+          "stable": {
+            "net": 85,
+            "wins": 102,
+            "ties": 132,
+            "losses": 22,
+            "extra_queries": -85
+          },
+          "hot": {
+            "net": 41,
+            "wins": 70,
+            "ties": 155,
+            "losses": 31,
+            "extra_queries": -41
+          },
+          "swap": {
+            "net": 389,
+            "wins": 192,
+            "ties": 25,
+            "losses": 39,
+            "extra_queries": -288,
+            "after": 410
+          },
+          "return": {
+            "net": 613,
+            "wins": 169,
+            "ties": 19,
+            "losses": 68,
+            "extra_queries": -114,
+            "after": 634
+          },
+          "step": {
+            "net": -759,
+            "wins": 34,
+            "ties": 83,
+            "losses": 139,
+            "extra_queries": -93,
+            "after": -738
+          }
+        }
+      },
+      "none": {
+        "overall": {
+          "mean": 0.46171875,
+          "ci95": [
+            0.2390625,
+            0.69453125
+          ]
+        },
+        "conditions": {
+          "stable": {
+            "net": -195,
+            "wins": 0,
+            "ties": 74,
+            "losses": 182,
+            "extra_queries": 195
+          },
+          "hot": {
+            "net": -254,
+            "wins": 0,
+            "ties": 37,
+            "losses": 219,
+            "extra_queries": 254
+          },
+          "swap": {
+            "net": 547,
+            "wins": 112,
+            "ties": 64,
+            "losses": 80,
+            "extra_queries": 350,
+            "after": 621
+          },
+          "return": {
+            "net": -43,
+            "wins": 106,
+            "ties": 39,
+            "losses": 111,
+            "extra_queries": 571,
+            "after": 31
+          },
+          "step": {
+            "net": 536,
+            "wins": 114,
+            "ties": 30,
+            "losses": 112,
+            "extra_queries": 523,
+            "after": 610
+          }
+        }
+      },
+      "fixed": {
+        "overall": {
+          "mean": 1.909375,
+          "ci95": [
+            1.64453125,
+            2.1765625
+          ]
+        },
+        "conditions": {
+          "stable": {
+            "net": 573,
+            "wins": 256,
+            "ties": 0,
+            "losses": 0,
+            "extra_queries": -573
+          },
+          "hot": {
+            "net": 514,
+            "wins": 256,
+            "ties": 0,
+            "losses": 0,
+            "extra_queries": -514
+          },
+          "swap": {
+            "net": 546,
+            "wins": 189,
+            "ties": 12,
+            "losses": 55,
+            "extra_queries": -418,
+            "after": 410
+          },
+          "return": {
+            "net": 330,
+            "wins": 146,
+            "ties": 17,
+            "losses": 93,
+            "extra_queries": -197,
+            "after": 194
+          },
+          "step": {
+            "net": 481,
+            "wins": 178,
+            "ties": 20,
+            "losses": 58,
+            "extra_queries": -245,
+            "after": 345
+          }
+        }
+      },
+      "yoked": {
+        "overall": {
+          "mean": 0.546875,
+          "ci95": [
+            0.3171875,
+            0.77734375
+          ]
+        },
+        "conditions": {
+          "stable": {
+            "net": 0,
+            "wins": 57,
+            "ties": 142,
+            "losses": 57,
+            "extra_queries": 0
+          },
+          "hot": {
+            "net": 0,
+            "wins": 56,
+            "ties": 144,
+            "losses": 56,
+            "extra_queries": 0
+          },
+          "swap": {
+            "net": 408,
+            "wins": 154,
+            "ties": 45,
+            "losses": 57,
+            "extra_queries": 0,
+            "after": 370
+          },
+          "return": {
+            "net": 164,
+            "wins": 141,
+            "ties": 15,
+            "losses": 100,
+            "extra_queries": 0,
+            "after": 126
+          },
+          "step": {
+            "net": 128,
+            "wins": 131,
+            "ties": 33,
+            "losses": 92,
+            "extra_queries": 0,
+            "after": 55
+          }
+        }
+      },
+      "random": {
+        "overall": {
+          "mean": 0.5234375,
+          "ci95": [
+            0.34921875,
+            0.70703125
+          ]
+        },
+        "conditions": {
+          "stable": {
+            "net": 0,
+            "wins": 0,
+            "ties": 256,
+            "losses": 0,
+            "extra_queries": 0
+          },
+          "hot": {
+            "net": 0,
+            "wins": 0,
+            "ties": 256,
+            "losses": 0,
+            "extra_queries": 0
+          },
+          "swap": {
+            "net": 352,
+            "wins": 72,
+            "ties": 172,
+            "losses": 12,
+            "extra_queries": 0,
+            "after": 352
+          },
+          "return": {
+            "net": 219,
+            "wins": 123,
+            "ties": 59,
+            "losses": 74,
+            "extra_queries": 0,
+            "after": 219
+          },
+          "step": {
+            "net": 99,
+            "wins": 57,
+            "ties": 142,
+            "losses": 57,
+            "extra_queries": 0,
+            "after": 99
+          }
+        }
+      }
+    },
+    "C": {
+      "revision": {
+        "overall": {
+          "mean": 1.63671875,
+          "ci95": [
+            1.2526041666666667,
+            2.01953125
+          ]
+        },
+        "conditions": {
+          "stable": {
+            "net": -212,
+            "wins": 1,
+            "ties": 73,
+            "losses": 182,
+            "extra_queries": 212
+          },
+          "hot": {
+            "net": 60,
+            "wins": 106,
+            "ties": 78,
+            "losses": 72,
+            "extra_queries": -60
+          },
+          "swap": {
+            "net": 1302,
+            "wins": 239,
+            "ties": 12,
+            "losses": 5,
+            "extra_queries": -317,
+            "after": 1383
+          },
+          "return": {
+            "net": 144,
+            "wins": 135,
+            "ties": 24,
+            "losses": 97,
+            "extra_queries": -64,
+            "after": 225
+          },
+          "step": {
+            "net": -189,
+            "wins": 86,
+            "ties": 56,
+            "losses": 114,
+            "extra_queries": -29,
+            "after": -108
+          }
+        }
+      },
+      "none": {
+        "overall": {
+          "mean": 1.30234375,
+          "ci95": [
+            1.046875,
+            1.571875
+          ]
+        },
+        "conditions": {
+          "stable": {
+            "net": -267,
+            "wins": 0,
+            "ties": 42,
+            "losses": 214,
+            "extra_queries": 267
+          },
+          "hot": {
+            "net": -310,
+            "wins": 0,
+            "ties": 20,
+            "losses": 236,
+            "extra_queries": 310
+          },
+          "swap": {
+            "net": 730,
+            "wins": 131,
+            "ties": 59,
+            "losses": 66,
+            "extra_queries": 368,
+            "after": 814
+          },
+          "return": {
+            "net": 659,
+            "wins": 158,
+            "ties": 26,
+            "losses": 72,
+            "extra_queries": 606,
+            "after": 743
+          },
+          "step": {
+            "net": 855,
+            "wins": 152,
+            "ties": 26,
+            "losses": 78,
+            "extra_queries": 567,
+            "after": 939
+          }
+        }
+      },
+      "fixed": {
+        "overall": {
+          "mean": 2.1640625,
+          "ci95": [
+            1.884375,
+            2.44609375
+          ]
+        },
+        "conditions": {
+          "stable": {
+            "net": 501,
+            "wins": 256,
+            "ties": 0,
+            "losses": 0,
+            "extra_queries": -501
+          },
+          "hot": {
+            "net": 458,
+            "wins": 256,
+            "ties": 0,
+            "losses": 0,
+            "extra_queries": -458
+          },
+          "swap": {
+            "net": 689,
+            "wins": 195,
+            "ties": 15,
+            "losses": 46,
+            "extra_queries": -400,
+            "after": 563
+          },
+          "return": {
+            "net": 371,
+            "wins": 147,
+            "ties": 15,
+            "losses": 94,
+            "extra_queries": -162,
+            "after": 245
+          },
+          "step": {
+            "net": 751,
+            "wins": 185,
+            "ties": 22,
+            "losses": 49,
+            "extra_queries": -201,
+            "after": 625
+          }
+        }
+      },
+      "yoked": {
+        "overall": {
+          "mean": 1.12578125,
+          "ci95": [
+            0.87265625,
+            1.3859375
+          ]
+        },
+        "conditions": {
+          "stable": {
+            "net": 0,
+            "wins": 73,
+            "ties": 110,
+            "losses": 73,
+            "extra_queries": 0
+          },
+          "hot": {
+            "net": 0,
+            "wins": 63,
+            "ties": 130,
+            "losses": 63,
+            "extra_queries": 0
+          },
+          "swap": {
+            "net": 587,
+            "wins": 169,
+            "ties": 41,
+            "losses": 46,
+            "extra_queries": 0,
+            "after": 544
+          },
+          "return": {
+            "net": 514,
+            "wins": 159,
+            "ties": 22,
+            "losses": 75,
+            "extra_queries": 0,
+            "after": 471
+          },
+          "step": {
+            "net": 340,
+            "wins": 149,
+            "ties": 37,
+            "losses": 70,
+            "extra_queries": 0,
+            "after": 275
+          }
+        }
+      },
+      "random": {
+        "overall": {
+          "mean": 0.690625,
+          "ci95": [
+            0.5328125,
+            0.85390625
+          ]
+        },
+        "conditions": {
+          "stable": {
+            "net": 0,
+            "wins": 0,
+            "ties": 256,
+            "losses": 0,
+            "extra_queries": 0
+          },
+          "hot": {
+            "net": 0,
+            "wins": 0,
+            "ties": 256,
+            "losses": 0,
+            "extra_queries": 0
+          },
+          "swap": {
+            "net": 332,
+            "wins": 73,
+            "ties": 170,
+            "losses": 13,
+            "extra_queries": 0,
+            "after": 332
+          },
+          "return": {
+            "net": 392,
+            "wins": 130,
+            "ties": 65,
+            "losses": 61,
+            "extra_queries": 0,
+            "after": 392
+          },
+          "step": {
+            "net": 160,
+            "wins": 85,
+            "ties": 116,
+            "losses": 55,
+            "extra_queries": 0,
+            "after": 160
+          }
+        }
+      }
+    }
+  }
+}

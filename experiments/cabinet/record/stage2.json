@@ -1,0 +1,19 @@
+{
+  "time": "2026-12-31T12:37:08.258012+00:00",
+  "files": {
+    "experiments/cabinet/record/B-plan1.json": "eeea477137dd4ddf32da378f9d7b351426832dfa037830abbb20b7b98b91877a",
+    "experiments/cabinet/record/B-answer1.csv": "f328462943220599c90706cf1a1fc4efb12acd93ef73d4636ad84e99ee9d5898",
+    "experiments/cabinet/record/C-answer1.csv": "d8f024d7adc3ae34aeea6af254b6c38d3db11ca7028de74b4dc36b4f7d23522d",
+    "experiments/cabinet/record/C-plan1.json": "114270357238d919f4284c128ec84cbffa9209cd93591371e15c1db38fa105ed",
+    "experiments/cabinet/record/B-review1.md": "6c6ddb0122d2b3cf1f39f6b52ca3d224ae83e4c1baf11733fc203d926d8017cd",
+    "experiments/cabinet/programs/B1.py": "ffcde8b81decbcf27e68e63d5112bf80b078e60354fb60807ec55a914eeebb37",
+    "experiments/cabinet/record/C-review1.md": "40ca8a80b9e5b8ff0ce9889e2b2942606a76ddc154924708c5fe763a4e5a78a7",
+    "experiments/cabinet/programs/C1.py": "36484899f2b86a7f29c09cf8ed35202d3491df8f0a812d861a12b953dc156c03"
+  },
+  "submitted": {
+    "record/B-review1.md": 1798720585401475410,
+    "programs/B1.py": 1798720550124973349,
+    "record/C-review1.md": 1798720621875342739,
+    "programs/C1.py": 1798720544751500540
+  }
+}

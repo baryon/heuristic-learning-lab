@@ -1,0 +1,22 @@
+{
+  "time": "2026-12-31T12:39:00.303186+00:00",
+  "files": {
+    "experiments/cabinet/record/pilot.json": "bddf5428b04d526ce2badd877e64cd8986d83bccb79ac0dbdcdb3f51e87e50d4",
+    "experiments/cabinet/record/B-pilot.csv": "9a7b55dd4c9c709d0d66b39c0f3b4cca4638d86720134c7f2115df535569b6fd",
+    "experiments/cabinet/record/B-plan1.json": "eeea477137dd4ddf32da378f9d7b351426832dfa037830abbb20b7b98b91877a",
+    "experiments/cabinet/record/B-answer1.csv": "f328462943220599c90706cf1a1fc4efb12acd93ef73d4636ad84e99ee9d5898",
+    "experiments/cabinet/record/B-review1.md": "6c6ddb0122d2b3cf1f39f6b52ca3d224ae83e4c1baf11733fc203d926d8017cd",
+    "experiments/cabinet/programs/B1.py": "ffcde8b81decbcf27e68e63d5112bf80b078e60354fb60807ec55a914eeebb37",
+    "experiments/cabinet/record/C-pilot.csv": "392914622bcb9246f3d9f35b337fe4fe730217f92d55bd9535e44f371a695e29",
+    "experiments/cabinet/record/C-answer1.csv": "d8f024d7adc3ae34aeea6af254b6c38d3db11ca7028de74b4dc36b4f7d23522d",
+    "experiments/cabinet/record/C-review1.md": "40ca8a80b9e5b8ff0ce9889e2b2942606a76ddc154924708c5fe763a4e5a78a7",
+    "experiments/cabinet/record/C-plan1.json": "114270357238d919f4284c128ec84cbffa9209cd93591371e15c1db38fa105ed",
+    "experiments/cabinet/programs/C1.py": "36484899f2b86a7f29c09cf8ed35202d3491df8f0a812d861a12b953dc156c03",
+    "experiments/cabinet/record/B-plan2.json": "53f6d6cfde6a2d2987fcf05b9a89877b737ae34dd7730e0e5d6bb330b6c750de",
+    "experiments/cabinet/record/C-plan2.json": "91a426a599038feaa57e9a7bf6cd658f8aa75d837ca14c5c3e12e0c1cab5d0fd"
+  },
+  "submitted": {
+    "record/B-plan2.json": 1798720729606039989,
+    "record/C-plan2.json": 1798720709826083247
+  }
+}

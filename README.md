@@ -13,6 +13,12 @@
 
 [调查档案](docs/investigation.zh-CN.md) · [研究报告 PDF](docs/JEPA_5KB_Research_2026-12-31.pdf) · [游戏实验分析](docs/games.zh-CN.md) · [运行指南](docs/game-guide.zh-CN.md) · [研究过程与证据索引](docs/research-log.zh-CN.md)
 
+## T9 · 实验会改变下一步，程序还会主动去查吗？
+
+两位开发者从自动工具柜的 12 条历史中提出竞争解释，自己设计取件实验、发现变化并改写程序。遇到已见的放回方式，每班分别提高 1.52 和 5.09 分。换成未在试运行出现的放回方式，分别退步 2.96 和 0.74 分。
+
+[阅读研究报告](docs/11-cabinet.zh-CN.md) · [并排查看两个工具柜](docs/cabinet.html) · [实验档案与复算](experiments/cabinet/README.md)
+
 ## T8 · 留一次实验防复发，什么时候反而会吃亏？
 
 在每条流至多四次实验的条件下，固定在第 64 步做一次能区分故障的实验。对已经复发的 441 条流，B、C 比自主排期平均多得 1.63、1.70 分。对后来才复发的 71 条流，反而少得 1.07、1.92 分。实际收益同时取决于复发率和复发时机。
@@ -157,6 +163,12 @@ python3 -ISB experiments/relapse/viewer.py --check
 # 复核 T8 的预留额度、查询内容对照与交互图
 python3 -ISB experiments/reserve/report.py
 python3 -ISB experiments/reserve/viewer.py --check
+
+# 复核 T9 竞争假设、试运行、正式班次分差与逐步回放
+python3 -ISB experiments/cabinet/hypotheses.py
+python3 -ISB experiments/cabinet/develop.py audit
+python3 -ISB experiments/cabinet/score.py
+python3 -ISB experiments/cabinet/viewer.py --check
 ```
 
 重跑物理仿真需另外取得上游源码并安装 MuJoCo，见[相机实验指南](experiments/camera/README.md)。原始 250 个开局分别在五种设置下运行，统计时应按开局配对。仓库保留本次实验脚本和记录，第三方代码、论文和演示材料通过原始链接引用。
@@ -165,6 +177,6 @@ python3 -ISB experiments/reserve/viewer.py --check
 
 T1 在两个自建任务上复用了相同的评测和打包流程，两题均由同一会话设计和求解。T2 用双摆做了三对开发比较。T3 在随机冰湖上做了六对开发比较，真实败局反馈带来的胜率差在标准组为 +2.17 个百分点，在压力组为 −1.67 个百分点，两组区间都包含零。
 
-T4 从[归纳偏置研究](docs/04-inductive-bias.zh-CN.md)进一步检验了[外层智能](docs/06-outer-loop.zh-CN.md)。T5 将复查机会交给运行中的程序，发现设备恢复正常后仍可能损失大量原有得分。T6 验证了复查时机与回退门槛的作用。T7 让开发者根据可见日志改写程序，发现首次故障时增加的得分可能在复发后丢掉。T8 验证了定向实验的收益随复发时间而变。下一步优先换一项陌生任务，检验程序能否自主找出有区分力的输入并调整测试时机。
+T4 从[归纳偏置研究](docs/04-inductive-bias.zh-CN.md)进一步检验了[外层智能](docs/06-outer-loop.zh-CN.md)。T5 将复查机会交给运行中的程序，发现设备恢复正常后仍可能损失大量原有得分。T6 验证了复查时机与回退门槛的作用。T7 让开发者根据可见日志改写程序，发现首次故障时增加的得分可能在复发后丢掉。T8 验证了定向实验的收益随复发时间而变。T9 换到实验会改变柜序的工具柜，验证自主时刻和选点的收益。下一步比较自主设计与同预算随机取件能排除多少候选解释。
 
 [研究任务书](prompts/Codex_Heuristic_Learning_Skill_Lab.md) 中的完整验收仍在进行。重跑固定候选只复核结果。项目尚未验证任意网页或桌面游戏控制、真机执行和完整系统隔离。

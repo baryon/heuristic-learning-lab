@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T9 · 工具柜中的实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f0;color:#153344;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:25px 3vw 40px}small{font-size:13px;color:#087260;letter-spacing:.12em;font-weight:750}
+h1{font-size:clamp(23px,3vw,34px);margin:4px 0}h2{font-size:18px;margin:0}
+p{margin:3px 0;color:#526574}nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}
+button,select{color:inherit;border:1px solid #c5d3d1;padding:5px 10px;cursor:pointer;background:white;border-radius:7px;font:inherit}
+section{padding:14px 18px;border:1px solid #d3dfda;border-radius:13px;background:white;margin:12px 0}
+.line{display:grid;grid-template-columns:92px 1fr 90px;gap:8px;align-items:center;margin-top:7px}
+.line strong{text-align:right}canvas{display:block;height:29px;width:100%;cursor:crosshair}
+input{accent-color:#097264;width:100%;cursor:pointer}footer{color:#526574;font-size:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:12px 0}
+article{background:#f5f7f6;border-radius:10px;padding:14px 16px;border:1px solid #dde4e2}
+.rack{display:grid;grid-template-columns:50px repeat(5,1fr);align-items:center;gap:6px;margin:7px 0}
+.rack b{display:block;text-align:center;padding:6px 0;border-radius:7px;background:white;border:1px solid #bccbc8;font-size:21px}
+.rack .pick{background:#ffd483;border-color:#c88314;color:#533a0b}
+.rack .diff{border-bottom:4px solid #b15136;padding-bottom:3px}
+.rack i{font-style:normal;text-align:center;color:#59717e;font-size:13px}
+#summary{background:#e0eee7;color:#174339;border-radius:8px;padding:10px 14px}
+#when{font-weight:650}#step{margin:5px 0 0}
+@media(max-width:720px){.cards{grid-template-columns:1fr}body,button,select,footer{font-size:14px}nav{gap:6px}main{padding:16px 2vw}section{padding:10px}article{padding:10px}.line{grid-template-columns:66px 1fr 65px;font-size:13px;gap:4px}.rack b{font-size:17px}}
+</style>
+<main>
+<small>HEURISTIC LEARNING LAB　/　T9　·　工具柜</small>
+<h1>实验取走另一件工具，下一步会怎样？</h1>
+<p>每个班次有 72 张订单。一次实验用掉一张订单，返回准确位置，也改变工具的排列。</p>
+<nav>
+<select id="role" aria-label="开发者"><option value="B">开发者 B</option><option value="C">开发者 C</option></select>
+<select id="kind" aria-label="情境"><option value="swap">与首位交换</option><option value="return">交换后恢复</option><option value="step">仅与左邻交换</option><option value="hot">只改变订单</option><option value="stable">始终正常</option></select>
+<select id="base" aria-label="对照"><option value="1-auto">对照 · 首版自主</option><option value="2-none">对照 · 修订不查</option><option value="2-fixed">对照 · 修订定时</option><option value="2-yoked">对照 · 修订互换时刻</option><option value="2-random">对照 · 修订随机选点</option><option value="Fixed-auto">对照 · 固定初始规则</option><option value="Bank-auto">对照 · 已知三种规则</option></select>
+</nav>
+<div id="summary"></div>
+<section>
+<nav><select id="sample" aria-label="班次"></select><button id="probe">下一次实验</button><button id="delta">下一处分差</button><button id="different">找不同柜序</button></nav>
+<div id="timeline"></div>
+<input id="step" type="range" min="1" max="72" value="1" aria-label="步号">
+<footer>青色为命中，红色为猜错，金色为实验。竖虚线表示环境切换。右侧为累计分 / 全班得分。拖动滑块或点色带查看当步。</footer>
+</section>
+<section>
+<div id="when"></div><div class="cards" id="cards"></div>
+<footer>数字是工具编号，黄色为实际取用的工具，红色下划线标出两边柜序不同的位置。真实柜序与放回规则只对回放者可见。正常取件时只有 1/6 的机会看到所取工具的原位置。每班最多实验三次。</footer>
+</section>
+</main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id);
+const pad=x=>(x>0?'+':'')+x.toFixed(3);
+function trace(entry,key){
+ const [xs,mask,rules,_,all]=entry,[guesses,probes,alarm,total]=all[key];
+ let order='01234',sum=0;const turns=[];
+ for(let i=0;i<72;i++){
+  const x=xs[i],z=probes[i],item=z??x,slot=order.indexOf(item),before=order;
+  const a=[...order];let point=0;
+  if(guesses[i]!==undefined){
+   point=+(z===undefined&&+guesses[i]===slot);
+   if(rules[i]==='F'){a.splice(slot,1);a.unshift(item)}
+   else{const j=rules[i]==='S'?0:Math.max(slot-1,0);[a[j],a[slot]]=[a[slot],a[j]]}
+  }
+  order=a.join('');sum+=point;
+  turns.push({before,after:order,x,z,item,slot,point,sum,alarm:i===alarm,guess:guesses[i],visible:z!==undefined||mask[i]==='1'})
+ }
+ if(sum!==total)throw Error('score mismatch');
+ return turns
+}
+let table,keys,shown,cuts,ticks,probes,changes;
+function refresh(){
+ const role=el('role').value,base=el('base').value;
+ keys=[/^\d/.test(base)?role+base:base,role+'2-auto'];table=data[el('kind').value];
+ const means=keys.map(k=>table.reduce((s,e)=>s+e[4][k][3],0)/table.length);
+ el('summary').textContent='每班均分（256 班）　对照 '+means[0].toFixed(3)+'　修订自主 '+means[1].toFixed(3)+'　分差 '+pad(means[1]-means[0]);
+ select()
+}
+function select(){
+ const k=el('kind').value;shown=table[+el('sample').value];
+ cuts=shown[3].slice(0,k==='return'?2:k==='stable'?0:1);
+ ticks=keys.map(key=>trace(shown,key));probes=[];changes=[];
+ for(let j=0;j<72;j++){
+  if(ticks.some(r=>r[j].z!==undefined))probes.push(j+1);
+  if(ticks[0][j].point!==ticks[1][j].point)changes.push(j+1)
+ }
+ el('probe').disabled=!probes.length;el('delta').disabled=!changes.length;
+ el('step').value=probes[0]||changes[0]||cuts[0]||1;render()
+}
+function render(){
+ const t=+el('step').value,j=t-1,box=el('timeline');box.replaceChildren();
+ const rule={F:'移到最左端',S:'与首位交换',T:'与左邻交换'}[shown[2][j]];
+ el('when').textContent='第 '+t+' 步　订单需要工具 '+shown[0][j]+'　取后'+rule;
+ const names=['对照','修订自主'];
+ ticks.forEach((r,i)=>{
+  const div=document.createElement('div');div.className='line';
+  div.innerHTML='<span>'+names[i]+'</span><canvas width="1440" height="64"></canvas><strong>'+r[j].sum+' / '+r[71].sum+' 分</strong>';
+  const c=div.querySelector('canvas'),ctx=c.getContext('2d');
+  r.forEach((d,h)=>{ctx.fillStyle=d.z!==undefined?'#e5a126':d.point?'#138679':'#d45b40';ctx.fillRect(20*h,8,18,48)});
+  ctx.strokeStyle='#132436';ctx.lineWidth=3;ctx.setLineDash([6,4]);
+  for(const cut of cuts){ctx.beginPath();ctx.moveTo((cut-1)*20,0);ctx.lineTo((cut-1)*20,64);ctx.stroke()}
+  ctx.fillStyle='#102c42';ctx.fillRect(j*20+7,0,4,64);
+  c.onclick=e=>{el('step').value=Math.floor(e.offsetX/c.clientWidth*72)+1;render()};
+  box.append(div)
+ });
+ el('cards').innerHTML=ticks.map((r,i)=>{
+  const turn=r[j],other=ticks[1-i][j];
+  function rack(tag,key){
+   return '<div class="rack"><span>'+tag+'</span>'+[...turn[key]].map((u,h)=>
+     '<b class="'+(turn.item===u?'pick ':'')+(other[key][h]!==u?'diff':'')+'">'+u+'</b>').join('')+'</div>'
+  }
+  const action=turn.guess===undefined?'无行动':turn.z===undefined?'正常取 '+turn.x+'，猜位置 '+turn.guess+'，'+(turn.point?'命中':'未命中'):'实验取 '+turn.z+'，放弃当步得分';
+  return '<article><h2>'+names[i]+'</h2><p>'+action+'</p><div class="rack"><span>位置</span>'+[0,1,2,3,4].map(h=>'<i>'+h+'</i>').join('')+'</div>'+
+   rack('取前','before')+rack('取后','after')+'<p>'+(turn.visible?'回传位置 '+turn.slot:'未收到回传')+(turn.alarm?'　首次报警':'')+'</p></article>'
+ }).join('')
+}
+function next(list){el('step').value=list.find(v=>v>+el('step').value)||list[0];render()}
+el('probe').onclick=()=>next(probes);el('delta').onclick=()=>next(changes);
+el('different').onclick=()=>{
+ const start=+el('sample').value;
+ for(let n=0;n<table.length;n++){
+  const id=(start+n)%table.length,rows=keys.map(k=>trace(table[id],k));
+  const choices=rows[0].map((s,i)=>s.after!==rows[1][i].after?i+1:0).filter(v=>v&&(n||v>+el('step').value));
+  if(choices.length){el('sample').value=id;select();el('step').value=choices[0];render();return}
+ }
+ el('when').textContent='已查到班末，请换一组对照或从第 1 步重新查看。'
+};
+for(let i=0;i<256;i++)el('sample').add(new Option('班次 '+i,i));
+el('step').oninput=render;el('sample').onchange=select;
+el('kind').onchange=el('base').onchange=el('role').onchange=refresh;refresh()
+</script>
+</html>

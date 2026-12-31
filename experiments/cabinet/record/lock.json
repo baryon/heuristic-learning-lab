@@ -1,0 +1,14 @@
+{
+  "time": "2026-12-31T12:32:02.082714+00:00",
+  "files": {
+    "experiments/cabinet/brief.md": "a42cc0eafd925d6a0072b39d6fc74173730159c07118fa36dec141e90c93e6ef",
+    "experiments/cabinet/history.csv": "7836d2663be16811aad177725a5d5f80b41275b50f97946905a3c04cf5897579",
+    "experiments/cabinet/protocol.md": "39b85f89665350c4f3bc09950cc6447a251a35c39e1c0da6e6381aeb03a06692",
+    ".agents/skills/learn-observable-task/scripts/worker.py": "ea2d311b2c85525c767adac593839735b2238c4acf814673cab6e413d2bba8ae",
+    "experiments/cabinet/reference.py": "934453b4e64391c3b10f2c4d2cb503f1a31193f597e3cd2e1dce1a75ab59a6cc",
+    "experiments/cabinet/world.py": "949b3faec1564e3f34cb60ec1a910c56b724a4aa9c68aae86c868a2a0baaf168",
+    "experiments/cabinet/channel.py": "3241d4b6ff40fbed4b6412670375efa1f2d36997b888381cf297ae5aef033f9f",
+    "experiments/cabinet/run.py": "f2adaaab65469eae42f0f634a5a89245553f8688be388fe6227454499c0afa46",
+    "experiments/cabinet/develop.py": "cecf7c4bd01b07b9f1ffdfae2f13e4309d54652a6923b04e2291e3b9501e7f1a"
+  }
+}
