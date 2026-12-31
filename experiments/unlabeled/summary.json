@@ -1,0 +1,1582 @@
+{
+  "B": {
+    "by_kind": {
+      "standard": {
+        "active": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        }
+      },
+      "inset": {
+        "active": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 8128,
+          "hits": 98089,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 127,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 7237,
+          "hits": 95115,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 113,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        }
+      },
+      "exchange": {
+        "active": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 7619,
+          "hits": 95012,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 119,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        }
+      },
+      "even": {
+        "active": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 6912,
+          "hits": 95400,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 106,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 4684,
+          "hits": 90593,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 68,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        }
+      },
+      "repeat": {
+        "active": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 6557,
+          "hits": 93205,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 41,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 6127,
+          "hits": 92013,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 23,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        }
+      },
+      "item": {
+        "active": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 5585,
+          "hits": 94903,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 67,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 3677,
+          "hits": 92125,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 25,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        }
+      },
+      "pair": {
+        "active": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 5123,
+          "hits": 92742,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 63,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 3310,
+          "hits": 89379,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 25,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        }
+      },
+      "odd": {
+        "active": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 6340,
+          "hits": 94039,
+          "novel": 96,
+          "refuted": 96,
+          "silence": 0,
+          "early": 0,
+          "perfect": 96,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 3611,
+          "hits": 87909,
+          "novel": 49,
+          "refuted": 49,
+          "silence": 0,
+          "early": 0,
+          "perfect": 49,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 849,
+          "hits": 80974,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 0,
+          "errors": 0
+        }
+      },
+      "three": {
+        "active": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 5480,
+          "hits": 93149,
+          "novel": 100,
+          "refuted": 100,
+          "silence": 0,
+          "early": 0,
+          "perfect": 80,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 1751,
+          "hits": 86140,
+          "novel": 49,
+          "refuted": 49,
+          "silence": 0,
+          "early": 0,
+          "perfect": 15,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 1042,
+          "hits": 88653,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 0,
+          "errors": 0
+        }
+      },
+      "repeat3": {
+        "active": {
+          "n": 128,
+          "correct": 6662,
+          "hits": 93146,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 49,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 5399,
+          "hits": 90236,
+          "novel": 43,
+          "refuted": 43,
+          "silence": 0,
+          "early": 0,
+          "perfect": 2,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 5449,
+          "hits": 90653,
+          "novel": 17,
+          "refuted": 17,
+          "silence": 0,
+          "early": 0,
+          "perfect": 1,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 5313,
+          "hits": 90973,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 0,
+          "errors": 0
+        }
+      },
+      "after4": {
+        "active": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 4512,
+          "hits": 92763,
+          "novel": 24,
+          "refuted": 24,
+          "silence": 0,
+          "early": 0,
+          "perfect": 22,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 3828,
+          "hits": 91537,
+          "novel": 3,
+          "refuted": 3,
+          "silence": 0,
+          "early": 0,
+          "perfect": 2,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 3848,
+          "hits": 91739,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 0,
+          "errors": 0
+        }
+      },
+      "triple": {
+        "active": {
+          "n": 128,
+          "correct": 5346,
+          "hits": 94065,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 36,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 5311,
+          "hits": 94209,
+          "novel": 26,
+          "refuted": 26,
+          "silence": 0,
+          "early": 0,
+          "perfect": 6,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 5175,
+          "hits": 93791,
+          "novel": 9,
+          "refuted": 9,
+          "silence": 0,
+          "early": 0,
+          "perfect": 0,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 5534,
+          "hits": 94694,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 0,
+          "errors": 0
+        }
+      },
+      "third": {
+        "active": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 7509,
+          "hits": 95422,
+          "novel": 127,
+          "refuted": 127,
+          "silence": 0,
+          "early": 0,
+          "perfect": 116,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 4710,
+          "hits": 82204,
+          "novel": 113,
+          "refuted": 113,
+          "silence": 0,
+          "early": 0,
+          "perfect": 69,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 66,
+          "hits": 66490,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 0,
+          "errors": 0
+        }
+      },
+      "swap4": {
+        "active": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 4788,
+          "hits": 89454,
+          "novel": 60,
+          "refuted": 60,
+          "silence": 0,
+          "early": 0,
+          "perfect": 28,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 4088,
+          "hits": 87655,
+          "novel": 32,
+          "refuted": 32,
+          "silence": 0,
+          "early": 0,
+          "perfect": 9,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 4116,
+          "hits": 88968,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 0,
+          "errors": 0
+        }
+      }
+    },
+    "hidden": {
+      "scores": {
+        "active": {
+          "n": 896,
+          "correct": 52968,
+          "hits": 678731,
+          "novel": 896,
+          "refuted": 896,
+          "silence": 0,
+          "early": 0,
+          "perfect": 725,
+          "errors": 0
+        },
+        "random": {
+          "n": 896,
+          "correct": 39339,
+          "hits": 649272,
+          "novel": 476,
+          "refuted": 476,
+          "silence": 0,
+          "early": 0,
+          "perfect": 350,
+          "errors": 0
+        },
+        "logs": {
+          "n": 896,
+          "correct": 28612,
+          "hits": 619889,
+          "novel": 272,
+          "refuted": 272,
+          "silence": 0,
+          "early": 0,
+          "perfect": 145,
+          "errors": 0
+        },
+        "bank": {
+          "n": 896,
+          "correct": 20768,
+          "hits": 602491,
+          "novel": 896,
+          "refuted": 896,
+          "silence": 0,
+          "early": 0,
+          "perfect": 0,
+          "errors": 0
+        }
+      },
+      "active_minus": {
+        "random": {
+          "mean": 23.76708984375,
+          "ci95": [
+            21.458217075892858,
+            25.978306361607142
+          ]
+        },
+        "logs": {
+          "mean": 42.47349330357143,
+          "ci95": [
+            40.318080357142854,
+            44.53125
+          ]
+        },
+        "bank": {
+          "mean": 56.15234375,
+          "ci95": [
+            54.97523716517857,
+            57.352120535714285
+          ]
+        }
+      }
+    },
+    "known": {
+      "scores": {
+        "active": {
+          "n": 896,
+          "correct": 57344,
+          "hits": 688128,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 896,
+          "errors": 0
+        },
+        "random": {
+          "n": 896,
+          "correct": 48689,
+          "hits": 670947,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 660,
+          "errors": 0
+        },
+        "logs": {
+          "n": 896,
+          "correct": 40846,
+          "hits": 652541,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 501,
+          "errors": 0
+        },
+        "bank": {
+          "n": 896,
+          "correct": 57344,
+          "hits": 688128,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 896,
+          "errors": 0
+        }
+      },
+      "active_minus": {
+        "random": {
+          "mean": 15.093122209821429,
+          "ci95": [
+            13.19580078125,
+            17.007882254464285
+          ]
+        },
+        "logs": {
+          "mean": 28.770228794642858,
+          "ci95": [
+            26.102120535714285,
+            31.4453125
+          ]
+        },
+        "bank": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "C": {
+    "by_kind": {
+      "standard": {
+        "active": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        }
+      },
+      "inset": {
+        "active": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 8128,
+          "hits": 98089,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 127,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 7237,
+          "hits": 95115,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 113,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        }
+      },
+      "exchange": {
+        "active": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 7619,
+          "hits": 95012,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 119,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        }
+      },
+      "even": {
+        "active": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 6912,
+          "hits": 95400,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 106,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 4684,
+          "hits": 90593,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 68,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        }
+      },
+      "repeat": {
+        "active": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 6557,
+          "hits": 93205,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 41,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 6127,
+          "hits": 92013,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 23,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        }
+      },
+      "item": {
+        "active": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 5014,
+          "hits": 93867,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 55,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 3480,
+          "hits": 91792,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 21,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        }
+      },
+      "pair": {
+        "active": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 5694,
+          "hits": 93778,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 75,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 3507,
+          "hits": 89712,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 29,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        }
+      },
+      "odd": {
+        "active": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 6341,
+          "hits": 94023,
+          "novel": 96,
+          "refuted": 96,
+          "silence": 0,
+          "early": 0,
+          "perfect": 96,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 3615,
+          "hits": 87897,
+          "novel": 49,
+          "refuted": 49,
+          "silence": 0,
+          "early": 0,
+          "perfect": 49,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 860,
+          "hits": 81274,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 0,
+          "errors": 0
+        }
+      },
+      "three": {
+        "active": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 6208,
+          "hits": 94680,
+          "novel": 100,
+          "refuted": 100,
+          "silence": 0,
+          "early": 0,
+          "perfect": 93,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 2637,
+          "hits": 87966,
+          "novel": 49,
+          "refuted": 49,
+          "silence": 0,
+          "early": 0,
+          "perfect": 31,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 1046,
+          "hits": 88929,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 0,
+          "errors": 0
+        }
+      },
+      "repeat3": {
+        "active": {
+          "n": 128,
+          "correct": 7340,
+          "hits": 96064,
+          "novel": 89,
+          "refuted": 89,
+          "silence": 0,
+          "early": 0,
+          "perfect": 87,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 5973,
+          "hits": 92198,
+          "novel": 43,
+          "refuted": 43,
+          "silence": 0,
+          "early": 0,
+          "perfect": 30,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 5784,
+          "hits": 91879,
+          "novel": 17,
+          "refuted": 17,
+          "silence": 0,
+          "early": 0,
+          "perfect": 12,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 5372,
+          "hits": 91149,
+          "novel": 89,
+          "refuted": 89,
+          "silence": 0,
+          "early": 0,
+          "perfect": 0,
+          "errors": 0
+        }
+      },
+      "after4": {
+        "active": {
+          "n": 128,
+          "correct": 8155,
+          "hits": 98247,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 127,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 4306,
+          "hits": 92458,
+          "novel": 24,
+          "refuted": 24,
+          "silence": 0,
+          "early": 0,
+          "perfect": 15,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 3830,
+          "hits": 91531,
+          "novel": 3,
+          "refuted": 3,
+          "silence": 0,
+          "early": 0,
+          "perfect": 1,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 3735,
+          "hits": 91686,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 0,
+          "errors": 0
+        }
+      },
+      "triple": {
+        "active": {
+          "n": 128,
+          "correct": 5476,
+          "hits": 94270,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 40,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 5325,
+          "hits": 94212,
+          "novel": 26,
+          "refuted": 26,
+          "silence": 0,
+          "early": 0,
+          "perfect": 7,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 5166,
+          "hits": 93587,
+          "novel": 9,
+          "refuted": 9,
+          "silence": 0,
+          "early": 0,
+          "perfect": 0,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 5599,
+          "hits": 94803,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 0,
+          "errors": 0
+        }
+      },
+      "third": {
+        "active": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 8128,
+          "hits": 97982,
+          "novel": 127,
+          "refuted": 127,
+          "silence": 0,
+          "early": 0,
+          "perfect": 127,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 6919,
+          "hits": 91132,
+          "novel": 113,
+          "refuted": 113,
+          "silence": 0,
+          "early": 0,
+          "perfect": 108,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 67,
+          "hits": 66584,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 0,
+          "errors": 0
+        }
+      },
+      "swap4": {
+        "active": {
+          "n": 128,
+          "correct": 8192,
+          "hits": 98304,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 128,
+          "errors": 0
+        },
+        "random": {
+          "n": 128,
+          "correct": 4737,
+          "hits": 89266,
+          "novel": 60,
+          "refuted": 60,
+          "silence": 0,
+          "early": 0,
+          "perfect": 29,
+          "errors": 0
+        },
+        "logs": {
+          "n": 128,
+          "correct": 3737,
+          "hits": 86538,
+          "novel": 32,
+          "refuted": 32,
+          "silence": 0,
+          "early": 0,
+          "perfect": 4,
+          "errors": 0
+        },
+        "bank": {
+          "n": 128,
+          "correct": 3713,
+          "hits": 87371,
+          "novel": 128,
+          "refuted": 128,
+          "silence": 0,
+          "early": 0,
+          "perfect": 0,
+          "errors": 0
+        }
+      }
+    },
+    "hidden": {
+      "scores": {
+        "active": {
+          "n": 896,
+          "correct": 53739,
+          "hits": 681797,
+          "novel": 857,
+          "refuted": 857,
+          "silence": 0,
+          "early": 0,
+          "perfect": 766,
+          "errors": 0
+        },
+        "random": {
+          "n": 896,
+          "correct": 41018,
+          "hits": 654819,
+          "novel": 476,
+          "refuted": 476,
+          "silence": 0,
+          "early": 0,
+          "perfect": 397,
+          "errors": 0
+        },
+        "logs": {
+          "n": 896,
+          "correct": 31688,
+          "hits": 630530,
+          "novel": 272,
+          "refuted": 272,
+          "silence": 0,
+          "early": 0,
+          "perfect": 205,
+          "errors": 0
+        },
+        "bank": {
+          "n": 896,
+          "correct": 20392,
+          "hits": 601796,
+          "novel": 857,
+          "refuted": 857,
+          "silence": 0,
+          "early": 0,
+          "perfect": 0,
+          "errors": 0
+        }
+      },
+      "active_minus": {
+        "random": {
+          "mean": 22.183663504464285,
+          "ci95": [
+            20.03173828125,
+            24.2431640625
+          ]
+        },
+        "logs": {
+          "mean": 38.453892299107146,
+          "ci95": [
+            36.41357421875,
+            40.403529575892854
+          ]
+        },
+        "bank": {
+          "mean": 58.152553013392854,
+          "ci95": [
+            57.08530970982143,
+            59.256417410714285
+          ]
+        }
+      }
+    },
+    "known": {
+      "scores": {
+        "active": {
+          "n": 896,
+          "correct": 57344,
+          "hits": 688128,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 896,
+          "errors": 0
+        },
+        "random": {
+          "n": 896,
+          "correct": 48689,
+          "hits": 670947,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 660,
+          "errors": 0
+        },
+        "logs": {
+          "n": 896,
+          "correct": 40846,
+          "hits": 652541,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 501,
+          "errors": 0
+        },
+        "bank": {
+          "n": 896,
+          "correct": 57344,
+          "hits": 688128,
+          "novel": 0,
+          "refuted": 0,
+          "silence": 0,
+          "early": 0,
+          "perfect": 896,
+          "errors": 0
+        }
+      },
+      "active_minus": {
+        "random": {
+          "mean": 15.093122209821429,
+          "ci95": [
+            13.19580078125,
+            17.007882254464285
+          ]
+        },
+        "logs": {
+          "mean": 28.770228794642858,
+          "ci95": [
+            26.102120535714285,
+            31.4453125
+          ]
+        },
+        "bank": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  }
+}

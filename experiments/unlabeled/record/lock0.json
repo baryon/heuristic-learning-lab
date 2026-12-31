@@ -1,0 +1,12 @@
+{
+  "time": 1798729654774787208,
+  "files": {
+    "brief.md": "1f2fd2a5c6e8620a4ba506c16beacd57fb1cc7a5643fb1fb1c61f4772f23a661",
+    "protocol.md": "e7f7e525733a2e40b0da248dcd58f2f9037124198042d02862ecd8eca69d1847",
+    "world.py": "d10eaef8623880d6f0f3a0879afc5014fad69abb4f59e05c885857eb630070a1",
+    "setup.py": "a1088e46abd5eeba3d9958642a112a9cdd3e6a03e4aa79f9c04ca7557bccf9de",
+    "../fleet/world.py": "3e2b7365554fc913f36568bea7f25bdfd26f778347501608b77175af9030a37c",
+    "../fleet/record/B/skill.py": "bf6e7e99f7af35982531e277e5d98d31dbd4e571321e1e3ca1f0619e2b5719cf",
+    "../fleet/record/C/skill.py": "03cdd3b8d1570038d79511951eba552d8f205a85f16063af95d743107042c44f"
+  }
+}

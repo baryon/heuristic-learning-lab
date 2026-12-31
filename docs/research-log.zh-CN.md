@@ -145,3 +145,9 @@ B、C 两个空白开发上下文各取得对应的 T5 原版和 24 条匿名运
 先封存设备、初始作业及题面。两位开发者各自交付主解释和竞争解释的预测函数，导出自选实验的预测后才给各自实测。不追加作业。初稿主预测都已经全对，不能把满分归功于后续实验。
 
 [研究报告](16-fleet.zh-CN.md) · [事前方案](../experiments/fleet/protocol.md) · [复核档案](../experiments/fleet/README.md) · [交互回放](fleet.html)
+
+## 23　只做一次实验，该取哪几件工具？
+
+沿用 T14 两位作者，交付后才抽取 128 个基础种子。每台一条七步作业、一次八步实验，随后预测 64 条十二步订单。自选比随机更准。追加覆盖检查显示七种新机制都能在预先写好的候选表中找到吻合的解释。
+
+[研究报告](17-unlabeled.zh-CN.md) · [事前方案](../experiments/unlabeled/protocol.md) · [复核档案](../experiments/unlabeled/README.md) · [交互回放](unlabeled.html)
