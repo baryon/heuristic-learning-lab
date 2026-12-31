@@ -91,3 +91,9 @@
 两份独立开发的程序各自选择何时实验、测试哪个输入。每次实验占用一件工件，少一次生产得分机会。等量互换对照交换两条独立生产线上的查询时刻，测试内容和行动仍按本线的历史生成。稀疏反馈时两者都超过互换，但与不查相比只有一份净得分提高。两名开发者均按固定四次写下预测，抽样前保留原两次定时对照并单独增加定时四次。按短暂故障前、中、后拆分得分属于事后分析。
 
 [第七篇研究报告](07-query-timing.zh-CN.md) · [主方案](../experiments/timing/protocol.md) · [补充说明](../experiments/timing/supplement.md) · [逐流数据](../experiments/timing/record/) · [回放](query-timing.html)
+
+## 14　给故障安排两种结局
+
+每对生产线在分叉前共享完整历史，一条恢复，另一条持续故障。保留 T5 原程序，在台架确证故障后用同一控制器比较一次或两次反证、是否允许定时复查。原始程序 4,096 条流重跑一致。复查有助于弥补高门槛带来的损失，未能稳定超过原版。
+
+[第八篇研究报告](08-reversion.zh-CN.md) · [方案](../experiments/reversion/protocol.md) · [复算](../experiments/reversion/README.md) · [交互回放](reversion.html)

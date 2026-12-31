@@ -1,0 +1,1438 @@
+{
+  "B_sparse": {
+    "return": {
+      "counts": {
+        "errors": 0,
+        "confirmed": 325,
+        "before_split": 325
+      },
+      "policies": {
+        "original": {
+          "points": 43502,
+          "mean": 84.9648438,
+          "after_points": 17783,
+          "probes": 1034,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "lock": {
+          "points": 42017,
+          "mean": 82.0644531,
+          "after_points": 16282,
+          "probes": 929,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 3330,
+          "incorrect_after_split": 3330,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "one": {
+          "points": 43485,
+          "mean": 84.9316406,
+          "after_points": 17752,
+          "probes": 929,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 227,
+          "wrong_first_revert": 1,
+          "reapply": 3,
+          "incorrect_standard": 1808,
+          "incorrect_after_split": 1806,
+          "reached_F_after_recovery": 227,
+          "median_wait": 15
+        },
+        "one_check": {
+          "points": 44137,
+          "mean": 86.2050781,
+          "after_points": 18488,
+          "probes": 1208,
+          "rechecks": 279,
+          "checks_after_split": 193,
+          "any_revert": 294,
+          "wrong_first_revert": 1,
+          "reapply": 4,
+          "incorrect_standard": 838,
+          "incorrect_after_split": 836,
+          "reached_F_after_recovery": 294,
+          "median_wait": 7.0
+        },
+        "two": {
+          "points": 42538,
+          "mean": 83.0820312,
+          "after_points": 16803,
+          "probes": 929,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 113,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 2796,
+          "incorrect_after_split": 2796,
+          "reached_F_after_recovery": 113,
+          "median_wait": 27
+        },
+        "two_check": {
+          "points": 43813,
+          "mean": 85.5722656,
+          "after_points": 18163,
+          "probes": 1244,
+          "rechecks": 315,
+          "checks_after_split": 228,
+          "any_revert": 262,
+          "wrong_first_revert": 0,
+          "reapply": 4,
+          "incorrect_standard": 1137,
+          "incorrect_after_split": 1137,
+          "reached_F_after_recovery": 262,
+          "median_wait": 8.0
+        }
+      }
+    },
+    "known": {
+      "counts": {
+        "errors": 0,
+        "confirmed": 401,
+        "before_split": 325
+      },
+      "policies": {
+        "original": {
+          "points": 45334,
+          "mean": 88.5429688,
+          "after_points": 19615,
+          "probes": 964,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "lock": {
+          "points": 45405,
+          "mean": 88.6816406,
+          "after_points": 19670,
+          "probes": 913,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "one": {
+          "points": 45368,
+          "mean": 88.609375,
+          "after_points": 19635,
+          "probes": 913,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 10,
+          "wrong_first_revert": 10,
+          "reapply": 2,
+          "incorrect_standard": 41,
+          "incorrect_after_split": 39,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "one_check": {
+          "points": 44986,
+          "mean": 87.8632812,
+          "after_points": 19337,
+          "probes": 1306,
+          "rechecks": 393,
+          "checks_after_split": 307,
+          "any_revert": 10,
+          "wrong_first_revert": 10,
+          "reapply": 2,
+          "incorrect_standard": 41,
+          "incorrect_after_split": 39,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "two": {
+          "points": 45405,
+          "mean": 88.6816406,
+          "after_points": 19670,
+          "probes": 913,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "two_check": {
+          "points": 45021,
+          "mean": 87.9316406,
+          "after_points": 19371,
+          "probes": 1308,
+          "rechecks": 395,
+          "checks_after_split": 308,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        }
+      }
+    },
+    "traces": "3e9ba4f70d9163ea67c608a131a6226ada517556f15a953db29c27e96405dba3",
+    "comparisons": {
+      "two_check-two": {
+        "return": {
+          "delta": 2.4902344,
+          "net": 1275,
+          "before": -85,
+          "after": 1360,
+          "dropped": 263,
+          "gain": 1560,
+          "loss": 22
+        },
+        "known": {
+          "delta": -0.75,
+          "net": -384,
+          "before": -85,
+          "after": -299,
+          "dropped": 384,
+          "gain": 0,
+          "loss": 0
+        },
+        "delta": 0.8701172,
+        "ci95": [
+          0.7041016,
+          1.0351562
+        ],
+        "break_even": 0.2314647
+      },
+      "one_check-one": {
+        "return": {
+          "delta": 1.2734375,
+          "net": 652,
+          "before": -84,
+          "after": 736,
+          "dropped": 235,
+          "gain": 896,
+          "loss": 9
+        },
+        "known": {
+          "delta": -0.7460938,
+          "net": -382,
+          "before": -84,
+          "after": -298,
+          "dropped": 382,
+          "gain": 0,
+          "loss": 0
+        },
+        "delta": 0.2636719,
+        "ci95": [
+          0.1455078,
+          0.3857422
+        ],
+        "break_even": 0.3694391
+      },
+      "one-two": {
+        "return": {
+          "delta": 1.8496094,
+          "net": 947,
+          "before": -2,
+          "after": 949,
+          "dropped": 0,
+          "gain": 963,
+          "loss": 16
+        },
+        "known": {
+          "delta": -0.0722656,
+          "net": -37,
+          "before": -2,
+          "after": -35,
+          "dropped": 0,
+          "gain": 1,
+          "loss": 38
+        },
+        "delta": 0.8886719,
+        "ci95": [
+          0.7568359,
+          1.0185547
+        ],
+        "break_even": 0.0376016
+      },
+      "one_check-two_check": {
+        "return": {
+          "delta": 0.6328125,
+          "net": 324,
+          "before": -1,
+          "after": 325,
+          "dropped": 0,
+          "gain": 330,
+          "loss": 6
+        },
+        "known": {
+          "delta": -0.0683594,
+          "net": -35,
+          "before": -1,
+          "after": -34,
+          "dropped": 0,
+          "gain": 3,
+          "loss": 38
+        },
+        "delta": 0.2822266,
+        "ci95": [
+          0.2089844,
+          0.3603516
+        ],
+        "break_even": 0.097493
+      },
+      "two_check-original": {
+        "return": {
+          "delta": 0.6074219,
+          "net": 311,
+          "before": -69,
+          "after": 380,
+          "dropped": 269,
+          "gain": 896,
+          "loss": 316
+        },
+        "known": {
+          "delta": -0.6113281,
+          "net": -313,
+          "before": -69,
+          "after": -244,
+          "dropped": 384,
+          "gain": 71,
+          "loss": 0
+        },
+        "delta": -0.0019531,
+        "ci95": [
+          -0.1582031,
+          0.1513672
+        ],
+        "break_even": 0.5016026
+      },
+      "two-lock": {
+        "return": {
+          "delta": 1.0175781,
+          "net": 521,
+          "before": 0,
+          "after": 521,
+          "dropped": 0,
+          "gain": 523,
+          "loss": 2
+        },
+        "known": {
+          "delta": 0,
+          "net": 0,
+          "before": 0,
+          "after": 0,
+          "dropped": 0,
+          "gain": 0,
+          "loss": 0
+        },
+        "delta": 0.5087891,
+        "ci95": [
+          0.4023438,
+          0.6210938
+        ],
+        "break_even": 0.0
+      }
+    }
+  },
+  "B_full": {
+    "return": {
+      "counts": {
+        "errors": 0,
+        "confirmed": 0,
+        "before_split": 0
+      },
+      "policies": {
+        "original": {
+          "points": 46460,
+          "mean": 90.7421875,
+          "after_points": 19372,
+          "probes": 0,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "lock": {
+          "points": 46460,
+          "mean": 90.7421875,
+          "after_points": 19372,
+          "probes": 0,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "one": {
+          "points": 46460,
+          "mean": 90.7421875,
+          "after_points": 19372,
+          "probes": 0,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "one_check": {
+          "points": 46460,
+          "mean": 90.7421875,
+          "after_points": 19372,
+          "probes": 0,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "two": {
+          "points": 46460,
+          "mean": 90.7421875,
+          "after_points": 19372,
+          "probes": 0,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "two_check": {
+          "points": 46460,
+          "mean": 90.7421875,
+          "after_points": 19372,
+          "probes": 0,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        }
+      }
+    },
+    "known": {
+      "counts": {
+        "errors": 0,
+        "confirmed": 0,
+        "before_split": 0
+      },
+      "policies": {
+        "original": {
+          "points": 46989,
+          "mean": 91.7753906,
+          "after_points": 19901,
+          "probes": 0,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "lock": {
+          "points": 46989,
+          "mean": 91.7753906,
+          "after_points": 19901,
+          "probes": 0,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "one": {
+          "points": 46989,
+          "mean": 91.7753906,
+          "after_points": 19901,
+          "probes": 0,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "one_check": {
+          "points": 46989,
+          "mean": 91.7753906,
+          "after_points": 19901,
+          "probes": 0,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "two": {
+          "points": 46989,
+          "mean": 91.7753906,
+          "after_points": 19901,
+          "probes": 0,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "two_check": {
+          "points": 46989,
+          "mean": 91.7753906,
+          "after_points": 19901,
+          "probes": 0,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        }
+      }
+    },
+    "traces": "29db5e69bc9721d4c28ce728c1d248a664e36d942b22a7a9f31f8195a3311780",
+    "comparisons": {
+      "two_check-two": {
+        "return": {
+          "delta": 0,
+          "net": 0,
+          "before": 0,
+          "after": 0,
+          "dropped": 0,
+          "gain": 0,
+          "loss": 0
+        },
+        "known": {
+          "delta": 0,
+          "net": 0,
+          "before": 0,
+          "after": 0,
+          "dropped": 0,
+          "gain": 0,
+          "loss": 0
+        },
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "break_even": null
+      },
+      "one_check-one": {
+        "return": {
+          "delta": 0,
+          "net": 0,
+          "before": 0,
+          "after": 0,
+          "dropped": 0,
+          "gain": 0,
+          "loss": 0
+        },
+        "known": {
+          "delta": 0,
+          "net": 0,
+          "before": 0,
+          "after": 0,
+          "dropped": 0,
+          "gain": 0,
+          "loss": 0
+        },
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "break_even": null
+      },
+      "one-two": {
+        "return": {
+          "delta": 0,
+          "net": 0,
+          "before": 0,
+          "after": 0,
+          "dropped": 0,
+          "gain": 0,
+          "loss": 0
+        },
+        "known": {
+          "delta": 0,
+          "net": 0,
+          "before": 0,
+          "after": 0,
+          "dropped": 0,
+          "gain": 0,
+          "loss": 0
+        },
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "break_even": null
+      },
+      "one_check-two_check": {
+        "return": {
+          "delta": 0,
+          "net": 0,
+          "before": 0,
+          "after": 0,
+          "dropped": 0,
+          "gain": 0,
+          "loss": 0
+        },
+        "known": {
+          "delta": 0,
+          "net": 0,
+          "before": 0,
+          "after": 0,
+          "dropped": 0,
+          "gain": 0,
+          "loss": 0
+        },
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "break_even": null
+      },
+      "two_check-original": {
+        "return": {
+          "delta": 0,
+          "net": 0,
+          "before": 0,
+          "after": 0,
+          "dropped": 0,
+          "gain": 0,
+          "loss": 0
+        },
+        "known": {
+          "delta": 0,
+          "net": 0,
+          "before": 0,
+          "after": 0,
+          "dropped": 0,
+          "gain": 0,
+          "loss": 0
+        },
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "break_even": null
+      },
+      "two-lock": {
+        "return": {
+          "delta": 0,
+          "net": 0,
+          "before": 0,
+          "after": 0,
+          "dropped": 0,
+          "gain": 0,
+          "loss": 0
+        },
+        "known": {
+          "delta": 0,
+          "net": 0,
+          "before": 0,
+          "after": 0,
+          "dropped": 0,
+          "gain": 0,
+          "loss": 0
+        },
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "break_even": null
+      }
+    }
+  },
+  "C_sparse": {
+    "return": {
+      "counts": {
+        "errors": 0,
+        "confirmed": 316,
+        "before_split": 316
+      },
+      "policies": {
+        "original": {
+          "points": 44521,
+          "mean": 86.9550781,
+          "after_points": 18512,
+          "probes": 981,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "lock": {
+          "points": 42703,
+          "mean": 83.4042969,
+          "after_points": 16651,
+          "probes": 745,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 3054,
+          "incorrect_after_split": 3054,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "one": {
+          "points": 44022,
+          "mean": 85.9804688,
+          "after_points": 17972,
+          "probes": 745,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 218,
+          "wrong_first_revert": 1,
+          "reapply": 1,
+          "incorrect_standard": 1672,
+          "incorrect_after_split": 1670,
+          "reached_F_after_recovery": 218,
+          "median_wait": 13.0
+        },
+        "one_check": {
+          "points": 44693,
+          "mean": 87.2910156,
+          "after_points": 18711,
+          "probes": 1013,
+          "rechecks": 268,
+          "checks_after_split": 200,
+          "any_revert": 295,
+          "wrong_first_revert": 1,
+          "reapply": 2,
+          "incorrect_standard": 701,
+          "incorrect_after_split": 699,
+          "reached_F_after_recovery": 295,
+          "median_wait": 7
+        },
+        "two": {
+          "points": 43155,
+          "mean": 84.2871094,
+          "after_points": 17103,
+          "probes": 745,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 104,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 2583,
+          "incorrect_after_split": 2583,
+          "reached_F_after_recovery": 104,
+          "median_wait": 25.5
+        },
+        "two_check": {
+          "points": 44419,
+          "mean": 86.7558594,
+          "after_points": 18436,
+          "probes": 1056,
+          "rechecks": 311,
+          "checks_after_split": 242,
+          "any_revert": 266,
+          "wrong_first_revert": 0,
+          "reapply": 2,
+          "incorrect_standard": 947,
+          "incorrect_after_split": 947,
+          "reached_F_after_recovery": 266,
+          "median_wait": 9.0
+        }
+      }
+    },
+    "known": {
+      "counts": {
+        "errors": 0,
+        "confirmed": 465,
+        "before_split": 316
+      },
+      "policies": {
+        "original": {
+          "points": 45459,
+          "mean": 88.7871094,
+          "after_points": 19450,
+          "probes": 991,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "lock": {
+          "points": 45749,
+          "mean": 89.3535156,
+          "after_points": 19697,
+          "probes": 716,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "one": {
+          "points": 45709,
+          "mean": 89.2753906,
+          "after_points": 19659,
+          "probes": 716,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 12,
+          "wrong_first_revert": 12,
+          "reapply": 2,
+          "incorrect_standard": 44,
+          "incorrect_after_split": 42,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "one_check": {
+          "points": 45275,
+          "mean": 88.4277344,
+          "after_points": 19293,
+          "probes": 1172,
+          "rechecks": 456,
+          "checks_after_split": 388,
+          "any_revert": 9,
+          "wrong_first_revert": 9,
+          "reapply": 2,
+          "incorrect_standard": 30,
+          "incorrect_after_split": 28,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "two": {
+          "points": 45749,
+          "mean": 89.3535156,
+          "after_points": 19697,
+          "probes": 716,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "two_check": {
+          "points": 45302,
+          "mean": 88.4804688,
+          "after_points": 19319,
+          "probes": 1175,
+          "rechecks": 459,
+          "checks_after_split": 390,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        }
+      }
+    },
+    "traces": "dc3f5c171aaa2c9e4ae35041b8f65032ebbcd4ba3d7170b693aa8b11ea921b0f",
+    "comparisons": {
+      "two_check-two": {
+        "return": {
+          "delta": 2.46875,
+          "net": 1264,
+          "before": -69,
+          "after": 1333,
+          "dropped": 245,
+          "gain": 1527,
+          "loss": 18
+        },
+        "known": {
+          "delta": -0.8730469,
+          "net": -447,
+          "before": -69,
+          "after": -378,
+          "dropped": 447,
+          "gain": 0,
+          "loss": 0
+        },
+        "delta": 0.7978516,
+        "ci95": [
+          0.6367188,
+          0.9589844
+        ],
+        "break_even": 0.2612507
+      },
+      "one_check-one": {
+        "return": {
+          "delta": 1.3105469,
+          "net": 671,
+          "before": -68,
+          "after": 739,
+          "dropped": 214,
+          "gain": 893,
+          "loss": 8
+        },
+        "known": {
+          "delta": -0.8476562,
+          "net": -434,
+          "before": -68,
+          "after": -366,
+          "dropped": 445,
+          "gain": 12,
+          "loss": 1
+        },
+        "delta": 0.2314453,
+        "ci95": [
+          0.1142578,
+          0.3515625
+        ],
+        "break_even": 0.3927602
+      },
+      "one-two": {
+        "return": {
+          "delta": 1.6933594,
+          "net": 867,
+          "before": -2,
+          "after": 869,
+          "dropped": 0,
+          "gain": 882,
+          "loss": 15
+        },
+        "known": {
+          "delta": -0.078125,
+          "net": -40,
+          "before": -2,
+          "after": -38,
+          "dropped": 0,
+          "gain": 1,
+          "loss": 41
+        },
+        "delta": 0.8076172,
+        "ci95": [
+          0.6826172,
+          0.9316406
+        ],
+        "break_even": 0.0441014
+      },
+      "one_check-two_check": {
+        "return": {
+          "delta": 0.5351562,
+          "net": 274,
+          "before": -1,
+          "after": 275,
+          "dropped": 0,
+          "gain": 281,
+          "loss": 7
+        },
+        "known": {
+          "delta": -0.0527344,
+          "net": -27,
+          "before": -1,
+          "after": -26,
+          "dropped": 0,
+          "gain": 2,
+          "loss": 29
+        },
+        "delta": 0.2412109,
+        "ci95": [
+          0.1748047,
+          0.3125
+        ],
+        "break_even": 0.089701
+      },
+      "two_check-original": {
+        "return": {
+          "delta": -0.1992188,
+          "net": -102,
+          "before": -26,
+          "after": -76,
+          "dropped": 256,
+          "gain": 516,
+          "loss": 362
+        },
+        "known": {
+          "delta": -0.3066406,
+          "net": -157,
+          "before": -26,
+          "after": -131,
+          "dropped": 441,
+          "gain": 284,
+          "loss": 0
+        },
+        "delta": -0.2529297,
+        "ci95": [
+          -0.3730469,
+          -0.1347656
+        ],
+        "break_even": null
+      },
+      "two-lock": {
+        "return": {
+          "delta": 0.8828125,
+          "net": 452,
+          "before": 0,
+          "after": 452,
+          "dropped": 0,
+          "gain": 456,
+          "loss": 4
+        },
+        "known": {
+          "delta": 0,
+          "net": 0,
+          "before": 0,
+          "after": 0,
+          "dropped": 0,
+          "gain": 0,
+          "loss": 0
+        },
+        "delta": 0.4414062,
+        "ci95": [
+          0.34375,
+          0.546875
+        ],
+        "break_even": 0.0
+      }
+    }
+  },
+  "C_full": {
+    "return": {
+      "counts": {
+        "errors": 0,
+        "confirmed": 1,
+        "before_split": 1
+      },
+      "policies": {
+        "original": {
+          "points": 46519,
+          "mean": 90.8574219,
+          "after_points": 19405,
+          "probes": 2,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "lock": {
+          "points": 46508,
+          "mean": 90.8359375,
+          "after_points": 19394,
+          "probes": 2,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 14,
+          "incorrect_after_split": 14,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "one": {
+          "points": 46519,
+          "mean": 90.8574219,
+          "after_points": 19405,
+          "probes": 2,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 1,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 1,
+          "incorrect_after_split": 1,
+          "reached_F_after_recovery": 1,
+          "median_wait": 2
+        },
+        "one_check": {
+          "points": 46519,
+          "mean": 90.8574219,
+          "after_points": 19405,
+          "probes": 2,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 1,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 1,
+          "incorrect_after_split": 1,
+          "reached_F_after_recovery": 1,
+          "median_wait": 2
+        },
+        "two": {
+          "points": 46518,
+          "mean": 90.8554688,
+          "after_points": 19404,
+          "probes": 2,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 1,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 2,
+          "incorrect_after_split": 2,
+          "reached_F_after_recovery": 1,
+          "median_wait": 7
+        },
+        "two_check": {
+          "points": 46518,
+          "mean": 90.8554688,
+          "after_points": 19404,
+          "probes": 2,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 1,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 2,
+          "incorrect_after_split": 2,
+          "reached_F_after_recovery": 1,
+          "median_wait": 7
+        }
+      }
+    },
+    "known": {
+      "counts": {
+        "errors": 0,
+        "confirmed": 6,
+        "before_split": 1
+      },
+      "policies": {
+        "original": {
+          "points": 47002,
+          "mean": 91.8007812,
+          "after_points": 19888,
+          "probes": 6,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "lock": {
+          "points": 47002,
+          "mean": 91.8007812,
+          "after_points": 19888,
+          "probes": 6,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "one": {
+          "points": 47002,
+          "mean": 91.8007812,
+          "after_points": 19888,
+          "probes": 6,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "one_check": {
+          "points": 46999,
+          "mean": 91.7949219,
+          "after_points": 19885,
+          "probes": 9,
+          "rechecks": 3,
+          "checks_after_split": 3,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "two": {
+          "points": 47002,
+          "mean": 91.8007812,
+          "after_points": 19888,
+          "probes": 6,
+          "rechecks": 0,
+          "checks_after_split": 0,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        },
+        "two_check": {
+          "points": 46999,
+          "mean": 91.7949219,
+          "after_points": 19885,
+          "probes": 9,
+          "rechecks": 3,
+          "checks_after_split": 3,
+          "any_revert": 0,
+          "wrong_first_revert": 0,
+          "reapply": 0,
+          "incorrect_standard": 0,
+          "incorrect_after_split": 0,
+          "reached_F_after_recovery": 0,
+          "median_wait": null
+        }
+      }
+    },
+    "traces": "4c36ce97bbc9abad1cce3f4d119e7b0f465742dd6e016d328e9187d21714cd86",
+    "comparisons": {
+      "two_check-two": {
+        "return": {
+          "delta": 0,
+          "net": 0,
+          "before": 0,
+          "after": 0,
+          "dropped": 0,
+          "gain": 0,
+          "loss": 0
+        },
+        "known": {
+          "delta": -0.0058594,
+          "net": -3,
+          "before": 0,
+          "after": -3,
+          "dropped": 3,
+          "gain": 0,
+          "loss": 0
+        },
+        "delta": -0.0029297,
+        "ci95": [
+          -0.0068359,
+          0.0
+        ],
+        "break_even": 1.0
+      },
+      "one_check-one": {
+        "return": {
+          "delta": 0,
+          "net": 0,
+          "before": 0,
+          "after": 0,
+          "dropped": 0,
+          "gain": 0,
+          "loss": 0
+        },
+        "known": {
+          "delta": -0.0058594,
+          "net": -3,
+          "before": 0,
+          "after": -3,
+          "dropped": 3,
+          "gain": 0,
+          "loss": 0
+        },
+        "delta": -0.0029297,
+        "ci95": [
+          -0.0068359,
+          0.0
+        ],
+        "break_even": 1.0
+      },
+      "one-two": {
+        "return": {
+          "delta": 0.0019531,
+          "net": 1,
+          "before": 0,
+          "after": 1,
+          "dropped": 0,
+          "gain": 1,
+          "loss": 0
+        },
+        "known": {
+          "delta": 0,
+          "net": 0,
+          "before": 0,
+          "after": 0,
+          "dropped": 0,
+          "gain": 0,
+          "loss": 0
+        },
+        "delta": 0.0009766,
+        "ci95": [
+          0.0,
+          0.0029297
+        ],
+        "break_even": 0.0
+      },
+      "one_check-two_check": {
+        "return": {
+          "delta": 0.0019531,
+          "net": 1,
+          "before": 0,
+          "after": 1,
+          "dropped": 0,
+          "gain": 1,
+          "loss": 0
+        },
+        "known": {
+          "delta": 0,
+          "net": 0,
+          "before": 0,
+          "after": 0,
+          "dropped": 0,
+          "gain": 0,
+          "loss": 0
+        },
+        "delta": 0.0009766,
+        "ci95": [
+          0.0,
+          0.0029297
+        ],
+        "break_even": 0.0
+      },
+      "two_check-original": {
+        "return": {
+          "delta": -0.0019531,
+          "net": -1,
+          "before": 0,
+          "after": -1,
+          "dropped": 0,
+          "gain": 0,
+          "loss": 1
+        },
+        "known": {
+          "delta": -0.0058594,
+          "net": -3,
+          "before": 0,
+          "after": -3,
+          "dropped": 3,
+          "gain": 0,
+          "loss": 0
+        },
+        "delta": -0.0039062,
+        "ci95": [
+          -0.0087891,
+          0.0
+        ],
+        "break_even": null
+      },
+      "two-lock": {
+        "return": {
+          "delta": 0.0195312,
+          "net": 10,
+          "before": 0,
+          "after": 10,
+          "dropped": 0,
+          "gain": 10,
+          "loss": 0
+        },
+        "known": {
+          "delta": 0,
+          "net": 0,
+          "before": 0,
+          "after": 0,
+          "dropped": 0,
+          "gain": 0,
+          "loss": 0
+        },
+        "delta": 0.0097656,
+        "ci95": [
+          0.0,
+          0.0292969
+        ],
+        "break_even": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "README.md": "c98ee7e6151a20b2770a79a0df34e0ad954e9eafe93379c15acd154719556bad",
+  "controller.py": "b46df13a4c286f14e6b53bed8af4d3949c7ed2440347553b5035068d7ad86292",
+  "protocol.md": "16d16c1c0cfe451ffe21f68e232be87ef3fcd4ab72d7f663225a96247edc07d3",
+  "record/B-full-known.csv": "2166148c4f75a1d3aac8a67cbe178379bb77857573d744b8081c103b7343f18a",
+  "record/B-full-return.csv": "a81bf610575465e7f2238fca18a2a42f12a04279bfecd51f928b6b6d674d4c75",
+  "record/B-sparse-known.csv": "99c1ca9102514b112475ffa08b67b41e11faa1dbc733c345bf6e610263aa9f24",
+  "record/B-sparse-return.csv": "1e0851c463d8423634c03a7702b7f95886adb256d7374ecee861595d553e6942",
+  "record/C-full-known.csv": "0964a9ba6c0947426d0a80edcf1d788088ed2472aa7646740592fa72b7247e5e",
+  "record/C-full-return.csv": "c4386f79a9c0db750e3bf2184ba1a4a38f47ed7490891e80df06cd593df97b90",
+  "record/C-sparse-known.csv": "7179b1fcfe30f2fac2784e2ce3100c3d6de443ad730e570f2e4e70f06f556505",
+  "record/C-sparse-return.csv": "8f5b86f3b54211e435ae1e3afe11aa895d38e0700ffe0481e344610701f44239",
+  "record/lock.json": "925d05b1db4c152118c15821d78c9e2a717bdc12ee3fbfb8ea7c17fbb8b72a78",
+  "record/seeds.json": "3aa4663424d73fe3fc43fe14473dcc99a76926efb03579268e8844b41c585e06",
+  "run.py": "300be2de390dac3e8eea4eb2cd1dcce4a2860ce07784c35afc80ad5dde50c5ff",
+  "score.py": "ae18009017f043d5fa990c94143b061ab080c011815bcb05e00e38ec59a5313c",
+  "summary.json": "e76bef9a30feb16842455737f58a498971d70976c8e532843a350c7959816840",
+  "test_reversion.py": "334a4150b04354c35a251b053cb8112b0ddbb0002e1577c60c639c2a07761577",
+  "viewer.html": "ab56003ed7f2767932a118f8e6630f22d4c9e14b03b9a8dd186ff2d82a62ee4c",
+  "viewer.py": "80efdb702a32cfe5b70271cc0f4b7d64ee3609130833821eabcf0c5c22098c40"
+}

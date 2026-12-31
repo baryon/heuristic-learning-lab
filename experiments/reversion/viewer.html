@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T6 · 什么时候值得再查一次？</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f5f0;color:#1b3544;font:16px/1.6 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1060px;margin:auto;padding:26px 4vw 60px}small{color:#0b6a58;letter-spacing:.12em;font-weight:600}
+h1{margin:4px 0;font-size:clamp(24px,3.4vw,36px);letter-spacing:-.03em}h2{font-size:19px;margin:0}
+p{margin:6px 0;color:#536778}nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0}
+select,button{background:white;color:inherit;border:1px solid #c2cfd2;border-radius:7px;padding:6px 10px;font:inherit;cursor:pointer}
+section{background:white;border-radius:14px;padding:14px 20px;margin:14px 0;border:1px solid #d4dedc}
+input{width:100%;accent-color:#06695b;cursor:pointer;margin:0}output{font-weight:750;color:#0d6257}
+#mix{padding:9px 12px;border-radius:7px;background:#e0eee8}
+table{border-collapse:collapse;width:100%;text-align:right;margin:8px 0}th,td{padding:4px;border-bottom:1px solid #e7ebea}
+th:first-child,td:first-child{text-align:left}th{font-size:14px;color:#4c6171}tr.active{color:#086459;background:#eaf4ee;font-weight:650}
+.line{display:grid;grid-template-columns:90px 1fr 56px;align-items:center;gap:7px;margin:3px 0}
+.line b{text-align:right}canvas{width:100%;height:28px;display:block}
+#detail,footer{font-size:14px;color:#536778}#detail{margin:6px 0}
+@media(max-width:660px){main{padding:18px 2vw}section{padding:10px}body,select,button,th{font-size:13px}nav{gap:6px}.line{grid-template-columns:64px 1fr 32px}th,td{padding:3px}}
+</style>
+<main>
+<small>HEURISTIC LEARNING LAB　 /　T6　·　1/8 验收反馈</small>
+<h1>故障会自行消失，值得再查一次吗？</h1>
+<p>每条线 96 件工件，台架复查要放弃一件。调整恢复比例，观察同一程序在两种结局下的加权平均分。</p>
+<nav>
+<select id="author" aria-label="起始程序"><option>B</option><option>C</option></select>
+<select id="limit" aria-label="反证门槛"><option value="4">两次反证</option><option value="2">一次反证</option></select>
+<button id="reset">恢复等权</button>
+</nav>
+<section>
+<h2>设备恢复的比例　<output id="pct"></output></h2>
+<input type="range" min="0" max="100" value="50" id="share" aria-label="恢复比例">
+<div id="mix"></div>
+<table><thead><tr><th>策略</th><th>故障持续</th><th>设备恢复</th><th>加权分</th></tr></thead><tbody id="rows"></tbody></table>
+<footer>各列基于 512 对记录。切换比例只给两类结局重新加权。程序在运行时不知道恢复比例。分界点为估计值。</footer>
+</section>
+<section>
+<h2>同一批工件的两种结局</h2>
+<nav><select id="pair" aria-label="配对编号"></select><span id="times"></span></nav>
+<div id="traces"></div><div id="detail"></div>
+<footer>每行从左到右共 96 步。青色为命中，红色为未命中，金色为台架查询，深色线为两条生产线分叉的那一步。免查指确认故障后不追加实验，复查版也可能因额度或时机不足而跳过。两条线分叉前经历相同。</footer>
+</section>
+</main>
+<script>
+const data=/*TABLE*/;
+const el=id=>document.getElementById(id);
+const names=['T5 原程序','锁定故障','一次反证','一次＋复查','两次反证','两次＋复查'];
+const points=s=>s.split('1').length-1;
+const signed=x=>(x>0?'+':'')+x.toFixed(3);
+const means={};
+for(const key of ['B','C']){
+ means[key]=names.map((_,i)=>[0,1].map(k=>data[key].reduce((a,d)=>a+points(d[2][k][1][i][0]),0)/data[key].length))
+}
+function mix(){
+ const m=means[el('author').value], j=+el('limit').value,p=+el('share').value/100;
+ el('pct').textContent=Math.round(p*100)+'%';
+ const weighted=m.map(v=>p*v[0]+(1-p)*v[1]);
+ const r=m[j+1][0]-m[j][0],k=m[j+1][1]-m[j][1];
+ el('mix').textContent='多查一次的净增分为 '+signed(weighted[j+1]-weighted[j])+'。按本批数据，恢复比例超过 '+(-100*k/(r-k)).toFixed(1)+'% 时才回本。';
+ el('rows').innerHTML=names.map((v,i)=>'<tr class="'+(i===j||i===j+1?'active':'')+'"><td>'+v+'</td><td>'+m[i][1].toFixed(3)+'</td><td>'+m[i][0].toFixed(3)+'</td><td>'+weighted[i].toFixed(3)+'</td></tr>').join('')
+}
+function traces(){
+ const [start,split,cases]=data[el('author').value][+el('pair').value];
+ const j=+el('limit').value, box=el('traces');box.replaceChildren();
+ el('times').textContent='第 '+start+' 步出现故障，第 '+split+' 步分叉。';
+ const detail=[];
+ for(const k of [1,0]){
+  const [confirm,runs]=cases[k], kind=k?'持续':'恢复';
+  detail.push(kind+'线'+(confirm?'第 '+confirm+' 步证实故障':'未获台架确认')+'，'+(runs[j+1][1]?'第 '+runs[j+1][1]+' 步复查':'没有复查')+'。');
+  for(const i of [j,j+1]){
+   const row=document.createElement('div');row.className='line';
+   const seq=runs[i][0];
+   row.innerHTML='<span>'+kind+(i===j?' · 免查':' · 复查')+'</span><canvas width="1536" height="60"></canvas><b>'+points(seq)+'</b>';
+   const c=row.querySelector('canvas').getContext('2d');
+   [...seq].forEach((s,t)=>{c.fillStyle=s==='Q'?'#e6a51a':s==='1'?'#298477':'#dc624c';c.fillRect(t*16,8,14,44)});
+   c.fillStyle='#0d2437';c.fillRect((split-1)*16-2,0,5,60);box.append(row)
+  }
+ }
+ el('detail').textContent=detail.join(' ')
+}
+for(let i=0;i<512;i++)el('pair').add(new Option('配对 '+i,i));
+el('author').onchange=el('limit').onchange=()=>{mix();traces()};
+el('pair').onchange=traces;el('share').oninput=mix;
+el('reset').onclick=()=>{el('share').value=50;mix()};
+mix();traces();
+</script></html>

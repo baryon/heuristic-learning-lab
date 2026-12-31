@@ -1,0 +1,14 @@
+{
+  "time": "2026-12-31T11:39:08.228217+00:00",
+  "files": {
+    "protocol.md": "16d16c1c0cfe451ffe21f68e232be87ef3fcd4ab72d7f663225a96247edc07d3",
+    "controller.py": "b46df13a4c286f14e6b53bed8af4d3949c7ed2440347553b5035068d7ad86292",
+    "../timing/programs/B.py": "eaaff64c4e410ecea400e8bb4b1efdbee72269fe5eff1d59c68c0b7d6e8ece63",
+    "../timing/programs/C.py": "5b6b33f8a9e3665c7d08ff4c1c8f073b92e5d16d83e098ca0950f036279846c4",
+    "../timing/lab.py": "e41702185dd71d545dfa11d396eafd9cffdee9903c3f1cc1c2fb5fb8dc52ec9e",
+    "../timing/world.py": "d50b5f415749dffb85a2a539dc632f841088f51dae8a0deff0c56dc783563b2c",
+    "../timing/worker.py": "4ba1a6d825ee045bf572d9cea682428116a32412020239d749fcee219cdffc89",
+    "../timing/record/seeds.json": "b745309c3808c728d05400f11ac14e5d60ea6d0cd727dc145f9a22b9168204ef",
+    "../../.agents/skills/learn-observable-task/scripts/worker.py": "ea2d311b2c85525c767adac593839735b2238c4acf814673cab6e413d2bba8ae"
+  }
+}
