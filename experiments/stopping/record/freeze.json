@@ -1,0 +1,9 @@
+{
+  "time": "2026-12-31T13:02:09.151129+00:00",
+  "files": {
+    "experiments/stopping/programs/B.py": "a2133931b1f7cbc8651df724fd057de70bb1021168d9bae235c429bdc48e6f54",
+    "experiments/stopping/record/B-note.md": "fd5ce362caa6cf7b4d824cf114f270b595ac01c381edc832f84463acfaa395b9",
+    "experiments/stopping/programs/C.py": "d4833e271a2f0e3e3dbc6a7a6c46026c11533098a6a0ee3759a6ee6607f7dc38",
+    "experiments/stopping/record/C-note.md": "c4cd727480b38f0d7ed14dc22b657e2d0c239335f51d4c124adacd273f6815f8"
+  }
+}

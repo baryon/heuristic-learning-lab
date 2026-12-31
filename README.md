@@ -13,6 +13,12 @@
 
 [调查档案](docs/investigation.zh-CN.md) · [研究报告 PDF](docs/JEPA_5KB_Research_2026-12-31.pdf) · [游戏实验分析](docs/games.zh-CN.md) · [运行指南](docs/game-guide.zh-CN.md) · [研究过程与证据索引](docs/research-log.zh-CN.md)
 
+## T11 · 程序知道什么时候可以停查吗？
+
+在全部 14,400 种工具柜规则上，两份自主程序都在首次唯一识别时停查，平均取件 9.267 和 9.297 次，全部正确。相同停查条件下，新固定方案平均成本 10.561，有 142 台未识别。
+
+[阅读研究报告](docs/13-stopping.zh-CN.md) · [逐台比较何时停查](docs/stopping.html) · [实验档案与复核](experiments/stopping/README.md)
+
 ## T10 · 两次取件就能分开的假设，为什么还要做十次？
 
 随机取件 16 次，99.5% 的方案能区分开发者提出的两个假设。在两人定义的 14,400 种规则中，50.4% 的随机方案能唯一识别工具柜的初始规律。两份自主设计都能做到，分别缩短到两条各五步仍能做到。
@@ -180,6 +186,10 @@ python3 -ISB experiments/cabinet/viewer.py --check
 python3 -ISB experiments/tapes/study.py
 python3 -ISB experiments/tapes/curves.py
 python3 -ISB experiments/tapes/viewer.py --check
+
+# 核对 T11 的候选数量、实验顺序和停查时刻
+python3 -ISB experiments/stopping/score.py
+python3 -ISB experiments/stopping/viewer.py --check
 ```
 
 重跑物理仿真需另外取得上游源码并安装 MuJoCo，见[相机实验指南](experiments/camera/README.md)。原始 250 个开局分别在五种设置下运行，统计时应按开局配对。仓库保留本次实验脚本和记录，第三方代码、论文和演示材料通过原始链接引用。
@@ -188,6 +198,6 @@ python3 -ISB experiments/tapes/viewer.py --check
 
 T1 在两个自建任务上复用了相同的评测和打包流程，两题均由同一会话设计和求解。T2 用双摆做了三对开发比较。T3 在随机冰湖上做了六对开发比较，真实败局反馈带来的胜率差在标准组为 +2.17 个百分点，在压力组为 −1.67 个百分点，两组区间都包含零。
 
-T4 从[归纳偏置研究](docs/04-inductive-bias.zh-CN.md)进一步检验了[外层智能](docs/06-outer-loop.zh-CN.md)。T5 将复查机会交给运行中的程序，发现设备恢复正常后仍可能损失大量原有得分。T6 验证了复查时机与回退门槛的作用。T7 让开发者根据可见日志改写程序，发现首次故障时增加的得分可能在复发后丢掉。T8 验证了定向实验的收益随复发时间而变。T9 换到实验会改变柜序的工具柜，验证自主时刻和选点的收益。T10 比较了自主设计与同预算随机取件能排除多少种解释。下一步优先检验程序会不会依据新读数调整实验，并在证据充分时自行停查。
+T4 从[归纳偏置研究](docs/04-inductive-bias.zh-CN.md)进一步检验了[外层智能](docs/06-outer-loop.zh-CN.md)。T5 将复查机会交给运行中的程序，发现设备恢复正常后仍可能损失大量原有得分。T6 验证了复查时机与回退门槛的作用。T7 让开发者根据可见日志改写程序，发现首次故障时增加的得分可能在复发后丢掉。T8 验证了定向实验的收益随复发时间而变。T9 换到实验会改变柜序的工具柜，验证自主时刻和选点的收益。T10 比较了自主设计与同预算随机取件能排除多少种解释。T11 验证两份程序都能在证据充分时停止校准。下一步检验有误记的日常日志能否触发必要的复查。
 
 [研究任务书](prompts/Codex_Heuristic_Learning_Skill_Lab.md) 中的完整验收仍在进行。重跑固定候选只复核结果。项目尚未验证任意网页或桌面游戏控制、真机执行和完整系统隔离。

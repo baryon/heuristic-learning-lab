@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T11 · 知道什么时候停查吗？</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f5ef;color:#18374a;font:16px/1.6 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1010px;margin:auto;padding:24px 3vw 45px}small{color:#0b705e;letter-spacing:.12em;font-weight:750}
+h1{font-size:clamp(23px,3.2vw,34px);margin:4px 0}h2{font-size:18px;margin:0}p{margin:5px 0;color:#4e6477}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:10px 0}
+section{margin:13px 0;padding:15px 20px;background:white;border:1px solid #d3dddd;border-radius:14px}
+button,input,select{font:inherit;border-radius:7px;border:1px solid #bbcdca;padding:5px 9px;background:white;color:inherit;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}input[type=number]{width:96px;cursor:text}input[type=range]{width:100%;accent-color:#117361;margin:5px 0;padding:0}
+output{font-weight:700;color:#0e685b}footer{color:#526879;font-size:14px;margin-top:8px}
+.line{display:grid;grid-template-columns:102px 1fr 155px;gap:8px;align-items:center;margin:10px 0}.line b{text-align:right}
+.track{height:20px;background:#edf2f1;border-radius:5px;overflow:hidden}.bar{height:100%}
+#headline{background:#e1efe7;border-radius:8px;padding:8px 12px;margin-top:12px}
+#paths{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+article{background:#f6f8f7;padding:12px;border-radius:9px;border:1px solid #dbe4de}
+.grid{display:grid;grid-template-columns:65px repeat(8,1fr);gap:4px;align-items:center;margin:5px 0}
+.grid b{font-size:15px;padding:4px 0;text-align:center;background:#e0e9ea;border-radius:4px}
+.grid b.hit{background:#0f7568;color:white}.grid b.same{background:#f9e1b6;color:#72450d}
+.grid span{font-size:13px;color:#4b677a}.grid i{display:block}
+canvas{width:100%;height:157px;display:block;margin:4px 0}
+@media(max-width:760px){body,select,button,input{font-size:14px}main{padding:15px 2vw}section{padding:10px}nav{gap:6px}#paths{grid-template-columns:1fr}footer{font-size:13px}.line{grid-template-columns:75px 1fr 120px;font-size:13px;gap:4px}.grid{grid-template-columns:48px repeat(8,1fr)}}
+</style>
+<main>
+<small>HEURISTIC LEARNING LAB　/　T11　·　14,400 台设备</small>
+<h1>找到唯一解释后，程序会停下来吗？</h1>
+<p>两条实验各至多八步。每次取一件工具，读出它原来的位置。从第九步重新排成 01234，先前证据继续有效。</p>
+<nav><select id="role" aria-label="开发者"><option value="B">开发者 B</option><option value="C">开发者 C</option></select>
+<select id="baseline" aria-label="对照方案"><option value="fixed">对照 · 新固定方案</option><option value="prior">对照 · T9 旧方案</option></select></nav>
+<section>
+<h2>取用 <output id="amount"></output> 次以内，能确定多少台？</h2>
+<input id="budget" type="range" min="1" max="16" value="10" aria-label="取用次数上限">
+<div id="bars"></div><div id="headline"></div>
+<footer>固定方案在第一次证据充分时停查。自主程序自己决定。平均成本按完整实验计算，成功计取件次数，未能唯一识别并正确报告则计 17。</footer>
+</section>
+<section>
+<h2>同一台柜子的两条实验路径</h2>
+<nav><label>设备号 <input type="number" id="id" value="0" min="0" max="14399"></label>
+<button id="win">自主更省</button><button id="loss">对照更省</button><button id="F">原规则 F</button><button id="L">竞争解释 L</button></nav>
+<p id="codes"></p><div id="paths"></div>
+<footer>绿色表示取件后只剩一种解释。黄色表示这一步没有立即排除候选，取件仍可能改变下一步能读到的信息。折线按对数刻度表示剩余候选数。纵虚线在重置处。</footer>
+</section>
+</main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id);
+function perms(s){return s?[...s].flatMap(x=>perms(s.replace(x,'')).map(z=>x+z)):['']}
+const p=perms('01234'),num=v=>v.toLocaleString('en-US'),pair=id=>[p[Math.floor(id/120)],p[id%120]];
+let selected,labels,lines,hists;
+function summarize(){
+ selected=data[el('role').value];const m=el('baseline').value;
+ labels=['自主程序',m==='fixed'?'新固定方案':'T9 旧方案'];
+ lines=[selected.auto,selected[m]].map(rows=>rows.map(r=>{const [a,b,c]=r.split('/');return {a,b,cost:c==='1'?a.length:17}}));
+ hists=lines.map(rows=>{
+   const hist=Array(18).fill(0);let sum=0;
+   for(const r of rows){hist[r.cost]++;sum+=r.cost}
+   for(let i=1;i<hist.length;i++)hist[i]+=hist[i-1];
+   return {hist,mean:(sum/rows.length).toFixed(3)}
+ });
+ el('headline').textContent='平均成本　自主 '+hists[0].mean+'　对照 '+hists[1].mean+'。两者分别有 '+num(14400-hists[0].hist[16])+' 和 '+num(14400-hists[1].hist[16])+' 台未成功。';
+ for(const [id,sign] of [['win',1],['loss',-1]])el(id).disabled=!lines[0].some((a,i)=>sign*(lines[1][i].cost-a.cost)>0);
+ coverage();draw()
+}
+function coverage(){
+ const n=+el('budget').value;el('amount').textContent=n;
+ el('bars').innerHTML=hists.map(({hist},i)=>{
+  const pc=hist[n]/144;
+  return '<div class="line"><span>'+labels[i]+'</span><div class="track"><div class="bar" style="background:'+(i?'#597794':'#10776a')+';width:'+pc+'%"></div></div><b>'+num(hist[n])+' · '+pc.toFixed(1)+'%</b></div>'
+ }).join('')
+}
+function draw(){
+ const id=Math.max(0,Math.min(14399,Math.floor(+el('id').value||0)));
+ el('id').value=id;
+ const [a,b]=pair(id);el('codes').textContent='从位置 3 取件时按 '+a+' 重排，从位置 4 取件时按 '+b+' 重排。每个数字表示对应位置的工具来自哪个旧位置。';
+ el('paths').replaceChildren();
+ lines.forEach((rows,k)=>{
+   const sample=rows[id],n=sample.a.length,counts=[14400];
+   for(let i=1;i<=n;i++){
+    const prefix=sample.b.slice(0,i);
+    counts.push(rows.reduce((s,r)=>s+r.b.startsWith(prefix),0))
+   }
+   const card=document.createElement('article');
+   function row(title,text,offset,kind){
+     const cells=Array.from({length:8},(_,j)=>{
+       const i=j+offset;
+       if(i>=n)return '<i></i>';
+       const cls=kind?(counts[i+1]===1?'hit':counts[i]===counts[i+1]?'same':''):'';
+       return '<b class="'+cls+'">'+text[i]+'</b>'
+     });
+     return '<div class="grid"><span>'+title+'</span>'+cells.join('')+'</div>'
+   }
+   card.innerHTML='<h2>'+labels[k]+'　'+n+' 次</h2><p>剩余 '+num(counts[n])+' 种解释，'+(sample.cost===17?'未通过':'判定正确')+'</p><canvas width="1000" height="380"></canvas>'+
+       [0,8].map(i=>row(i?'第二条':'第一条',sample.a,i,false)+row('读数',sample.b,i,true)).join('');
+   el('paths').append(card);
+   const ctx=card.querySelector('canvas').getContext('2d');
+   const x=i=>45+57*i,y=v=>314-250*Math.log(v)/Math.log(14400);
+   ctx.strokeStyle='#799297';ctx.setLineDash([8,8]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x(8.5),20);ctx.lineTo(x(8.5),335);ctx.stroke();
+   ctx.strokeStyle=k?'#597794':'#10776a';ctx.setLineDash([]);ctx.lineWidth=5;ctx.beginPath();
+   counts.forEach((v,i)=>ctx.lineTo(x(i),y(v)));ctx.stroke();
+   ctx.textAlign='center';ctx.font='29px system-ui';
+   counts.forEach((v,i)=>{
+     ctx.beginPath();ctx.arc(x(i),y(v),8,0,Math.PI*2);
+     ctx.fillStyle=v===1?'#10776a':counts[i-1]===v?'#d0912b':'#143e51';ctx.fill();
+     if(v!==counts[i-1]||i===n){ctx.fillStyle='#133541';ctx.fillText(v,x(i),y(v)-20)}
+   });
+   ctx.fillStyle='#587083';for(let i=0;i<=16;i+=2)ctx.fillText(i,x(i),364)
+ })
+}
+function find(sign){
+ const start=+el('id').value;
+ for(let j=1;j<=14400;j++){
+  const i=(start+j)%14400;
+  if(sign*(lines[1][i].cost-lines[0][i].cost)>0){el('id').value=i;draw();return}
+ }
+}
+el('win').onclick=()=>find(1);el('loss').onclick=()=>find(-1);
+for(const [id,a,b] of [['F','30124','40123'],['L','03124','01423']])el(id).onclick=()=>{el('id').value=p.indexOf(a)*120+p.indexOf(b);draw()};
+el('role').onchange=el('baseline').onchange=summarize;el('budget').oninput=coverage;el('id').onchange=draw;summarize();
+</script>
+</html>

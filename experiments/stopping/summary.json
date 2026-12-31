@@ -1,0 +1,1408 @@
+{
+  "B": {
+    "results": {
+      "auto": {
+        "cost": 133443,
+        "success": 14400,
+        "pulls": 133443,
+        "unique_cost": 133443,
+        "wasted": 0,
+        "early": 0,
+        "lucky": 0,
+        "wrong": 0,
+        "absent": 0,
+        "errors": 0,
+        "reduced": 105872,
+        "flat": 27571,
+        "missed_split": 1355,
+        "mean": 9.266875,
+        "median": 10.0,
+        "spent_all": 0,
+        "by10": 12430,
+        "at_unique": 14400,
+        "forced_cost": 230400,
+        "histogram": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          617,
+          5359,
+          0,
+          6454,
+          1928,
+          42,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "depth": [
+          {
+            "branches": 1,
+            "tools": [
+              "3"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 1,
+            "tools": [
+              "0"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 5,
+            "tools": [
+              "4"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 22,
+            "tools": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 83,
+            "tools": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 281,
+            "tools": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 1107,
+            "tools": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 3190,
+            "tools": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "active": 13783
+          },
+          {
+            "branches": 3358,
+            "tools": [
+              "3",
+              "4"
+            ],
+            "active": 8424
+          },
+          {
+            "branches": 3358,
+            "tools": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "active": 8424
+          },
+          {
+            "branches": 984,
+            "tools": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "active": 1970
+          },
+          {
+            "branches": 21,
+            "tools": [
+              "0",
+              "1",
+              "2"
+            ],
+            "active": 42
+          },
+          {
+            "branches": 0,
+            "tools": [],
+            "active": 0
+          },
+          {
+            "branches": 0,
+            "tools": [],
+            "active": 0
+          },
+          {
+            "branches": 0,
+            "tools": [],
+            "active": 0
+          },
+          {
+            "branches": 0,
+            "tools": [],
+            "active": 0
+          }
+        ],
+        "examples": {
+          "F": {
+            "tape": "3042340",
+            "slots": "3144323",
+            "decision": "3012440123",
+            "path": [
+              14400,
+              14400,
+              2880,
+              720,
+              144,
+              32,
+              10,
+              1
+            ],
+            "first": 7,
+            "pulls": 7,
+            "cost": 7,
+            "success": 1,
+            "unique_cost": 7,
+            "wasted": 0,
+            "early": 0,
+            "lucky": 0,
+            "wrong": 0,
+            "absent": 0,
+            "errors": 0,
+            "reduced": 6,
+            "flat": 1,
+            "missed_split": 0
+          },
+          "L": {
+            "tape": "3042340040",
+            "slots": "3044132040",
+            "decision": "0312401423",
+            "path": [
+              14400,
+              14400,
+              2880,
+              720,
+              144,
+              32,
+              8,
+              3,
+              3,
+              3,
+              1
+            ],
+            "first": 10,
+            "pulls": 10,
+            "cost": 10,
+            "success": 1,
+            "unique_cost": 10,
+            "wasted": 0,
+            "early": 0,
+            "lucky": 0,
+            "wrong": 0,
+            "absent": 0,
+            "errors": 0,
+            "reduced": 7,
+            "flat": 3,
+            "missed_split": 0
+          }
+        }
+      },
+      "fixed": {
+        "cost": 152079,
+        "success": 14258,
+        "pulls": 151937,
+        "unique_cost": 152079,
+        "wasted": 0,
+        "early": 0,
+        "lucky": 0,
+        "wrong": 0,
+        "absent": 142,
+        "errors": 0,
+        "reduced": 110623,
+        "flat": 41314,
+        "missed_split": 5708,
+        "mean": 10.561041666666666,
+        "median": 11.0,
+        "spent_all": 288,
+        "by10": 7095,
+        "at_unique": 14258,
+        "forced_cost": 230542,
+        "histogram": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          285,
+          2967,
+          0,
+          3835,
+          3587,
+          1530,
+          1397,
+          323,
+          180,
+          146,
+          142
+        ],
+        "depth": [
+          {
+            "branches": 1,
+            "tools": [
+              "3"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 1,
+            "tools": [
+              "3"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 5,
+            "tools": [
+              "4"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 21,
+            "tools": [
+              "0"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 80,
+            "tools": [
+              "1"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 263,
+            "tools": [
+              "3"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 970,
+            "tools": [
+              "2"
+            ],
+            "active": 14392
+          },
+          {
+            "branches": 2822,
+            "tools": [
+              "0"
+            ],
+            "active": 14107
+          },
+          {
+            "branches": 3714,
+            "tools": [
+              "4"
+            ],
+            "active": 11140
+          },
+          {
+            "branches": 3714,
+            "tools": [
+              "4"
+            ],
+            "active": 11140
+          },
+          {
+            "branches": 2785,
+            "tools": [
+              "3"
+            ],
+            "active": 7305
+          },
+          {
+            "branches": 1390,
+            "tools": [
+              "1"
+            ],
+            "active": 3718
+          },
+          {
+            "branches": 973,
+            "tools": [
+              "0"
+            ],
+            "active": 2188
+          },
+          {
+            "branches": 327,
+            "tools": [
+              "2"
+            ],
+            "active": 791
+          },
+          {
+            "branches": 209,
+            "tools": [
+              "3"
+            ],
+            "active": 468
+          },
+          {
+            "branches": 131,
+            "tools": [
+              "1"
+            ],
+            "active": 288
+          }
+        ],
+        "examples": {
+          "F": {
+            "tape": "3340132044",
+            "slots": "3042334340",
+            "decision": "3012440123",
+            "path": [
+              14400,
+              14400,
+              2880,
+              720,
+              144,
+              36,
+              8,
+              4,
+              2,
+              2,
+              1
+            ],
+            "first": 10,
+            "pulls": 10,
+            "cost": 10,
+            "success": 1,
+            "unique_cost": 10,
+            "wasted": 0,
+            "early": 0,
+            "lucky": 0,
+            "wrong": 0,
+            "absent": 0,
+            "errors": 0,
+            "reduced": 8,
+            "flat": 2,
+            "missed_split": 0
+          },
+          "L": {
+            "tape": "33401320443",
+            "slots": "31413241424",
+            "decision": "0312401423",
+            "path": [
+              14400,
+              14400,
+              2880,
+              720,
+              144,
+              36,
+              8,
+              4,
+              4,
+              4,
+              2,
+              1
+            ],
+            "first": 11,
+            "pulls": 11,
+            "cost": 11,
+            "success": 1,
+            "unique_cost": 11,
+            "wasted": 0,
+            "early": 0,
+            "lucky": 0,
+            "wrong": 0,
+            "absent": 0,
+            "errors": 0,
+            "reduced": 8,
+            "flat": 3,
+            "missed_split": 1
+          }
+        }
+      },
+      "prior": {
+        "cost": 158489,
+        "success": 13852,
+        "pulls": 157941,
+        "unique_cost": 158489,
+        "wasted": 0,
+        "early": 0,
+        "lucky": 0,
+        "wrong": 0,
+        "absent": 548,
+        "errors": 0,
+        "reduced": 111881,
+        "flat": 46060,
+        "missed_split": 6147,
+        "mean": 11.006180555555556,
+        "median": 11.0,
+        "spent_all": 702,
+        "by10": 6398,
+        "at_unique": 13852,
+        "forced_cost": 230948,
+        "histogram": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          306,
+          2500,
+          0,
+          3586,
+          2642,
+          2058,
+          1811,
+          465,
+          324,
+          154,
+          548
+        ],
+        "depth": [
+          {
+            "branches": 1,
+            "tools": [
+              "3"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 1,
+            "tools": [
+              "3"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 5,
+            "tools": [
+              "1"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 21,
+            "tools": [
+              "4"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 77,
+            "tools": [
+              "0"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 262,
+            "tools": [
+              "2"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 948,
+            "tools": [
+              "3"
+            ],
+            "active": 14394
+          },
+          {
+            "branches": 2629,
+            "tools": [
+              "4"
+            ],
+            "active": 14088
+          },
+          {
+            "branches": 3557,
+            "tools": [
+              "4"
+            ],
+            "active": 11588
+          },
+          {
+            "branches": 3557,
+            "tools": [
+              "4"
+            ],
+            "active": 11588
+          },
+          {
+            "branches": 2667,
+            "tools": [
+              "0"
+            ],
+            "active": 8002
+          },
+          {
+            "branches": 2137,
+            "tools": [
+              "3"
+            ],
+            "active": 5360
+          },
+          {
+            "branches": 1480,
+            "tools": [
+              "1"
+            ],
+            "active": 3302
+          },
+          {
+            "branches": 625,
+            "tools": [
+              "2"
+            ],
+            "active": 1491
+          },
+          {
+            "branches": 417,
+            "tools": [
+              "4"
+            ],
+            "active": 1026
+          },
+          {
+            "branches": 281,
+            "tools": [
+              "3"
+            ],
+            "active": 702
+          }
+        ],
+        "examples": {
+          "F": {
+            "tape": "33140234440",
+            "slots": "30243443401",
+            "decision": "3012440123",
+            "path": [
+              14400,
+              14400,
+              2880,
+              720,
+              240,
+              48,
+              12,
+              4,
+              2,
+              2,
+              2,
+              1
+            ],
+            "first": 11,
+            "pulls": 11,
+            "cost": 11,
+            "success": 1,
+            "unique_cost": 11,
+            "wasted": 0,
+            "early": 0,
+            "lucky": 0,
+            "wrong": 0,
+            "absent": 0,
+            "errors": 0,
+            "reduced": 8,
+            "flat": 3,
+            "missed_split": 1
+          },
+          "L": {
+            "tape": "3314023444",
+            "slots": "3124343442",
+            "decision": "0312401423",
+            "path": [
+              14400,
+              14400,
+              2880,
+              720,
+              240,
+              48,
+              12,
+              4,
+              2,
+              2,
+              1
+            ],
+            "first": 10,
+            "pulls": 10,
+            "cost": 10,
+            "success": 1,
+            "unique_cost": 10,
+            "wasted": 0,
+            "early": 0,
+            "lucky": 0,
+            "wrong": 0,
+            "absent": 0,
+            "errors": 0,
+            "reduced": 8,
+            "flat": 2,
+            "missed_split": 0
+          }
+        }
+      }
+    },
+    "differences": {
+      "fixed": {
+        "mean": -1.2941666666666667,
+        "better": 8579,
+        "same": 3475,
+        "worse": 2346
+      },
+      "prior": {
+        "mean": -1.7393055555555557,
+        "better": 9086,
+        "same": 2966,
+        "worse": 2348
+      }
+    }
+  },
+  "C": {
+    "results": {
+      "auto": {
+        "cost": 133883,
+        "success": 14400,
+        "pulls": 133883,
+        "unique_cost": 133883,
+        "wasted": 0,
+        "early": 0,
+        "lucky": 0,
+        "wrong": 0,
+        "absent": 0,
+        "errors": 0,
+        "reduced": 107092,
+        "flat": 26791,
+        "missed_split": 307,
+        "mean": 9.297430555555556,
+        "median": 10.0,
+        "spent_all": 0,
+        "by10": 12357,
+        "at_unique": 14400,
+        "forced_cost": 230400,
+        "histogram": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          7,
+          626,
+          5149,
+          0,
+          6575,
+          2001,
+          40,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "depth": [
+          {
+            "branches": 1,
+            "tools": [
+              "3"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 1,
+            "tools": [
+              "1"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 5,
+            "tools": [
+              "0",
+              "4"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 22,
+            "tools": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 80,
+            "tools": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 280,
+            "tools": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 1106,
+            "tools": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "active": 14393
+          },
+          {
+            "branches": 3258,
+            "tools": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "active": 13767
+          },
+          {
+            "branches": 3474,
+            "tools": [
+              "3",
+              "4"
+            ],
+            "active": 8618
+          },
+          {
+            "branches": 3474,
+            "tools": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "active": 8618
+          },
+          {
+            "branches": 1016,
+            "tools": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "active": 2043
+          },
+          {
+            "branches": 19,
+            "tools": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "active": 42
+          },
+          {
+            "branches": 1,
+            "tools": [
+              "2"
+            ],
+            "active": 2
+          },
+          {
+            "branches": 0,
+            "tools": [],
+            "active": 0
+          },
+          {
+            "branches": 0,
+            "tools": [],
+            "active": 0
+          },
+          {
+            "branches": 0,
+            "tools": [],
+            "active": 0
+          }
+        ],
+        "examples": {
+          "F": {
+            "tape": "3102401243",
+            "slots": "3223423344",
+            "decision": "3012440123",
+            "path": [
+              14400,
+              14400,
+              2880,
+              720,
+              240,
+              120,
+              24,
+              6,
+              2,
+              2,
+              1
+            ],
+            "first": 10,
+            "pulls": 10,
+            "cost": 10,
+            "success": 1,
+            "unique_cost": 10,
+            "wasted": 0,
+            "early": 0,
+            "lucky": 0,
+            "wrong": 0,
+            "absent": 0,
+            "errors": 0,
+            "reduced": 8,
+            "flat": 2,
+            "missed_split": 0
+          },
+          "L": {
+            "tape": "3102401243",
+            "slots": "3213403244",
+            "decision": "0312401423",
+            "path": [
+              14400,
+              14400,
+              2880,
+              720,
+              240,
+              120,
+              24,
+              6,
+              2,
+              2,
+              1
+            ],
+            "first": 10,
+            "pulls": 10,
+            "cost": 10,
+            "success": 1,
+            "unique_cost": 10,
+            "wasted": 0,
+            "early": 0,
+            "lucky": 0,
+            "wrong": 0,
+            "absent": 0,
+            "errors": 0,
+            "reduced": 8,
+            "flat": 2,
+            "missed_split": 0
+          }
+        }
+      },
+      "fixed": {
+        "cost": 152079,
+        "success": 14258,
+        "pulls": 151937,
+        "unique_cost": 152079,
+        "wasted": 0,
+        "early": 0,
+        "lucky": 0,
+        "wrong": 0,
+        "absent": 142,
+        "errors": 0,
+        "reduced": 110623,
+        "flat": 41314,
+        "missed_split": 5708,
+        "mean": 10.561041666666666,
+        "median": 11.0,
+        "spent_all": 288,
+        "by10": 7095,
+        "at_unique": 14258,
+        "forced_cost": 230542,
+        "histogram": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          285,
+          2967,
+          0,
+          3835,
+          3587,
+          1530,
+          1397,
+          323,
+          180,
+          146,
+          142
+        ],
+        "depth": [
+          {
+            "branches": 1,
+            "tools": [
+              "3"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 1,
+            "tools": [
+              "3"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 5,
+            "tools": [
+              "4"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 21,
+            "tools": [
+              "0"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 80,
+            "tools": [
+              "1"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 263,
+            "tools": [
+              "3"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 970,
+            "tools": [
+              "2"
+            ],
+            "active": 14392
+          },
+          {
+            "branches": 2822,
+            "tools": [
+              "0"
+            ],
+            "active": 14107
+          },
+          {
+            "branches": 3714,
+            "tools": [
+              "4"
+            ],
+            "active": 11140
+          },
+          {
+            "branches": 3714,
+            "tools": [
+              "4"
+            ],
+            "active": 11140
+          },
+          {
+            "branches": 2785,
+            "tools": [
+              "3"
+            ],
+            "active": 7305
+          },
+          {
+            "branches": 1390,
+            "tools": [
+              "1"
+            ],
+            "active": 3718
+          },
+          {
+            "branches": 973,
+            "tools": [
+              "0"
+            ],
+            "active": 2188
+          },
+          {
+            "branches": 327,
+            "tools": [
+              "2"
+            ],
+            "active": 791
+          },
+          {
+            "branches": 209,
+            "tools": [
+              "3"
+            ],
+            "active": 468
+          },
+          {
+            "branches": 131,
+            "tools": [
+              "1"
+            ],
+            "active": 288
+          }
+        ],
+        "examples": {
+          "F": {
+            "tape": "3340132044",
+            "slots": "3042334340",
+            "decision": "3012440123",
+            "path": [
+              14400,
+              14400,
+              2880,
+              720,
+              144,
+              36,
+              8,
+              4,
+              2,
+              2,
+              1
+            ],
+            "first": 10,
+            "pulls": 10,
+            "cost": 10,
+            "success": 1,
+            "unique_cost": 10,
+            "wasted": 0,
+            "early": 0,
+            "lucky": 0,
+            "wrong": 0,
+            "absent": 0,
+            "errors": 0,
+            "reduced": 8,
+            "flat": 2,
+            "missed_split": 0
+          },
+          "L": {
+            "tape": "33401320443",
+            "slots": "31413241424",
+            "decision": "0312401423",
+            "path": [
+              14400,
+              14400,
+              2880,
+              720,
+              144,
+              36,
+              8,
+              4,
+              4,
+              4,
+              2,
+              1
+            ],
+            "first": 11,
+            "pulls": 11,
+            "cost": 11,
+            "success": 1,
+            "unique_cost": 11,
+            "wasted": 0,
+            "early": 0,
+            "lucky": 0,
+            "wrong": 0,
+            "absent": 0,
+            "errors": 0,
+            "reduced": 8,
+            "flat": 3,
+            "missed_split": 1
+          }
+        }
+      },
+      "prior": {
+        "cost": 169737,
+        "success": 13084,
+        "pulls": 168421,
+        "unique_cost": 169737,
+        "wasted": 0,
+        "early": 0,
+        "lucky": 0,
+        "wrong": 0,
+        "absent": 1316,
+        "errors": 0,
+        "reduced": 111122,
+        "flat": 57299,
+        "missed_split": 11185,
+        "mean": 11.787291666666667,
+        "median": 11.0,
+        "spent_all": 1422,
+        "by10": 3927,
+        "at_unique": 13084,
+        "forced_cost": 231716,
+        "histogram": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          328,
+          1398,
+          0,
+          2199,
+          3597,
+          2532,
+          1527,
+          540,
+          855,
+          106,
+          1316
+        ],
+        "depth": [
+          {
+            "branches": 1,
+            "tools": [
+              "3"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 1,
+            "tools": [
+              "3"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 5,
+            "tools": [
+              "0"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 21,
+            "tools": [
+              "1"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 77,
+            "tools": [
+              "4"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 253,
+            "tools": [
+              "2"
+            ],
+            "active": 14400
+          },
+          {
+            "branches": 939,
+            "tools": [
+              "3"
+            ],
+            "active": 14398
+          },
+          {
+            "branches": 2513,
+            "tools": [
+              "4"
+            ],
+            "active": 14070
+          },
+          {
+            "branches": 3648,
+            "tools": [
+              "4"
+            ],
+            "active": 12672
+          },
+          {
+            "branches": 3648,
+            "tools": [
+              "4"
+            ],
+            "active": 12672
+          },
+          {
+            "branches": 3644,
+            "tools": [
+              "0"
+            ],
+            "active": 10473
+          },
+          {
+            "branches": 2609,
+            "tools": [
+              "2"
+            ],
+            "active": 6876
+          },
+          {
+            "branches": 1815,
+            "tools": [
+              "1"
+            ],
+            "active": 4344
+          },
+          {
+            "branches": 1161,
+            "tools": [
+              "3"
+            ],
+            "active": 2817
+          },
+          {
+            "branches": 949,
+            "tools": [
+              "4"
+            ],
+            "active": 2277
+          },
+          {
+            "branches": 599,
+            "tools": [
+              "3"
+            ],
+            "active": 1422
+          }
+        ],
+        "examples": {
+          "F": {
+            "tape": "3301423444",
+            "slots": "3012444240",
+            "decision": "3012440123",
+            "path": [
+              14400,
+              14400,
+              2880,
+              720,
+              240,
+              120,
+              24,
+              6,
+              2,
+              2,
+              1
+            ],
+            "first": 10,
+            "pulls": 10,
+            "cost": 10,
+            "success": 1,
+            "unique_cost": 10,
+            "wasted": 0,
+            "early": 0,
+            "lucky": 0,
+            "wrong": 0,
+            "absent": 0,
+            "errors": 0,
+            "reduced": 8,
+            "flat": 2,
+            "missed_split": 0
+          },
+          "L": {
+            "tape": "33014234440",
+            "slots": "31124444421",
+            "decision": "0312401423",
+            "path": [
+              14400,
+              14400,
+              2880,
+              720,
+              240,
+              120,
+              24,
+              6,
+              2,
+              2,
+              2,
+              1
+            ],
+            "first": 11,
+            "pulls": 11,
+            "cost": 11,
+            "success": 1,
+            "unique_cost": 11,
+            "wasted": 0,
+            "early": 0,
+            "lucky": 0,
+            "wrong": 0,
+            "absent": 0,
+            "errors": 0,
+            "reduced": 8,
+            "flat": 3,
+            "missed_split": 1
+          }
+        }
+      }
+    },
+    "differences": {
+      "fixed": {
+        "mean": -1.263611111111111,
+        "better": 8465,
+        "same": 3308,
+        "worse": 2627
+      },
+      "prior": {
+        "mean": -2.4898611111111113,
+        "better": 10714,
+        "same": 2075,
+        "worse": 1611
+      }
+    }
+  }
+}
