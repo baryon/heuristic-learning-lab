@@ -1,0 +1,45 @@
+# 从一个 5 KB 挑战到可执行 Skill
+
+这份索引按实验顺序整理公开资料、研究问题、方法选择、运行证据和结论。记录日期为 2026 年 12 月 31 日。凡是复核已有记录、事后补做的对照及尚未实现的计划，均与新实验分开。
+
+## 01　核对说法与任务
+
+[最初的挑战](https://x.com/Trinkle23897/status/2137792253796175998)要求用小程序模仿机器人演示。[首批汇总](https://x.com/Trinkle23897/status/2138156935421755597)列出六人，[后续补充](https://x.com/Trinkle23897/status/2138187184964256041)再列三人。最初的问题是几千字节的程序能否实现相似的可见行为。比较各仓库后发现，硬件、标定、传感器、预先提供的状态、计分边界和覆盖的动作不统一。因此保留各自的分母，不合并排行。
+
+- [九份提交及原始出处](investigation.zh-CN.md)
+- [INTACT-Zero 真机项目](https://roboparty.github.io/INTACT-Zero/)
+- [启发式学习文章](https://trinkle23897.github.io/beating-neural-nets/)与[作者代码](https://github.com/Trinkle23897/beating-neural-nets)
+
+## 02　挑一个可分别改变输入与假设的系统
+
+选择 [myjepa 固定版本](https://github.com/HaochenZhao/myjepa/tree/e95d4ab2b841a7b1eec80c48d42be0c1657407fc)。它公开了传感器、视觉算法、评分器与样本生成规则。先对照[上游测试配置](https://github.com/HaochenZhao/myjepa/blob/e95d4ab2b841a7b1eec80c48d42be0c1657407fc/reports/rgb/rgb-test-1798549088498491896/config.json)核对 22 份文件，再[回放各项首例](../experiments/camera/reference_first.jsonl)。这五次回放不计入新实验。
+
+如果问题来自错误的坐标换算，那么平移相机但保留旧参数时应出现更多失败，保持新机位再提供正确坐标时应恢复。为此保留同一批开局和原评分器，比较 0、+2、+5、−5 毫米及 +5 毫米更新标定五组条件。正负方向有相似退化，重新标定恢复到 250/250。该控制程序没有自行推断新机位。
+
+- [设置与版本](../experiments/camera/paired_plan.json) · [执行脚本](../experiments/camera/camera_test.py) · [汇总](../experiments/camera/summary.csv)
+- [可筛选逐轮记录](../experiments/camera/trials.csv) · [详细日志](../experiments/camera/paired.jsonl) · [重跑说明](../experiments/camera/README.md)
+
+## 03　把开发与执行拆开
+
+第二个研究问题是怎样让模型在开发阶段写程序，在执行阶段只由程序决定每一步。实现两个独立的[策略包](../.agents/skills/)，引擎输出可见图像，独立的 Python 工作进程按固定模板识别棋盘，再交给策略函数选择动作。使用固定主题是为了使原型可重复。系统没有验证跨主题鲁棒性，也不能直接控制任意第三方游戏。
+
+把[信号探测](../replays/signal/episodes.json)与[航道拼合](../replays/drift/episodes.json)的帧输入新进程，分别重算并比对 135 与 800 个动作。回放按记录绘制，实际推理脚本与显示分离。[操作说明](game-guide.zh-CN.md)列出入口、参数和验证边界。
+
+## 04　分辨信息不足与推理失误
+
+信号探测的局部对照在完整策略之后补做。第 4 号开发开局表明联合考虑约束可以避免失误。第 3 号开局则在最后一步只剩互斥的等可能布局。为了避免把不可区分的终局混同为算法缺陷，分开评测随机布局、高密度布局与独立规则认证可解的布局。
+
+三组共 3,000 个不同布局。可解组来自独立筛查的 1,528 个样本，筛查未通过的布局不自动归为必猜。两组 8 隐患的总计 2,000 局另经 RGB 工作进程验证，26,477 个动作后的胜负与表格一致。完整实验见[游戏分析](games.zh-CN.md)和[逐局分数](../signal_results.csv)。
+
+## 05　让失败反馈产生候选代码
+
+航道拼合首版在开发集的三个失败开局中都堆至顶层。由此提出两个改动，分别惩罚整体堆高和局部窄谷。两者单独和组合均保留。仅增加高度惩罚从 97 胜降到 95 胜，组合版开发局全过。在 300 个新开局上，净增 15 胜，其中包含 6 个新引入的失败。保留首版和被淘汰版本，方便排查退步。
+
+- [假设和判定规则](../research/experiment.md) · [首版](../research/drift_v0.py) · [A](../research/drift_A.py) · [B](../research/drift_B.py) · [C](../research/drift_C.py)
+- [比较脚本](../research/improve.py) · [选择结果](../research/selection.json) · [开发与新开局配对记录](../research/drift_results.csv)
+
+## 06　复核结果，再决定下一次研究
+
+[统一检查脚本](../tools/verify.py)先复核已保存的结果。加上 `--full` 后，它在临时目录中对游戏重新评分、运行 RGB 检查、重建落块候选并对照表格，不覆盖实验原件。这个选项不重新求解物理仿真。
+
+目前证据支持在已定义的环境中将经验写入可执行程序。要验证通用的自动生成器，还需在隔离的新任务中，从空目录开始，记录智能体产生候选的时间、代价和选择过程。为此保留了[下一阶段研究任务书](../prompts/Codex_Heuristic_Learning_Skill_Lab.md)。其中的跨任务生成、封存与压力测试均是后续目标。

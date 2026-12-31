@@ -1,0 +1,10 @@
+{
+  "game": "drift",
+  "episodes": 10,
+  "won": 10,
+  "actions": 800,
+  "policy": "1d607ee9e99b8452170567bcc438ec9565e9271fd1c1579dcf9804791c6c836e",
+  "first_seed": 3,
+  "avg_score": 952.9,
+  "median_action_ms": 1.1686
+}

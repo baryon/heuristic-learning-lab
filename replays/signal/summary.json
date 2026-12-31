@@ -1,0 +1,10 @@
+{
+  "game": "signal",
+  "episodes": 10,
+  "won": 9,
+  "actions": 135,
+  "policy": "7b935450aaa8f9a522881d58f13ee20c9c9b3d19561a5fb5738a9490f14d4adf",
+  "first_seed": 3,
+  "avg_score": 55.8,
+  "median_action_ms": 1.2683
+}

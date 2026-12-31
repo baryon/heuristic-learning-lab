@@ -1,1 +1,59 @@
 # heuristic-learning-lab
+
+**让编程智能体从失败中改写程序，再让程序独立完成任务。**
+
+本项目从翁家翌的 [Heuristic Learning 实验](https://trinkle23897.github.io/beating-neural-nets/) 和 [5 KB 机器人挑战](https://x.com/Trinkle23897/status/2138156935421755597) 出发，调查九份公开实现，复测相机标定对控制程序的影响，并在两个原创游戏中检验可执行 Skill 的能力边界。记录截至 2026 年 12 月 31 日。
+
+[调查档案](docs/investigation.zh-CN.md) · [研究报告 PDF](docs/JEPA_5KB_Research_2026-12-31.pdf) · [游戏实验分析](docs/games.zh-CN.md) · [运行指南](docs/game-guide.zh-CN.md) · [研究过程与证据索引](docs/research-log.zh-CN.md)
+
+## 三个可以复核的发现
+
+| 研究问题 | 实测结果 | 证据 |
+|---|---|---|
+| 固定标定的机器人程序有多依赖机位？ | 同样的 250 个仿真开局，原机位 250 次成功。平移 5 mm 沿用旧参数仅 36 次，提供正确坐标后恢复到 250 次。 | [1,250 轮配对数据](experiments/camera/trials.csv) |
+| 扫雷类任务的目标能统一设成 99% 吗？ | 8×8 的独立规则可解组 1,000/1,000。随机 8 隐患组 952/1,000，随机 12 隐患组 819/1,000。 | [3,000 局记录](signal_results.csv) |
+| 根据失败修改程序，在新局面中有用吗？ | 航道拼合新旧策略完成目标的局数从 277/300 提升到 292/300。21 局由败转胜，6 局由胜转败。 | [候选程序和选择记录](research/) |
+
+两款游戏的每一步都由本地程序决定。模型只参与开发与改写。游戏成绩表直接使用玩家可见的状态。另有独立 RGB 工作进程复测，以及可按步核对的离线回放。相机实验仅涉及一个仿真程序，不能用于推断真实机器人成功率，也无法据此判断 JEPA 的有效性。
+
+## 从第一局开始
+
+需要 Python 3.10 或更新版本。游戏与已存结果复核只用标准库。可直接在浏览器里打开仓库副本中的 [信号探测回放](replays/signal/replay.html) 或 [航道拼合回放](replays/drift/replay.html)。GitHub 文件页只展示源码，请下载后打开 HTML。
+
+| 信号探测 · Signal Field | 航道拼合 · Drift Blocks |
+|---|---|
+| ![数格判断与探测依据](docs/signal-field.png) | ![当前块、预计落点与策略依据](docs/drift-blocks.png) |
+| 根据可见数字推断安全格，必要时计算候选位置的风险。 | 枚举可达落点，用消行、空洞、窄谷和高度评估放置方式。 |
+
+在仓库根目录运行。
+
+```sh
+python3 -ISB .agents/skills/play-signal-field/scripts/play.py --episodes 10 --seed 3
+python3 -ISB .agents/skills/play-drift-blocks/scripts/play.py --episodes 10 --seed 3
+```
+
+每批在 `runs/` 下产生独立目录。打开 `replay.html` 查看每步选择和结果。省略 `--seed` 生成新开局。有 Tk 和桌面显示时可以加 `--live`。这两套程序只操作随仓库提供的原创环境。
+
+也可以在 Codex 中打开项目，使用仓库内的 [三个 Skill](.agents/skills/)。
+
+- `$play-signal-field 玩 10 局，保留所有失败和回放。`
+- `$play-drift-blocks 连续玩 10 局，每局 80 块，结束后报告分数。`
+- `$improve-game-skill 分析航道拼合的失败，比较两个新候选，保留旧版，在新开局上验证。`
+
+## 复算与重跑
+
+```sh
+# 核对相机实验记录、两组游戏成绩和 935 个已保存动作
+python3 tools/verify.py
+
+# 另在临时目录重跑游戏评测、RGB 检查和落块候选选择，核对结果是否一致
+python3 tools/verify.py --full
+```
+
+重跑物理仿真需另外取得上游源码并安装 MuJoCo，见[相机实验指南](experiments/camera/README.md)。原始 250 个开局分别在五种设置下运行，统计时应按开局配对。仓库保留本次实验脚本和记录，第三方代码、论文和演示材料通过原始链接引用。
+
+## 进展与下一步
+
+当前可重复执行两款游戏、重算封存的结果、复现一轮由开发失败引出的策略改动。[研究任务书](prompts/Codex_Heuristic_Learning_Skill_Lab.md) 提出下一项实验，检验同一生成器能否在两个陌生任务上从零生成可执行 Skill。请在新的空工作区使用任务书，避免成品代码进入求解上下文。
+
+当前没有完成通用生成器、任意网页或桌面游戏控制、真机验证或系统级隔离测试。重跑固定候选也不等于模型又完成了一次新的学习。
