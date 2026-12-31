@@ -13,6 +13,12 @@
 
 [调查档案](docs/investigation.zh-CN.md) · [研究报告 PDF](docs/JEPA_5KB_Research_2026-12-31.pdf) · [游戏实验分析](docs/games.zh-CN.md) · [运行指南](docs/game-guide.zh-CN.md) · [研究过程与证据索引](docs/research-log.zh-CN.md)
 
+## T19 · 当竞争解释成真，程序会改口吗？
+
+让初始作业保留歧义，封顶 3 成为真实规则。两份程序都能用自选实验纠正错误首选，固定实验也能做到。封顶 4 和 5 时，八步实验无法区分，随机评分全对仍会在定向订单上全错。
+
+[阅读研究报告](docs/21-saturation.zh-CN.md) · [自己试八到十二步的实验](docs/saturation.html) · [实验档案与复核](experiments/saturation/README.md)
+
 ## T18 · 两种解释都能重放 27 条记录，下一步取什么？
 
 两位作者都设计出了八步实验，能区分两种解释的取件串只占 0.1536%。修订后，两份程序在故障设备和三种相近变化上都全对，原有能力保持。十二步订单拿满分，仍可能漏掉封顶 5 的计数规则。
@@ -262,6 +268,13 @@ python3 -ISB experiments/revision/test_revision.py
 python3 -ISB experiments/revision/score.py
 python3 -ISB experiments/revision/distinguish.py
 python3 -ISB experiments/revision/viewer.py --check
+
+# 复核 T19 的配对实验与精确计数
+python3 -ISB experiments/saturation/test_saturation.py
+python3 -ISB experiments/saturation/score.py
+python3 -ISB experiments/saturation/frequency.py
+python3 -ISB experiments/saturation/verify_counts.py
+python3 -ISB experiments/saturation/viewer.py --check
 ```
 
 重跑物理仿真需另外取得上游源码并安装 MuJoCo，见[相机实验指南](experiments/camera/README.md)。原始 250 个开局分别在五种设置下运行，统计时应按开局配对。仓库保留本次实验脚本和记录，第三方代码、论文和演示材料通过原始链接引用。
@@ -270,6 +283,6 @@ python3 -ISB experiments/revision/viewer.py --check
 
 T1 在两个自建任务上复用了相同的评测和打包流程，两题均由同一会话设计和求解。T2 用双摆做了三对开发比较。T3 在随机冰湖上做了六对开发比较，真实败局反馈带来的胜率差在标准组为 +2.17 个百分点，在压力组为 −1.67 个百分点，两组区间都包含零。
 
-T4 从[归纳偏置研究](docs/04-inductive-bias.zh-CN.md)进一步检验了[外层智能](docs/06-outer-loop.zh-CN.md)。T5 将复查机会交给运行中的程序，发现设备恢复正常后仍可能损失大量原有得分。T6 验证了复查时机与回退门槛的作用。T7 让开发者根据可见日志改写程序，发现首次故障时增加的得分可能在复发后丢掉。T8 验证了定向实验的收益随复发时间而变。T9 换到实验会改变柜序的工具柜，验证自主时刻和选点的收益。T10 比较了自主设计与同预算随机取件能排除多少种解释。T11 验证两份程序都能在证据充分时停止校准。T12 验证两份监测程序能在存在误记时选择性重启实验，并在规则恢复后改回。T13 中两位开发者都发现了旧候选范围外的放回规律。T14 检验两位开发者能否从随机日志判断哪些柜子需要新解释，两人均未误改正常设备。T15 验证无编号时自选实验优于随机实验。T16 发现把自选实验打乱后仍保留大部分预测收益。T17 检验独立出题后两份程序能否在运行中归纳旧库之外的规则，发现两者都无法解释按次数排序的柜子。T18 中两位作者从一条错单和可见记录提出竞争假设，用自选实验排除封顶 3，修复推理程序。下一步将竞争假设变成真实机制，检验运行时实验能否纠正错误首选。
+T4 从[归纳偏置研究](docs/04-inductive-bias.zh-CN.md)进一步检验了[外层智能](docs/06-outer-loop.zh-CN.md)。T5 将复查机会交给运行中的程序，发现设备恢复正常后仍可能损失大量原有得分。T6 验证了复查时机与回退门槛的作用。T7 让开发者根据可见日志改写程序，发现首次故障时增加的得分可能在复发后丢掉。T8 验证了定向实验的收益随复发时间而变。T9 换到实验会改变柜序的工具柜，验证自主时刻和选点的收益。T10 比较了自主设计与同预算随机取件能排除多少种解释。T11 验证两份程序都能在证据充分时停止校准。T12 验证两份监测程序能在存在误记时选择性重启实验，并在规则恢复后改回。T13 中两位开发者都发现了旧候选范围外的放回规律。T14 检验两位开发者能否从随机日志判断哪些柜子需要新解释，两人均未误改正常设备。T15 验证无编号时自选实验优于随机实验。T16 发现把自选实验打乱后仍保留大部分预测收益。T17 检验独立出题后两份程序能否在运行中归纳旧库之外的规则，发现两者都无法解释按次数排序的柜子。T18 中两位作者从一条错单和可见记录提出竞争假设，用自选实验排除封顶 3，修复推理程序。T19 把封顶 3 设为真实规律，证实两份程序能在获得反证后改掉错误首选，也发现八步实验无法检验更高上限。下一步检验程序能否自己判断实验长度不足并主动调整。
 
 [研究任务书](prompts/Codex_Heuristic_Learning_Skill_Lab.md) 中的完整验收仍在进行。重跑固定候选只复核结果。项目尚未验证任意网页或桌面游戏控制、真机执行和完整系统隔离。

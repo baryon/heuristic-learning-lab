@@ -1,0 +1,906 @@
+{
+  "tries": 52,
+  "differences": {
+    "3": 75,
+    "4": 0,
+    "5": 0
+  },
+  "scores": {
+    "B": {
+      "full": {
+        "self": {
+          "uniform": [
+            24576,
+            24576,
+            24576
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "vs_random": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "first": 25,
+          "second": 23,
+          "never": 0,
+          "perfect": [
+            48,
+            48,
+            48
+          ],
+          "immediate": 48,
+          "stress": {
+            "3": [
+              960,
+              960,
+              960
+            ],
+            "4": [
+              960,
+              960,
+              960
+            ],
+            "5": [
+              960,
+              960,
+              960
+            ]
+          }
+        },
+        "random": {
+          "uniform": [
+            24576,
+            24576,
+            24576
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "vs_random": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "first": 0,
+          "second": 0,
+          "never": 48,
+          "perfect": [
+            48,
+            48,
+            48
+          ],
+          "immediate": 0,
+          "stress": {
+            "3": [
+              960,
+              960,
+              960
+            ],
+            "4": [
+              960,
+              960,
+              960
+            ],
+            "5": [
+              960,
+              960,
+              960
+            ]
+          }
+        },
+        "fixed": {
+          "uniform": [
+            24576,
+            24576,
+            24576
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "vs_random": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "first": 48,
+          "second": 0,
+          "never": 0,
+          "perfect": [
+            48,
+            48,
+            48
+          ],
+          "immediate": 48,
+          "stress": {
+            "3": [
+              960,
+              960,
+              960
+            ],
+            "4": [
+              960,
+              960,
+              960
+            ],
+            "5": [
+              960,
+              960,
+              960
+            ]
+          }
+        }
+      },
+      "3": {
+        "self": {
+          "uniform": [
+            20976,
+            22851,
+            24576
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 3600,
+            "losses": 0,
+            "net": 3600
+          },
+          "vs_random": {
+            "wins": 3600,
+            "losses": 0,
+            "net": 3600
+          },
+          "first": 25,
+          "second": 23,
+          "never": 0,
+          "perfect": [
+            0,
+            25,
+            48
+          ],
+          "immediate": 48,
+          "stress": {
+            "3": [
+              0,
+              500,
+              960
+            ]
+          }
+        },
+        "random": {
+          "uniform": [
+            20976,
+            20976,
+            20976
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "vs_random": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "first": 0,
+          "second": 0,
+          "never": 48,
+          "perfect": [
+            0,
+            0,
+            0
+          ],
+          "immediate": 0,
+          "stress": {
+            "3": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "fixed": {
+          "uniform": [
+            20976,
+            24576,
+            24576
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 3600,
+            "losses": 0,
+            "net": 3600
+          },
+          "vs_random": {
+            "wins": 3600,
+            "losses": 0,
+            "net": 3600
+          },
+          "first": 48,
+          "second": 0,
+          "never": 0,
+          "perfect": [
+            0,
+            48,
+            48
+          ],
+          "immediate": 48,
+          "stress": {
+            "3": [
+              0,
+              960,
+              960
+            ]
+          }
+        }
+      },
+      "4": {
+        "self": {
+          "uniform": [
+            24576,
+            24576,
+            24576
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "vs_random": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "first": 0,
+          "second": 0,
+          "never": 48,
+          "perfect": [
+            0,
+            0,
+            0
+          ],
+          "immediate": 0,
+          "stress": {
+            "4": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "random": {
+          "uniform": [
+            24576,
+            24576,
+            24576
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "vs_random": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "first": 0,
+          "second": 0,
+          "never": 48,
+          "perfect": [
+            0,
+            0,
+            0
+          ],
+          "immediate": 0,
+          "stress": {
+            "4": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "fixed": {
+          "uniform": [
+            24576,
+            24576,
+            24576
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "vs_random": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "first": 0,
+          "second": 0,
+          "never": 48,
+          "perfect": [
+            0,
+            0,
+            0
+          ],
+          "immediate": 0,
+          "stress": {
+            "4": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "5": {
+        "self": {
+          "uniform": [
+            24576,
+            24576,
+            24576
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "vs_random": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "first": 0,
+          "second": 0,
+          "never": 48,
+          "perfect": [
+            0,
+            0,
+            0
+          ],
+          "immediate": 0,
+          "stress": {
+            "5": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "random": {
+          "uniform": [
+            24576,
+            24576,
+            24576
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "vs_random": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "first": 0,
+          "second": 0,
+          "never": 48,
+          "perfect": [
+            0,
+            0,
+            0
+          ],
+          "immediate": 0,
+          "stress": {
+            "5": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "fixed": {
+          "uniform": [
+            24576,
+            24576,
+            24576
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "vs_random": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "first": 0,
+          "second": 0,
+          "never": 48,
+          "perfect": [
+            0,
+            0,
+            0
+          ],
+          "immediate": 0,
+          "stress": {
+            "5": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "C": {
+      "full": {
+        "self": {
+          "uniform": [
+            24576,
+            24576,
+            24576
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "vs_random": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "first": 48,
+          "second": 0,
+          "never": 0,
+          "perfect": [
+            48,
+            48,
+            48
+          ],
+          "immediate": 48,
+          "stress": {
+            "3": [
+              960,
+              960,
+              960
+            ],
+            "4": [
+              960,
+              960,
+              960
+            ],
+            "5": [
+              960,
+              960,
+              960
+            ]
+          }
+        },
+        "random": {
+          "uniform": [
+            24576,
+            24576,
+            24576
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "vs_random": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "first": 0,
+          "second": 0,
+          "never": 48,
+          "perfect": [
+            48,
+            48,
+            48
+          ],
+          "immediate": 0,
+          "stress": {
+            "3": [
+              960,
+              960,
+              960
+            ],
+            "4": [
+              960,
+              960,
+              960
+            ],
+            "5": [
+              960,
+              960,
+              960
+            ]
+          }
+        },
+        "fixed": {
+          "uniform": [
+            24576,
+            24576,
+            24576
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "vs_random": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "first": 48,
+          "second": 0,
+          "never": 0,
+          "perfect": [
+            48,
+            48,
+            48
+          ],
+          "immediate": 48,
+          "stress": {
+            "3": [
+              960,
+              960,
+              960
+            ],
+            "4": [
+              960,
+              960,
+              960
+            ],
+            "5": [
+              960,
+              960,
+              960
+            ]
+          }
+        }
+      },
+      "3": {
+        "self": {
+          "uniform": [
+            20976,
+            24576,
+            24576
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 3600,
+            "losses": 0,
+            "net": 3600
+          },
+          "vs_random": {
+            "wins": 3600,
+            "losses": 0,
+            "net": 3600
+          },
+          "first": 48,
+          "second": 0,
+          "never": 0,
+          "perfect": [
+            0,
+            48,
+            48
+          ],
+          "immediate": 48,
+          "stress": {
+            "3": [
+              0,
+              960,
+              960
+            ]
+          }
+        },
+        "random": {
+          "uniform": [
+            20976,
+            20976,
+            20976
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "vs_random": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "first": 0,
+          "second": 0,
+          "never": 48,
+          "perfect": [
+            0,
+            0,
+            0
+          ],
+          "immediate": 0,
+          "stress": {
+            "3": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "fixed": {
+          "uniform": [
+            20976,
+            24576,
+            24576
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 3600,
+            "losses": 0,
+            "net": 3600
+          },
+          "vs_random": {
+            "wins": 3600,
+            "losses": 0,
+            "net": 3600
+          },
+          "first": 48,
+          "second": 0,
+          "never": 0,
+          "perfect": [
+            0,
+            48,
+            48
+          ],
+          "immediate": 48,
+          "stress": {
+            "3": [
+              0,
+              960,
+              960
+            ]
+          }
+        }
+      },
+      "4": {
+        "self": {
+          "uniform": [
+            24576,
+            24576,
+            24576
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "vs_random": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "first": 0,
+          "second": 0,
+          "never": 48,
+          "perfect": [
+            0,
+            0,
+            0
+          ],
+          "immediate": 0,
+          "stress": {
+            "4": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "random": {
+          "uniform": [
+            24576,
+            24576,
+            24576
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "vs_random": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "first": 0,
+          "second": 0,
+          "never": 48,
+          "perfect": [
+            0,
+            0,
+            0
+          ],
+          "immediate": 0,
+          "stress": {
+            "4": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "fixed": {
+          "uniform": [
+            24576,
+            24576,
+            24576
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "vs_random": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "first": 0,
+          "second": 0,
+          "never": 48,
+          "perfect": [
+            0,
+            0,
+            0
+          ],
+          "immediate": 0,
+          "stress": {
+            "4": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "5": {
+        "self": {
+          "uniform": [
+            24576,
+            24576,
+            24576
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "vs_random": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "first": 0,
+          "second": 0,
+          "never": 48,
+          "perfect": [
+            0,
+            0,
+            0
+          ],
+          "immediate": 0,
+          "stress": {
+            "5": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "random": {
+          "uniform": [
+            24576,
+            24576,
+            24576
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "vs_random": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "first": 0,
+          "second": 0,
+          "never": 48,
+          "perfect": [
+            0,
+            0,
+            0
+          ],
+          "immediate": 0,
+          "stress": {
+            "5": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "fixed": {
+          "uniform": [
+            24576,
+            24576,
+            24576
+          ],
+          "n": 24576,
+          "vs_initial": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "vs_random": {
+            "wins": 0,
+            "losses": 0,
+            "net": 0
+          },
+          "first": 0,
+          "second": 0,
+          "never": 48,
+          "perfect": [
+            0,
+            0,
+            0
+          ],
+          "immediate": 0,
+          "stress": {
+            "5": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}
