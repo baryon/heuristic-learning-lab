@@ -1,0 +1,116 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T18 · 怎样从一条错单修复程序？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f0;color:#142f42;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1020px;padding:24px 3vw 48px;margin:auto}
+small{color:#06715d;letter-spacing:.12em;font-weight:750}
+h1{font-size:clamp(23px,3.4vw,33px);margin:4px 0}h2{font-size:18px;margin:0}
+p{margin:7px 0;color:#536372}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+section{background:white;border:1px solid #d3dfda;border-radius:13px;padding:16px 18px;margin:0 0 14px;min-width:0}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:9px 0}
+button,select{font:inherit;border:1px solid #b8cbc8;border-radius:7px;color:inherit;background:white;padding:5px 9px;cursor:pointer;max-width:100%}
+button:disabled{opacity:.53;cursor:default}
+button[aria-pressed=true]{background:#076a59;color:white}
+table{width:100%;border-collapse:collapse;text-align:right;margin:8px 0}
+td,th{padding:6px 2px;border-bottom:1px solid #e4ebe7}
+th{font-size:14px;color:#526474}
+td:first-child,th:first-child{text-align:left}
+#probes td{font-family:ui-monospace,monospace;font-size:14px}
+.hit{background:#d3eee4}.miss{background:#f8d7c4}
+#probes .hit,#probes .miss{border-radius:4px;padding:2px 1px}
+.caption{font-size:14px;color:#526474}
+#grid{display:grid;grid-template-columns:4em repeat(12,1fr);align-items:center;gap:4px;margin:12px 0}
+#grid b{font-weight:550;text-align:center;border-radius:4px;padding:6px 0}
+#grid b.base{background:#edf1f4}
+#summary{padding:7px 11px;border-radius:7px;background:#e2f2ec}
+#jump{color:#006653}
+@media(max-width:840px){.split{grid-template-columns:1fr;gap:0}}
+@media(max-width:600px){
+main{padding:15px 2.6vw}body,select,button{font-size:14px}
+section{padding:11px}td,th,#probes td{font-size:12px}#grid{gap:2px;font-size:12px;grid-template-columns:3em repeat(12,1fr)}
+.caption{font-size:13px}#grid b{padding:4px 0}}
+</style>
+<main>
+<small>自动工具柜　/　实验 18</small>
+<h1>怎样从一条错单修复程序？</h1>
+<p>开发者先设计两次实验，再改写程序。修订前后用同一组新订单评分，十二步位置全对才算命中。</p>
+<nav>作者 <button id="B">B</button><button id="C">C</button>
+<label>评分阶段 <select id="phase"><option>初稿</option><option>一次实验后</option><option selected>终稿</option></select></label></nav>
+<div class="split">
+<section>
+<h2>开发时，两种解释都能回放记录</h2>
+<p id="fit"></p>
+<table><thead><tr><th>自选取件</th><th>累计</th><th>封顶 3</th><th>实测</th></tr></thead><tbody id="probes"></tbody></table>
+<p class="caption">两种解释都把高频工具排在前面，同次数时最近使用的优先。第八步的实测排除了封顶 3。要检验上限 4，至少需要十步。</p>
+</section>
+<section>
+<h2>修订前后，哪些订单改变了结果？</h2>
+<table><thead><tr><th>设备</th><th>原版命中</th><th>新版命中</th><th>改对</th><th>改错</th></tr></thead><tbody id="stats"></tbody></table>
+<p class="caption">每种设备的六批作业共用 192 笔订单，共计 1,152 次预测。其余 17 种合计 19,584 次。改对和改错只计一方命中的订单。</p>
+</section></div>
+<section>
+<h2>按订单核对预测</h2>
+<nav>
+<select id="kind" aria-label="机制"></select>
+<select id="batch" aria-label="作业批次"></select>
+<select id="order" aria-label="评分订单"></select>
+<button id="jump">下一笔差异</button></nav>
+<div id="summary" aria-live="polite"></div>
+<div id="grid"></div>
+<p class="caption">取件前读取位置，从 0 开始。绿格为正确，橙格为错误。切换设备、开发者、阶段或批次时优先显示第一笔改错，其次是改对、其他差异和两版共同失误。差异按钮依次跳转到两份预测不同的订单。</p>
+</section>
+</main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const names={N2:"累计次数",id_tie:"同次按编号",recent4:"最近四步",stable_tie:"同次保序",controls:"其余 17 种",N1:"整柜旋转",N3:"带右邻",N4:"保留首件"};
+const groups=["N2",...data.extra,"controls"];
+let author="B",entries=[];
+function fill(id,list) {
+  for(const [v,label] of list) $(id).add(new Option(label,v));
+}
+fill("kind",["N2",...data.extra,...data.controls].map(k=>[k,k+(names[k]?" · "+names[k]:"")]));
+fill("batch",Array.from({length:6},(_,i)=>[i,"批次 "+i]));
+fill("order",Array.from({length:192},(_,i)=>[i,"订单 "+(i+1)]));
+function draw() {
+  const z=entries[+$("order").value];
+  const label=z.a===z.y?(z.b===z.y?"两版都对":"新版改错"):(z.b===z.y?"新版改对":"两版都错");
+  $("summary").textContent=label+"　·　本批原版命中 "+entries.filter(t=>t.a===t.y).length+" 笔，新版命中 "+entries.filter(t=>t.b===t.y).length+" 笔";
+  $("grid").innerHTML=[["取件",z.t],["实测",z.y],["原版",z.a],["新版",z.b]].map(([name,s],j)=>
+     "<span>"+name+"</span>"+[...s].map((v,i)=>'<b class="'+(j<2?"base":v===z.y[i]?"hit":"miss")+'">'+v+'</b>').join("")).join("");
+}
+function refresh() {
+  const j=$("phase").selectedIndex,k=$("kind").value,i=$("batch").value;
+  for(const a of ["B","C"]) $(a).setAttribute("aria-pressed",a===author);
+  const d=data.development[author];
+  $("fit").textContent="作者 "+author+" 的累计模型命中 "+d.fit[0]+"/27 条，封顶模型命中 "+d.fit[1]+"/27 条。";
+  const mark=(v,y)=>v.slice(0,7)+'<b class="'+(v===y?"hit":"miss")+'">'+v[7]+'</b>';
+  const row=values=>"<tr>"+values.map(v=>"<td>"+v+"</td>").join("")+"</tr>";
+  $("probes").innerHTML=d.probes.map(p=>row([p.tape,mark(p.primary,p.slots),mark(p.rival,p.slots),p.slots])).join("");
+  $("stats").innerHTML=groups.map(g=>{
+    const s=data.scores[author][g][j];
+    return row([names[g],s.old,s.new,s.wins,s.losses]);
+  }).join("");
+  const [a,b]=["0","1"].map(v=>data.strings[data.pred[[j,i,k,author+v].join("-")]]);
+  entries=data.orders[k].map((t,n)=>{
+    const get=s=>s.slice(12*n,12*n+12);
+    return {t,a:get(a),b:get(b),y:get(data.truth[k])};
+  });
+  const tests=[v=>v.a===v.y&&v.b!==v.y,v=>v.b===v.y&&v.a!==v.y,v=>v.a!==v.b,v=>v.a!==v.y];
+  $("order").selectedIndex=tests.map(fn=>entries.findIndex(fn)).find(n=>n>=0)??0;
+  $("jump").disabled=entries.filter(t=>t.a!==t.b).length<2;
+  draw();
+}
+for(const r of ["B","C"]) $(r).onclick=()=>{author=r;refresh()};
+for(const key of ["kind","batch","phase"]) $(key).onchange=refresh;
+$("order").onchange=draw;
+$("jump").onclick=()=>{
+  do { $("order").selectedIndex=($("order").selectedIndex+1)%entries.length }
+  while(entries[$("order").selectedIndex].a===entries[$("order").selectedIndex].b);
+  draw();
+};
+refresh();
+</script></html>
