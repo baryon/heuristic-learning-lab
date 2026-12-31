@@ -13,6 +13,12 @@
 
 [调查档案](docs/investigation.zh-CN.md) · [研究报告 PDF](docs/JEPA_5KB_Research_2026-12-31.pdf) · [游戏实验分析](docs/games.zh-CN.md) · [运行指南](docs/game-guide.zh-CN.md) · [研究过程与证据索引](docs/research-log.zh-CN.md)
 
+## T5 · 花一件工件做实验，值得吗？
+
+当验收结果只有 1/8 的机会回传时，两份程序都能为自己的生产线选择更有用的实验时机。相比把两条线的查询时刻互换，每 96 步分别多得 0.24 和 0.49 分。计入停产代价后，和完全不查相比，一份少得 0.44 分，另一份多得 0.19 分。
+
+[阅读研究报告](docs/07-query-timing.zh-CN.md) · [比较四种查询排期](docs/query-timing.html) · [程序、原始数据与复算](experiments/timing/README.md)
+
 ## T4 · 能发现规律失效，为什么还会越改越错？
 
 两位 Codex 求解者各自从 32 条记录提出假设，指定输入检验，发现分拣规律失效后复查并改写程序。面对试运行见过的变化，两份修订在新工件上的命中率分别提高 24.07 和 12.72 个百分点。换成另一种变化，两份程序都略有退步。
@@ -115,6 +121,12 @@ python3 -ISB tools/inspect_ice.py 15 79
 # 复核 T4 的实验预测、逐流成绩和回放。重跑用 python3 -ISB experiments/outer/run.py rerun
 python3 -ISB experiments/outer/score.py
 python3 -ISB experiments/outer/viewer.py --check
+
+# 复核 T5 自主实验、追加对照、恢复阶段的净分差和离线回放
+python3 -ISB experiments/timing/score.py
+python3 -ISB experiments/timing/four.py
+python3 -ISB experiments/timing/recovery.py
+python3 -ISB experiments/timing/viewer.py --check
 ```
 
 重跑物理仿真需另外取得上游源码并安装 MuJoCo，见[相机实验指南](experiments/camera/README.md)。原始 250 个开局分别在五种设置下运行，统计时应按开局配对。仓库保留本次实验脚本和记录，第三方代码、论文和演示材料通过原始链接引用。
@@ -123,6 +135,6 @@ python3 -ISB experiments/outer/viewer.py --check
 
 T1 在两个自建任务上复用了相同的评测和打包流程，两题均由同一会话设计和求解。T2 用双摆做了三对开发比较。T3 在随机冰湖上做了六对开发比较，真实败局反馈带来的胜率差在标准组为 +2.17 个百分点，在压力组为 −1.67 个百分点，两组区间都包含零。
 
-T4 从[归纳偏置研究](docs/04-inductive-bias.zh-CN.md)进一步检验了[外层智能](docs/06-outer-loop.zh-CN.md)。
+T4 从[归纳偏置研究](docs/04-inductive-bias.zh-CN.md)进一步检验了[外层智能](docs/06-outer-loop.zh-CN.md)。T5 将复查机会交给运行中的程序，发现设备恢复正常后仍可能损失大量原有得分。下一步建议研究如何及时撤销已经失效的修正，同时避免在故障持续时过早回退。
 
 [研究任务书](prompts/Codex_Heuristic_Learning_Skill_Lab.md) 中的完整验收仍在进行。重跑固定候选只复核结果。项目尚未验证任意网页或桌面游戏控制、真机执行和完整系统隔离。

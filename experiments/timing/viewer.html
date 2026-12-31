@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T5 · 花一件工件做实验，值得吗？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f0;color:#163145;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1150px;margin:auto;padding:28px 4vw}
+h1{margin:5px 0;font-size:clamp(24px,3.4vw,36px);letter-spacing:-.03em}
+small{color:#066658;letter-spacing:.09em;font-weight:650}
+p{color:#506472;margin:6px 0 12px}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:16px 0}
+button,select{background:white;color:inherit;font:inherit;border:1px solid #c2d0d7;border-radius:7px;padding:6px 11px;cursor:pointer}
+button:hover{border-color:#0d7164}button:disabled{opacity:.5;cursor:default}
+section{background:white;padding:16px clamp(8px,2vw,22px);border:1px solid #d9e3e3;border-radius:12px}
+#desc,#detail{border-radius:8px;padding:11px 15px;background:#deede6;margin:10px 0}
+#detail{background:#eef3f8}
+.row{display:grid;grid-template-columns:65px 1fr 48px 45px 90px;align-items:center;gap:10px;min-height:49px;text-align:right}
+.row>span:first-child{text-align:left;font-weight:650}
+.head{color:#516675;font-size:14px;min-height:30px}
+canvas{width:100%;display:block;height:44px;cursor:crosshair}
+#step{width:100%;margin:0;accent-color:#08665c;cursor:pointer}
+footer{font-size:14px;color:#50626e;margin-top:12px}
+#query{background:#08665c;color:white}
+#tick{min-width:72px}
+@media(max-width:650px){
+main{padding:16px 2vw}body,select,button{font-size:13px}.row{grid-template-columns:30px 1fr 26px 26px 62px;gap:4px}.head{font-size:11px}nav{gap:5px}
+button,select{padding:5px}footer{font-size:12px}
+}
+</style>
+<main>
+<small>HEURISTIC LEARNING LAB　 /　T5　 ·　四轨分拣器</small>
+<h1>花一件工件做实验，值得吗？</h1>
+<p>同一程序、相同工件，改变允许做实验的时机。点击色带检查任一步，切到配对线可追溯互换时刻。</p>
+<nav>
+<select id="author" aria-label="作者"><option>B</option><option>C</option></select>
+<select id="feedback" aria-label="验收反馈"><option value="0">反馈概率 1/8</option><option value="1">每步反馈</option></select>
+<select id="scene" aria-label="情境"><option value="known">已见故障</option><option value="new">陌生故障</option><option value="return">故障后恢复</option><option value="stable">保持正常</option></select>
+<select id="block" aria-label="配对区块"></select>
+<button id="switch"></button>
+</nav>
+<div id="desc"></div>
+<section>
+<div class="row head"><span>排期</span><span>第 1 → 96 步</span><span>总分</span><span>查询</span><span>当前行动</span></div>
+<div id="traces"></div>
+<nav><button id="back" aria-label="上一步">←</button><span id="tick"></span><button id="next" aria-label="下一步">→</button><button id="query">下次实验</button><button id="diff">自主与互换的下处分歧</button></nav>
+<input id="step" aria-label="当前步" type="range" min="1" max="96" value="1">
+<div id="detail"></div>
+</section>
+<footer><b style="color:#08665c">青色</b>为命中，<b style="color:#b53f2d">红色</b>为错分，<b style="color:#8a5d00">金色</b>为停产查询，三角为首次报警。虚线标出故障起止。互换使用配对线自主查询的时刻，实验输入仍由本线程序决定。实际查询只返回台架结果，界面另给出事后才能看到的完整验收。分歧按行动和实验输入计算。</footer>
+</main>
+<script>
+const [records,log]=/*DATA*/;
+const el=id=>document.getElementById(id);
+const labels=['自主','互换','定时','不查'];
+let source,active,first,end,side=0,items,series,queries,diffs;
+function line(c,run,t){
+ const ctx=c.getContext('2d'),w=c.width/96;
+ for(let j=0;j<96;j++){
+  ctx.fillStyle=run.probes[j+1]?'#f7b834':run.moves[j]==items[j].y?'#278577':'#de674e';
+  ctx.fillRect(j*w,18,w-1.3,40)
+ }
+ ctx.setLineDash([4,4]);ctx.strokeStyle='#0c3b47';ctx.lineWidth=3;
+ for(const edge of [first,end])if(edge<=96){
+  ctx.beginPath();ctx.moveTo((edge-1)*w,0);ctx.lineTo((edge-1)*w,76);ctx.stroke();
+ }
+ ctx.fillStyle='#16273d';ctx.fillRect((t-.5)*w-1.8,9,3.6,60);
+ if(run.alarm){
+  const x=(run.alarm-.5)*w;ctx.fillStyle='#11264e';ctx.beginPath();
+  ctx.moveTo(x-11,0);ctx.lineTo(x+11,0);ctx.lineTo(x,18);ctx.closePath();ctx.fill();
+ }
+}
+function show(){
+ const t=+el('step').value;
+ el('tick').textContent='第 '+t+' 步';
+ el('back').disabled=t===1;el('next').disabled=t===96;
+ const s=items[t-1], experiments=[];
+ const box=el('traces');box.replaceChildren();
+ series.forEach((run,i)=>{
+  const row=document.createElement('div');row.className='row';
+  const probe=run.probes[t],action=probe?'台架 '+probe.slice(0,4):'出口 '+run.moves[t-1];
+  if(probe)experiments.push(labels[i]+'查 ('+[...probe.slice(0,4)].join(', ')+') 得 '+probe[4]);
+  row.innerHTML='<span>'+labels[i]+'</span><canvas width="1536" height="76"></canvas><b>'+run.score+'</b><span>'+Object.keys(run.probes).length+'</span><span>'+action+'</span>';
+  row.lastChild.style.color=probe?'#8a5d00':run.moves[t-1]==s.y?'#08665c':'#b53f2d';
+  const c=row.querySelector('canvas');line(c,run,t);
+  c.onclick=e=>go(1+Math.floor(e.offsetX/c.clientWidth*96));
+  box.append(row)
+ });
+ el('detail').textContent='工件 ('+s.x.join(', ')+')　标准出口 '+s.clean+'　验收 '+s.y+(s.y!==s.clean?'（误记）':'')+'　正常生产时'+(s.visible?'有':'无')+'反馈。 '+experiments.join('。')
+}
+function go(t){el('step').value=t;show()}
+function refresh(){
+ const k=el('scene').value, b=+el('block').value, dense=+el('feedback').value;
+ const [f,e,str]=records[2*b+side];first=k==='stable'?97:f;end=k==='return'?e:97;
+ el('switch').textContent='当前 '+(side+1)+' 号线 · 切换';
+ items=Array.from({length:96},(_,j)=>{
+  const [a,b,c,y,seen]=[...str.slice(j*5,j*5+5)].map(Number);
+  const fault=j+1>=first&&j+1<end;
+  const delta=fault&&(k==='new'?b%2===1&&c>=2:a>=2&&c%2===1)?2:0;
+  return {x:[a,b,c,c],clean:(a+c+(b&2)+delta)%4,y:(y+delta)%4,visible:dense||seen}
+ });
+ const lines=log[el('author').value+dense][k];
+ series=labels.map((_,i)=>{
+  const [moves,p,alarms]=lines[8*b+i*2+side];
+  const probes=Object.fromEntries(p?p.split(' ').map(v=>v.split(':')):[]);
+  const score=items.reduce((s,item,j)=>s+Number(!probes[j+1]&&item.y==moves[j]),0);
+  return {moves,probes,score,alarm:+alarms.split(' ')[0]}
+ });
+ const when=first>96?'全程正常。':'第 '+first+' 步出现故障'+(end<=96?'，第 '+end+' 步恢复。':'。');
+ const delta=series[0].score-series[1].score;
+ el('desc').textContent=when+' 本线自主相对互换 '+(delta>0?'+':'')+delta+' 分。两条配对线合计各用 '+(Object.keys(series[0].probes).length+Object.keys(series[1].probes).length)+' 次实验。';
+ queries=[];diffs=[];
+ for(let t=1;t<=96;t++){
+  const acts=series.map(s=>s.probes[t]||s.moves[t-1]);
+  if(series.some(s=>s.probes[t]))queries.push(t);
+  if(acts[0]!==acts[1])diffs.push(t)
+ }
+ el('diff').disabled=!diffs.length;el('query').disabled=!queries.length;
+ go(diffs[0]||queries[0]||1)
+}
+function cycle(steps){go(steps.find(t=>t>+el('step').value)||steps[0])}
+for(let i=0;i<160;i++)el('block').add(new Option('区块 '+i,i));
+for(const id of ['scene','block','author','feedback'])el(id).onchange=refresh;
+el('switch').onclick=()=>{side=1-side;refresh()};
+el('step').oninput=show;
+el('query').onclick=()=>cycle(queries);el('diff').onclick=()=>cycle(diffs);
+el('back').onclick=()=>go(+el('step').value-1);el('next').onclick=()=>go(+el('step').value+1);
+refresh();
+</script>
+</html>

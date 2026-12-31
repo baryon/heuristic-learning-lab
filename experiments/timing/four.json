@@ -1,0 +1,518 @@
+{
+  "B_full": {
+    "stable": {
+      "n": 320,
+      "errors": 0,
+      "score": 88.96875,
+      "points": 28470,
+      "clean": 91.815625,
+      "queries": 1280,
+      "per_run": 4.0,
+      "zero": 0,
+      "before": 0,
+      "during": 0,
+      "alarm": {
+        "quiet": 317,
+        "false": 3
+      },
+      "alarm_delay": {
+        "count": 0,
+        "median": null
+      },
+      "query_delay": {
+        "count": 0,
+        "median": null
+      },
+      "forgone": 1231
+    },
+    "known": {
+      "n": 320,
+      "errors": 0,
+      "score": 88.11875,
+      "points": 28198,
+      "clean": 90.94375,
+      "queries": 1280,
+      "per_run": 4.0,
+      "zero": 0,
+      "before": 428,
+      "during": 852,
+      "alarm": {
+        "hit": 319,
+        "early": 1
+      },
+      "alarm_delay": {
+        "count": 319,
+        "median": 5
+      },
+      "query_delay": {
+        "count": 320,
+        "median": 10.0
+      },
+      "forgone": 1221
+    },
+    "new": {
+      "n": 320,
+      "errors": 0,
+      "score": 86.19375,
+      "points": 27582,
+      "clean": 88.975,
+      "queries": 1280,
+      "per_run": 4.0,
+      "zero": 0,
+      "before": 428,
+      "during": 852,
+      "alarm": {
+        "hit": 319,
+        "early": 1
+      },
+      "alarm_delay": {
+        "count": 319,
+        "median": 8
+      },
+      "query_delay": {
+        "count": 320,
+        "median": 10.0
+      },
+      "forgone": 1180
+    },
+    "return": {
+      "n": 320,
+      "errors": 0,
+      "score": 87.234375,
+      "points": 27915,
+      "clean": 90.015625,
+      "queries": 1280,
+      "per_run": 4.0,
+      "zero": 0,
+      "before": 428,
+      "during": 336,
+      "alarm": {
+        "hit": 317,
+        "early": 1,
+        "miss": 2
+      },
+      "alarm_delay": {
+        "count": 317,
+        "median": 5
+      },
+      "query_delay": {
+        "count": 302,
+        "median": 10.0
+      },
+      "forgone": 1202
+    },
+    "overall": {
+      "n": 1280,
+      "errors": 0,
+      "score": 87.6289062,
+      "points": 112165,
+      "clean": 90.4375,
+      "queries": 5120,
+      "per_run": 4.0,
+      "zero": 0,
+      "before": 1284,
+      "during": 2040,
+      "alarm": {
+        "quiet": 317,
+        "false": 3,
+        "hit": 955,
+        "early": 3,
+        "miss": 2
+      },
+      "alarm_delay": {
+        "count": 955,
+        "median": 6
+      },
+      "query_delay": {
+        "count": 942,
+        "median": 10.0
+      },
+      "forgone": 4834
+    }
+  },
+  "B_sparse": {
+    "stable": {
+      "n": 320,
+      "errors": 0,
+      "score": 89.05625,
+      "points": 28498,
+      "clean": 91.909375,
+      "queries": 1280,
+      "per_run": 4.0,
+      "zero": 0,
+      "before": 0,
+      "during": 0,
+      "alarm": {
+        "quiet": 320
+      },
+      "alarm_delay": {
+        "count": 0,
+        "median": null
+      },
+      "query_delay": {
+        "count": 0,
+        "median": null
+      },
+      "forgone": 1233
+    },
+    "known": {
+      "n": 320,
+      "errors": 0,
+      "score": 87.175,
+      "points": 27896,
+      "clean": 89.96875,
+      "queries": 1280,
+      "per_run": 4.0,
+      "zero": 0,
+      "before": 428,
+      "during": 852,
+      "alarm": {
+        "hit": 320
+      },
+      "alarm_delay": {
+        "count": 320,
+        "median": 10.0
+      },
+      "query_delay": {
+        "count": 320,
+        "median": 10.0
+      },
+      "forgone": 1191
+    },
+    "new": {
+      "n": 320,
+      "errors": 0,
+      "score": 77.3625,
+      "points": 24756,
+      "clean": 79.815625,
+      "queries": 1280,
+      "per_run": 4.0,
+      "zero": 0,
+      "before": 428,
+      "during": 852,
+      "alarm": {
+        "hit": 289,
+        "miss": 31
+      },
+      "alarm_delay": {
+        "count": 289,
+        "median": 20
+      },
+      "query_delay": {
+        "count": 320,
+        "median": 10.0
+      },
+      "forgone": 1052
+    },
+    "return": {
+      "n": 320,
+      "errors": 0,
+      "score": 85.41875,
+      "points": 27334,
+      "clean": 88.103125,
+      "queries": 1280,
+      "per_run": 4.0,
+      "zero": 0,
+      "before": 428,
+      "during": 336,
+      "alarm": {
+        "hit": 300,
+        "miss": 20
+      },
+      "alarm_delay": {
+        "count": 300,
+        "median": 10.0
+      },
+      "query_delay": {
+        "count": 302,
+        "median": 10.0
+      },
+      "forgone": 1133
+    },
+    "overall": {
+      "n": 1280,
+      "errors": 0,
+      "score": 84.753125,
+      "points": 108484,
+      "clean": 87.4492188,
+      "queries": 5120,
+      "per_run": 4.0,
+      "zero": 0,
+      "before": 1284,
+      "during": 2040,
+      "alarm": {
+        "quiet": 320,
+        "hit": 909,
+        "miss": 51
+      },
+      "alarm_delay": {
+        "count": 909,
+        "median": 12
+      },
+      "query_delay": {
+        "count": 942,
+        "median": 10.0
+      },
+      "forgone": 4609
+    }
+  },
+  "C_full": {
+    "stable": {
+      "n": 320,
+      "errors": 0,
+      "score": 88.959375,
+      "points": 28467,
+      "clean": 91.803125,
+      "queries": 1280,
+      "per_run": 4.0,
+      "zero": 0,
+      "before": 0,
+      "during": 0,
+      "alarm": {
+        "quiet": 318,
+        "false": 2
+      },
+      "alarm_delay": {
+        "count": 0,
+        "median": null
+      },
+      "query_delay": {
+        "count": 0,
+        "median": null
+      },
+      "forgone": 1229
+    },
+    "known": {
+      "n": 320,
+      "errors": 0,
+      "score": 88.165625,
+      "points": 28213,
+      "clean": 90.996875,
+      "queries": 1280,
+      "per_run": 4.0,
+      "zero": 0,
+      "before": 428,
+      "during": 852,
+      "alarm": {
+        "hit": 319,
+        "early": 1
+      },
+      "alarm_delay": {
+        "count": 319,
+        "median": 5
+      },
+      "query_delay": {
+        "count": 320,
+        "median": 10.0
+      },
+      "forgone": 1220
+    },
+    "new": {
+      "n": 320,
+      "errors": 0,
+      "score": 86.090625,
+      "points": 27549,
+      "clean": 88.840625,
+      "queries": 1280,
+      "per_run": 4.0,
+      "zero": 0,
+      "before": 428,
+      "during": 852,
+      "alarm": {
+        "hit": 319,
+        "early": 1
+      },
+      "alarm_delay": {
+        "count": 319,
+        "median": 8
+      },
+      "query_delay": {
+        "count": 320,
+        "median": 10.0
+      },
+      "forgone": 1180
+    },
+    "return": {
+      "n": 320,
+      "errors": 0,
+      "score": 87.36875,
+      "points": 27958,
+      "clean": 90.159375,
+      "queries": 1280,
+      "per_run": 4.0,
+      "zero": 0,
+      "before": 428,
+      "during": 336,
+      "alarm": {
+        "hit": 318,
+        "early": 1,
+        "miss": 1
+      },
+      "alarm_delay": {
+        "count": 318,
+        "median": 5.0
+      },
+      "query_delay": {
+        "count": 302,
+        "median": 10.0
+      },
+      "forgone": 1203
+    },
+    "overall": {
+      "n": 1280,
+      "errors": 0,
+      "score": 87.6460938,
+      "points": 112187,
+      "clean": 90.45,
+      "queries": 5120,
+      "per_run": 4.0,
+      "zero": 0,
+      "before": 1284,
+      "during": 2040,
+      "alarm": {
+        "quiet": 318,
+        "false": 2,
+        "hit": 956,
+        "early": 3,
+        "miss": 1
+      },
+      "alarm_delay": {
+        "count": 956,
+        "median": 6.0
+      },
+      "query_delay": {
+        "count": 942,
+        "median": 10.0
+      },
+      "forgone": 4832
+    }
+  },
+  "C_sparse": {
+    "stable": {
+      "n": 320,
+      "errors": 0,
+      "score": 89.06875,
+      "points": 28502,
+      "clean": 91.921875,
+      "queries": 1280,
+      "per_run": 4.0,
+      "zero": 0,
+      "before": 0,
+      "during": 0,
+      "alarm": {
+        "quiet": 318,
+        "false": 2
+      },
+      "alarm_delay": {
+        "count": 0,
+        "median": null
+      },
+      "query_delay": {
+        "count": 0,
+        "median": null
+      },
+      "forgone": 1233
+    },
+    "known": {
+      "n": 320,
+      "errors": 0,
+      "score": 87.20625,
+      "points": 27906,
+      "clean": 90,
+      "queries": 1280,
+      "per_run": 4.0,
+      "zero": 0,
+      "before": 428,
+      "during": 852,
+      "alarm": {
+        "hit": 320
+      },
+      "alarm_delay": {
+        "count": 320,
+        "median": 10.0
+      },
+      "query_delay": {
+        "count": 320,
+        "median": 10.0
+      },
+      "forgone": 1191
+    },
+    "new": {
+      "n": 320,
+      "errors": 0,
+      "score": 76.425,
+      "points": 24456,
+      "clean": 78.75,
+      "queries": 1280,
+      "per_run": 4.0,
+      "zero": 0,
+      "before": 428,
+      "during": 852,
+      "alarm": {
+        "hit": 282,
+        "miss": 38
+      },
+      "alarm_delay": {
+        "count": 282,
+        "median": 20.0
+      },
+      "query_delay": {
+        "count": 320,
+        "median": 10.0
+      },
+      "forgone": 1045
+    },
+    "return": {
+      "n": 320,
+      "errors": 0,
+      "score": 85.515625,
+      "points": 27365,
+      "clean": 88.215625,
+      "queries": 1280,
+      "per_run": 4.0,
+      "zero": 0,
+      "before": 428,
+      "during": 336,
+      "alarm": {
+        "hit": 302,
+        "miss": 18
+      },
+      "alarm_delay": {
+        "count": 302,
+        "median": 10.0
+      },
+      "query_delay": {
+        "count": 302,
+        "median": 10.0
+      },
+      "forgone": 1135
+    },
+    "overall": {
+      "n": 1280,
+      "errors": 0,
+      "score": 84.5539062,
+      "points": 108229,
+      "clean": 87.221875,
+      "queries": 5120,
+      "per_run": 4.0,
+      "zero": 0,
+      "before": 1284,
+      "during": 2040,
+      "alarm": {
+        "quiet": 318,
+        "false": 2,
+        "hit": 904,
+        "miss": 56
+      },
+      "alarm_delay": {
+        "count": 904,
+        "median": 11.0
+      },
+      "query_delay": {
+        "count": 942,
+        "median": 10.0
+      },
+      "forgone": 4604
+    }
+  }
+}

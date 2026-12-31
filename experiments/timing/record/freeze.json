@@ -1,0 +1,24 @@
+{
+  "time": "2026-12-31T11:18:53.091799+00:00",
+  "files": {
+    "supplement.md": {
+      "hash": "f9bd1e8d3d9d79c9859f6d419ce2e191df087e84f7f6ab4054788061259419dc"
+    },
+    "programs/B.py": {
+      "hash": "eaaff64c4e410ecea400e8bb4b1efdbee72269fe5eff1d59c68c0b7d6e8ece63",
+      "mtime_ns": 1798715904529858516
+    },
+    "record/B.md": {
+      "hash": "0ee7c3f8b05e0b48e8d656c5791c1c0c0d0b6999f3260c313954da51f12a87fb",
+      "mtime_ns": 1798715904532428305
+    },
+    "programs/C.py": {
+      "hash": "5b6b33f8a9e3665c7d08ff4c1c8f073b92e5d16d83e098ca0950f036279846c4",
+      "mtime_ns": 1798715887463964803
+    },
+    "record/C.md": {
+      "hash": "05eca089214f9d01940c203d608101cc200f7840223440f3d9d2911e2c19dfe0",
+      "mtime_ns": 1798715887468073915
+    }
+  }
+}
