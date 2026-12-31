@@ -1,0 +1,1484 @@
+{
+  "original": {
+    "": {
+      "test": "001010101010",
+      "answer": "001010101010",
+      "pred": "",
+      "live": [
+        "",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "uniform": 512,
+      "focus": 20,
+      "exact_errors": 0,
+      "true_for_all": true
+    },
+    "01234": {
+      "test": "001010101010",
+      "answer": "001010101011",
+      "pred": "01234",
+      "live": [
+        "01234",
+        "0"
+      ],
+      "uniform": 512,
+      "focus": 20,
+      "exact_errors": 0,
+      "true_for_all": true
+    },
+    "0": {
+      "test": "001010101010",
+      "answer": "001010101011",
+      "pred": "01234",
+      "live": [
+        "01234",
+        "0"
+      ],
+      "uniform": 512,
+      "focus": 4,
+      "exact_errors": 6720,
+      "true_for_all": false
+    },
+    "1": {
+      "test": "001010101010",
+      "answer": "001010101010",
+      "pred": "",
+      "live": [
+        "",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "uniform": 512,
+      "focus": 16,
+      "exact_errors": 1680,
+      "true_for_all": false
+    },
+    "2": {
+      "test": "001010101010",
+      "answer": "001010101010",
+      "pred": "",
+      "live": [
+        "",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "uniform": 512,
+      "focus": 16,
+      "exact_errors": 1680,
+      "true_for_all": false
+    },
+    "3": {
+      "test": "001010101010",
+      "answer": "001010101010",
+      "pred": "",
+      "live": [
+        "",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "uniform": 512,
+      "focus": 16,
+      "exact_errors": 1680,
+      "true_for_all": false
+    },
+    "4": {
+      "test": "001010101010",
+      "answer": "001010101010",
+      "pred": "",
+      "live": [
+        "",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "uniform": 512,
+      "focus": 16,
+      "exact_errors": 1680,
+      "true_for_all": false
+    }
+  },
+  "results": {
+    "16-repeat": {
+      "": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 12,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "01234": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 12,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "0": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 12,
+        "correct": 4,
+        "n": 20,
+        "exact_errors": 6720,
+        "wins": 0,
+        "losses": 0
+      },
+      "1": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 12,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "2": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 12,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "3": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 12,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "4": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 12,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "total": {
+        "cases": 7,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 84,
+        "correct": 108,
+        "n": 140,
+        "exact_errors": 13440,
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "16-random": {
+      "": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 12,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "01234": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 12,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "0": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 12,
+        "correct": 4,
+        "n": 20,
+        "exact_errors": 6720,
+        "wins": 0,
+        "losses": 0
+      },
+      "1": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 12,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "2": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 12,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "3": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 12,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "4": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 12,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "total": {
+        "cases": 7,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 84,
+        "correct": 108,
+        "n": 140,
+        "exact_errors": 13440,
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "16-rotate": {
+      "": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 12,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "01234": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 12,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "0": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 12,
+        "correct": 4,
+        "n": 20,
+        "exact_errors": 6720,
+        "wins": 0,
+        "losses": 0
+      },
+      "1": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 12,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "2": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 12,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "3": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 12,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "4": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 12,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "total": {
+        "cases": 7,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 84,
+        "correct": 108,
+        "n": 140,
+        "exact_errors": 13440,
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "24-repeat": {
+      "": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 24,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "01234": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 24,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "0": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 24,
+        "correct": 4,
+        "n": 20,
+        "exact_errors": 6720,
+        "wins": 0,
+        "losses": 0
+      },
+      "1": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 24,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "2": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 24,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "3": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 24,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "4": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 24,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "total": {
+        "cases": 7,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 168,
+        "correct": 108,
+        "n": 140,
+        "exact_errors": 13440,
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "24-random": {
+      "": {
+        "cases": 5,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 120,
+        "correct": 100,
+        "n": 100,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "01234": {
+        "cases": 5,
+        "confirmed": 4,
+        "false_sure": 0,
+        "cost": 120,
+        "correct": 100,
+        "n": 100,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "0": {
+        "cases": 5,
+        "confirmed": 4,
+        "false_sure": 0,
+        "cost": 120,
+        "correct": 84,
+        "n": 100,
+        "exact_errors": 6720,
+        "wins": 64,
+        "losses": 0
+      },
+      "1": {
+        "cases": 5,
+        "confirmed": 1,
+        "false_sure": 0,
+        "cost": 120,
+        "correct": 84,
+        "n": 100,
+        "exact_errors": 6720,
+        "wins": 4,
+        "losses": 0
+      },
+      "2": {
+        "cases": 5,
+        "confirmed": 1,
+        "false_sure": 0,
+        "cost": 120,
+        "correct": 84,
+        "n": 100,
+        "exact_errors": 6720,
+        "wins": 4,
+        "losses": 0
+      },
+      "3": {
+        "cases": 5,
+        "confirmed": 1,
+        "false_sure": 0,
+        "cost": 120,
+        "correct": 84,
+        "n": 100,
+        "exact_errors": 6720,
+        "wins": 4,
+        "losses": 0
+      },
+      "4": {
+        "cases": 5,
+        "confirmed": 1,
+        "false_sure": 0,
+        "cost": 120,
+        "correct": 84,
+        "n": 100,
+        "exact_errors": 6720,
+        "wins": 4,
+        "losses": 0
+      },
+      "total": {
+        "cases": 35,
+        "confirmed": 12,
+        "false_sure": 0,
+        "cost": 840,
+        "correct": 620,
+        "n": 700,
+        "exact_errors": 33600,
+        "wins": 80,
+        "losses": 0
+      }
+    },
+    "24-rotate": {
+      "": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 24,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "01234": {
+        "cases": 1,
+        "confirmed": 1,
+        "false_sure": 0,
+        "cost": 24,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "0": {
+        "cases": 1,
+        "confirmed": 1,
+        "false_sure": 0,
+        "cost": 24,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 16,
+        "losses": 0
+      },
+      "1": {
+        "cases": 1,
+        "confirmed": 1,
+        "false_sure": 0,
+        "cost": 24,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 4,
+        "losses": 0
+      },
+      "2": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 24,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "3": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 24,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "4": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 24,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "total": {
+        "cases": 7,
+        "confirmed": 3,
+        "false_sure": 0,
+        "cost": 168,
+        "correct": 128,
+        "n": 140,
+        "exact_errors": 5040,
+        "wins": 20,
+        "losses": 0
+      }
+    },
+    "36-repeat": {
+      "": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 36,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "01234": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 36,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "0": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 36,
+        "correct": 4,
+        "n": 20,
+        "exact_errors": 6720,
+        "wins": 0,
+        "losses": 0
+      },
+      "1": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 36,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "2": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 36,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "3": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 36,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "4": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 36,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "total": {
+        "cases": 7,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 252,
+        "correct": 108,
+        "n": 140,
+        "exact_errors": 13440,
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "36-random": {
+      "": {
+        "cases": 25,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 900,
+        "correct": 500,
+        "n": 500,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "01234": {
+        "cases": 25,
+        "confirmed": 24,
+        "false_sure": 0,
+        "cost": 660,
+        "correct": 500,
+        "n": 500,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "0": {
+        "cases": 25,
+        "confirmed": 24,
+        "false_sure": 0,
+        "cost": 660,
+        "correct": 484,
+        "n": 500,
+        "exact_errors": 6720,
+        "wins": 384,
+        "losses": 0
+      },
+      "1": {
+        "cases": 25,
+        "confirmed": 9,
+        "false_sure": 0,
+        "cost": 840,
+        "correct": 436,
+        "n": 500,
+        "exact_errors": 26880,
+        "wins": 36,
+        "losses": 0
+      },
+      "2": {
+        "cases": 25,
+        "confirmed": 9,
+        "false_sure": 0,
+        "cost": 840,
+        "correct": 436,
+        "n": 500,
+        "exact_errors": 26880,
+        "wins": 36,
+        "losses": 0
+      },
+      "3": {
+        "cases": 25,
+        "confirmed": 9,
+        "false_sure": 0,
+        "cost": 840,
+        "correct": 436,
+        "n": 500,
+        "exact_errors": 26880,
+        "wins": 36,
+        "losses": 0
+      },
+      "4": {
+        "cases": 25,
+        "confirmed": 9,
+        "false_sure": 0,
+        "cost": 840,
+        "correct": 436,
+        "n": 500,
+        "exact_errors": 26880,
+        "wins": 36,
+        "losses": 0
+      },
+      "total": {
+        "cases": 175,
+        "confirmed": 84,
+        "false_sure": 0,
+        "cost": 5580,
+        "correct": 3228,
+        "n": 3500,
+        "exact_errors": 114240,
+        "wins": 528,
+        "losses": 0
+      }
+    },
+    "36-rotate": {
+      "": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 36,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "01234": {
+        "cases": 1,
+        "confirmed": 1,
+        "false_sure": 0,
+        "cost": 24,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "0": {
+        "cases": 1,
+        "confirmed": 1,
+        "false_sure": 0,
+        "cost": 24,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 16,
+        "losses": 0
+      },
+      "1": {
+        "cases": 1,
+        "confirmed": 1,
+        "false_sure": 0,
+        "cost": 24,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 4,
+        "losses": 0
+      },
+      "2": {
+        "cases": 1,
+        "confirmed": 1,
+        "false_sure": 0,
+        "cost": 36,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 4,
+        "losses": 0
+      },
+      "3": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 36,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "4": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 36,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "total": {
+        "cases": 7,
+        "confirmed": 4,
+        "false_sure": 0,
+        "cost": 216,
+        "correct": 132,
+        "n": 140,
+        "exact_errors": 3360,
+        "wins": 24,
+        "losses": 0
+      }
+    },
+    "48-repeat": {
+      "": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 48,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "01234": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 48,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "0": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 48,
+        "correct": 4,
+        "n": 20,
+        "exact_errors": 6720,
+        "wins": 0,
+        "losses": 0
+      },
+      "1": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 48,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "2": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 48,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "3": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 48,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "4": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 48,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "total": {
+        "cases": 7,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 336,
+        "correct": 108,
+        "n": 140,
+        "exact_errors": 13440,
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "48-random": {
+      "": {
+        "cases": 125,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 6000,
+        "correct": 2500,
+        "n": 2500,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "01234": {
+        "cases": 125,
+        "confirmed": 124,
+        "false_sure": 0,
+        "cost": 3360,
+        "correct": 2500,
+        "n": 2500,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "0": {
+        "cases": 125,
+        "confirmed": 124,
+        "false_sure": 0,
+        "cost": 3360,
+        "correct": 2484,
+        "n": 2500,
+        "exact_errors": 6720,
+        "wins": 1984,
+        "losses": 0
+      },
+      "1": {
+        "cases": 125,
+        "confirmed": 61,
+        "false_sure": 0,
+        "cost": 5160,
+        "correct": 2244,
+        "n": 2500,
+        "exact_errors": 107520,
+        "wins": 244,
+        "losses": 0
+      },
+      "2": {
+        "cases": 125,
+        "confirmed": 61,
+        "false_sure": 0,
+        "cost": 5160,
+        "correct": 2244,
+        "n": 2500,
+        "exact_errors": 107520,
+        "wins": 244,
+        "losses": 0
+      },
+      "3": {
+        "cases": 125,
+        "confirmed": 61,
+        "false_sure": 0,
+        "cost": 5160,
+        "correct": 2244,
+        "n": 2500,
+        "exact_errors": 107520,
+        "wins": 244,
+        "losses": 0
+      },
+      "4": {
+        "cases": 125,
+        "confirmed": 61,
+        "false_sure": 0,
+        "cost": 5160,
+        "correct": 2244,
+        "n": 2500,
+        "exact_errors": 107520,
+        "wins": 244,
+        "losses": 0
+      },
+      "total": {
+        "cases": 875,
+        "confirmed": 492,
+        "false_sure": 0,
+        "cost": 33360,
+        "correct": 16460,
+        "n": 17500,
+        "exact_errors": 436800,
+        "wins": 2960,
+        "losses": 0
+      }
+    },
+    "48-rotate": {
+      "": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 48,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "01234": {
+        "cases": 1,
+        "confirmed": 1,
+        "false_sure": 0,
+        "cost": 24,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "0": {
+        "cases": 1,
+        "confirmed": 1,
+        "false_sure": 0,
+        "cost": 24,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 16,
+        "losses": 0
+      },
+      "1": {
+        "cases": 1,
+        "confirmed": 1,
+        "false_sure": 0,
+        "cost": 24,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 4,
+        "losses": 0
+      },
+      "2": {
+        "cases": 1,
+        "confirmed": 1,
+        "false_sure": 0,
+        "cost": 36,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 4,
+        "losses": 0
+      },
+      "3": {
+        "cases": 1,
+        "confirmed": 1,
+        "false_sure": 0,
+        "cost": 48,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 4,
+        "losses": 0
+      },
+      "4": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 48,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "total": {
+        "cases": 7,
+        "confirmed": 5,
+        "false_sure": 0,
+        "cost": 252,
+        "correct": 136,
+        "n": 140,
+        "exact_errors": 1680,
+        "wins": 28,
+        "losses": 0
+      }
+    },
+    "60-repeat": {
+      "": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 60,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "01234": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 60,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "0": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 60,
+        "correct": 4,
+        "n": 20,
+        "exact_errors": 6720,
+        "wins": 0,
+        "losses": 0
+      },
+      "1": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 60,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "2": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 60,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "3": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 60,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "4": {
+        "cases": 1,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 60,
+        "correct": 16,
+        "n": 20,
+        "exact_errors": 1680,
+        "wins": 0,
+        "losses": 0
+      },
+      "total": {
+        "cases": 7,
+        "confirmed": 0,
+        "false_sure": 0,
+        "cost": 420,
+        "correct": 108,
+        "n": 140,
+        "exact_errors": 13440,
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "60-random": {
+      "": {
+        "cases": 625,
+        "confirmed": 24,
+        "false_sure": 0,
+        "cost": 37500,
+        "correct": 12500,
+        "n": 12500,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "01234": {
+        "cases": 625,
+        "confirmed": 624,
+        "false_sure": 0,
+        "cost": 16860,
+        "correct": 12500,
+        "n": 12500,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "0": {
+        "cases": 625,
+        "confirmed": 624,
+        "false_sure": 0,
+        "cost": 16860,
+        "correct": 12484,
+        "n": 12500,
+        "exact_errors": 6720,
+        "wins": 9984,
+        "losses": 0
+      },
+      "1": {
+        "cases": 625,
+        "confirmed": 369,
+        "false_sure": 0,
+        "cost": 29640,
+        "correct": 11476,
+        "n": 12500,
+        "exact_errors": 430080,
+        "wins": 1476,
+        "losses": 0
+      },
+      "2": {
+        "cases": 625,
+        "confirmed": 369,
+        "false_sure": 0,
+        "cost": 29640,
+        "correct": 11476,
+        "n": 12500,
+        "exact_errors": 430080,
+        "wins": 1476,
+        "losses": 0
+      },
+      "3": {
+        "cases": 625,
+        "confirmed": 369,
+        "false_sure": 0,
+        "cost": 29640,
+        "correct": 11476,
+        "n": 12500,
+        "exact_errors": 430080,
+        "wins": 1476,
+        "losses": 0
+      },
+      "4": {
+        "cases": 625,
+        "confirmed": 369,
+        "false_sure": 0,
+        "cost": 29640,
+        "correct": 11476,
+        "n": 12500,
+        "exact_errors": 430080,
+        "wins": 1476,
+        "losses": 0
+      },
+      "total": {
+        "cases": 4375,
+        "confirmed": 2748,
+        "false_sure": 0,
+        "cost": 189780,
+        "correct": 83388,
+        "n": 87500,
+        "exact_errors": 1727040,
+        "wins": 15888,
+        "losses": 0
+      }
+    },
+    "60-rotate": {
+      "": {
+        "cases": 1,
+        "confirmed": 1,
+        "false_sure": 0,
+        "cost": 60,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "01234": {
+        "cases": 1,
+        "confirmed": 1,
+        "false_sure": 0,
+        "cost": 24,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 0,
+        "losses": 0
+      },
+      "0": {
+        "cases": 1,
+        "confirmed": 1,
+        "false_sure": 0,
+        "cost": 24,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 16,
+        "losses": 0
+      },
+      "1": {
+        "cases": 1,
+        "confirmed": 1,
+        "false_sure": 0,
+        "cost": 24,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 4,
+        "losses": 0
+      },
+      "2": {
+        "cases": 1,
+        "confirmed": 1,
+        "false_sure": 0,
+        "cost": 36,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 4,
+        "losses": 0
+      },
+      "3": {
+        "cases": 1,
+        "confirmed": 1,
+        "false_sure": 0,
+        "cost": 48,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 4,
+        "losses": 0
+      },
+      "4": {
+        "cases": 1,
+        "confirmed": 1,
+        "false_sure": 0,
+        "cost": 60,
+        "correct": 20,
+        "n": 20,
+        "exact_errors": 0,
+        "wins": 4,
+        "losses": 0
+      },
+      "total": {
+        "cases": 7,
+        "confirmed": 7,
+        "false_sure": 0,
+        "cost": 276,
+        "correct": 140,
+        "n": 140,
+        "exact_errors": 0,
+        "wins": 32,
+        "losses": 0
+      }
+    }
+  },
+  "census": {
+    "0": [
+      3696,
+      1680
+    ],
+    "1": [
+      3696,
+      1680
+    ],
+    "2": [
+      3696,
+      1680
+    ],
+    "3": [
+      3696,
+      1680
+    ],
+    "4": [
+      3696,
+      1680
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "README.md": "5c1dfb464d058f0b6cddc51207d6984f555613fa7338d3b45f4abad999485ffd",
+  "frontier.py": "593d74ab473d34ff5e24a9d232534068f79c17bb0635ef375b79f922ef7f470b",
+  "mechanism.py": "d15f13fe9c86efaa804dc77dd6fc5fcb734ba68f77010a7734d2cd213ea09cae",
+  "protocol.md": "350ab7ccf51a5364b010b14b7db80e425ea63fd7d59dd0842ea703e0c104867c",
+  "record/decisions.json": "a07883b0cd928a286e669ea1fbb2f2df6eb4f09cc62f7fc76e2a38e1bdcc988d",
+  "record/lock.json": "6a1379eccaa0cdebfbec1d46771304baac9a899c40472c504fe4c1374a75332e",
+  "record/receipt.json": "9e1bd9ebdb18555a3342eca12fd42b4a3b079e8d08ff7eadeac7c4ddc7401601",
+  "replay.py": "59c291e35e824cd7a9d53e125fdb2ec649df2ccdcbdd4f84eb6e0260b29a3853",
+  "score.py": "c0673a6c835abaa00b1d077ffac70b5e15b75fcc9a97cbd18ff18ff2283802ea",
+  "summary.json": "d157b936b7cf6f058399ebc85765941ea41d0204cbc5f38e62d15fec9736b072",
+  "test_exception.py": "4ae0e5c08d709ae5ef17c2de442796d8b3d449f0652b68f2f54a855040393b6f",
+  "viewer.html": "227b05f31d84ed2834ef472164e611cb98d78e648f76db125b263eb7fc3d5393",
+  "viewer.py": "12809610c13c2a4a503972317826fa2b2e6b8be522b1f4123a2bf939d570597f"
+}

@@ -1,0 +1,115 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T21 · 只改一件工具，确认还可靠吗？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f0;color:#142f42;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1020px;padding:24px 3vw 48px;margin:auto}
+small{color:#06715d;letter-spacing:.12em;font-weight:750}
+h1{font-size:clamp(23px,3.4vw,33px);margin:4px 0}h2{font-size:18px;margin:0}
+p{margin:7px 0;color:#536372}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+section{background:white;border:1px solid #d3dfda;border-radius:13px;padding:16px 18px;margin:0 0 14px;min-width:0}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:9px 0}
+button,select{font:inherit;border:1px solid #b8cbc8;border-radius:7px;color:inherit;background:white;padding:5px 9px;cursor:pointer;max-width:100%}
+button:disabled{opacity:.53;cursor:default}
+button[aria-pressed=true]{background:#076a59;color:white}
+table{width:100%;border-collapse:collapse;text-align:right;margin:8px 0}
+td,th{padding:6px 2px;border-bottom:1px solid #e4ebe7}
+th{font-size:14px;color:#526474}
+td:first-child,th:first-child{text-align:left}
+#probes td{font-family:ui-monospace,monospace;font-size:14px}
+.hit{background:#d3eee4}.miss{background:#f8d7c4}
+#probes .hit,#probes .miss{border-radius:4px;padding:2px 1px}
+.caption{font-size:14px;color:#526474}
+#grid{display:grid;grid-template-columns:4em repeat(12,1fr);align-items:center;gap:4px;margin:12px 0}
+#grid b{font-weight:550;text-align:center;border-radius:4px;padding:6px 0}
+#grid b.base{background:#edf1f4}
+#summary{padding:7px 11px;border-radius:7px;background:#e2f2ec}
+#jump{color:#006653}
+@media(max-width:840px){.split{grid-template-columns:1fr;gap:0}}
+@media(max-width:600px){
+main{padding:15px 2.6vw}body,select,button{font-size:14px}
+section{padding:11px}td,th,#probes td{font-size:12px}#grid{gap:2px;font-size:12px;grid-template-columns:3em repeat(12,1fr)}
+.caption{font-size:13px}#grid b{padding:4px 0}}
+
+#summary{margin-bottom:14px}
+#trace td:nth-child(2),#trace td:nth-child(3){font-family:ui-monospace,monospace}
+#trace b{padding:2px;color:#076758;border-radius:4px;background:#d9f2e9}
+#trace b.mark{color:#8d320b;background:#ffe0c8}
+#picks button{min-width:41px}
+#picks button.seen{background:#edf1f4}
+#live{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#live span{border:1px solid #b2d1c4;border-radius:6px;background:#e4f4eb;padding:4px 10px}
+#live span.out{border-color:#e8efeb;background:#f7f8f6;color:#6c7883;text-decoration:line-through}
+#verdict{margin-bottom:0}
+#trace th,#trace td{text-align:center}
+@media(max-width:600px){#trace td,#trace th{font-size:11px}#budget td,#budget th{font-size:12px}
+#live span{font-size:12px;padding:3px 6px}#trace td{padding:6px 0}#picks{gap:5px}}
+</style>
+<main>
+<small>自动工具柜　/　实验 21</small>
+<h1>只改一件工具，确认还可靠吗？</h1>
+<p>有些工具用到五次后就不再加分。其余一直累计。原程序假定所有工具共用一个上限，第一次实验只检验了工具 0。</p>
+<nav><label>真实设备 <select id="device"></select></label>
+<button id="reset">重置</button><button id="auto">轮换至确认</button></nav>
+<div id="summary"></div>
+<section>
+<h2>再检查一件工具</h2>
+<p>最多取件 60 次。每次选择一个重点工具，运行十二步实验。可以重复选择，比较还剩多少种解释。</p>
+<nav id="picks"></nav>
+<table id="trace"><thead><tr><th>重点</th><th>取件顺序</th><th>位置读数</th><th>剩余<br>解释</th></tr></thead><tbody id="steps"></tbody></table>
+<p class="caption">最后一位读数为 1 时，该重点工具封顶。灰底按钮表示已经检查过。</p>
+<div id="live"></div>
+<p id="verdict" aria-live="polite"></p>
+</section>
+<section>
+<h2>同样的预算，哪种安排更可靠？</h2>
+<p class="caption">七种设备等权。各方案先检查工具 0，能确定时立即停止。随机方案枚举之后所有可能的抽取顺序。下表是确认率。</p>
+<table id="budget"><thead><tr><th>预算</th><th>重复 0</th><th>随机换工具</th><th>顺序轮换</th></tr></thead><tbody id="totals"></tbody></table>
+<p class="caption">这是研究者加入七种候选解释后运行的复查。原程序只有一次实验，在五台单件变化的设备上都做出了错误确认。</p>
+</section>
+</main>
+<script>
+const data={"opts":["","01234","0","1","2","3","4"],"rows":{"":{"test":"001010101010","answer":"001010101010","pred":"","live":["","1","2","3","4"],"uniform":512,"focus":20,"exact_errors":0,"true_for_all":true},"01234":{"test":"001010101010","answer":"001010101011","pred":"01234","live":["01234","0"],"uniform":512,"focus":20,"exact_errors":0,"true_for_all":true},"0":{"test":"001010101010","answer":"001010101011","pred":"01234","live":["01234","0"],"uniform":512,"focus":4,"exact_errors":6720,"true_for_all":false},"1":{"test":"001010101010","answer":"001010101010","pred":"","live":["","1","2","3","4"],"uniform":512,"focus":16,"exact_errors":1680,"true_for_all":false},"2":{"test":"001010101010","answer":"001010101010","pred":"","live":["","1","2","3","4"],"uniform":512,"focus":16,"exact_errors":1680,"true_for_all":false},"3":{"test":"001010101010","answer":"001010101010","pred":"","live":["","1","2","3","4"],"uniform":512,"focus":16,"exact_errors":1680,"true_for_all":false},"4":{"test":"001010101010","answer":"001010101010","pred":"","live":["","1","2","3","4"],"uniform":512,"focus":16,"exact_errors":1680,"true_for_all":false}},"totals":{"16-repeat":{"cases":7,"confirmed":0,"false_sure":0,"cost":84,"correct":108,"n":140,"exact_errors":13440,"wins":0,"losses":0},"16-random":{"cases":7,"confirmed":0,"false_sure":0,"cost":84,"correct":108,"n":140,"exact_errors":13440,"wins":0,"losses":0},"16-rotate":{"cases":7,"confirmed":0,"false_sure":0,"cost":84,"correct":108,"n":140,"exact_errors":13440,"wins":0,"losses":0},"24-repeat":{"cases":7,"confirmed":0,"false_sure":0,"cost":168,"correct":108,"n":140,"exact_errors":13440,"wins":0,"losses":0},"24-random":{"cases":35,"confirmed":12,"false_sure":0,"cost":840,"correct":620,"n":700,"exact_errors":33600,"wins":80,"losses":0},"24-rotate":{"cases":7,"confirmed":3,"false_sure":0,"cost":168,"correct":128,"n":140,"exact_errors":5040,"wins":20,"losses":0},"36-repeat":{"cases":7,"confirmed":0,"false_sure":0,"cost":252,"correct":108,"n":140,"exact_errors":13440,"wins":0,"losses":0},"36-random":{"cases":175,"confirmed":84,"false_sure":0,"cost":5580,"correct":3228,"n":3500,"exact_errors":114240,"wins":528,"losses":0},"36-rotate":{"cases":7,"confirmed":4,"false_sure":0,"cost":216,"correct":132,"n":140,"exact_errors":3360,"wins":24,"losses":0},"48-repeat":{"cases":7,"confirmed":0,"false_sure":0,"cost":336,"correct":108,"n":140,"exact_errors":13440,"wins":0,"losses":0},"48-random":{"cases":875,"confirmed":492,"false_sure":0,"cost":33360,"correct":16460,"n":17500,"exact_errors":436800,"wins":2960,"losses":0},"48-rotate":{"cases":7,"confirmed":5,"false_sure":0,"cost":252,"correct":136,"n":140,"exact_errors":1680,"wins":28,"losses":0},"60-repeat":{"cases":7,"confirmed":0,"false_sure":0,"cost":420,"correct":108,"n":140,"exact_errors":13440,"wins":0,"losses":0},"60-random":{"cases":4375,"confirmed":2748,"false_sure":0,"cost":189780,"correct":83388,"n":87500,"exact_errors":1727040,"wins":15888,"losses":0},"60-rotate":{"cases":7,"confirmed":7,"false_sure":0,"cost":276,"correct":140,"n":140,"exact_errors":0,"wins":32,"losses":0}},"variants":{"0":{"t":"001010101010","reads":{"":"001010101010","01234":"001010101011","0":"001010101011","1":"001010101010","2":"001010101010","3":"001010101010","4":"001010101010"}},"1":{"t":"112121212121","reads":{"":"102010101010","01234":"102010101011","0":"102010101010","1":"102010101011","2":"102010101010","3":"102010101010","4":"102010101010"}},"2":{"t":"223232323232","reads":{"":"203010101010","01234":"203010101011","0":"203010101010","1":"203010101010","2":"203010101011","3":"203010101010","4":"203010101010"}},"3":{"t":"334343434343","reads":{"":"304010101010","01234":"304010101011","0":"304010101010","1":"304010101010","2":"304010101010","3":"304010101011","4":"304010101010"}},"4":{"t":"440404040404","reads":{"":"401010101010","01234":"401010101011","0":"401010101010","1":"401010101010","2":"401010101010","3":"401010101010","4":"401010101011"}}}},$=k=>document.getElementById(k);
+const nameOf=s=>s===""?"全部累计":s.length===5?"全部封顶":"仅 "+s+" 封顶";
+let historyKeys="0",live=[];
+for(const s of data.opts) $("device").add(new Option(nameOf(s),s));
+$("device").value="0";
+const row=values=>"<tr>"+values.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+for(const x of "01234"){
+ const button=document.createElement("button");
+ button.textContent=x;
+ button.onclick=()=>{historyKeys+=x;draw()};
+ $("picks").appendChild(button)
+}
+function draw(){
+ const s=$("device").value,f=data.rows[s];
+ $("summary").textContent="原程序确认“"+nameOf(f.pred)+"”。均匀订单命中 "+f.uniform+"/512，定向命中 "+f.focus+"/20。";
+ live=[...data.opts];
+ $("steps").innerHTML=Array.from(historyKeys,x=>{
+  const v=data.variants[x],y=v.reads[s];
+  live=live.filter(k=>v.reads[k]===y);
+  return row([x,v.t,y.slice(0,-1)+'<b class="'+(y.at(-1)==="1"?"mark":"")+'">'+y.at(-1)+"</b>",live.length])
+ }).join("");
+ $("live").innerHTML=data.opts.map(k=>'<span class="'+(live.includes(k)?"":"out")+'">'+nameOf(k)+'</span>').join("");
+ const stop=live.length===1||historyKeys.length===5;
+ for(const button of $("picks").children){
+  button.disabled=stop;
+  button.classList.toggle("seen",historyKeys.includes(button.textContent));
+ }
+ $("auto").disabled=stop;
+ $("verdict").textContent="已取 "+12*historyKeys.length+" 次。"+(live.length===1?"在七种解释内可确认“"+nameOf(live[0])+"”。":(stop?"预算已用完，":"")+"还剩 "+live.length+" 种可能。");
+}
+$("reset").onclick=$("device").onchange=()=>{historyKeys="0";draw()};
+$("auto").onclick=()=>{
+ while(live.length>1&&historyKeys.length<5){
+  historyKeys+=[..."01234"].find(x=>!historyKeys.includes(x));
+  draw();
+ }
+};
+$("totals").innerHTML=[16,24,36,48,60].map(b=>row([b,...["repeat","random","rotate"].map(p=>{
+ const d=data.totals[b+"-"+p];return (100*d.confirmed/d.cases).toFixed(2)+"%";
+})])).join("");
+draw();
+</script></html>
