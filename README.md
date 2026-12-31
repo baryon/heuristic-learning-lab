@@ -4,6 +4,11 @@
 
 本项目从翁家翌的 [Heuristic Learning 实验](https://trinkle23897.github.io/beating-neural-nets/) 和 [5 KB 机器人挑战](https://x.com/Trinkle23897/status/2138156935421755597) 出发，调查九份公开实现，复测相机标定对控制程序的影响，并在两个原创游戏中检验可执行 Skill 的能力边界。记录截至 2026 年 12 月 31 日。
 
+## 研究正文
+
+1. **[5 KB 的程序能学会机器人操作吗？](docs/01-heuristic-learning-study.zh-CN.md)**　从原帖和 INTACT-Zero 真机演示出发，比较九份实现，复测相机标定，讨论这些证据能否回答有关 JEPA 的问题。
+2. **[怎样让 Codex 从失败中生成可执行 Skill？](docs/02-skill-learning-plan.zh-CN.md)**　用网格推理和落块实验说明如何改进程序、怎样检验 99% 目标，以及下一阶段怎样测试跨任务自动生成。文末附可复制的启动提示词。
+
 [调查档案](docs/investigation.zh-CN.md) · [研究报告 PDF](docs/JEPA_5KB_Research_2026-12-31.pdf) · [游戏实验分析](docs/games.zh-CN.md) · [运行指南](docs/game-guide.zh-CN.md) · [研究过程与证据索引](docs/research-log.zh-CN.md)
 
 ## 三个可以复核的发现
