@@ -1,0 +1,10 @@
+{
+  "time": "2026-12-31T12:46:17.414017+00:00",
+  "files": {
+    "experiments/tapes/protocol.md": "df172125af2f3591bd238b3f15c50638e968997d002b4a8aef1d3f3c6b94e973",
+    "experiments/tapes/study.py": "d7714695881d3588d8a2e85cb8823fcfd120d8289c81693be13e3d8691d85a7b",
+    "experiments/cabinet/record/B-plan1.json": "eeea477137dd4ddf32da378f9d7b351426832dfa037830abbb20b7b98b91877a",
+    "experiments/cabinet/record/C-plan1.json": "114270357238d919f4284c128ec84cbffa9209cd93591371e15c1db38fa105ed",
+    "experiments/cabinet/history.csv": "7836d2663be16811aad177725a5d5f80b41275b50f97946905a3c04cf5897579"
+  }
+}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T10 · 一次取件能排除多少种解释？</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f0;color:#173445;margin:0;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1000px;margin:auto;padding:24px 3vw 55px}small{color:#0a705c;font-weight:750;letter-spacing:.12em}
+h1{font-size:clamp(23px,3.2vw,34px);margin:4px 0}h2{font-size:19px;margin:0}
+p{margin:5px 0;color:#4d6270}section{background:white;border:1px solid #d4ddda;border-radius:13px;margin:14px 0;padding:15px 20px}
+nav,.line{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+button,select,input{font:inherit;border-radius:7px;border:1px solid #bfceca;color:#153544;background:white;padding:5px 10px;cursor:pointer}
+button.selected{background:#126a5f;color:white;border-color:#126a5f}input[type=text]{width:10.6em;font:600 17px/1.6 monospace;letter-spacing:.33em;cursor:text;padding-right:0}
+input[type=range]{accent-color:#09705f;width:min(240px,45%);padding:0}
+#summary{padding:9px 14px;border-radius:9px;background:#e1efe7;color:#154737;margin:12px 0}
+#summary.invalid{background:#f9e7d8;color:#8b3710}
+#plot{display:block;width:100%;height:208px}
+footer{color:#536778;font-size:14px;margin:6px 0}
+#reads{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.readout{display:grid;grid-template-columns:64px repeat(8,1fr);text-align:center;align-items:center;gap:4px}
+.readout b{border-radius:4px;background:#eff3f2;padding:3px 0}
+.readout span{text-align:left;color:#506472;font-size:14px}
+.readout .split{background:#ffe3ae;color:#804515}
+.readout .head{background:#e0ecee;color:#254656}
+.meter{display:grid;grid-template-columns:138px 1fr 125px;align-items:center;gap:8px;margin:7px 0}
+.meter strong{text-align:right;font-size:15px}.track{background:#eef2f1;height:16px;border-radius:5px;overflow:hidden}
+.bar{height:100%;background:#157f72}.meter:first-child .bar{background:#73869b}
+@media(max-width:715px){main{padding:15px 2vw}section{padding:11px}body,button,select,.readout span,.meter strong{font-size:14px}nav{gap:6px}#reads{grid-template-columns:1fr;gap:15px}footer{font-size:13px}input[type=text]{width:10em}#plot{height:188px}.meter{grid-template-columns:106px 1fr 93px;gap:4px}.meter strong{font-size:12px}}
+</style>
+<main>
+<small>HEURISTIC LEARNING LAB　/　T10　·　实验设计</small>
+<h1>一次取件能排除多少种解释？</h1>
+<p>从 01234 开始，每次只看工具取出前的位置。第一条结束后重置柜序，第二条检验同一条放回规则。</p>
+<section>
+<h2>试试自己的取件顺序</h2>
+<nav><button id="B">方案 B</button><button id="C">方案 C</button><button id="short">只取 33 和 44</button><button id="eight">样本 2175 · 每条前四步</button></nav>
+<div class="line"><label>第一条 <input id="a" type="text" autocomplete="off" inputmode="numeric" maxlength="8"></label><label>第二条 <input id="b" type="text" autocomplete="off" inputmode="numeric" maxlength="8"></label>
+<select id="truth" aria-label="真实规则"><option value="F">真实规则 F · 移到最左端</option><option value="L">真实规则 L · 最多左移两格</option></select></div>
+<div id="summary" aria-live="polite"></div>
+<div id="reads"></div>
+<footer>每格单位是一次取件。金色表示两种假设对取件前的位置预测不同。下图纵轴为对数刻度，点上的数字表示仍然符合所有读数的候选数。</footer>
+<canvas id="plot" aria-label="每一步之后剩余的候选数量"></canvas>
+<footer>仅考虑从位置 0、1、2 取件时放到最左端，从位置 3、4 取件时各有一种固定重排的设备。两种重排各有 120 种可能。图中虚线表示重置柜序，已经排除的规则不会恢复。</footer>
+</section>
+<section>
+<h2>相同预算，随机取件有多大机会唯一识别？</h2>
+<div class="line">每条取 <strong id="n"></strong> 次 <input type="range" min="2" max="8" value="5" id="budget" aria-label="每条取用次数"><span id="total"></span></div>
+<div id="rates"></div>
+<p id="designs"></p>
+<footer>每组 4,096 对序列，固定开头组从 33 和 44 开始，后续与完全随机组共享相同取件。下方比较随真实规则和预算更新，独立于上方自定义序列。短预算结果为事后分析。</footer>
+</section>
+</main>
+<script>
+const data={"designs":{"B":{"tapes":["33140234","44031243"],"prefixes":{"4":{"first":2,"different":2,"F":576,"L":576},"6":{"first":2,"different":2,"F":36,"L":36},"8":{"first":2,"different":2,"F":4,"L":4},"10":{"first":2,"different":2,"F":1,"L":1},"12":{"first":2,"different":2,"F":1,"L":1},"14":{"first":2,"different":4,"F":1,"L":1},"16":{"first":2,"different":6,"F":1,"L":1}},"deletions":[{"first":4,"different":5,"F":1,"L":1},{"first":4,"different":5,"F":1,"L":1},{"first":2,"different":6,"F":1,"L":1},{"first":2,"different":4,"F":1,"L":1},{"first":2,"different":6,"F":1,"L":1},{"first":2,"different":6,"F":1,"L":1},{"first":2,"different":5,"F":1,"L":1},{"first":2,"different":5,"F":1,"L":1},{"first":2,"different":6,"F":1,"L":1},{"first":2,"different":6,"F":1,"L":1},{"first":2,"different":6,"F":1,"L":1},{"first":2,"different":4,"F":1,"L":1},{"first":2,"different":6,"F":1,"L":1},{"first":2,"different":6,"F":1,"L":1},{"first":2,"different":5,"F":1,"L":1},{"first":2,"different":5,"F":1,"L":1}]},"C":{"tapes":["33014234","44021343"],"prefixes":{"4":{"first":2,"different":2,"F":576,"L":576},"6":{"first":2,"different":2,"F":36,"L":36},"8":{"first":2,"different":2,"F":4,"L":4},"10":{"first":2,"different":2,"F":1,"L":1},"12":{"first":2,"different":2,"F":1,"L":1},"14":{"first":2,"different":2,"F":1,"L":1},"16":{"first":2,"different":4,"F":1,"L":1}},"deletions":[{"first":2,"different":4,"F":1,"L":1},{"first":2,"different":4,"F":1,"L":1},{"first":2,"different":5,"F":1,"L":1},{"first":2,"different":5,"F":1,"L":1},{"first":2,"different":3,"F":1,"L":1},{"first":2,"different":4,"F":1,"L":1},{"first":2,"different":4,"F":1,"L":1},{"first":2,"different":3,"F":1,"L":1},{"first":2,"different":5,"F":1,"L":1},{"first":2,"different":5,"F":1,"L":1},{"first":2,"different":5,"F":1,"L":1},{"first":2,"different":4,"F":1,"L":1},{"first":2,"different":4,"F":1,"L":1},{"first":2,"different":3,"F":1,"L":1},{"first":2,"different":4,"F":1,"L":1},{"first":2,"different":3,"F":1,"L":1}]}},"budgets":{"4":{"uniform":{"distinguish":1523,"F":0,"L":0,"both":0},"prefix":{"distinguish":4096,"F":0,"L":0,"both":0},"F":{"rescued":0,"lost":0},"L":{"rescued":0,"lost":0}},"6":{"uniform":{"distinguish":2846,"F":0,"L":0,"both":0},"prefix":{"distinguish":4096,"F":0,"L":0,"both":0},"F":{"rescued":0,"lost":0},"L":{"rescued":0,"lost":0}},"8":{"uniform":{"distinguish":3616,"F":2,"L":4,"both":1},"prefix":{"distinguish":4096,"F":0,"L":0,"both":0},"F":{"rescued":0,"lost":2},"L":{"rescued":0,"lost":4}},"10":{"uniform":{"distinguish":3913,"F":143,"L":91,"both":66},"prefix":{"distinguish":4096,"F":580,"L":575,"both":506},"F":{"rescued":547,"lost":110},"L":{"rescued":551,"lost":67}},"12":{"uniform":{"distinguish":4021,"F":626,"L":438,"both":346},"prefix":{"distinguish":4096,"F":1816,"L":1761,"both":1665},"F":{"rescued":1444,"lost":254},"L":{"rescued":1501,"lost":178}},"14":{"uniform":{"distinguish":4055,"F":1327,"L":1031,"both":878},"prefix":{"distinguish":4096,"F":2816,"L":2803,"both":2695},"F":{"rescued":1739,"lost":250},"L":{"rescued":1956,"lost":184}},"16":{"uniform":{"distinguish":4075,"F":2066,"L":1733,"both":1575},"prefix":{"distinguish":4096,"F":3468,"L":3466,"both":3386},"F":{"rescued":1574,"lost":172},"L":{"rescued":1874,"lost":141}}},"example":["4242","3402"],"n":4096};
+const el=id=>document.getElementById(id);
+const tools='01234';
+function permutations(s){return s.length?[...s].flatMap(x=>permutations(s.replace(x,'')).map(y=>x+y)):['']}
+const perms=permutations(tools);
+function slots(tape,rule){
+ const order=[...tools];
+ return [...tape].map(x=>{const j=order.indexOf(x);order.splice(rule==='F'?0:Math.max(0,j-2),0,order.splice(j,1)[0]);return j})
+}
+function remaining(tapes,rule){
+ const trace=tapes.map(t=>slots(t,rule)),last=tapes[0].length+tapes[1].length;
+ const loss=Array(last+1).fill(0);
+ for(const p of perms)for(const q of perms){
+  let n=0;
+  outer:for(let a=0;a<2;a++){
+   let order=tools;
+   for(let i=0;i<tapes[a].length;i++){
+    const j=trace[a][i],x=tapes[a][i];
+    if(order[j]!==x)break outer;
+    n++;
+    if(j<3)order=x+order.slice(0,j)+order.slice(j+1);
+    else{const m=j===3?p:q;order=order[m[0]]+order[m[1]]+order[m[2]]+order[m[3]]+order[m[4]]}
+   }
+  }
+  loss[n]++
+ }
+ for(let i=last-1;i>=0;i--)loss[i]+=loss[i+1];
+ return loss
+}
+const examples={B:data.designs.B.tapes,C:data.designs.C.tapes,short:['33','44'],eight:data.example};
+let state=null;
+function plot(){
+ const c=el('plot'),w=c.clientWidth,h=c.clientHeight;
+ c.width=2*w;c.height=2*h;const ctx=c.getContext('2d');ctx.scale(2,2);
+ if(!state)return;
+ const values=state.count,n=values.length-1,gap=w<550?15:24;
+ const x=i=>gap+(w-2*gap)*i/n,y=v=>h-37-(h-70)*Math.log(v)/Math.log(14400);
+ const cut=x(state.split+.5);
+ ctx.fillStyle='#f3f7f6';ctx.fillRect(cut,18,w-cut,h-42);
+ ctx.strokeStyle='#9aaeb0';ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(cut,16);ctx.lineTo(cut,h-24);ctx.stroke();
+ ctx.strokeStyle='#0a796b';ctx.setLineDash([]);ctx.lineWidth=2.5;ctx.beginPath();
+ values.forEach((v,i)=>ctx.lineTo(x(i),y(v)));ctx.stroke();
+ ctx.textAlign='center';ctx.font='12px system-ui';
+ values.forEach((v,i)=>{
+  ctx.fillStyle='#0d786b';ctx.beginPath();ctx.arc(x(i),y(v),3.4,0,Math.PI*2);ctx.fill();
+  if(i===0||v!==values[i-1]){
+   ctx.fillStyle='#193745';ctx.fillText(v,Math.max(20,Math.min(w-20,x(i))),y(v)-10)
+  }
+  if(w>550||i%2===0||i===n){ctx.fillStyle='#536b78';ctx.fillText(i,x(i),h-7)}
+ })
+}
+function controls(){
+ const n=+el('budget').value,total=2*n,truth=el('truth').value,rows=data.budgets[total];
+ el('n').textContent=n;el('total').textContent='共 '+total+' 次，真实规则 '+truth;
+ el('rates').innerHTML=['完全随机','固定开头后随机'].map((label,i)=>{
+   const k=rows[i?'prefix':'uniform'][truth],rate=100*k/data.n;
+   return '<div class="meter"><span>'+label+'</span><div class="track"><div class="bar" style="width:'+rate+'%"></div></div><strong>'+k+' 组 · '+rate.toFixed(1)+'%</strong></div>'
+ }).join('');
+ const left=['B','C'].map(k=>data.designs[k].prefixes[total][truth]);
+ el('designs').textContent='各取前 '+n+' 步，方案 B 和 C 分别还剩 '+left[0]+' 和 '+left[1]+' 条解释。'
+}
+function update(){
+ controls();
+ const tapes=[el('a').value,el('b').value],rule=el('truth').value;
+ for(const [k,pair] of Object.entries(examples)){
+  el(k).classList.toggle('selected',pair.every((v,j)=>tapes[j]===v))
+ }
+ const valid=tapes.every(t=>/^[0-4]{1,8}$/.test(t));el('summary').classList.toggle('invalid',!valid);
+ if(!valid){el('summary').textContent='每条序列请输入 1 至 8 个数字，只使用 0、1、2、3、4。';state=null;el('reads').replaceChildren();plot();return}
+ const count=remaining(tapes,rule);
+ state={count,split:tapes[0].length};let diff=[];
+ el('reads').innerHTML=tapes.map((t,i)=>{
+   const f=slots(t,'F'),l=slots(t,'L');
+   f.forEach((x,j)=>{if(x!==l[j])diff.push((i?tapes[0].length:0)+j+1)});
+   return '<div class="readout">'+[[...t],f,l].map((a,k)=>'<span>'+['取工具','F 预测','L 预测'][k]+'</span>'+
+    Array.from({length:8},(_,j)=>a[j]===undefined?'<i></i>':'<b class="'+(k===0?'head':f[j]!==l[j]?'split':'')+'">'+a[j]+'</b>').join('')).join('')+'</div>'
+ }).join('');
+ el('summary').textContent='共取 '+(count.length-1)+' 次。'+(diff.length?'第 '+diff[0]+' 次分开 F 与 L，共 '+diff.length+' 处不同。':'两条规则的预测一直相同。')+'在 14,400 种候选中还剩 '+count.at(-1)+' 种。';
+ plot()
+}
+for(const [k,pair] of Object.entries(examples))el(k).onclick=()=>{[el('a').value,el('b').value]=pair;update()};
+el('a').oninput=el('b').oninput=el('truth').onchange=update;
+el('budget').oninput=controls;window.onresize=plot;el('B').click()
+</script>
+</html>

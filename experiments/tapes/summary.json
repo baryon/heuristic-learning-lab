@@ -1,0 +1,354 @@
+{
+  "designs": {
+    "B": {
+      "tapes": [
+        "33140234",
+        "44031243"
+      ],
+      "prefixes": {
+        "4": {
+          "first": 2,
+          "different": 2,
+          "F": 576,
+          "L": 576
+        },
+        "6": {
+          "first": 2,
+          "different": 2,
+          "F": 36,
+          "L": 36
+        },
+        "8": {
+          "first": 2,
+          "different": 2,
+          "F": 4,
+          "L": 4
+        },
+        "10": {
+          "first": 2,
+          "different": 2,
+          "F": 1,
+          "L": 1
+        },
+        "12": {
+          "first": 2,
+          "different": 2,
+          "F": 1,
+          "L": 1
+        },
+        "14": {
+          "first": 2,
+          "different": 4,
+          "F": 1,
+          "L": 1
+        },
+        "16": {
+          "first": 2,
+          "different": 6,
+          "F": 1,
+          "L": 1
+        }
+      },
+      "deletions": [
+        {
+          "first": 4,
+          "different": 5,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 4,
+          "different": 5,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 6,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 4,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 6,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 6,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 5,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 5,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 6,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 6,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 6,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 4,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 6,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 6,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 5,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 5,
+          "F": 1,
+          "L": 1
+        }
+      ]
+    },
+    "C": {
+      "tapes": [
+        "33014234",
+        "44021343"
+      ],
+      "prefixes": {
+        "4": {
+          "first": 2,
+          "different": 2,
+          "F": 576,
+          "L": 576
+        },
+        "6": {
+          "first": 2,
+          "different": 2,
+          "F": 36,
+          "L": 36
+        },
+        "8": {
+          "first": 2,
+          "different": 2,
+          "F": 4,
+          "L": 4
+        },
+        "10": {
+          "first": 2,
+          "different": 2,
+          "F": 1,
+          "L": 1
+        },
+        "12": {
+          "first": 2,
+          "different": 2,
+          "F": 1,
+          "L": 1
+        },
+        "14": {
+          "first": 2,
+          "different": 2,
+          "F": 1,
+          "L": 1
+        },
+        "16": {
+          "first": 2,
+          "different": 4,
+          "F": 1,
+          "L": 1
+        }
+      },
+      "deletions": [
+        {
+          "first": 2,
+          "different": 4,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 4,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 5,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 5,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 3,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 4,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 4,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 3,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 5,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 5,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 5,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 4,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 4,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 3,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 4,
+          "F": 1,
+          "L": 1
+        },
+        {
+          "first": 2,
+          "different": 3,
+          "F": 1,
+          "L": 1
+        }
+      ]
+    }
+  },
+  "controls": {
+    "uniform": {
+      "n": 4096,
+      "distinguish": 4075,
+      "first_median": 4,
+      "differences": 4.712646484375,
+      "F": {
+        "unique": 2066,
+        "quartiles": [
+          1.0,
+          1.0,
+          6.0
+        ],
+        "maximum": 14400,
+        "mean": 50.78515625
+      },
+      "L": {
+        "unique": 1733,
+        "quartiles": [
+          1.0,
+          2.0,
+          6.0
+        ],
+        "maximum": 14400,
+        "mean": 52.044677734375
+      }
+    },
+    "prefix": {
+      "n": 4096,
+      "distinguish": 4096,
+      "first_median": 2.0,
+      "differences": 5.0791015625,
+      "F": {
+        "unique": 3468,
+        "quartiles": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "maximum": 12,
+        "mean": 1.2177734375
+      },
+      "L": {
+        "unique": 3466,
+        "quartiles": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "maximum": 12,
+        "mean": 1.220703125
+      }
+    }
+  }
+}

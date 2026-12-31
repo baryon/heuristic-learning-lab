@@ -1,0 +1,156 @@
+{
+  "4": {
+    "uniform": {
+      "distinguish": 1523,
+      "F": 0,
+      "L": 0,
+      "both": 0
+    },
+    "prefix": {
+      "distinguish": 4096,
+      "F": 0,
+      "L": 0,
+      "both": 0
+    },
+    "F": {
+      "rescued": 0,
+      "lost": 0
+    },
+    "L": {
+      "rescued": 0,
+      "lost": 0
+    }
+  },
+  "6": {
+    "uniform": {
+      "distinguish": 2846,
+      "F": 0,
+      "L": 0,
+      "both": 0
+    },
+    "prefix": {
+      "distinguish": 4096,
+      "F": 0,
+      "L": 0,
+      "both": 0
+    },
+    "F": {
+      "rescued": 0,
+      "lost": 0
+    },
+    "L": {
+      "rescued": 0,
+      "lost": 0
+    }
+  },
+  "8": {
+    "uniform": {
+      "distinguish": 3616,
+      "F": 2,
+      "L": 4,
+      "both": 1
+    },
+    "prefix": {
+      "distinguish": 4096,
+      "F": 0,
+      "L": 0,
+      "both": 0
+    },
+    "F": {
+      "rescued": 0,
+      "lost": 2
+    },
+    "L": {
+      "rescued": 0,
+      "lost": 4
+    }
+  },
+  "10": {
+    "uniform": {
+      "distinguish": 3913,
+      "F": 143,
+      "L": 91,
+      "both": 66
+    },
+    "prefix": {
+      "distinguish": 4096,
+      "F": 580,
+      "L": 575,
+      "both": 506
+    },
+    "F": {
+      "rescued": 547,
+      "lost": 110
+    },
+    "L": {
+      "rescued": 551,
+      "lost": 67
+    }
+  },
+  "12": {
+    "uniform": {
+      "distinguish": 4021,
+      "F": 626,
+      "L": 438,
+      "both": 346
+    },
+    "prefix": {
+      "distinguish": 4096,
+      "F": 1816,
+      "L": 1761,
+      "both": 1665
+    },
+    "F": {
+      "rescued": 1444,
+      "lost": 254
+    },
+    "L": {
+      "rescued": 1501,
+      "lost": 178
+    }
+  },
+  "14": {
+    "uniform": {
+      "distinguish": 4055,
+      "F": 1327,
+      "L": 1031,
+      "both": 878
+    },
+    "prefix": {
+      "distinguish": 4096,
+      "F": 2816,
+      "L": 2803,
+      "both": 2695
+    },
+    "F": {
+      "rescued": 1739,
+      "lost": 250
+    },
+    "L": {
+      "rescued": 1956,
+      "lost": 184
+    }
+  },
+  "16": {
+    "uniform": {
+      "distinguish": 4075,
+      "F": 2066,
+      "L": 1733,
+      "both": 1575
+    },
+    "prefix": {
+      "distinguish": 4096,
+      "F": 3468,
+      "L": 3466,
+      "both": 3386
+    },
+    "F": {
+      "rescued": 1574,
+      "lost": 172
+    },
+    "L": {
+      "rescued": 1874,
+      "lost": 141
+    }
+  }
+}
