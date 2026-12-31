@@ -1,0 +1,646 @@
+{
+  "B": {
+    "conditions": {
+      "stable": {
+        "original": {
+          "score": 29094,
+          "clean": 30065,
+          "queries": 627,
+          "errors": 0,
+          "alerts": {
+            "false": 1,
+            "quiet": 319,
+            "early": 0,
+            "detected": 0,
+            "miss": 0,
+            "normal_again": 0
+          }
+        },
+        "revision": {
+          "score": 28879,
+          "clean": 29847,
+          "queries": 845,
+          "errors": 0,
+          "alerts": {
+            "false": 2,
+            "quiet": 318,
+            "early": 0,
+            "detected": 0,
+            "miss": 0,
+            "normal_again": 0
+          }
+        },
+        "gains": 514,
+        "losses": 729,
+        "better": 20,
+        "same": 111,
+        "worse": 189,
+        "net": -215,
+        "phases": [
+          85,
+          -280,
+          -122,
+          102
+        ],
+        "query_deltas": [
+          -93,
+          275,
+          127,
+          -91
+        ]
+      },
+      "persist": {
+        "original": {
+          "score": 28515,
+          "clean": 29449,
+          "queries": 522,
+          "errors": 0,
+          "alerts": {
+            "false": 0,
+            "quiet": 0,
+            "early": 0,
+            "detected": 319,
+            "miss": 1,
+            "normal_again": 0
+          }
+        },
+        "revision": {
+          "score": 28464,
+          "clean": 29411,
+          "queries": 851,
+          "errors": 0,
+          "alerts": {
+            "false": 0,
+            "quiet": 0,
+            "early": 1,
+            "detected": 319,
+            "miss": 0,
+            "normal_again": 0
+          }
+        },
+        "gains": 698,
+        "losses": 749,
+        "better": 98,
+        "same": 64,
+        "worse": 158,
+        "net": -51,
+        "phases": [
+          85,
+          220,
+          -82,
+          -274
+        ],
+        "query_deltas": [
+          -93,
+          30,
+          104,
+          288
+        ]
+      },
+      "recover": {
+        "original": {
+          "score": 27023,
+          "clean": 27896,
+          "queries": 619,
+          "errors": 0,
+          "alerts": {
+            "false": 0,
+            "quiet": 0,
+            "early": 0,
+            "detected": 244,
+            "miss": 76,
+            "normal_again": 0
+          }
+        },
+        "revision": {
+          "score": 27968,
+          "clean": 28892,
+          "queries": 599,
+          "errors": 0,
+          "alerts": {
+            "false": 0,
+            "quiet": 0,
+            "early": 1,
+            "detected": 296,
+            "miss": 23,
+            "normal_again": 0
+          }
+        },
+        "gains": 1464,
+        "losses": 519,
+        "better": 213,
+        "same": 47,
+        "worse": 60,
+        "net": 945,
+        "phases": [
+          85,
+          220,
+          1,
+          639
+        ],
+        "query_deltas": [
+          -93,
+          30,
+          56,
+          -13
+        ]
+      },
+      "relapse": {
+        "original": {
+          "score": 26998,
+          "clean": 27862,
+          "queries": 633,
+          "errors": 0,
+          "alerts": {
+            "false": 0,
+            "quiet": 0,
+            "early": 0,
+            "detected": 300,
+            "miss": 20,
+            "normal_again": 0
+          }
+        },
+        "revision": {
+          "score": 26567,
+          "clean": 27429,
+          "queries": 759,
+          "errors": 0,
+          "alerts": {
+            "false": 0,
+            "quiet": 0,
+            "early": 1,
+            "detected": 310,
+            "miss": 9,
+            "normal_again": 0
+          }
+        },
+        "gains": 903,
+        "losses": 1334,
+        "better": 94,
+        "same": 44,
+        "worse": 182,
+        "net": -431,
+        "phases": [
+          85,
+          220,
+          1,
+          -737
+        ],
+        "query_deltas": [
+          -93,
+          30,
+          56,
+          133
+        ],
+        "after_switch": -737,
+        "recovery": 1
+      },
+      "replace": {
+        "original": {
+          "score": 23898,
+          "clean": 24637,
+          "queries": 996,
+          "errors": 0,
+          "alerts": {
+            "false": 0,
+            "quiet": 0,
+            "early": 0,
+            "detected": 302,
+            "miss": 18,
+            "normal_again": 0
+          }
+        },
+        "revision": {
+          "score": 24297,
+          "clean": 25062,
+          "queries": 948,
+          "errors": 0,
+          "alerts": {
+            "false": 0,
+            "quiet": 0,
+            "early": 1,
+            "detected": 315,
+            "miss": 4,
+            "normal_again": 0
+          }
+        },
+        "gains": 1941,
+        "losses": 1542,
+        "better": 187,
+        "same": 26,
+        "worse": 107,
+        "net": 399,
+        "phases": [
+          85,
+          220,
+          -22,
+          116
+        ],
+        "query_deltas": [
+          -93,
+          30,
+          -1,
+          16
+        ],
+        "after_switch": 94
+      }
+    },
+    "overall": {
+      "mean": 0.404375,
+      "ci95": [
+        0.175,
+        0.62875
+      ],
+      "original": {
+        "score": 135528,
+        "clean": 139909,
+        "queries": 3397,
+        "errors": 0,
+        "alerts": {
+          "false": 1,
+          "quiet": 319,
+          "early": 0,
+          "detected": 1165,
+          "miss": 115,
+          "normal_again": 0
+        }
+      },
+      "revision": {
+        "score": 136175,
+        "clean": 140641,
+        "queries": 4002,
+        "errors": 0,
+        "alerts": {
+          "false": 2,
+          "quiet": 318,
+          "early": 4,
+          "detected": 1240,
+          "miss": 36,
+          "normal_again": 0
+        }
+      }
+    },
+    "posthoc": {
+      "first_original": {
+        "hits": 244,
+        "wait_steps": 3285
+      },
+      "first_revision": {
+        "hits": 296,
+        "wait_steps": 2295
+      },
+      "after_recovery": {
+        "extra_queries": 43,
+        "extra_unsuccessful": -683,
+        "net": 640,
+        "mean": 2,
+        "ci95": [
+          1.6,
+          2.409375
+        ]
+      },
+      "after_relapse": {
+        "extra_queries": 133,
+        "extra_unsuccessful": 604,
+        "net": -737,
+        "mean": -2.303125,
+        "ci95": [
+          -2.66875,
+          -1.94375
+        ]
+      },
+      "after_replacement": {
+        "extra_queries": 15,
+        "extra_unsuccessful": -109,
+        "net": 94,
+        "mean": 0.29375,
+        "ci95": [
+          -0.209375,
+          0.79375
+        ]
+      }
+    }
+  },
+  "C": {
+    "conditions": {
+      "stable": {
+        "original": {
+          "score": 29240,
+          "clean": 30218,
+          "queries": 483,
+          "errors": 0,
+          "alerts": {
+            "false": 0,
+            "quiet": 320,
+            "early": 0,
+            "detected": 0,
+            "miss": 0,
+            "normal_again": 0
+          }
+        },
+        "revision": {
+          "score": 29302,
+          "clean": 30281,
+          "queries": 404,
+          "errors": 0,
+          "alerts": {
+            "false": 0,
+            "quiet": 320,
+            "early": 0,
+            "detected": 0,
+            "miss": 0,
+            "normal_again": 0
+          }
+        },
+        "gains": 402,
+        "losses": 340,
+        "better": 118,
+        "same": 154,
+        "worse": 48,
+        "net": 62,
+        "phases": [
+          -74,
+          -112,
+          101,
+          147
+        ],
+        "query_deltas": [
+          74,
+          105,
+          -107,
+          -151
+        ]
+      },
+      "persist": {
+        "original": {
+          "score": 28349,
+          "clean": 29277,
+          "queries": 626,
+          "errors": 0,
+          "alerts": {
+            "false": 0,
+            "quiet": 0,
+            "early": 0,
+            "detected": 320,
+            "miss": 0,
+            "normal_again": 0
+          }
+        },
+        "revision": {
+          "score": 28422,
+          "clean": 29360,
+          "queries": 609,
+          "errors": 0,
+          "alerts": {
+            "false": 0,
+            "quiet": 0,
+            "early": 0,
+            "detected": 300,
+            "miss": 20,
+            "normal_again": 0
+          }
+        },
+        "gains": 651,
+        "losses": 578,
+        "better": 197,
+        "same": 55,
+        "worse": 68,
+        "net": 73,
+        "phases": [
+          -74,
+          226,
+          5,
+          -84
+        ],
+        "query_deltas": [
+          74,
+          33,
+          -66,
+          -58
+        ]
+      },
+      "recover": {
+        "original": {
+          "score": 27955,
+          "clean": 28878,
+          "queries": 601,
+          "errors": 0,
+          "alerts": {
+            "false": 0,
+            "quiet": 0,
+            "early": 0,
+            "detected": 205,
+            "miss": 115,
+            "normal_again": 0
+          }
+        },
+        "revision": {
+          "score": 28062,
+          "clean": 28978,
+          "queries": 562,
+          "errors": 0,
+          "alerts": {
+            "false": 0,
+            "quiet": 0,
+            "early": 0,
+            "detected": 244,
+            "miss": 76,
+            "normal_again": 0
+          }
+        },
+        "gains": 620,
+        "losses": 513,
+        "better": 158,
+        "same": 67,
+        "worse": 95,
+        "net": 107,
+        "phases": [
+          -74,
+          226,
+          -71,
+          26
+        ],
+        "query_deltas": [
+          74,
+          33,
+          -82,
+          -64
+        ]
+      },
+      "relapse": {
+        "original": {
+          "score": 26940,
+          "clean": 27813,
+          "queries": 665,
+          "errors": 0,
+          "alerts": {
+            "false": 0,
+            "quiet": 0,
+            "early": 0,
+            "detected": 299,
+            "miss": 21,
+            "normal_again": 0
+          }
+        },
+        "revision": {
+          "score": 26838,
+          "clean": 27694,
+          "queries": 627,
+          "errors": 0,
+          "alerts": {
+            "false": 0,
+            "quiet": 0,
+            "early": 0,
+            "detected": 273,
+            "miss": 47,
+            "normal_again": 0
+          }
+        },
+        "gains": 755,
+        "losses": 857,
+        "better": 137,
+        "same": 55,
+        "worse": 128,
+        "net": -102,
+        "phases": [
+          -74,
+          226,
+          -71,
+          -183
+        ],
+        "query_deltas": [
+          74,
+          33,
+          -82,
+          -63
+        ],
+        "after_switch": -183,
+        "recovery": -71
+      },
+      "replace": {
+        "original": {
+          "score": 24222,
+          "clean": 24999,
+          "queries": 1094,
+          "errors": 0,
+          "alerts": {
+            "false": 0,
+            "quiet": 0,
+            "early": 0,
+            "detected": 300,
+            "miss": 20,
+            "normal_again": 0
+          }
+        },
+        "revision": {
+          "score": 24498,
+          "clean": 25279,
+          "queries": 1053,
+          "errors": 0,
+          "alerts": {
+            "false": 0,
+            "quiet": 0,
+            "early": 0,
+            "detected": 296,
+            "miss": 24,
+            "normal_again": 0
+          }
+        },
+        "gains": 1285,
+        "losses": 1009,
+        "better": 166,
+        "same": 57,
+        "worse": 97,
+        "net": 276,
+        "phases": [
+          -74,
+          226,
+          12,
+          112
+        ],
+        "query_deltas": [
+          74,
+          33,
+          -103,
+          -45
+        ],
+        "after_switch": 124
+      }
+    },
+    "overall": {
+      "mean": 0.26,
+      "ci95": [
+        0.050625,
+        0.4625
+      ],
+      "original": {
+        "score": 136706,
+        "clean": 141185,
+        "queries": 3469,
+        "errors": 0,
+        "alerts": {
+          "false": 0,
+          "quiet": 320,
+          "early": 0,
+          "detected": 1124,
+          "miss": 156,
+          "normal_again": 0
+        }
+      },
+      "revision": {
+        "score": 137122,
+        "clean": 141592,
+        "queries": 3255,
+        "errors": 0,
+        "alerts": {
+          "false": 0,
+          "quiet": 320,
+          "early": 0,
+          "detected": 1113,
+          "miss": 167,
+          "normal_again": 0
+        }
+      }
+    },
+    "posthoc": {
+      "first_original": {
+        "hits": 205,
+        "wait_steps": 3839
+      },
+      "first_revision": {
+        "hits": 244,
+        "wait_steps": 2855
+      },
+      "after_recovery": {
+        "extra_queries": -146,
+        "extra_unsuccessful": 191,
+        "net": -45,
+        "mean": -0.140625,
+        "ci95": [
+          -0.384375,
+          0.09375
+        ]
+      },
+      "after_relapse": {
+        "extra_queries": -63,
+        "extra_unsuccessful": 246,
+        "net": -183,
+        "mean": -0.571875,
+        "ci95": [
+          -0.91875,
+          -0.2375
+        ]
+      },
+      "after_replacement": {
+        "extra_queries": -148,
+        "extra_unsuccessful": 24,
+        "net": 124,
+        "mean": 0.3875,
+        "ci95": [
+          0.059375,
+          0.70625
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "time": "2026-12-31T11:45:46.295771+00:00",
+  "files": {
+    "experiments/relapse/brief.md": "82b20d11c1a3682c87883f85bf5b2c6f5eac243f2f5e19f3e8c84257ea38f1bd",
+    "experiments/relapse/protocol.md": "6fa5ea075b68086972d7f253a20c0fdc8cc597a22fa595e4bdb522c3529b5a1d",
+    "experiments/relapse/campaign.py": "36508555c0dd1e7ade816d934122d8a8d34abe43855dfcf2dd567b63076d80e6",
+    "experiments/timing/public.md": "978eac40d5aec8e39a5995d0f1c55b90fbed7cb8de157f9b3102b74c7fa0bc05",
+    "experiments/timing/lab.py": "e41702185dd71d545dfa11d396eafd9cffdee9903c3f1cc1c2fb5fb8dc52ec9e",
+    "experiments/timing/world.py": "d50b5f415749dffb85a2a539dc632f841088f51dae8a0deff0c56dc783563b2c",
+    "experiments/timing/worker.py": "4ba1a6d825ee045bf572d9cea682428116a32412020239d749fcee219cdffc89",
+    ".agents/skills/learn-observable-task/scripts/worker.py": "ea2d311b2c85525c767adac593839735b2238c4acf814673cab6e413d2bba8ae",
+    "experiments/timing/programs/B.py": "eaaff64c4e410ecea400e8bb4b1efdbee72269fe5eff1d59c68c0b7d6e8ece63",
+    "experiments/timing/programs/C.py": "5b6b33f8a9e3665c7d08ff4c1c8f073b92e5d16d83e098ca0950f036279846c4",
+    "experiments/timing/record/seeds.json": "b745309c3808c728d05400f11ac14e5d60ea6d0cd727dc145f9a22b9168204ef",
+    "experiments/reversion/record/seeds.json": "3aa4663424d73fe3fc43fe14473dcc99a76926efb03579268e8844b41c585e06"
+  }
+}

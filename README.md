@@ -13,6 +13,12 @@
 
 [调查档案](docs/investigation.zh-CN.md) · [研究报告 PDF](docs/JEPA_5KB_Research_2026-12-31.pdf) · [游戏实验分析](docs/games.zh-CN.md) · [运行指南](docs/game-guide.zh-CN.md) · [研究过程与证据索引](docs/research-log.zh-CN.md)
 
+## T7 · 学会撤销修正后，故障再来怎么办？
+
+两位开发者各看 24 条匿名运行日志，自行判断故障何时会消失。五种情境等权，改写后每 96 步比各自原版多得 0.404 和 0.260 分。单看故障复发后的阶段，两版分别少得 2.303 和 0.572 分。
+
+[阅读研究报告](docs/09-relapse.zh-CN.md) · [逐段对比改写得失](docs/relapse.html) · [实验档案与重跑方法](experiments/relapse/README.md)
+
 ## T6 · 故障会自行消失，值得再查一次吗？
 
 在普通验收只有 1/8 的机会回传、设备恢复与持续故障各占一半时，如果要等两次反证才肯回退，定时复查让两份程序分别多得 0.87 和 0.80 分。和保留原程序相比，复查方案没有稳定优势。
@@ -137,6 +143,10 @@ python3 -ISB experiments/timing/viewer.py --check
 # 复核 T6 的配对分叉、回退成本与交互图
 python3 -ISB experiments/reversion/score.py
 python3 -ISB experiments/reversion/viewer.py --check
+
+# 复核 T7 的改写、复发与故障接替结果
+python3 -ISB experiments/relapse/score.py
+python3 -ISB experiments/relapse/viewer.py --check
 ```
 
 重跑物理仿真需另外取得上游源码并安装 MuJoCo，见[相机实验指南](experiments/camera/README.md)。原始 250 个开局分别在五种设置下运行，统计时应按开局配对。仓库保留本次实验脚本和记录，第三方代码、论文和演示材料通过原始链接引用。
@@ -145,6 +155,6 @@ python3 -ISB experiments/reversion/viewer.py --check
 
 T1 在两个自建任务上复用了相同的评测和打包流程，两题均由同一会话设计和求解。T2 用双摆做了三对开发比较。T3 在随机冰湖上做了六对开发比较，真实败局反馈带来的胜率差在标准组为 +2.17 个百分点，在压力组为 −1.67 个百分点，两组区间都包含零。
 
-T4 从[归纳偏置研究](docs/04-inductive-bias.zh-CN.md)进一步检验了[外层智能](docs/06-outer-loop.zh-CN.md)。T5 将复查机会交给运行中的程序，发现设备恢复正常后仍可能损失大量原有得分。T6 验证了复查时机与回退门槛的作用。下一步要检验开发者能否自行设计回退机制，并超过保留原程序的对照。
+T4 从[归纳偏置研究](docs/04-inductive-bias.zh-CN.md)进一步检验了[外层智能](docs/06-outer-loop.zh-CN.md)。T5 将复查机会交给运行中的程序，发现设备恢复正常后仍可能损失大量原有得分。T6 验证了复查时机与回退门槛的作用。T7 让开发者根据可见日志改写程序，发现首次故障时增加的得分可能在复发后丢掉。下一步检验预留一次后段查询的收益和代价。
 
 [研究任务书](prompts/Codex_Heuristic_Learning_Skill_Lab.md) 中的完整验收仍在进行。重跑固定候选只复核结果。项目尚未验证任意网页或桌面游戏控制、真机执行和完整系统隔离。

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T7 · 收益发生在哪一段？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f0;color:#193445;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1070px;margin:auto;padding:26px 4vw 44px}
+small{color:#106953;letter-spacing:.1em;font-weight:650}
+h1{font-size:clamp(25px,3vw,36px);margin:5px 0}h2{font-size:18px;margin:0 0 10px}
+p{color:#536677;margin:6px 0}nav{display:flex;align-items:center;gap:10px;margin:16px 0;flex-wrap:wrap}
+select,button{background:white;border:1px solid #c7d2da;border-radius:7px;color:inherit;font:inherit;padding:6px 12px;cursor:pointer}
+section{border-radius:12px;padding:18px 22px;background:white;margin:12px 0;border:1px solid #d6dedd}
+#score{background:#e1eee6;border-radius:9px;padding:12px 15px}
+.row{display:grid;grid-template-columns:100px 1fr 85px;align-items:center;gap:12px;height:43px}
+.track{background:linear-gradient(to right,#f1f3f3 49.9%,#445766 50%,#f1f3f3 50.1%);height:26px;border-radius:4px;position:relative}
+.bar{position:absolute;top:4px;height:18px;border-radius:3px}
+.row strong{text-align:right}
+canvas{width:100%;height:35px;cursor:crosshair}input{width:100%;accent-color:#0a7164}
+footer{color:#516575;font-size:14px;margin-top:14px}
+@media(max-width:640px){main{padding:16px 2vw}section{padding:12px}.row{grid-template-columns:68px 1fr 57px;gap:6px}body,button,select,footer{font-size:13px}nav{gap:5px}}
+</style>
+<main>
+<small>HEURISTIC LEARNING LAB　 /　T7　·　稀疏反馈</small>
+<h1>改写带来的收益发生在哪一段？</h1>
+<p>同一份原程序和改写版分别跑过 320 组配对工件。切换故障走向，检查总分与每段的贡献。</p>
+<nav>
+<select id="role" aria-label="开发线"><option value="B">开发线 B</option><option value="C">开发线 C</option></select>
+<select id="kind" aria-label="故障走向"><option value="relapse">恢复后复发</option><option value="replace">另一故障接替</option><option value="recover">恢复正常</option><option value="persist">故障持续</option><option value="stable">始终正常</option></select>
+</nav>
+<div id="score"></div>
+<section>
+<h2>各段平均净增分</h2>
+<div id="chart"></div>
+<footer>以原版为基准，向右为增分，向左为减分。各段按实际起止时刻切分，合计为每条线的全程平均分差。图中数值独立四舍五入。</footer>
+</section>
+<section>
+<h2>逐条查看</h2>
+<nav><select id="pair" aria-label="配对"></select><button id="diff">下一处分差</button><span id="cuts"></span></nav>
+<div id="lines"></div>
+<input id="tick" aria-label="步号" type="range" min="1" max="96" value="1">
+<p id="detail"></p>
+<footer>青色命中，红色未命中，金色停产查询。虚线表示环境切换，深色实线为当前步。切换情境可对比同一对工件的不同后续。</footer>
+</section>
+</main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id);
+const count=s=>s.split("1").length-1;
+const signed=x=>(x>0?'+':'')+x.toFixed(3);
+const parts={stable:['正常'],persist:['故障前','故障期间'],recover:['故障前','故障期间','恢复后'],relapse:['故障前','首次故障','正常间隔','复发后'],replace:['故障前','首次故障','接替后']};
+let rows,names,current,cuts,diff;
+function refresh(){
+ const role=el('role').value,k=el('kind').value;
+ rows=[data[role+'0'][k],data[role+'1'][k]];names=parts[k];
+ const totals=rows.map(r=>r.reduce((s,[_,p])=>s+count(p),0)/r.length);
+ const delta=names.map(()=>0);
+ for(let i=0;i<320;i++){
+  const split=[1,...rows[0][i][0].slice(0,names.length-1),97];
+  for(let j=0;j<names.length;j++){
+   const points=a=>count(rows[a][i][1].slice(split[j]-1,split[j+1]-1));
+   delta[j]+=points(1)-points(0)
+  }
+ }
+ const net=totals[1]-totals[0];
+ el('score').textContent='平均每 96 步　原版 '+totals[0].toFixed(3)+' 分　改写版 '+totals[1].toFixed(3)+' 分　净差 '+signed(net)+' 分';
+ const values=delta.map(x=>x/320).concat(net);
+ const scale=Math.max(.1,...values.map(Math.abs));
+ el('chart').innerHTML=names.concat('合计').map((label,j)=>{
+  const value=values[j],width=49*Math.abs(value)/scale;
+  return '<div class="row"><span>'+label+'</span><div class="track"><div class="bar" style="width:'+width+'%;left:'+(value>=0?50:50-width)+'%;background:'+(value>=0?'#128477':'#d95e49')+'"></div></div><strong>'+signed(value)+'</strong></div>'
+ }).join('');
+ select()
+}
+function select(){
+ const id=+el('pair').value;
+ current=rows.map(r=>r[id][1]);cuts=rows[0][id][0].slice(0,names.length-1);
+ el('cuts').textContent=cuts.length?'切换步号 '+cuts.join('、'):'全程稳定';
+ diff=[];
+ for(let j=0;j<96;j++)if((current[0][j]==='1')!==(current[1][j]==='1'))diff.push(j+1);
+ el('diff').disabled=!diff.length;
+ el('tick').value=diff[0]||1; render()
+}
+function render(){
+ const t=+el('tick').value,box=el('lines');box.replaceChildren();
+ current.forEach((track,i)=>{
+  const line=document.createElement('div');line.className='row';
+  line.innerHTML='<span>'+(i?'改写':'原版')+'</span><canvas width="1536" height="70"></canvas><strong>'+count(track)+' 分</strong>';
+  const canvas=line.querySelector('canvas'),ctx=canvas.getContext('2d');
+  [...track].forEach((s,j)=>{ctx.fillStyle=s==='1'?'#298477':s==='Q'?'#e6a51a':'#dc624c';ctx.fillRect(j*16,10,14,50)});
+  ctx.strokeStyle='#0e2336';ctx.lineWidth=3;ctx.setLineDash([4,4]);
+  for(const cut of cuts){ctx.beginPath();ctx.moveTo((cut-1)*16,0);ctx.lineTo((cut-1)*16,70);ctx.stroke()}
+  ctx.fillStyle='#142435';ctx.fillRect((t-.5)*16-2,0,5,70);
+  canvas.onclick=e=>{el('tick').value=Math.floor(e.offsetX/canvas.clientWidth*96)+1;render()};
+  box.append(line)
+ });
+ const read=x=>({1:'命中',0:'未命中',Q:'停产查询'})[x[t-1]];
+ el('detail').textContent='第 '+t+' 步，'+names[cuts.filter(c=>t>=c).length]+'。原版'+read(current[0])+'，改写版'+read(current[1])+'。'
+}
+for(let i=0;i<320;i++)el('pair').add(new Option('配对 '+i,i));
+el('pair').value=9;
+el('tick').oninput=render;el('pair').onchange=select;
+el('kind').onchange=el('role').onchange=refresh;
+el('diff').onclick=()=>{el('tick').value=diff.find(x=>x>+el('tick').value)||diff[0];render()};
+refresh();
+</script></html>

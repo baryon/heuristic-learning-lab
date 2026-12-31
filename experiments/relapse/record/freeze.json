@@ -1,0 +1,12 @@
+{
+  "time": "2026-12-31T11:48:36.848330+00:00",
+  "files": {
+    "experiments/relapse/record/dev.json": "1d080870d47267150f1d8c81daf5b1adec1c8502abaad4d97ae6646eb78f8538",
+    "experiments/relapse/record/B-log.csv": "5a23f16872bcfefce6f4255ff28439e817f81a50c2d544d0b25420a2c34bb6fc",
+    "experiments/relapse/programs/B1.py": "dd8f508c647920a4a3b6f5724eb612fbce99eb51f632cddf952e6956852d3e68",
+    "experiments/relapse/record/B-note.md": "cc147b64b7f19869d1952e3972f3ad6d3e7f445a7eecf989884423718c00f60a",
+    "experiments/relapse/record/C-log.csv": "b35560214543ab5ff754e772d734edee6051b277a160e6473fe00505e077ef1f",
+    "experiments/relapse/programs/C1.py": "8f2a143bb805c28b6bab2de76bbe599b85e47923a7c4dad38fa9fdecaf46b0a3",
+    "experiments/relapse/record/C-note.md": "7e582feab6e2b2276db5ac07b04ac4444936b796e35bd94ec06b7064270984ef"
+  }
+}
