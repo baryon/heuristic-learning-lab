@@ -1,0 +1,122 @@
+{
+  "B1": {
+    "provided": {
+      "brief.md": "record/developer-brief.md",
+      "task.json": "task/task.json",
+      "A.py": "policies/A.py"
+    },
+    "rounds": [
+      {
+        "version": "B1_1",
+        "bytes": 2274,
+        "file_modified_utc": "2026-12-31T10:19:36+00:00"
+      },
+      {
+        "version": "B1_2",
+        "bytes": 2758,
+        "file_modified_utc": "2026-12-31T10:20:46+00:00"
+      }
+    ]
+  },
+  "C1": {
+    "provided": {
+      "brief.md": "record/developer-brief.md",
+      "task.json": "task/task.json",
+      "A.py": "policies/A.py",
+      "observations-1.txt": "record/feedback-A.txt",
+      "observations-2.txt": "record/feedback-C1_1.txt"
+    },
+    "rounds": [
+      {
+        "version": "C1_1",
+        "bytes": 2050,
+        "file_modified_utc": "2026-12-31T10:19:53+00:00"
+      },
+      {
+        "version": "C1_2",
+        "bytes": 3065,
+        "file_modified_utc": "2026-12-31T10:21:01+00:00"
+      }
+    ]
+  },
+  "B2": {
+    "provided": {
+      "brief.md": "record/developer-brief.md",
+      "task.json": "task/task.json",
+      "A.py": "policies/A.py"
+    },
+    "rounds": [
+      {
+        "version": "B2_1",
+        "bytes": 2663,
+        "file_modified_utc": "2026-12-31T10:19:50+00:00"
+      },
+      {
+        "version": "B2_2",
+        "bytes": 2890,
+        "file_modified_utc": "2026-12-31T10:21:35+00:00"
+      }
+    ]
+  },
+  "C2": {
+    "provided": {
+      "brief.md": "record/developer-brief.md",
+      "task.json": "task/task.json",
+      "A.py": "policies/A.py",
+      "observations-1.txt": "record/feedback-A.txt",
+      "observations-2.txt": "record/feedback-C2_1.txt"
+    },
+    "rounds": [
+      {
+        "version": "C2_1",
+        "bytes": 2590,
+        "file_modified_utc": "2026-12-31T10:22:34+00:00"
+      },
+      {
+        "version": "C2_2",
+        "bytes": 3046,
+        "file_modified_utc": "2026-12-31T10:23:28+00:00"
+      }
+    ]
+  },
+  "B3": {
+    "provided": {
+      "brief.md": "record/developer-brief.md",
+      "task.json": "task/task.json",
+      "A.py": "policies/A.py"
+    },
+    "rounds": [
+      {
+        "version": "B3_1",
+        "bytes": 2446,
+        "file_modified_utc": "2026-12-31T10:22:16+00:00"
+      },
+      {
+        "version": "B3_2",
+        "bytes": 3279,
+        "file_modified_utc": "2026-12-31T10:23:42+00:00"
+      }
+    ]
+  },
+  "C3": {
+    "provided": {
+      "brief.md": "record/developer-brief.md",
+      "task.json": "task/task.json",
+      "A.py": "policies/A.py",
+      "observations-1.txt": "record/feedback-A.txt",
+      "observations-2.txt": "record/feedback-C3_1.txt"
+    },
+    "rounds": [
+      {
+        "version": "C3_1",
+        "bytes": 2846,
+        "file_modified_utc": "2026-12-31T10:23:02+00:00"
+      },
+      {
+        "version": "C3_2",
+        "bytes": 3718,
+        "file_modified_utc": "2026-12-31T10:24:19+00:00"
+      }
+    ]
+  }
+}

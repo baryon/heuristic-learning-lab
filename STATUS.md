@@ -10,6 +10,12 @@
 
 本轮已结束。使用 `python3 -ISB tools/verify_transfer.py --smoke` 复算并检查导出包，`--full` 重跑原开局。保留 [巡灯 V1](.agents/skills/play-beacons/) 与 [装架 V2](.agents/skills/play-racks/)。历史版本在各任务的 study/versions/ 下。后续应由独立作者提供未知任务，在新实验目录中测试。当前会话未验证独立宿主上的 Skill 发现和完整系统隔离。
 
-18:56 JST。同步远端 8850bf3 后复核了首轮及 T1。两套导出包的 20 局均与导出前源码逐帧相同，复算 369 步一致。见[第三篇研究复盘](docs/03-skill-learning-review.zh-CN.md)。下一步需要隔离出题和求解，并加入相同预算、不读训练失败的对照，才能估计反馈本身带来的增益。本轮没有启动下一阶段实验。
+18:56 JST。同步远端 8850bf3 后复核了首轮及 T1。两套导出包的 20 局均与导出前源码逐帧相同，复算 369 步一致。见[第三篇研究复盘](docs/03-skill-learning-review.zh-CN.md)。下一步需要隔离出题和求解，并加入相同预算、不读训练失败的对照，才能估计反馈本身带来的增益。T1 在此结束。
 
 2026-12-31 · [归纳偏置追加研究](docs/04-inductive-bias.zh-CN.md)。已核对两份转笔控制函数，并在装架的 4,800 个新序列上完成 23,200 次策略运行和重跑复核。运行 `python3 -ISB experiments/inductive-bias/run.py`、`python3 -ISB experiments/prior-selection/select_prior.py`、`python3 -ISB experiments/feedback-bit/check.py` 可复算。原有 Skill 保持不变。仍待独立出题与求解，验证生成器能否自行提出诊断信号并发现它何时失效。
+
+## T2 · 三组对比已完成
+
+[研究复盘](docs/04-feedback-comparison.zh-CN.md) · [交互图](docs/feedback-comparison.html) · [档案与复算](experiments/feedback/README.md)
+
+标准组中，一次生成、只看规则改两轮、带训练反馈改两轮分别平均用 91.95、70.42、64.53 步。三对开发方向相同，跨开发的双侧符号检验 p = 0.25。训练集全部完成，提供给 C 的是最慢局。重跑 4,100 条轨迹一致。仅复核汇总可执行 `python3 -ISB experiments/feedback/report.py`。

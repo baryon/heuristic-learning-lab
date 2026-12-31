@@ -2,7 +2,7 @@
 
 **让编程智能体从失败中改写程序，再让程序独立完成任务。**
 
-本项目从翁家翌的 [Heuristic Learning 实验](https://trinkle23897.github.io/beating-neural-nets/) 和 [5 KB 机器人挑战](https://x.com/Trinkle23897/status/2138156935421755597) 出发，调查九份公开实现，复测相机标定对控制程序的影响，并在两款原创游戏和两项新任务中检验可执行 Skill 的能力边界。记录截至 2026 年 12 月 31 日。
+本项目从翁家翌的 [Heuristic Learning 实验](https://trinkle23897.github.io/beating-neural-nets/) 和 [5 KB 机器人挑战](https://x.com/Trinkle23897/status/2138156935421755597) 出发，调查九份公开实现，复测相机标定对控制程序的影响，并在两款原创游戏和两项自建任务中检验可执行 Skill。项目还用双摆比较不同的反馈方式，用装架实验检验初始假设和环境变化怎样影响策略选择。记录截至 2026 年 12 月 31 日。
 
 ## 研究正文
 
@@ -19,7 +19,11 @@
 
 [转笔函数检查](experiments/pen-policy/) · [装架先验对照](experiments/inductive-bias/) · [六选一复盘](experiments/prior-selection/) · [反馈与分布切换实验](experiments/feedback-bit/)
 
-## 同一个生成器能否换题
+## A/B/C 配对实验
+
+- **T2**　**[多改写两轮之后，训练反馈还能省下多少步？](docs/04-feedback-comparison.zh-CN.md)**　双摆控制的 A/B/C 配对实验。首版平均用 91.95 步，只看规则改写后用 70.42 步，加入训练反馈后用 64.53 步。[打开本地交互图](docs/feedback-comparison.html)
+
+## T1 · 同一个生成器能否换题
 
 在独立空目录里开发了 [`$learn-observable-task`](.agents/skills/learn-observable-task/SKILL.md)。Codex 根据训练失败写候选，共用脚本固定开局、比较版本、导出策略。完成巡灯后锁定脚本和模板，再接入装架。两题的策略在独立进程中只收 RGB 帧。
 
@@ -86,10 +90,21 @@ python3 -ISB tools/verify_transfer.py
 
 # 检查候选淘汰、续跑、错误处理、重复开局和文件改动
 python3 -ISB experiments/transfer/test_lab.py
+
+# 复核归纳偏置、六选一和反馈切换的记录
+python3 -ISB experiments/inductive-bias/run.py
+python3 -ISB experiments/prior-selection/select_prior.py
+python3 -ISB experiments/feedback-bit/check.py
+
+# 复核 T2 的配对结果和交互图，重跑仿真见 experiments/feedback/README.md
+python3 -ISB experiments/feedback/report.py
+python3 -ISB experiments/feedback/chart.py --check
 ```
 
 重跑物理仿真需另外取得上游源码并安装 MuJoCo，见[相机实验指南](experiments/camera/README.md)。原始 250 个开局分别在五种设置下运行，统计时应按开局配对。仓库保留本次实验脚本和记录，第三方代码、论文和演示材料通过原始链接引用。
 
 ## 进展与下一步
 
-当前已在两个自建任务上复用相同的评测和打包流程。两题均由同一会话设计和求解，尚待用独立作者提供的未知任务检验迁移能力。[研究任务书](prompts/Codex_Heuristic_Learning_Skill_Lab.md) 中的完整验收仍在进行。重跑固定候选只复核结果。项目尚未验证任意网页或桌面游戏控制、真机执行和完整系统隔离。
+T1 在两个自建任务上复用了相同的评测和打包流程，两题均由同一会话设计和求解。T2 用双摆做了三对开发比较。
+
+[研究任务书](prompts/Codex_Heuristic_Learning_Skill_Lab.md) 中的完整验收仍在进行。重跑固定候选只复核结果。项目尚未验证任意网页或桌面游戏控制、真机执行和完整系统隔离。

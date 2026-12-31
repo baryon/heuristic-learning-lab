@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>训练反馈的作用 · Acrobot 配对实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ec;color:#162c32;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:36px 5vw}h1{font-size:clamp(23px,4vw,38px);letter-spacing:-.04em;line-height:1.3;margin:8px 0 12px}p{margin:8px 0;color:#476065}
+nav,.stats{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}select{background:white;color:inherit;font:inherit;padding:6px 12px;border-radius:8px;border:1px solid #c2ccc9}
+small{color:#48636a;letter-spacing:.04em}article{flex:1;min-width:142px;background:white;padding:14px 18px;border-radius:10px;border-top:4px solid}
+strong{display:block;font-size:30px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}section{background:#fff;padding:18px;border-radius:12px}
+h2{font-size:17px;margin:0}svg{width:100%;display:block;overflow:visible}text{font:14px system-ui;fill:#54666e}input{width:100%;accent-color:#116b61}
+footer{margin-top:16px;font-size:14px}#bar{display:flex;border-radius:6px;height:10px;margin:14px 0 8px;overflow:hidden}
+#bar span{display:block}#balance{font-size:20px;font-weight:700}label{font-size:14px;color:#465e61}
+</style>
+<main>
+<small>HEURISTIC LEARNING LAB　 /　T2　 ·　ACROBOT</small>
+<h1>看过训练反馈，双摆会更快摆起吗？</h1>
+<p>三组从同一份程序出发。A 保留首版，B 和 C 各改两轮，只有 C 收到训练记录。平均罚步越低越好。</p>
+<nav><select id="group" aria-label="初值分布"><option value="test">标准组 · 300 个开局</option><option value="stress">压力组 · 100 个开局</option></select>
+<select id="pair" aria-label="开发对"><option value="all">全部开发对 · 等权</option></select></nav>
+<div class="stats" id="stats"></div>
+<section>
+<h2>到第 <span id="cut"></span> 步时，各组有多少局已完成？</h2>
+<svg viewBox="0 0 760 260" role="img" aria-label="三组随步数增长的累计完成率"></svg>
+<input type="range" aria-label="完成时限" id="steps" min="1" max="500" value="100">
+<label>拖动滑块改变完成时限。曲线越靠左，完成得越早。</label>
+</section>
+<section style="margin-top:16px">
+<h2>同一开局上，C 和 B 的差别</h2><div id="balance"></div>
+<div id="bar"></div><div id="counts"></div>
+</section>
+<footer><p id="scope"></p><p>500 步内未完成或出现异常计 501 罚步。每条曲线由留出开局逐局结果计算。不能把重复使用的开局当作独立的开发实验。</p></footer>
+</main>
+<script>
+const [pairs,tables]=/*DATA*/;
+const el=id=>document.getElementById(id);
+const colors=['#725ba5','#b84d24','#087a6e'];
+const names=['A　一次生成','B　只看规则','C　看训练反馈'];
+pairs.forEach(i=>el('pair').add(new Option('开发对 '+i,i)));
+function render(){
+  const data=tables[el('group').value], who=el('pair').value;
+  const ids=who==='all'?pairs:[who];
+  const [a,b,c]=[data.A,...['B','C'].map(arm=>ids.flatMap(i=>data[arm+i+'_2']))];
+  const cutoff=+el('steps').value;
+  const mean=xs=>xs.reduce((x,y)=>x+y,0)/xs.length;
+  const pct=(xs,s)=>(100*xs.filter(x=>x<=s).length/xs.length);
+  el('stats').innerHTML=[a,b,c].map((xs,i)=>'<article style="border-color:'+colors[i]+'"><b style="color:'+colors[i]+'">'+names[i]+'</b><strong>'+mean(xs).toFixed(2)+'</strong><small>平均罚步</small><p>'+cutoff+' 步内完成 '+pct(xs,cutoff).toFixed(1)+'%</p></article>').join('');
+  const limit=Math.min(500, Math.max(120,Math.ceil(cutoff/20)*20));
+  const x=s=>58+670*s/limit, y=p=>218-192*p/100;
+  let svg='';
+  for(let i=0;i<=100;i+=25){
+    svg+='<path stroke="#dee6e4" d="M58 '+y(i)+' H728"/><text x="48" y="'+(y(i)+5)+'" text-anchor="end">'+i+'%</text>';
+  }
+  for(let i=0;i<=5;i++){
+    const t=limit*i/5;
+    svg+='<text x="'+x(t)+'" y="246" text-anchor="middle">'+t+'</text>';
+  }
+  svg+='<path stroke="#526767" stroke-dasharray="4 4" d="M'+x(cutoff)+' 18 V218"/>';
+  [a,b,c].forEach((xs,i)=>{
+    let path='M58 218';
+    for(let s=1;s<=limit;s++)path+='H'+x(s)+'V'+y(pct(xs,s));
+    svg+='<path d="'+path+'" fill="none" stroke="'+colors[i]+'" stroke-width="2.8"/>';
+    svg+='<circle cx="'+x(cutoff)+'" cy="'+y(pct(xs,cutoff))+'" r="5" fill="'+colors[i]+'"/>';
+  });
+  document.querySelector('svg').innerHTML=svg;
+  const saved=mean(b)-mean(c);
+  el('balance').textContent='C 平均'+(saved>=0?'少':'多')+'用 '+Math.abs(saved).toFixed(2)+' 罚步';
+  const numbers=[1,0,-1].map(dir=>b.filter((v,i)=>Math.sign(v-c[i])===dir).length);
+  el('bar').innerHTML=numbers.map((n,i)=>'<span style="width:'+100*n/b.length+'%;background:'+[colors[2],'#c9d0d2',colors[1]][i]+'"></span>').join('');
+  el('counts').textContent='C 更快 '+numbers[0]+' 次　·　相同 '+numbers[1]+' 次　·　B 更快 '+numbers[2]+' 次';
+  el('cut').textContent=cutoff;
+  el('scope').textContent='本页使用 '+a.length+' 个不同开局。每个开局的 A 只运行一次，B 和 C 各运行 '+ids.length+' 份独立开发的定版程序。';
+}
+for(const id of ['steps','group','pair'])el(id).oninput=render;
+render();
+</script>
+</html>

@@ -1,0 +1,574 @@
+{
+  "pairs": [
+    "1",
+    "2",
+    "3"
+  ],
+  "trials": 4100,
+  "actions": 290186,
+  "groups": {
+    "train": {
+      "versions": {
+        "A": {
+          "n": 100,
+          "won": 100,
+          "within100": 82,
+          "cost": 90.39,
+          "median": 74.0,
+          "outcomes": {
+            "won": 100
+          }
+        },
+        "B1_1": {
+          "n": 100,
+          "won": 100,
+          "within100": 100,
+          "cost": 74.49,
+          "median": 77.0,
+          "outcomes": {
+            "won": 100
+          }
+        },
+        "B1_2": {
+          "n": 100,
+          "won": 100,
+          "within100": 95,
+          "cost": 72.75,
+          "median": 71.0,
+          "outcomes": {
+            "won": 100
+          }
+        },
+        "B2_1": {
+          "n": 100,
+          "won": 100,
+          "within100": 100,
+          "cost": 69.06,
+          "median": 71.0,
+          "outcomes": {
+            "won": 100
+          }
+        },
+        "B2_2": {
+          "n": 100,
+          "won": 100,
+          "within100": 100,
+          "cost": 67.5,
+          "median": 64.0,
+          "outcomes": {
+            "won": 100
+          }
+        },
+        "B3_1": {
+          "n": 100,
+          "won": 100,
+          "within100": 100,
+          "cost": 69.45,
+          "median": 65.5,
+          "outcomes": {
+            "won": 100
+          }
+        },
+        "B3_2": {
+          "n": 100,
+          "won": 100,
+          "within100": 100,
+          "cost": 71,
+          "median": 70.0,
+          "outcomes": {
+            "won": 100
+          }
+        },
+        "C1_1": {
+          "n": 100,
+          "won": 100,
+          "within100": 100,
+          "cost": 68.58,
+          "median": 65.0,
+          "outcomes": {
+            "won": 100
+          }
+        },
+        "C1_2": {
+          "n": 100,
+          "won": 100,
+          "within100": 100,
+          "cost": 65.35,
+          "median": 64.5,
+          "outcomes": {
+            "won": 100
+          }
+        },
+        "C2_1": {
+          "n": 100,
+          "won": 100,
+          "within100": 100,
+          "cost": 66.72,
+          "median": 64.0,
+          "outcomes": {
+            "won": 100
+          }
+        },
+        "C2_2": {
+          "n": 100,
+          "won": 100,
+          "within100": 100,
+          "cost": 63.01,
+          "median": 63.0,
+          "outcomes": {
+            "won": 100
+          }
+        },
+        "C3_1": {
+          "n": 100,
+          "won": 100,
+          "within100": 100,
+          "cost": 71.71,
+          "median": 72.0,
+          "outcomes": {
+            "won": 100
+          }
+        },
+        "C3_2": {
+          "n": 100,
+          "won": 100,
+          "within100": 100,
+          "cost": 65.28,
+          "median": 64.0,
+          "outcomes": {
+            "won": 100
+          }
+        }
+      }
+    },
+    "test": {
+      "versions": {
+        "A": {
+          "n": 300,
+          "won": 300,
+          "within100": 237,
+          "cost": 91.9533,
+          "median": 75.0,
+          "outcomes": {
+            "won": 300
+          }
+        },
+        "B1_2": {
+          "n": 300,
+          "won": 300,
+          "within100": 296,
+          "cost": 73.0767,
+          "median": 73.0,
+          "outcomes": {
+            "won": 300
+          }
+        },
+        "B2_2": {
+          "n": 300,
+          "won": 300,
+          "within100": 300,
+          "cost": 67.7133,
+          "median": 64.0,
+          "outcomes": {
+            "won": 300
+          }
+        },
+        "B3_2": {
+          "n": 300,
+          "won": 300,
+          "within100": 300,
+          "cost": 70.48,
+          "median": 71.0,
+          "outcomes": {
+            "won": 300
+          }
+        },
+        "C1_2": {
+          "n": 300,
+          "won": 300,
+          "within100": 300,
+          "cost": 65.1767,
+          "median": 65.0,
+          "outcomes": {
+            "won": 300
+          }
+        },
+        "C2_2": {
+          "n": 300,
+          "won": 300,
+          "within100": 300,
+          "cost": 63.4333,
+          "median": 63.0,
+          "outcomes": {
+            "won": 300
+          }
+        },
+        "C3_2": {
+          "n": 300,
+          "won": 300,
+          "within100": 300,
+          "cost": 64.99,
+          "median": 64.0,
+          "outcomes": {
+            "won": 300
+          }
+        }
+      },
+      "comparisons": {
+        "1": {
+          "A-B": {
+            "saved": 18.8767,
+            "bootstrap95": [
+              14.6033,
+              23.7167
+            ],
+            "faster": 197,
+            "same": 5,
+            "slower": 98
+          },
+          "A-C": {
+            "saved": 26.7767,
+            "bootstrap95": [
+              22.6167,
+              31.4833
+            ],
+            "faster": 292,
+            "same": 0,
+            "slower": 8
+          },
+          "B-C": {
+            "saved": 7.9,
+            "bootstrap95": [
+              6.5567,
+              9.2567
+            ],
+            "faster": 187,
+            "same": 0,
+            "slower": 113
+          }
+        },
+        "2": {
+          "A-B": {
+            "saved": 24.24,
+            "bootstrap95": [
+              20.0033,
+              29.0233
+            ],
+            "faster": 254,
+            "same": 2,
+            "slower": 44
+          },
+          "A-C": {
+            "saved": 28.52,
+            "bootstrap95": [
+              24.3867,
+              33.22
+            ],
+            "faster": 298,
+            "same": 0,
+            "slower": 2
+          },
+          "B-C": {
+            "saved": 4.28,
+            "bootstrap95": [
+              3.5633,
+              5.0133
+            ],
+            "faster": 172,
+            "same": 64,
+            "slower": 64
+          }
+        },
+        "3": {
+          "A-B": {
+            "saved": 21.4733,
+            "bootstrap95": [
+              17.31,
+              26.2633
+            ],
+            "faster": 224,
+            "same": 11,
+            "slower": 65
+          },
+          "A-C": {
+            "saved": 26.9633,
+            "bootstrap95": [
+              22.77,
+              31.6867
+            ],
+            "faster": 287,
+            "same": 1,
+            "slower": 12
+          },
+          "B-C": {
+            "saved": 5.49,
+            "bootstrap95": [
+              4.7133,
+              6.2633
+            ],
+            "faster": 202,
+            "same": 78,
+            "slower": 20
+          }
+        }
+      },
+      "arms": {
+        "A": {
+          "n": 300,
+          "won": 300,
+          "within100": 237,
+          "cost": 91.9533,
+          "median": 75.0,
+          "outcomes": {
+            "won": 300
+          }
+        },
+        "B": {
+          "n": 900,
+          "won": 900,
+          "within100": 896,
+          "cost": 70.4233,
+          "median": 69.0,
+          "outcomes": {
+            "won": 900
+          }
+        },
+        "C": {
+          "n": 900,
+          "won": 900,
+          "within100": 900,
+          "cost": 64.5333,
+          "median": 64.0,
+          "outcomes": {
+            "won": 900
+          }
+        }
+      },
+      "C_over_B": {
+        "mean_saved": 5.89,
+        "fixed_programs_bootstrap95": [
+          5.2644,
+          6.5067
+        ],
+        "positive": 3,
+        "negative": 0,
+        "sign_test_p": 0.25
+      }
+    },
+    "stress": {
+      "versions": {
+        "A": {
+          "n": 100,
+          "won": 100,
+          "within100": 77,
+          "cost": 95.12,
+          "median": 85.5,
+          "outcomes": {
+            "won": 100
+          }
+        },
+        "B1_2": {
+          "n": 100,
+          "won": 100,
+          "within100": 100,
+          "cost": 69.49,
+          "median": 66.0,
+          "outcomes": {
+            "won": 100
+          }
+        },
+        "B2_2": {
+          "n": 100,
+          "won": 100,
+          "within100": 100,
+          "cost": 67.43,
+          "median": 66.0,
+          "outcomes": {
+            "won": 100
+          }
+        },
+        "B3_2": {
+          "n": 100,
+          "won": 100,
+          "within100": 100,
+          "cost": 67.55,
+          "median": 65.5,
+          "outcomes": {
+            "won": 100
+          }
+        },
+        "C1_2": {
+          "n": 100,
+          "won": 100,
+          "within100": 100,
+          "cost": 67.39,
+          "median": 67.0,
+          "outcomes": {
+            "won": 100
+          }
+        },
+        "C2_2": {
+          "n": 100,
+          "won": 100,
+          "within100": 100,
+          "cost": 63.58,
+          "median": 64.0,
+          "outcomes": {
+            "won": 100
+          }
+        },
+        "C3_2": {
+          "n": 100,
+          "won": 100,
+          "within100": 100,
+          "cost": 65.54,
+          "median": 64.5,
+          "outcomes": {
+            "won": 100
+          }
+        }
+      },
+      "comparisons": {
+        "1": {
+          "A-B": {
+            "saved": 25.63,
+            "bootstrap95": [
+              18.87,
+              32.9
+            ],
+            "faster": 85,
+            "same": 1,
+            "slower": 14
+          },
+          "A-C": {
+            "saved": 27.73,
+            "bootstrap95": [
+              21.02,
+              34.85
+            ],
+            "faster": 92,
+            "same": 1,
+            "slower": 7
+          },
+          "B-C": {
+            "saved": 2.1,
+            "bootstrap95": [
+              0.34,
+              3.92
+            ],
+            "faster": 45,
+            "same": 8,
+            "slower": 47
+          }
+        },
+        "2": {
+          "A-B": {
+            "saved": 27.69,
+            "bootstrap95": [
+              20.92,
+              34.85
+            ],
+            "faster": 92,
+            "same": 0,
+            "slower": 8
+          },
+          "A-C": {
+            "saved": 31.54,
+            "bootstrap95": [
+              24.88,
+              38.7
+            ],
+            "faster": 99,
+            "same": 0,
+            "slower": 1
+          },
+          "B-C": {
+            "saved": 3.85,
+            "bootstrap95": [
+              2.55,
+              5.2
+            ],
+            "faster": 69,
+            "same": 21,
+            "slower": 10
+          }
+        },
+        "3": {
+          "A-B": {
+            "saved": 27.57,
+            "bootstrap95": [
+              20.89,
+              34.76
+            ],
+            "faster": 89,
+            "same": 2,
+            "slower": 9
+          },
+          "A-C": {
+            "saved": 29.58,
+            "bootstrap95": [
+              22.68,
+              36.94
+            ],
+            "faster": 92,
+            "same": 0,
+            "slower": 8
+          },
+          "B-C": {
+            "saved": 2.01,
+            "bootstrap95": [
+              0.56,
+              3.53
+            ],
+            "faster": 56,
+            "same": 19,
+            "slower": 25
+          }
+        }
+      },
+      "arms": {
+        "A": {
+          "n": 100,
+          "won": 100,
+          "within100": 77,
+          "cost": 95.12,
+          "median": 85.5,
+          "outcomes": {
+            "won": 100
+          }
+        },
+        "B": {
+          "n": 300,
+          "won": 300,
+          "within100": 300,
+          "cost": 68.1567,
+          "median": 66.0,
+          "outcomes": {
+            "won": 300
+          }
+        },
+        "C": {
+          "n": 300,
+          "won": 300,
+          "within100": 300,
+          "cost": 65.5033,
+          "median": 65.0,
+          "outcomes": {
+            "won": 300
+          }
+        }
+      },
+      "C_over_B": {
+        "mean_saved": 2.6533,
+        "fixed_programs_bootstrap95": [
+          1.8167,
+          3.4767
+        ],
+        "positive": 3,
+        "negative": 0,
+        "sign_test_p": 0.25
+      }
+    }
+  },
+  "starts": 500
+}

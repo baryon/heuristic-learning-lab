@@ -1,0 +1,47 @@
+{
+  "starts": 28,
+  "versions": {
+    "A": {
+      "actions": 2528,
+      "mean_us": 13.28,
+      "p95_us": 25,
+      "mean_total_us": 1198.89
+    },
+    "B1_2": {
+      "actions": 2002,
+      "mean_us": 298.13,
+      "p95_us": 427,
+      "mean_total_us": 21316.07
+    },
+    "B2_2": {
+      "actions": 1926,
+      "mean_us": 322.19,
+      "p95_us": 488,
+      "mean_total_us": 22162.0
+    },
+    "B3_2": {
+      "actions": 1955,
+      "mean_us": 242.37,
+      "p95_us": 363,
+      "mean_total_us": 16922.46
+    },
+    "C1_2": {
+      "actions": 1830,
+      "mean_us": 195.53,
+      "p95_us": 661,
+      "mean_total_us": 12779.39
+    },
+    "C2_2": {
+      "actions": 1778,
+      "mean_us": 349.74,
+      "p95_us": 599,
+      "mean_total_us": 22208.18
+    },
+    "C3_2": {
+      "actions": 1796,
+      "mean_us": 222.88,
+      "p95_us": 473,
+      "mean_total_us": 14296.14
+    }
+  }
+}
