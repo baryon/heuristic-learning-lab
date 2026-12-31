@@ -1,0 +1,11 @@
+{
+  "time": 1798723073478982003,
+  "hashes": {
+    "brief.md": "90f8b92203f4d3a359a3f80289a2594989df733e16d84e96d1846414ccba030e",
+    "protocol.md": "2006c5e4800b2cfe2abdae3d5d78723b48f08e7cfc81660915b7cf5c1f40db9d",
+    "world.py": "84eefffffb56225ab4159c5927548492a95a2f31fd94464d78a4f26e925cc124",
+    "capture.py": "c012d832ba28772169327aca6e1fbbddca545bf637a0a36ca3c71831deb68b27",
+    "first.csv": "513da21d6043dc44228b90fc49013e44169b7d1234c0b8f0ddc79cf9d5a9a005",
+    "later.csv": "72a58fda6cfeaec37c04a1cecdd8e452bdbe088ecb84da07ec869a498f51d20b"
+  }
+}

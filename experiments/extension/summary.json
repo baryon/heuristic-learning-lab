@@ -1,0 +1,420 @@
+{
+  "baseline": {
+    "short": {
+      "orders": 78125,
+      "correct": 45157,
+      "hits": 507459,
+      "positions": 546875,
+      "unseen_correct": 45157,
+      "unseen": 78125,
+      "first_error": {
+        "tape": "0000322",
+        "truth": "0000331",
+        "prediction": "0000330"
+      }
+    },
+    "long": {
+      "orders": 2048,
+      "correct": 58,
+      "hits": 57789,
+      "positions": 65536,
+      "unseen_correct": 58,
+      "unseen": 2048,
+      "first_error": {
+        "tape": "11024031221213200430003444241440",
+        "truth": "10124244412112230432002200314104",
+        "prediction": "10124244401112230432001200314104"
+      }
+    }
+  },
+  "best": {
+    "complete": {
+      "count": 45157,
+      "rules": [
+        "3012440123"
+      ]
+    },
+    "hits": {
+      "count": 507459,
+      "rules": [
+        "3012440123"
+      ]
+    }
+  },
+  "B": {
+    "candidates": {
+      "first": 1,
+      "later": 0,
+      "first_probes": 0,
+      "second_probes": 0,
+      "first_plus_probes": 0,
+      "first_plus_later": 0,
+      "second_input": 0,
+      "all_rows": 0
+    },
+    "probes": [
+      {
+        "tape": "32314041",
+        "primary": "33134412",
+        "rival": "33034421",
+        "observed": "33034421",
+        "primary_hits": 5,
+        "rival_hits": 8,
+        "fixed_count": 0,
+        "different": true,
+        "old_excluded": true
+      },
+      {
+        "tape": "43320110",
+        "primary": "44043401",
+        "rival": "44143412",
+        "observed": "44143412",
+        "primary_hits": 5,
+        "rival_hits": 8,
+        "fixed_count": 0,
+        "different": true,
+        "old_excluded": true
+      },
+      {
+        "tape": "44342414",
+        "primary": "40414141",
+        "rival": "40404040",
+        "observed": "40414141",
+        "primary_hits": 8,
+        "rival_hits": 5,
+        "fixed_count": 120,
+        "different": true,
+        "old_excluded": false
+      },
+      {
+        "tape": "44234143",
+        "primary": "40342413",
+        "rival": "40340402",
+        "observed": "40342413",
+        "primary_hits": 8,
+        "rival_hits": 5,
+        "fixed_count": 0,
+        "different": true,
+        "old_excluded": true
+      }
+    ],
+    "first_rival": {
+      "short": {
+        "orders": 78125,
+        "correct": 78125,
+        "hits": 546875,
+        "positions": 546875,
+        "unseen_correct": 78099,
+        "unseen": 78099,
+        "first_error": null
+      },
+      "long": {
+        "orders": 2048,
+        "correct": 2048,
+        "hits": 65536,
+        "positions": 65536,
+        "unseen_correct": 2048,
+        "unseen": 2048,
+        "first_error": null
+      }
+    },
+    "primary": {
+      "prior_count": 24,
+      "prior_fit": 24,
+      "short": {
+        "orders": 78125,
+        "correct": 78125,
+        "hits": 546875,
+        "positions": 546875,
+        "unseen_correct": 78099,
+        "unseen": 78099,
+        "first_error": null
+      },
+      "long": {
+        "orders": 2048,
+        "correct": 2048,
+        "hits": 65536,
+        "positions": 65536,
+        "unseen_correct": 2048,
+        "unseen": 2048,
+        "first_error": null
+      }
+    },
+    "rival": {
+      "prior_count": 24,
+      "prior_fit": 24,
+      "short": {
+        "orders": 78125,
+        "correct": 74313,
+        "hits": 542691,
+        "positions": 546875,
+        "unseen_correct": 74289,
+        "unseen": 78099,
+        "first_error": {
+          "tape": "0004422",
+          "truth": "0004030",
+          "prediction": "0004031"
+        }
+      },
+      "long": {
+        "orders": 2048,
+        "correct": 1190,
+        "hits": 63781,
+        "positions": 65536,
+        "unseen_correct": 1190,
+        "unseen": 2048,
+        "first_error": {
+          "tape": "22140224202100332300421333233440",
+          "truth": "20243311121320403120434410310204",
+          "prediction": "20243311121320403020434410310204"
+        }
+      }
+    },
+    "gap8": [
+      364865,
+      21844,
+      3640,
+      276,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "probe": "433",
+    "original": {
+      "slots": "440",
+      "short": {
+        "orders": 78125,
+        "correct": 78125,
+        "hits": 546875,
+        "positions": 546875,
+        "unseen_correct": 78099,
+        "unseen": 78099,
+        "first_error": null
+      },
+      "long": {
+        "orders": 2048,
+        "correct": 2048,
+        "hits": 65536,
+        "positions": 65536,
+        "unseen_correct": 2048,
+        "unseen": 2048,
+        "first_error": null
+      }
+    },
+    "repaired": {
+      "slots": "441",
+      "short": {
+        "orders": 78125,
+        "correct": 78125,
+        "hits": 546875,
+        "positions": 546875,
+        "unseen_correct": 78099,
+        "unseen": 78099,
+        "first_error": null
+      },
+      "long": {
+        "orders": 2048,
+        "correct": 2048,
+        "hits": 65536,
+        "positions": 65536,
+        "unseen_correct": 2048,
+        "unseen": 2048,
+        "first_error": null
+      }
+    }
+  },
+  "C": {
+    "candidates": {
+      "first": 1,
+      "later": 0,
+      "first_probes": 0,
+      "second_probes": 0,
+      "first_plus_probes": 0,
+      "first_plus_later": 0,
+      "second_input": 0,
+      "all_rows": 0
+    },
+    "probes": [
+      {
+        "tape": "34102310",
+        "primary": "34334433",
+        "rival": "34223322",
+        "observed": "34334033",
+        "primary_hits": 7,
+        "rival_hits": 2,
+        "fixed_count": 0,
+        "different": true,
+        "old_excluded": true
+      },
+      {
+        "tape": "42222401",
+        "primary": "43000123",
+        "rival": "43333012",
+        "observed": "43100123",
+        "primary_hits": 7,
+        "rival_hits": 2,
+        "fixed_count": 24,
+        "different": true,
+        "old_excluded": true
+      },
+      {
+        "tape": "32313003",
+        "primary": "33031301",
+        "rival": "33030311",
+        "observed": "33031301",
+        "primary_hits": 8,
+        "rival_hits": 6,
+        "fixed_count": 0,
+        "different": true,
+        "old_excluded": true
+      },
+      {
+        "tape": "43442414",
+        "primary": "44004141",
+        "rival": "44004040",
+        "observed": "44004141",
+        "primary_hits": 8,
+        "rival_hits": 6,
+        "fixed_count": 0,
+        "different": true,
+        "old_excluded": true
+      }
+    ],
+    "first_rival": {
+      "short": {
+        "orders": 78125,
+        "correct": 41199,
+        "hits": 459393,
+        "positions": 546875,
+        "unseen_correct": 41184,
+        "unseen": 78099,
+        "first_error": {
+          "tape": "0000320",
+          "truth": "0000332",
+          "prediction": "0000331"
+        }
+      },
+      "long": {
+        "orders": 2048,
+        "correct": 54,
+        "hits": 45702,
+        "positions": 65536,
+        "unseen_correct": 54,
+        "unseen": 2048,
+        "first_error": {
+          "tape": "11024031221213200430003444241440",
+          "truth": "10124244412112230432002200314104",
+          "prediction": "10124244334340320331003200314104"
+        }
+      }
+    },
+    "primary": {
+      "prior_count": 24,
+      "prior_fit": 24,
+      "short": {
+        "orders": 78125,
+        "correct": 78125,
+        "hits": 546875,
+        "positions": 546875,
+        "unseen_correct": 78099,
+        "unseen": 78099,
+        "first_error": null
+      },
+      "long": {
+        "orders": 2048,
+        "correct": 2048,
+        "hits": 65536,
+        "positions": 65536,
+        "unseen_correct": 2048,
+        "unseen": 2048,
+        "first_error": null
+      }
+    },
+    "rival": {
+      "prior_count": 24,
+      "prior_fit": 24,
+      "short": {
+        "orders": 78125,
+        "correct": 76077,
+        "hits": 544731,
+        "positions": 546875,
+        "unseen_correct": 76053,
+        "unseen": 78099,
+        "first_error": {
+          "tape": "0032311",
+          "truth": "0033030",
+          "prediction": "0033031"
+        }
+      },
+      "long": {
+        "orders": 2048,
+        "correct": 1315,
+        "hits": 64008,
+        "positions": 65536,
+        "unseen_correct": 1315,
+        "unseen": 2048,
+        "first_error": {
+          "tape": "31132210302144021333044013134341",
+          "truth": "32013023303341323410341133013112",
+          "prediction": "32013023303341133410341143013112"
+        }
+      }
+    },
+    "gap8": [
+      375169,
+      13696,
+      1760,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "probe": "422",
+    "original": {
+      "slots": "430",
+      "short": {
+        "orders": 78125,
+        "correct": 78125,
+        "hits": 546875,
+        "positions": 546875,
+        "unseen_correct": 78099,
+        "unseen": 78099,
+        "first_error": null
+      },
+      "long": {
+        "orders": 2048,
+        "correct": 2048,
+        "hits": 65536,
+        "positions": 65536,
+        "unseen_correct": 2048,
+        "unseen": 2048,
+        "first_error": null
+      }
+    },
+    "repaired": {
+      "slots": "431",
+      "short": {
+        "orders": 78125,
+        "correct": 78125,
+        "hits": 546875,
+        "positions": 546875,
+        "unseen_correct": 78099,
+        "unseen": 78099,
+        "first_error": null
+      },
+      "long": {
+        "orders": 2048,
+        "correct": 2048,
+        "hits": 65536,
+        "positions": 65536,
+        "unseen_correct": 2048,
+        "unseen": 2048,
+        "first_error": null
+      }
+    }
+  }
+}

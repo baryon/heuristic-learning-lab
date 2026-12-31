@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T13 · 怎么推翻整套旧解释？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#132f43;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:940px;margin:auto;padding:27px 3vw 58px}small{color:#0d7060;font-weight:750;letter-spacing:.11em}
+h1{font-size:clamp(23px,3.8vw,35px);margin:3px 0 5px}h2{font-size:18px;margin:0}
+p{margin:6px 0;color:#506375}nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+select,input,button{font:inherit;background:#fff;border:1px solid #bbccc9;padding:6px 10px;color:inherit;border-radius:7px;cursor:pointer;max-width:100%}
+#tape{cursor:text;letter-spacing:.15em;width:10em}#run{background:#0a6959;color:#fff;border-color:#0a6959}
+section{border:1px solid #d5e0df;border-radius:13px;background:white;margin:14px 0;padding:15px 19px}
+#text{border-radius:8px;background:#e1ede6;padding:10px 12px}#grid{display:grid;align-items:center;gap:4px;margin:12px 0}
+#grid button{background:#e9f0f2;border:none;border-radius:5px;font-size:16px;padding:6px 0;min-width:0}
+#grid button.good{background:#d3ede4}#grid button.bad{background:#f9d8c5}#grid button.now{box-shadow:inset 0 0 0 2px #143a4c}
+#grid span{font-size:14px}#grid button.count{font-size:14px;background:#edf1e8}#grid button.none{background:#9a4128;color:white}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}article{border:1px solid #d7e1df;background:#f6f8f5;border-radius:10px;padding:11px 14px}
+.shelf{display:flex;gap:5px;margin:6px 0 9px}.shelf b{background:#e2e9ed;text-align:center;border-radius:5px;flex:1;padding:4px;font-size:18px}
+.shelf b.item{background:#0a6959;color:white}.caption{font-size:14px;color:#52697a}
+@media(max-width:690px){main{padding:15px 2vw}body,select,input,button,#grid button{font-size:14px}section{padding:10px}#grid{gap:2px}#grid span{font-size:12px}#grid button.count{font-size:clamp(8px,2.4vw,12px);letter-spacing:-.03em}.cols{grid-template-columns:1fr;gap:6px}nav{gap:6px}.shelf b{font-size:16px;padding:2px}.caption{font-size:12px}}
+</style>
+<main>
+<small>HEURISTIC LEARNING LAB　/　T13</small>
+<h1>哪一步推翻了整套旧解释？</h1>
+<p>柜子里有五件工具。旧模型假设从位置 3 或 4 取件时，各自按固定顺序重排。两处分别有 120 种可能，一共 14,400 种解释。</p>
+<nav><select id="choice" aria-label="实验"></select>
+<input id="tape" aria-label="取件序列" maxlength="8" inputmode="numeric" value="33211"><button id="run">试取</button></nav>
+<div id="text" aria-live="polite"></div>
+<section>
+<h2>从第一步开始排除候选</h2>
+<div id="grid"></div>
+<p class="caption">每列是一步。候选数只用当前序列的累计读数计算。若加上第一批十条记录，开头只剩旧机这一种解释。青色为预测正确，橙色为错误。点击任意格查看柜子。</p>
+</section>
+<section>
+<h2 id="step"></h2>
+<div class="cols" id="boxes"></div>
+<p id="reason"></p>
+<nav><button id="prev">上一步</button><button id="next">下一步</button></nav>
+</section>
+<p class="caption">位置从左至右为 0 至 4。两台机器各自从 01234 开始。自选取件请填 1 至 8 个数字，每个取 0 至 4。作者的预测来自交付文件。简例由评测者另行构造，未发给作者。</p>
+</main>
+<script>
+const options=[{"name": "简例 · 五步反例", "tape": "33211"}, {"name": "B · 第 1 轮 · 实验 1", "tape": "32314041", "primary": "33134412", "rival": "33034421"}, {"name": "B · 第 1 轮 · 实验 2", "tape": "43320110", "primary": "44043401", "rival": "44143412"}, {"name": "C · 第 1 轮 · 实验 1", "tape": "34102310", "primary": "34334433", "rival": "34223322"}, {"name": "C · 第 1 轮 · 实验 2", "tape": "42222401", "primary": "43000123", "rival": "43333012"}, {"name": "B · 第 2 轮 · 实验 1", "tape": "44342414", "primary": "40414141", "rival": "40404040"}, {"name": "B · 第 2 轮 · 实验 2", "tape": "44234143", "primary": "40342413", "rival": "40340402"}, {"name": "C · 第 2 轮 · 实验 1", "tape": "32313003", "primary": "33031301", "rival": "33030311"}, {"name": "C · 第 2 轮 · 实验 2", "tape": "43442414", "primary": "44004141", "rival": "44004040"}, {"name": "首批 · 记录 1", "tape": "2201144"}, {"name": "首批 · 记录 2", "tape": "4124233"}, {"name": "首批 · 记录 3", "tape": "0232122"}, {"name": "首批 · 记录 4", "tape": "0122142"}, {"name": "首批 · 记录 5", "tape": "2404011"}, {"name": "首批 · 记录 6", "tape": "2334244"}, {"name": "首批 · 记录 7", "tape": "1231200"}, {"name": "首批 · 记录 8", "tape": "1001112"}, {"name": "首批 · 记录 9", "tape": "3121141"}, {"name": "首批 · 记录 10", "tape": "2200022"}, {"name": "追加 · 记录 1", "tape": "3124021"}, {"name": "追加 · 记录 2", "tape": "4041134"}, {"name": "追加 · 记录 3", "tape": "4131110"}, {"name": "追加 · 记录 4", "tape": "3033244"}, {"name": "追加 · 记录 5", "tape": "3002111"}, {"name": "追加 · 记录 6", "tape": "2431230"}, {"name": "追加 · 记录 7", "tape": "4101111"}, {"name": "追加 · 记录 8", "tape": "2140121"}, {"name": "追加 · 记录 9", "tape": "3414341"}, {"name": "追加 · 记录 10", "tape": "0043002"}, {"name": "追加 · 记录 11", "tape": "4000123"}, {"name": "追加 · 记录 12", "tape": "3010023"}],el=id=>document.getElementById(id)
+const perm=s=>s.length?[...s].flatMap(c=>perm(s.replace(c,'')).map(t=>c+t)):['']
+const permutations=perm('01234'), rules=permutations.flatMap(x=>permutations.map(y=>x+y))
+function trace(t,repaired){
+ let p=[...'01234'],last=false
+ return [...t].map(x=>{
+  const before=p.join(''),i=p.indexOf(x),event=repaired&&last&&i>=3
+  last=i>=3
+  p.splice(+event,0,p.splice(i,1)[0])
+  return {x,i,before,after:p.join(''),event}
+ })
+}
+function counts(t,truth){
+ let active=rules.map(c=>[c,'01234'])
+ return [...t].map((x,j)=>{
+  let i=truth[j].i
+  active=active.filter(r=>r[1][i]===x)
+  for(const r of active){
+   let p=r[1]
+   r[1]=i<3?x+p.replace(x,''):[...r[0].slice((i-3)*5,(i-2)*5)].map(a=>p[a]).join('')
+  }
+  return active.length
+ })
+}
+let T,O,R,A,k
+const slots=seq=>seq.map(v=>v.i).join('')
+function draw(index){
+ k=Math.min(T.length-1,Math.max(0,index))
+ el('grid').querySelectorAll('button').forEach(b=>b.classList.toggle('now',+b.dataset.i===k))
+ const shelf=(s,x)=>'<div class="shelf">'+[...s].map(c=>'<b class="'+(c===x?'item':'')+'">'+c+'</b>').join('')+'</div>'
+ el('step').textContent='第 '+(k+1)+' 步　取工具 '+T[k]
+ el('boxes').innerHTML=[O[k],R[k]].map((v,i)=>'<article><strong>'+(i?'维修机':'旧机')+'　读到位置 '+v.i+'</strong><div class="caption">取出前</div>'+shelf(v.before,v.x)+'<div class="caption">放回后</div>'+shelf(v.after,v.x)+'</article>').join('')
+ el('reason').textContent=R[k].event?'维修机连续两次从后两格取件。这次工具放在位置 1。读数记录在放回之前，后续取件才有可能看出区别。':'这一步两台机器都把工具移到最左端。此前的操作可能已经让柜序不同。'
+ el('prev').disabled=k===0;el('next').disabled=k===T.length-1
+}
+function show(t,extra){
+ if(!/^[0-4]{1,8}$/.test(t)){el('text').textContent='请填写 1 至 8 位，每位只能是 0 至 4。';return}
+ T=t;O=trace(t,false);R=trace(t,true);A=counts(t,R)
+ const zero=A.indexOf(0),old=slots(O),y=slots(R),first=O.findIndex((v,j)=>v.i!==R[j].i)
+ el('text').textContent=zero>=0&&first===zero?'第 '+(zero+1)+' 步同时排除旧机和其余所有固定重排。':(first<0?'旧机和维修机的读数完全相同。':'第 '+(first+1)+' 步排除旧机。')+(zero<0?'这条记录还容许 '+A.at(-1)+' 种固定重排。':'第 '+(zero+1)+' 步排除了所有固定重排。')
+ let g=el('grid');g.replaceChildren();g.style.gridTemplateColumns='62px repeat('+t.length+',minmax(0,1fr))'
+ function row(label,items,mode){
+  const name=document.createElement('span');name.textContent=label;g.append(name)
+  ;[...items].forEach((v,j)=>{
+   let b=document.createElement('button')
+   b.dataset.i=j;b.textContent=v;b.onclick=()=>draw(j)
+   b.className=mode==='compare'?(v===y[j]?'good':'bad'):mode==='count'?(v===0?'count none':'count'):''
+   g.append(b)
+  })
+ }
+ row('取件',t);row('实测',y);row('旧机',old,'compare')
+ if(extra){row('主解释',extra.primary,'compare');row('竞争',extra.rival,'compare')}
+ row('候选数',A,'count');draw(zero>=0?zero:Math.max(first,0))
+}
+for(const x of options)el('choice').add(new Option(x.name))
+let custom=new Option('自选序列');el('choice').add(custom)
+function pick(){
+ let o=options[el('choice').selectedIndex]
+ if(o){el('tape').value=o.tape;show(o.tape,o.primary?o:null)}
+ else el('tape').focus()
+}
+el('choice').onchange=pick
+el('run').onclick=()=>{el('choice').selectedIndex=options.length;show(el('tape').value)}
+el('tape').onkeydown=e=>{if(e.key==='Enter')el('run').click()}
+el('prev').onclick=()=>draw(k-1);el('next').onclick=()=>draw(k+1)
+pick()
+</script></html>
