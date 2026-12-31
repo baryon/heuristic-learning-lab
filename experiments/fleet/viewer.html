@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T14 · 八台工具柜，哪几台需要新解释？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#172f46;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1000px;margin:auto;padding:24px 3vw 54px}small{font-weight:700;letter-spacing:.12em;color:#067365}
+h1{font-size:clamp(23px,3.7vw,33px);margin:5px 0}h2{font-size:18px;margin:0}
+p{color:#526474;margin:5px 0}nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0;align-items:center}
+button,select{font:inherit;color:inherit;border:1px solid #b8cbc8;background:white;padding:6px 10px;border-radius:7px;cursor:pointer;max-width:100%}
+#tabs{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}#tabs button{display:grid;gap:3px;text-align:left;padding:9px;font-size:14px}
+#tabs b{font-size:20px}.active{color:white;background:#086b60}section{background:white;border:1px solid #d3dfda;border-radius:13px;padding:16px 19px;margin:14px 0}
+#actual{padding:10px 13px;background:#dcefe7;border-radius:9px}
+table{border-collapse:collapse;width:100%;text-align:right;margin-top:7px}th,td{padding:6px 4px;border-bottom:1px solid #e5ebe7}
+th{font-size:14px;color:#516675}td:first-child,th:first-child{text-align:left}
+.caption{font-size:14px;color:#526474;margin:9px 0}
+#grid{display:grid;align-items:center;gap:4px;margin:12px 0;font-size:15px}
+#grid b{font-weight:500;padding:6px 0;background:#ecf1f3;text-align:center;border-radius:4px}
+#grid .hit{background:#ceebe1}#grid .miss{background:#f6d4bd}
+@media(max-width:680px){main{padding:14px 2.5vw}body,button,select{font-size:14px}section{padding:10px}#tabs{grid-template-columns:repeat(4,1fr)}#tabs button{font-size:12px;padding:5px 8px}#tabs b{font-size:16px}th,td{font-size:12px;padding:5px 2px}.caption{font-size:12px}#grid{gap:2px;font-size:13px}#grid b{padding:4px 0}}
+</style>
+<main>
+<small>HEURISTIC LEARNING LAB　/　T14</small>
+<h1>八台工具柜，哪几台需要新解释？</h1>
+<p>每台随机记录十条订单。两名开发者分别决定保留默认程序、重新校准或扩大假设范围。点击一台设备查看。</p>
+<nav id="tabs"></nav>
+<div id="actual"></div>
+<section>
+<h2>每笔订单的全部位置都猜对才计一次</h2>
+<table><thead><tr><th>版本</th><th>判定</th><th>七步 / 78,125</th><th>32 步 / 2,048</th></tr></thead><tbody id="scores"></tbody></table>
+<p class="caption">每个长度都从初始柜序 01234 开始。七步穷举所有订单，32 步是封存程序后抽取的共同样本。</p>
+</section>
+<section>
+<h2>哪条实验排除了哪个解释？</h2>
+<nav><select id="role" aria-label="作者"><option value="B">开发者 B</option><option value="C">开发者 C</option></select>
+<select id="sample" aria-label="取件记录"></select></nav>
+<div id="grid"></div>
+<p id="verdict"></p>
+<p class="caption">从左向右依次取件，下方是取出前的位置。青色表示与实测相同，橙色表示不同。主、竞争两种预测都在看实验结果之前交付。终稿可以利用实验结果。</p>
+</section>
+</main>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id)
+const nameOf={keep:'保留',refit:'校准',extend:'扩展'}
+const desc={standard:'按默认规则放到最左端',inset:'从后两格取件时插到位置 1',exchange:'从后两格取件时与最左端的工具交换',item:'工具 2 从后两格取出时插到位置 1',pair:'连续两次从后两格取件时，本次插到位置 1',even:'偶数步从后两格取件时插到位置 1',repeat:'上次和本次都从位置 4 取件时，本次放回原位'}
+let unit='D'
+function selectUnit(key){
+ unit=key
+ const d=data[key]
+ for(const b of el('tabs').children)b.classList.toggle('active',b.dataset.unit===key)
+ el('actual').textContent=key+' 的真实规律　'+desc[d.kind]+'。十条作业记录还容许 '+d.fixed+' 种旧规则。'
+ const table=el('scores');table.replaceChildren()
+ function add(label,decision,obj){
+  const row=table.insertRow()
+  for(const x of [label,nameOf[decision],obj.short.correct.toLocaleString('en-US'),obj.long.correct.toLocaleString('en-US')])row.insertCell().textContent=x
+ }
+ add('默认','keep',d.baseline)
+ for(const r of ['B','C']){
+  add(r+' 初稿',d[r].before,d[r].primary)
+  add(r+' 终稿',d[r].after,d[r].final)
+ }
+ change()
+}
+function change(){
+ const s=el('sample'),rows=data[unit][el('role').value].examples
+ s.replaceChildren()
+ rows.forEach((x,i)=>s.add(new Option(x.name+'　'+x.tape,i)))
+ render()
+}
+function render(){
+ const d=data[unit][el('role').value],v=d.examples[+el('sample').value]
+ const g=el('grid');g.replaceChildren()
+ g.style.gridTemplateColumns='58px repeat('+v.tape.length+',1fr)'
+ for(const [k,n] of [['tape','取件'],['observed','实测'],['old','默认'],['primary','主解释'],['rival','竞争'],['final','终稿']]){
+  const label=document.createElement('span');label.textContent=n;g.append(label)
+  ;[...v[k]].forEach((x,i)=>{
+    const cell=document.createElement('b');cell.textContent=x
+    if(k!=='tape'&&k!=='observed')cell.className=v.observed[i]===x?'hit':'miss'
+    g.append(cell)
+  })
+ }
+ el('verdict').textContent='初稿主解释吻合 '+d.primary.fit+'/10 条原记录，竞争解释吻合 '+d.rival.fit+'/10 条。'+(d.tests.length?'该作者在这台设备做了 '+d.tests.length+' 条实验，主解释整条命中 '+d.primary.probe_fit+' 条，竞争解释命中 '+d.rival.probe_fit+' 条。':'该作者在此未分配实验。')
+}
+for(const [u,d] of Object.entries(data)){
+ const b=document.createElement('button');b.dataset.unit=u;b.innerHTML='<b>'+u+'</b>'+nameOf[d.action]+' · 真值';b.onclick=()=>selectUnit(u);el('tabs').append(b)
+}
+el('role').onchange=change;el('sample').onchange=render;selectUnit(unit)
+</script></html>

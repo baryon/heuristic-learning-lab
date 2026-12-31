@@ -1,0 +1,10 @@
+{
+  "A": {"action": "refit", "tests": ["34211344"]},
+  "B": {"action": "refit", "tests": ["13101410"]},
+  "C": {"action": "keep", "tests": ["32114033"]},
+  "D": {"action": "extend", "tests": ["03314220"]},
+  "E": {"action": "extend", "tests": ["42210343"]},
+  "F": {"action": "extend", "tests": ["23010220"]},
+  "G": {"action": "extend", "tests": ["43412344"]},
+  "H": {"action": "keep", "tests": ["43310433"]}
+}

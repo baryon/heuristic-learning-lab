@@ -1,0 +1,13 @@
+{
+  "time": 1798729374914283651,
+  "hashes": {
+    "record/B/guess.py": "0d88bac616987b2b99a1dcd1927d8e95dac5d06603a05b5dda320126bab15b0d",
+    "record/B/plan.json": "b6c97a104d76a00a649320a4772b6a568a13508e37c7784ebc3f44d1d630eb18",
+    "record/B/stage1.md": "747e8f0109f56f402cdfdf3c027b04fb4629e3445e2ba4795a871eb63893422a",
+    "record/C/guess.py": "41b8dfc48a7b54997c308d48998d2d8c8ccf69861d61983c4fa7f54f9e79d1b1",
+    "record/C/plan.json": "a0e99f2e0bc0b5b5fa44341bdfbd187f9fb1a7d3c200c829ec9b9da0f4f62751",
+    "record/C/stage1.md": "b5657cfe911c19b010d0694d04fb4aae7b15258c6ce9fd505940253c6f10fb19",
+    "record/B/forecasts.json": "f30a4fc4d4c91dd6be97091c7b9632a029cc19f4825444df06178344e043deb0",
+    "record/C/forecasts.json": "d45fb359d76f1094a031417e38506e6a59e6715e58febe13b154b026fcdcfd38"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "seed": 859582219827347888,
+  "types": {
+    "A": "inset",
+    "B": "exchange",
+    "C": "standard",
+    "D": "even",
+    "E": "repeat",
+    "F": "item",
+    "G": "pair",
+    "H": "standard"
+  }
+}

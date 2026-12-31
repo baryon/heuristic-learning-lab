@@ -1,0 +1,12 @@
+{
+  "time": 1798729125488376340,
+  "hashes": {
+    "brief.md": "1b01d69b1f29116a7fc1ad6604a4756ea00f8ddee5899f713c17f39c628ebc39",
+    "protocol.md": "f6725160fae49633568ce72c61f181f87b1f4a3650c48dbe09db290ca9c39302",
+    "world.py": "3e2b7365554fc913f36568bea7f25bdfd26f778347501608b77175af9030a37c",
+    "capture.py": "6e09cc088bb7b5283edfcdc96799ef966a0fbe48e053c48c9f34d59dad374096",
+    "record/factory.json": "b6427d180cca96a5b80f1c774c37bc54e9a593aea6aa558919dd32534f53da44",
+    "logs.csv": "d8505f55b1d650bcc75a8d0445482994d33d6cbee84639f4dbcdc1ec924b1507",
+    "../extension/fixed.py": "ea4add1f7962a77f66d1b17808d2101d1f05c01ea0770916bd04fc929b23290b"
+  }
+}
