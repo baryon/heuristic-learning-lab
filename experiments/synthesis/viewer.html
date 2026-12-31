@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T17 · 旧规则都被推翻后，程序学到了什么？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#152f43;font:16px/1.56 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1010px;margin:auto;padding:24px 3vw 55px}small{font-weight:750;letter-spacing:.12em;color:#087163}
+h1{font-size:clamp(23px,3.4vw,33px);margin:5px 0}h2{font-size:18px;margin:0}
+p{color:#526474;margin:5px 0}nav{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0;align-items:center}
+button,select{font:inherit;color:inherit;border:1px solid #b8cbc8;background:white;padding:6px 10px;border-radius:7px;cursor:pointer;max-width:100%}
+section{background:white;border:1px solid #d3dfda;border-radius:13px;padding:16px 19px;margin:14px 0}
+#summary{padding:10px 13px;background:#dcefe7;border-radius:9px}
+.caption{font-size:14px;color:#526474;margin:9px 0}
+#grid{display:grid;align-items:center;gap:4px;margin:12px 0;font-size:15px}
+#grid b{font-weight:500;padding:6px 0;background:#ecf1f3;text-align:center;border-radius:4px}
+#grid .hit{background:#ceebe1}#grid .miss{background:#f6d4bd}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+article{border-radius:9px;background:#f3f7f5;padding:9px 11px}
+article strong{display:block;color:#00705c;font-size:22px}
+code{font-size:15px;letter-spacing:.04em;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;text-align:right;margin:8px 0}td,th{padding:6px 3px;border-bottom:1px solid #e4ebe7}
+th{font-size:14px;color:#516675}td:first-child,th:first-child{text-align:left}
+summary{cursor:pointer;color:#016959}.active{background:#086b60;color:white}
+tr.chosen{background:#e3f3e9}#evidence{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
+@media(max-width:680px){main{padding:14px 2.5vw}body,button,select{font-size:14px}section{padding:10px}
+td,th{font-size:11px;padding:5px 2px}#cards{gap:5px}article{font-size:12px;padding:6px}article strong{font-size:16px}.caption{font-size:12px}#grid{gap:2px;font-size:12px}#grid b{padding:4px 0}code{font-size:12px}#evidence{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<small>HEURISTIC LEARNING LAB　/　T17</small>
+<h1>旧规则都被推翻后，程序学到了什么？</h1>
+<p>先锁定程序，再独立出题。每批从 24 条作业出发，预测两次实验结果，最后用 192 条十二步订单检验模型。</p>
+<nav><select id="role" aria-label="开发者"><option value="B">开发者 B</option><option value="C">开发者 C</option></select>
+<select id="kind" aria-label="机制"></select><select id="batch" aria-label="批次"></select></nav>
+<div id="summary"></div>
+<section>
+<h2>六批作业的平均整单命中率</h2>
+<table><thead><tr><th>机制</th><th>旧库上限</th><th>初稿</th><th>一次实验</th><th>终稿</th><th>通过批次</th></tr></thead><tbody id="scores"></tbody></table>
+<p class="caption">旧库上限是看到测试答案后选出的最佳单项。通过要求终稿能举证排除整个旧库，解释已有观测，并猜对全部新订单。旧机的最后一列只统计全对批次。</p>
+</section>
+<section>
+<h2 id="title"></h2>
+<div id="cards"></div>
+<nav id="steps"><button>第一次实验</button><button>第二次实验</button><button>终稿复核</button></nav>
+<div id="statement"></div>
+<div id="grid"></div>
+<div id="note" class="caption"></div>
+<details><summary>看排除证据与模型内容</summary><p id="proof"></p><div id="evidence"></div><b>主模型</b><br><code id="model"></code><br><b>竞争模型</b><br><code id="rival"></code></details>
+</section>
+</main>
+<script>
+const data=__DATA__,el=id=>document.getElementById(id),pct=n=>n.toFixed(1)+'%'
+let step=0
+function render(){
+ const k=el('kind').value,r=el('role').value,i=el('batch').value,stats=data.stats[r]
+ const g=stats.new.rounds
+ el('summary').textContent='四种新机制　初稿 '+pct(g[0].rate)+'　终稿 '+pct(g[2].rate)+'　旧机回归 '+pct(stats.old.rounds[2].rate)
+ const body=el('scores');body.replaceChildren()
+ for(const name of [...data.new,'old']){
+  const d=stats[name],row=body.insertRow(),a=d.rounds[2]
+  if(name===k||(name==='old'&&!data.new.includes(k)))row.className='chosen'
+  for(const s of [name==='old'?'14 种旧机':name,pct(100*d.oracle/(192*a.n)),...d.rounds.map(x=>pct(x.rate)),(name==='old'?a.perfect:a.success)+'/'+a.n])row.insertCell().textContent=s
+ }
+ el('title').textContent=k+'　批次 '+i
+ const item=data.logs[i+'-'+k+'-'+r],x=item[step]
+ el('cards').innerHTML=item.map((v,j)=>'<article>'+['初稿','一次实验后','终稿'][j]+'<strong>'+v.correct+'/192</strong>旧库剩 '+v.left+' 项</article>').join('')
+ ;[...el('steps').children].forEach((b,j)=>b.classList.toggle('active',j===step))
+ el('statement').textContent=x.status==='ok'?(step<2?'看反馈前的预测':'终稿的'+(x.correct===192?'第一条测试订单':'第一条错误订单')):'提交异常　'+x.status
+ const grid=el('grid');grid.replaceChildren()
+ grid.style.gridTemplateColumns='52px repeat('+x.t.length+',minmax(0,1fr))'
+ function add(label,t,compare){
+  const lb=document.createElement('span');lb.textContent=label;grid.append(lb)
+  ;[...t].forEach((v,j)=>{const b=document.createElement('b');b.textContent=v;if(compare)b.className=v===x.y[j]?'hit':'miss';grid.append(b)})
+ }
+ add('取件',x.t);add('实测',x.y);add('主解释',x.a,true)
+ if(step<2)add('竞争',x.b,true)
+ el('note').textContent='青色为正确位置，橙色为错误位置。'+(step<2?(x.distinct?'两种解释与已有证据都相容，且对此实验预测不同。':'本次没有形成两种都能解释已有记录且预测不同的假设。'):'提交终稿后才抽取评分订单。')
+ el('proof').textContent=x.proof===null?'未声明全部排除。':(x.verified?'排除证据已核验。':'证据不足。')+'以下列出提交的记录，左边为取件，右边为读数。'
+ el('evidence').replaceChildren()
+ for(const s of x.rows){let c=document.createElement('code');c.textContent=s;el('evidence').append(c)}
+ el('model').textContent=JSON.stringify(x.primary);el('rival').textContent=JSON.stringify(x.rival)
+}
+for(const k of [...data.new,...data.old])el('kind').add(new Option(k,k))
+for(let i=0;i<6;i++)el('batch').add(new Option('批次 '+i,i))
+for(const name of ['role','kind','batch'])el(name).onchange=render
+;[...el('steps').children].forEach((b,j)=>b.onclick=()=>{step=j;render()})
+render()
+</script></html>

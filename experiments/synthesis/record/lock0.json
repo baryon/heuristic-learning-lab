@@ -1,0 +1,18 @@
+{
+  "time": 1798731295396580389,
+  "files": {
+    "protocol.md": "beb5f323b1b457c3c9edbe164eaec91a9004a38066d243a2b194840d47c2159b",
+    "brief.md": "fc016504ec3359a94556886ac12adebd2373e5c58e6b3278fcaa0ae722b3e3c7",
+    "setter.md": "4b876d9be43d608e30ad3ca01bbba087ae330c46e42d5e58b5d0b870f3d9b05d",
+    "legacy.py": "961acd23b6243a4a2fed57e3db1f88a1dc2e981d0793e83d624265c8a93c5bec",
+    "capture.py": "6d0e6f62bb97041920f80a988b5477cf658e0c7f19c8ab3fac08f1b241d2fe69",
+    "../extension/fixed.py": "ea4add1f7962a77f66d1b17808d2101d1f05c01ea0770916bd04fc929b23290b",
+    "../unlabeled/setup.py": "a1088e46abd5eeba3d9958642a112a9cdd3e6a03e4aa79f9c04ca7557bccf9de",
+    "../unlabeled/world.py": "d10eaef8623880d6f0f3a0879afc5014fad69abb4f59e05c885857eb630070a1",
+    "../unlabeled/run.py": "9c616eb2c4f0e4caaaa2de450bcb8430aeb7db70807284e2ecdddb8f695ea101",
+    "../unlabeled/record/B/induce.py": "fede840cfb7e4ad600da12bf16a9ca8997499b38d0f81413a1c375b2cc75b262",
+    "../fleet/record/B/skill.py": "bf6e7e99f7af35982531e277e5d98d31dbd4e571321e1e3ca1f0619e2b5719cf",
+    "../unlabeled/record/C/induce.py": "ec8a5fec1367195e4e0b0cc8bae6a47ceb4e2242eaa89d45069e02b4bb105cd5",
+    "../fleet/record/C/skill.py": "03cdd3b8d1570038d79511951eba552d8f205a85f16063af95d743107042c44f"
+  }
+}
