@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T20 · 什么时候必须多取两件？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f0;color:#142f42;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1020px;padding:24px 3vw 48px;margin:auto}
+small{color:#06715d;letter-spacing:.12em;font-weight:750}
+h1{font-size:clamp(23px,3.4vw,33px);margin:4px 0}h2{font-size:18px;margin:0}
+p{margin:7px 0;color:#536372}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+section{background:white;border:1px solid #d3dfda;border-radius:13px;padding:16px 18px;margin:0 0 14px;min-width:0}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:9px 0}
+button,select{font:inherit;border:1px solid #b8cbc8;border-radius:7px;color:inherit;background:white;padding:5px 9px;cursor:pointer;max-width:100%}
+button:disabled{opacity:.53;cursor:default}
+button[aria-pressed=true]{background:#076a59;color:white}
+table{width:100%;border-collapse:collapse;text-align:right;margin:8px 0}
+td,th{padding:6px 2px;border-bottom:1px solid #e4ebe7}
+th{font-size:14px;color:#526474}
+td:first-child,th:first-child{text-align:left}
+#probes td{font-family:ui-monospace,monospace;font-size:14px}
+.hit{background:#d3eee4}.miss{background:#f8d7c4}
+#probes .hit,#probes .miss{border-radius:4px;padding:2px 1px}
+.caption{font-size:14px;color:#526474}
+#grid{display:grid;grid-template-columns:4em repeat(12,1fr);align-items:center;gap:4px;margin:12px 0}
+#grid b{font-weight:550;text-align:center;border-radius:4px;padding:6px 0}
+#grid b.base{background:#edf1f4}
+#summary{padding:7px 11px;border-radius:7px;background:#e2f2ec}
+#jump{color:#006653}
+@media(max-width:840px){.split{grid-template-columns:1fr;gap:0}}
+@media(max-width:600px){
+main{padding:15px 2.6vw}body,select,button{font-size:14px}
+section{padding:11px}td,th,#probes td{font-size:12px}#grid{gap:2px;font-size:12px;grid-template-columns:3em repeat(12,1fr)}
+.caption{font-size:13px}#grid b{padding:4px 0}}
+
+code{font:15px ui-monospace,monospace;letter-spacing:.04em}
+#summary{margin-bottom:14px}#choices{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}
+#choices label{white-space:nowrap}
+.metrics{display:flex;gap:8px;justify-content:space-between;margin:10px 0;flex-wrap:wrap}
+.metrics div{padding:9px 12px;background:#eff4f3;border-radius:8px;flex:1}
+.metrics b{font-size:23px;display:block;color:#096b58}
+article{padding:10px 12px;background:#eef7f1;border-radius:9px;margin:8px 0}
+article.warn{background:#fff1e3}
+.trace{display:grid;grid-template-columns:5em repeat(12,1fr);align-items:center;gap:3px;font-size:14px}
+.trace b{text-align:center;border-radius:3px;padding:5px 0;background:#edf3f4;font-weight:550}
+.trace b.hit{background:#fbdabc}
+button.active{background:#076a59;color:white}
+@media(max-width:600px){.metrics div{font-size:12px;padding:6px}.metrics b{font-size:20px}.trace{font-size:12px;gap:2px;grid-template-columns:4em repeat(12,1fr)}code{font-size:13px}}
+</style>
+<main>
+<small>自动工具柜　/　实验 20</small>
+<h1>什么时候必须多取两件？</h1>
+<p>每次取件前读出位置。柜子按使用次数排序，同次数最近取用优先。所有工具共用一个未知上限，也可能一直累计。</p>
+<nav id="choices">
+<label>程序 <select id="role"><option>B</option><option>C</option></select></label>
+<label>订单最长 <select id="h"></select></label>
+<label>总预算 <select id="budget"></select></label>
+<label>真实设备 <select id="cap"></select></label>
+<label>作业批次 <select id="batch"></select></label>
+</nav>
+<div id="summary" aria-live="polite"></div>
+<div class="split" id="pair"></div>
+<section>
+<h2>改变订单长度和预算</h2>
+<p class="caption">表内是允许单串最长十二步时，两份程序各自在主组能确定预测的案例数。每格包含封顶 3、4、5 和累计四种设备，各 16 批。点击一格切换上方回放。</p>
+<table><thead><tr><th>订单长度</th><th>预算 8</th><th>预算 10</th><th>预算 12</th><th>预算 16</th></tr></thead>
+<tbody id="matrix"></tbody></table>
+<p class="caption">主组都从同一批 24 条作业开始。封顶 2 的对照从初始作业就能确定，未计入表格。预测确定表示所有符合观测的解释在目标长度内给出相同的读数。</p>
+</section>
+</main>
+<script>
+const data=__DATA__, $=id=>document.getElementById(id);
+const nameOf=c=>c?"封顶 "+c:"累计";
+const hs=[8,10,12],bs=[8,10,12,16];
+for(const [key,values] of [["h",hs],["budget",bs],["cap",[4,5,0,3,2]],["batch",Array.from({length:16},(_,i)=>i)]]){
+ for(const v of values) $(key).add(new Option(key==="cap"?nameOf(v):key==="batch"?v:v+" 步",v));
+}
+$("budget").value=16;$("h").value=12;
+function line(title,t,against=""){
+ return "<span>"+title+"</span>"+Array.from({length:12},(_,j)=>j<t.length?'<b class="'+(against&&against[j]!==t[j]?"hit":"")+'">'+t[j]+"</b>":"<span></span>").join("");
+}
+function trace(log,m,b){
+ const first=log[0],last=log[log.length-1],cost=log.reduce((n,d)=>n+d.test.length,0);
+ let html="<section><h2>每次实验最多 "+m+" 步</h2>";
+ html+='<div class="metrics"><div>已用预算<b>'+cost+" / "+b+"</b></div><div>预测类别<b>"+first.classes+" → "+last.classes+"</b></div></div>";
+ for(const d of log)if(d.test)html+='<div class="trace">'+line("取件",d.test)+line("读数",d.answer)+"</div>";
+ html+="<p>相容解释　"+last.live.map(nameOf).join("、")+"</p>";
+ if(last.challenge){
+  const [r,t]=last.challenge,[a,y]=last.counter;
+  html+='<article class="warn"><strong>保留歧义 · 首选'+nameOf(last.primary)+'</strong><br>下方订单能让两种解释给出不同读数。橙格标出分歧。</article><div class="trace">'+line("反例",t)+line(nameOf(last.primary),a)+line(nameOf(r),y,a)+"</div>";
+ }else{
+  html+="<article><strong>预测已确定 · "+nameOf(last.primary)+"</strong><br>"+(last.live.length>1?"几个上限仍然相容，但在当前订单长度内的读数完全相同。":cost?"实验后只剩一种预测。":"初始记录足够，直接停止。")+"</article>";
+ }
+ return html+"</section>";
+}
+function refresh(){
+ const [r,i,c,h,b]=["role","batch","cap","h","budget"].map(id=>$(id).value);
+ const logs=[8,12].map(m=>data.pool[data.ids[[r,i,c,h,b,m].join("-")]]);
+ $("summary").textContent="实验前判断　"+(logs[0][0].classes===1?"初始作业已经足够。":logs[0][0].short?"八步以内的实验足以保证确定预测。":"即使不限次数，八步实验也无法保证确定预测。");
+ $("pair").innerHTML=logs.map((v,j)=>trace(v,j?12:8,b)).join("");
+ $("matrix").innerHTML=hs.map(x=>"<tr><th>"+x+" 步</th>"+bs.map(y=>{
+   const [n,total]=data.totals[[r,x,y,12].join("-")];
+   return '<td><button data-h="'+x+'" data-b="'+y+'" class="'+(x==h&&y==b?"active":"")+'">'+n+"/"+total+"</button></td>";
+ }).join("")+"</tr>").join("");
+ document.querySelectorAll("#matrix button").forEach(btn=>btn.onclick=()=>{
+   $("h").value=btn.dataset.h;$("budget").value=btn.dataset.b;refresh()
+ });
+}
+document.querySelectorAll("select").forEach(v=>v.onchange=refresh);
+refresh();
+</script></html>
