@@ -1,0 +1,12 @@
+{
+  "freeze": "2026-12-31T11:04:03.587790+00:00",
+  "files": {
+    "private/reference.py": "866ee6ed96e3725b457c22e47f67e0aadb912500ce6b472692503a297eea36b6",
+    "programs/B-v1.py": "bddf747494fbfe331a0e066886638b7c4e70679962466f1f9c1bd8531a77868f",
+    "programs/B-v2.py": "08f13ad8b77b309f6723dbfbfc0d4d90a2bdd0454f989b1cf144ef10239b10b9",
+    "programs/C-v1.py": "35e4cbb2889817f72d1deee51868cceca23f8aa2760e9df71cb92988d9a395cd",
+    "programs/C-v2.py": "6933634e55fa6204dacc7b1d87c691dbe7ddc86b2a76dad10986749bf3a3da77"
+  },
+  "seed": 334915014496522815101455953954238695198,
+  "draw": "2026-12-31T11:04:03.587808+00:00"
+}

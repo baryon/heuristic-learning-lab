@@ -1,0 +1,11 @@
+{
+  "created": "2026-12-31T10:58:19.847467+00:00",
+  "seed": 61866998920398991775525701834,
+  "files": {
+    "public/brief.md": "554485223d8bd35a81dd5be64d0ee76cf117158cb0b6ab9f743f51bd2e7dbe41",
+    "protocol.md": "9044849acd7eb3733bca798a650e8d978515dedca8e15678ccfb8b306aec3d0e",
+    "private/reference.py": "866ee6ed96e3725b457c22e47f67e0aadb912500ce6b472692503a297eea36b6",
+    "private/world.py": "a7b0ecc4c0acb6212cca6f6c565a689261edb1ba7539fca5dc4eeefe1eb500e6",
+    "public/history.csv": "213cab3c6e287c96e54312dff352e2baba7522a4407192dff7a2d0f8128599d0"
+  }
+}

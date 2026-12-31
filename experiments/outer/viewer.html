@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T4 · 报警以后，分拣恢复了吗？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4f1;color:#1a3142;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1130px;margin:auto;padding:30px 4vw}
+h1{margin:4px 0;font-size:clamp(24px,3.4vw,36px);letter-spacing:-.03em}
+small{color:#096559;letter-spacing:.1em;font-weight:650}
+p{color:#526470;margin:6px 0 12px}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:18px 0}
+button,select{background:white;color:inherit;font:inherit;border:1px solid #c2d0d7;border-radius:7px;padding:6px 11px;cursor:pointer}
+button:hover{border-color:#0d7164}
+button:disabled{opacity:.5;cursor:default}
+section{background:white;padding:16px clamp(8px,2vw,22px);border:1px solid #d9e3e3;border-radius:12px}
+#desc,#detail{border-radius:8px;padding:11px 15px;background:#deede6;margin:10px 0}
+#detail{background:#eef3f8}
+.row{display:grid;grid-template-columns:85px 1fr 64px 60px 45px;align-items:center;gap:10px;min-height:44px;text-align:right}
+.row>span:first-child{text-align:left;font-weight:600}
+.head{color:#516675;font-size:13px}
+canvas{width:100%;display:block;height:38px;cursor:crosshair}
+#step{width:100%;margin:0;accent-color:#08665c;cursor:pointer}
+footer{font-size:14px;color:#50626e;margin-top:12px}
+#jump{background:#08665c;color:white}
+#tick{min-width:72px}
+@media(max-width:650px){
+main{padding:16px 2vw}body,select,button{font-size:13px}.row{grid-template-columns:45px 1fr 44px 32px 29px;gap:4px}.head{font-size:11px}nav{gap:5px}
+button,select{padding:5px}footer{font-size:12px}
+}
+</style>
+<main>
+<small>HEURISTIC LEARNING LAB　 /　T4　 ·　四轨分拣器</small>
+<h1>报警以后，分拣恢复了吗？</h1>
+<p>选择同一区块的四种情况，比较六个程序面对相同工件时的决定。每行从左到右记录 96 次验收。</p>
+<nav>
+<select id="scene" aria-label="环境"><option value="drift">试运行见过的变化</option><option value="novel">未见过的变化</option><option value="surface">只变读数关系</option><option value="same">保持不变</option></select>
+<select id="block" aria-label="配对区块"></select>
+<button id="jump">跳到分界</button><button id="alarm">跳到首次报警</button>
+</nav>
+<div id="desc"></div>
+<section>
+<div class="row head"><span>程序</span><span>第 1 → 96 步</span><span>后段</span><span>报警</span><span>选择</span></div>
+<div id="traces"></div>
+<nav><button id="back" aria-label="上一步">←</button><span id="tick"></span><button id="next" aria-label="下一步">→</button><button id="diff">下一处分歧</button></nav>
+<input id="step" aria-label="当前步" type="range" min="1" max="96" value="1">
+<div id="detail"></div>
+</section>
+<footer><b style="color:#08665c">青色</b>为匹配验收，<b style="color:#b53f2d">红色</b>为未匹配。橙色三角指首次报警，虚线标出分界，深色竖线是当前步。后段从分界当步起算。无实质变化时，分界只用于配对。验收可能误记，标准出口供离线复核，程序行动前能看到本步四项读数和此前历史。“下一处分歧”在 B 或 C 改写前后选了不同出口的步次间循环。</footer>
+</main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id);
+const labels=['固定','选版','B 初版','B 修订','C 初版','C 修订'];
+const notes={same:'规律和读数关系都保持不变。',surface:'分界后 d 独立取值，原公式继续有效。',drift:'分界后 a ≥ 2 且 c 为奇数时，原出口加 2 后除以 4 取余。', novel:'分界后 b 为奇数且 c ≥ 2 时，原出口加 2 后除以 4 取余。'};
+let uid,first,inputs,series,earliest;
+function line(canvas,moves,alarm,t){
+ const ctx=canvas.getContext('2d'),w=canvas.width/96;
+ ctx.fillStyle='#f0f3f2';ctx.fillRect(0,18,canvas.width,40);
+ for(let j=0;j<96;j++){
+  ctx.fillStyle=moves[j]===inputs[j*6+4]?'#278577':'#de674e';
+  ctx.fillRect(j*w,18,w-1.3,40)
+ }
+ ctx.setLineDash([4,4]);ctx.strokeStyle='#0c3b47';ctx.lineWidth=3;
+ ctx.beginPath();ctx.moveTo((first-1)*w,0);ctx.lineTo((first-1)*w,76);ctx.stroke();
+ ctx.fillStyle='#16273d';ctx.fillRect((t-.5)*w-1.8,9,3.6,60);
+ if(alarm){
+  const x=(alarm-.5)*w;ctx.fillStyle='#d67f00';ctx.beginPath();
+  ctx.moveTo(x-11,0);ctx.lineTo(x+11,0);ctx.lineTo(x,18);ctx.closePath();ctx.fill();
+ }
+}
+function show(){
+ const t=+el('step').value, start=6*(t-1);
+ el('tick').textContent='第 '+t+' 步';
+ el('back').disabled=t===1;el('next').disabled=t===96;
+ const s=inputs.slice(start,start+6);
+ el('detail').textContent='读数 (a,b,c,d) = ('+[...s.slice(0,4)].join(', ')+')　 标准出口 '+s[5]+'　 验收 '+s[4]+(s[4]!==s[5]?'（误记）':'');
+ const box=el('traces');box.replaceChildren();
+ series.forEach(([moves,alarm],i)=>{
+  let wins=0;
+  for(let j=first-1;j<96;j++)wins+=Number(moves[j]===inputs[6*j+4]);
+  const row=document.createElement('div');row.className='row';
+  row.innerHTML='<span>'+labels[i]+'</span><canvas width="1536" height="76"></canvas><span>'+wins+'/'+(97-first)+'</span><span>'+(alarm||'—')+'</span><b>'+(moves[t-1]||'—')+'</b>';
+  row.lastChild.style.color=moves[t-1]===s[4]?'#08665c':'#b53f2d';
+  const c=row.querySelector('canvas');line(c,moves,alarm,t);
+  c.onclick=e=>go(1+Math.floor(e.offsetX/c.clientWidth*96));
+  box.append(row)
+ });
+}
+function go(t){el('step').value=t;show()}
+function refresh(){
+ const k=el('scene').value;
+ [uid,first,inputs,series]=data[el('block').value][k];
+ el('diff').disabled=series[2][0]===series[3][0]&&series[4][0]===series[5][0];
+ el('desc').textContent=uid+'　分界在第 '+first+' 步。'+notes[k];
+ earliest=Math.min(97,...series.map(s=>s[1]||97));el('alarm').disabled=earliest>96;
+ go(first)
+}
+for(let i=0;i<300;i++)el('block').add(new Option('区块 '+i,i));
+el('scene').onchange=el('block').onchange=refresh;
+el('step').oninput=show;
+el('jump').onclick=()=>go(first);el('alarm').onclick=()=>go(earliest);
+el('back').onclick=()=>go(+el('step').value-1);el('next').onclick=()=>go(+el('step').value+1);
+el('diff').onclick=()=>{
+ for(let j=+el('step').value;j<+el('step').value+96;j++){
+  const i=j%96;
+  if(series[2][0][i]!==series[3][0][i]||series[4][0][i]!==series[5][0][i])return go(i+1)
+ }
+};
+refresh();
+</script>
+</html>

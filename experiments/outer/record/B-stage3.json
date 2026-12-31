@@ -1,0 +1,13 @@
+{
+  "time": "2026-12-31T11:02:39.234964+00:00",
+  "files": {
+    "record/B-plan2.json": "f599d521b5882e1323dfa83a8147b4536328a5cc9f60ce29fd9072157338d132"
+  },
+  "inputs": {
+    "answer1.csv": "fdf41d7febc244046bd0d505b83dc1c40e22c5f0754748ed9179fbbeac6b7455",
+    "pilot.csv": "f6549fb4a95d5e76601ef154a851f7adbb1e09002fb7a4703f50099ed6830c0d"
+  },
+  "modified_ns": {
+    "plan2.json": 1798714944138522081
+  }
+}

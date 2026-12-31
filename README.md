@@ -13,6 +13,12 @@
 
 [调查档案](docs/investigation.zh-CN.md) · [研究报告 PDF](docs/JEPA_5KB_Research_2026-12-31.pdf) · [游戏实验分析](docs/games.zh-CN.md) · [运行指南](docs/game-guide.zh-CN.md) · [研究过程与证据索引](docs/research-log.zh-CN.md)
 
+## T4 · 能发现规律失效，为什么还会越改越错？
+
+两位 Codex 求解者各自从 32 条记录提出假设，指定输入检验，发现分拣规律失效后复查并改写程序。面对试运行见过的变化，两份修订在新工件上的命中率分别提高 24.07 和 12.72 个百分点。换成另一种变化，两份程序都略有退步。
+
+[阅读盲测报告](docs/06-outer-loop.zh-CN.md) · [逐步比较六份程序](docs/outer-loop.html) · [事前约定](experiments/outer/protocol.md) · [预测、代码与运行方法](experiments/outer/README.md)
+
 ## 同样记一位，记输赢还是记第 13 件货物？
 
 装架任务有两种来货规则，每局分别有 15 件和 12 件。在四局开发后选程序，记录“有没有看到第 13 件”比只记输赢更能识别刚才的来货规则。开发与评价规则相同时，标准组多赢 40/1,000 局，压力组多赢 24/1,000 局。故意在两阶段之间切换规则，分别少赢 55 局和 20 局。这个信号由研究者设计，尚未验证生成器能否自行发现它。
@@ -105,6 +111,10 @@ python3 -ISB experiments/feedback/chart.py --check
 python3 -ISB experiments/failure/report.py
 python3 -ISB experiments/failure/viewer.py --check
 python3 -ISB tools/inspect_ice.py 15 79
+
+# 复核 T4 的实验预测、逐流成绩和回放。重跑用 python3 -ISB experiments/outer/run.py rerun
+python3 -ISB experiments/outer/score.py
+python3 -ISB experiments/outer/viewer.py --check
 ```
 
 重跑物理仿真需另外取得上游源码并安装 MuJoCo，见[相机实验指南](experiments/camera/README.md)。原始 250 个开局分别在五种设置下运行，统计时应按开局配对。仓库保留本次实验脚本和记录，第三方代码、论文和演示材料通过原始链接引用。
@@ -112,5 +122,7 @@ python3 -ISB tools/inspect_ice.py 15 79
 ## 进展与下一步
 
 T1 在两个自建任务上复用了相同的评测和打包流程，两题均由同一会话设计和求解。T2 用双摆做了三对开发比较。T3 在随机冰湖上做了六对开发比较，真实败局反馈带来的胜率差在标准组为 +2.17 个百分点，在压力组为 −1.67 个百分点，两组区间都包含零。
+
+T4 从[归纳偏置研究](docs/04-inductive-bias.zh-CN.md)进一步检验了[外层智能](docs/06-outer-loop.zh-CN.md)。
 
 [研究任务书](prompts/Codex_Heuristic_Learning_Skill_Lab.md) 中的完整验收仍在进行。重跑固定候选只复核结果。项目尚未验证任意网页或桌面游戏控制、真机执行和完整系统隔离。
