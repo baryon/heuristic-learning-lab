@@ -1,0 +1,632 @@
+{
+  "B": {
+    "main": {
+      "mean": 0.1484375,
+      "ci95": [
+        0.0205078125,
+        0.2783203125
+      ],
+      "break_even": 0.43286219081272087
+    },
+    "conditions": {
+      "recover": {
+        "scores": {
+          "auto": {
+            "score": 44943,
+            "queries": 932,
+            "at64": 0,
+            "spent_four_before64": 8,
+            "errors": 0
+          },
+          "hold": {
+            "score": 44936,
+            "queries": 930,
+            "at64": 6,
+            "spent_four_before64": 0,
+            "errors": 0
+          },
+          "neutral": {
+            "score": 44444,
+            "queries": 1432,
+            "at64": 512,
+            "spent_four_before64": 0,
+            "errors": 0
+          },
+          "check": {
+            "score": 44453,
+            "queries": 1428,
+            "at64": 512,
+            "spent_four_before64": 0,
+            "errors": 0
+          },
+          "original": {
+            "score": 43527,
+            "queries": 985,
+            "at64": 7,
+            "spent_four_before64": 21,
+            "errors": 0
+          }
+        },
+        "effects": {
+          "hold-auto": {
+            "n": 512,
+            "net": -7,
+            "mean": -0.013671875,
+            "phases": [
+              1,
+              -5,
+              -3
+            ],
+            "wins": 3,
+            "ties": 505,
+            "losses": 4
+          },
+          "neutral-hold": {
+            "n": 512,
+            "net": -492,
+            "mean": -0.9609375,
+            "phases": [
+              0,
+              -488,
+              -4
+            ],
+            "wins": 2,
+            "ties": 23,
+            "losses": 487
+          },
+          "check-neutral": {
+            "n": 512,
+            "net": 9,
+            "mean": 0.017578125,
+            "phases": [
+              0,
+              0,
+              9
+            ],
+            "wins": 7,
+            "ties": 503,
+            "losses": 2
+          },
+          "check-auto": {
+            "n": 512,
+            "net": -490,
+            "mean": -0.95703125,
+            "phases": [
+              1,
+              -493,
+              2
+            ],
+            "wins": 1,
+            "ties": 29,
+            "losses": 482
+          },
+          "auto-original": {
+            "n": 512,
+            "net": 1416,
+            "mean": 2.765625,
+            "phases": [
+              654,
+              36,
+              726
+            ],
+            "wins": 362,
+            "ties": 59,
+            "losses": 91
+          },
+          "check-original": {
+            "n": 512,
+            "net": 926,
+            "mean": 1.80859375,
+            "phases": [
+              655,
+              -457,
+              728
+            ],
+            "wins": 289,
+            "ties": 77,
+            "losses": 146
+          }
+        }
+      },
+      "relapse": {
+        "scores": {
+          "auto": {
+            "score": 42803,
+            "queries": 1184,
+            "at64": 18,
+            "spent_four_before64": 19,
+            "errors": 0
+          },
+          "hold": {
+            "score": 42807,
+            "queries": 1183,
+            "at64": 33,
+            "spent_four_before64": 0,
+            "errors": 0
+          },
+          "neutral": {
+            "score": 42300,
+            "queries": 1628,
+            "at64": 512,
+            "spent_four_before64": 0,
+            "errors": 0
+          },
+          "check": {
+            "score": 43445,
+            "queries": 1603,
+            "at64": 512,
+            "spent_four_before64": 0,
+            "errors": 0
+          },
+          "original": {
+            "score": 43305,
+            "queries": 1009,
+            "at64": 8,
+            "spent_four_before64": 26,
+            "errors": 0
+          }
+        },
+        "effects": {
+          "hold-auto": {
+            "n": 512,
+            "net": 4,
+            "mean": 0.0078125,
+            "phases": [
+              11,
+              -13,
+              6
+            ],
+            "wins": 4,
+            "ties": 501,
+            "losses": 7
+          },
+          "neutral-hold": {
+            "n": 512,
+            "net": -507,
+            "mean": -0.990234375,
+            "phases": [
+              0,
+              -421,
+              -86
+            ],
+            "wins": 3,
+            "ties": 84,
+            "losses": 425
+          },
+          "check-neutral": {
+            "n": 512,
+            "net": 1145,
+            "mean": 2.236328125,
+            "phases": [
+              0,
+              0,
+              1145
+            ],
+            "wins": 282,
+            "ties": 214,
+            "losses": 16
+          },
+          "check-auto": {
+            "n": 512,
+            "net": 642,
+            "mean": 1.25390625,
+            "phases": [
+              11,
+              -434,
+              1065
+            ],
+            "wins": 204,
+            "ties": 109,
+            "losses": 199
+          },
+          "auto-original": {
+            "n": 512,
+            "net": -502,
+            "mean": -0.98046875,
+            "phases": [
+              264,
+              -13,
+              -753
+            ],
+            "wins": 182,
+            "ties": 61,
+            "losses": 269
+          },
+          "check-original": {
+            "n": 512,
+            "net": 140,
+            "mean": 0.2734375,
+            "phases": [
+              275,
+              -447,
+              312
+            ],
+            "wins": 211,
+            "ties": 57,
+            "losses": 244
+          }
+        }
+      }
+    },
+    "relapse": {
+      "by64": {
+        "auto": {
+          "n": 441,
+          "net": 718,
+          "mean": 1.6281179138321995,
+          "phases": [
+            11,
+            -364,
+            1071
+          ],
+          "wins": 204,
+          "ties": 103,
+          "losses": 134
+        },
+        "neutral": {
+          "n": 441,
+          "net": 1151,
+          "mean": 2.6099773242630384,
+          "phases": [
+            0,
+            0,
+            1151
+          ],
+          "wins": 279,
+          "ties": 155,
+          "losses": 7
+        }
+      },
+      "later": {
+        "auto": {
+          "n": 71,
+          "net": -76,
+          "mean": -1.0704225352112675,
+          "phases": [
+            0,
+            -70,
+            -6
+          ],
+          "wins": 0,
+          "ties": 6,
+          "losses": 65
+        },
+        "neutral": {
+          "n": 71,
+          "net": -6,
+          "mean": -0.08450704225352113,
+          "phases": [
+            0,
+            0,
+            -6
+          ],
+          "wins": 3,
+          "ties": 59,
+          "losses": 9
+        }
+      }
+    },
+    "posthoc_after_relapse": {
+      "auto": 18013,
+      "hold": 18012,
+      "neutral": 17575,
+      "check": 18719,
+      "original": 19014
+    }
+  },
+  "C": {
+    "main": {
+      "mean": 0.1796875,
+      "ci95": [
+        0.0419921875,
+        0.31640625
+      ],
+      "break_even": 0.41170825335892514
+    },
+    "conditions": {
+      "recover": {
+        "scores": {
+          "auto": {
+            "score": 45023,
+            "queries": 906,
+            "at64": 4,
+            "spent_four_before64": 11,
+            "errors": 0
+          },
+          "hold": {
+            "score": 45018,
+            "queries": 899,
+            "at64": 6,
+            "spent_four_before64": 0,
+            "errors": 0
+          },
+          "neutral": {
+            "score": 44523,
+            "queries": 1402,
+            "at64": 512,
+            "spent_four_before64": 0,
+            "errors": 0
+          },
+          "check": {
+            "score": 44594,
+            "queries": 1394,
+            "at64": 512,
+            "spent_four_before64": 0,
+            "errors": 0
+          },
+          "original": {
+            "score": 44877,
+            "queries": 960,
+            "at64": 14,
+            "spent_four_before64": 12,
+            "errors": 0
+          }
+        },
+        "effects": {
+          "hold-auto": {
+            "n": 512,
+            "net": -5,
+            "mean": -0.009765625,
+            "phases": [
+              -1,
+              -2,
+              -2
+            ],
+            "wins": 4,
+            "ties": 504,
+            "losses": 4
+          },
+          "neutral-hold": {
+            "n": 512,
+            "net": -495,
+            "mean": -0.966796875,
+            "phases": [
+              0,
+              -487,
+              -8
+            ],
+            "wins": 1,
+            "ties": 25,
+            "losses": 486
+          },
+          "check-neutral": {
+            "n": 512,
+            "net": 71,
+            "mean": 0.138671875,
+            "phases": [
+              0,
+              0,
+              71
+            ],
+            "wins": 19,
+            "ties": 492,
+            "losses": 1
+          },
+          "check-auto": {
+            "n": 512,
+            "net": -429,
+            "mean": -0.837890625,
+            "phases": [
+              -1,
+              -489,
+              61
+            ],
+            "wins": 9,
+            "ties": 34,
+            "losses": 469
+          },
+          "auto-original": {
+            "n": 512,
+            "net": 146,
+            "mean": 0.28515625,
+            "phases": [
+              54,
+              12,
+              80
+            ],
+            "wins": 253,
+            "ties": 100,
+            "losses": 159
+          },
+          "check-original": {
+            "n": 512,
+            "net": -283,
+            "mean": -0.552734375,
+            "phases": [
+              53,
+              -477,
+              141
+            ],
+            "wins": 157,
+            "ties": 102,
+            "losses": 253
+          }
+        }
+      },
+      "relapse": {
+        "scores": {
+          "auto": {
+            "score": 43118,
+            "queries": 1002,
+            "at64": 9,
+            "spent_four_before64": 15,
+            "errors": 0
+          },
+          "hold": {
+            "score": 43129,
+            "queries": 995,
+            "at64": 13,
+            "spent_four_before64": 0,
+            "errors": 0
+          },
+          "neutral": {
+            "score": 42655,
+            "queries": 1481,
+            "at64": 512,
+            "spent_four_before64": 0,
+            "errors": 0
+          },
+          "check": {
+            "score": 43731,
+            "queries": 1470,
+            "at64": 512,
+            "spent_four_before64": 0,
+            "errors": 0
+          },
+          "original": {
+            "score": 43107,
+            "queries": 1060,
+            "at64": 20,
+            "spent_four_before64": 16,
+            "errors": 0
+          }
+        },
+        "effects": {
+          "hold-auto": {
+            "n": 512,
+            "net": 11,
+            "mean": 0.021484375,
+            "phases": [
+              4,
+              -3,
+              10
+            ],
+            "wins": 8,
+            "ties": 501,
+            "losses": 3
+          },
+          "neutral-hold": {
+            "n": 512,
+            "net": -474,
+            "mean": -0.92578125,
+            "phases": [
+              0,
+              -433,
+              -41
+            ],
+            "wins": 6,
+            "ties": 70,
+            "losses": 436
+          },
+          "check-neutral": {
+            "n": 512,
+            "net": 1076,
+            "mean": 2.1015625,
+            "phases": [
+              0,
+              0,
+              1076
+            ],
+            "wins": 248,
+            "ties": 244,
+            "losses": 20
+          },
+          "check-auto": {
+            "n": 512,
+            "net": 613,
+            "mean": 1.197265625,
+            "phases": [
+              4,
+              -436,
+              1045
+            ],
+            "wins": 212,
+            "ties": 57,
+            "losses": 243
+          },
+          "auto-original": {
+            "n": 512,
+            "net": 11,
+            "mean": 0.021484375,
+            "phases": [
+              247,
+              3,
+              -239
+            ],
+            "wins": 240,
+            "ties": 79,
+            "losses": 193
+          },
+          "check-original": {
+            "n": 512,
+            "net": 624,
+            "mean": 1.21875,
+            "phases": [
+              251,
+              -433,
+              806
+            ],
+            "wins": 264,
+            "ties": 71,
+            "losses": 177
+          }
+        }
+      }
+    },
+    "relapse": {
+      "by64": {
+        "auto": {
+          "n": 441,
+          "net": 749,
+          "mean": 1.6984126984126984,
+          "phases": [
+            7,
+            -367,
+            1109
+          ],
+          "wins": 212,
+          "ties": 53,
+          "losses": 176
+        },
+        "neutral": {
+          "n": 441,
+          "net": 1147,
+          "mean": 2.600907029478458,
+          "phases": [
+            0,
+            0,
+            1147
+          ],
+          "wins": 247,
+          "ties": 193,
+          "losses": 1
+        }
+      },
+      "later": {
+        "auto": {
+          "n": 71,
+          "net": -136,
+          "mean": -1.9154929577464788,
+          "phases": [
+            -3,
+            -69,
+            -64
+          ],
+          "wins": 0,
+          "ties": 4,
+          "losses": 67
+        },
+        "neutral": {
+          "n": 71,
+          "net": -71,
+          "mean": -1.0,
+          "phases": [
+            0,
+            0,
+            -71
+          ],
+          "wins": 1,
+          "ties": 51,
+          "losses": 19
+        }
+      }
+    },
+    "posthoc_after_relapse": {
+      "auto": 18211,
+      "hold": 18222,
+      "neutral": 17818,
+      "check": 18890,
+      "original": 18330
+    }
+  }
+}

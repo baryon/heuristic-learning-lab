@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T8 · 复发能赶上第 64 步的实验吗？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#1b3544;font:16px/1.6 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1030px;margin:auto;padding:25px 3vw 50px}small{font-weight:700;letter-spacing:.1em;color:#126559}
+h1{margin:5px 0;font-size:clamp(23px,3.3vw,35px)}h2{font-size:19px;margin:0}p{margin:5px 0;color:#506677}
+section{background:white;border:1px solid #d5dfdb;border-radius:14px;margin:14px 0;padding:16px 20px}
+nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:11px 0}
+select,button{color:inherit;font:inherit;background:white;border-radius:7px;border:1px solid #c2cfd2;padding:5px 10px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center}
+canvas{display:block;width:100%;cursor:crosshair;touch-action:none}
+input{display:block;width:100%;accent-color:#096d5f;cursor:pointer;margin:8px 0 13px}label{display:flex;justify-content:space-between;gap:4px}output{font-weight:700}
+#gain{font-size:30px;font-weight:700;margin-right:8px}#balance{min-height:3em;font-size:15px;margin:3px 0 0}
+footer{color:#536778;font-size:14px}table{width:100%;border-collapse:collapse;text-align:right;margin:9px 0}td,th{padding:5px;border-bottom:1px solid #e7edeb}
+th{font-size:14px;color:#536778}th:first-child,td:first-child{text-align:left}tr.sel{background:#eaf4ee;color:#095e50;font-weight:650}
+@media(max-width:720px){.grid{grid-template-columns:1fr;gap:8px}main{padding:18px 2vw}section{padding:11px}body,select,button{font-size:14px}td,th,footer{font-size:12px}th,td{padding:4px 2px}nav{gap:6px}#balance{min-height:0}}
+</style>
+<main>
+<small>HEURISTIC LEARNING LAB　/　T8　·　512 对设备</small>
+<h1>复发能赶上第 64 步的实验吗？</h1>
+<p>每条线运行 96 步。预留一次定向复查，能比改写版自主排期多得几分？</p>
+<nav><select id="role" aria-label="程序"><option value="C">程序 C</option><option value="B">程序 B</option></select>
+<button id="reset">恢复实验比例</button></nav>
+<section>
+<div class="grid">
+<div><canvas id="chart" aria-label="横轴为复发率，纵轴为复发中晚于第 64 步的比例。可用旁边的滑块读取加权收益。"></canvas></div>
+<div>
+<label for="share">恢复后复发的比例 <output id="p"></output></label>
+<input id="share" type="range" min="0" max="1000" step="1" value="500">
+<label for="late">复发中晚于第 64 步的比例 <output id="q"></output></label>
+<input id="late" type="range" min="0" max="512" step="1">
+<div><span id="gain"></span>分 / 每条流</div>
+<p id="balance"></p>
+</div>
+</div>
+<footer>青色表示定向复查有利，橙色表示自主排期有利，深色曲线为估计的零收益线。点击图中任一点或拖动滑块，只改变三类样本的权重。下表各组均值保持不变。</footer>
+<table><thead><tr><th>分组</th><th>条数</th><th>自主</th><th>定向复查</th><th>分差</th></tr></thead><tbody id="means"></tbody></table>
+</section>
+<section>
+<h2>同一组工件，换一种排期</h2>
+<nav><select id="pair" aria-label="配对编号"></select><select id="kind" aria-label="结局"><option value="1">恢复后复发</option><option value="0">一直保持正常至结束</option></select><button id="early">看早复发</button><button id="later">看晚复发</button></nav>
+<div id="times"></div>
+<table><thead><tr><th>程序和排期</th><th>查询步号</th><th>第 64 步台架</th><th>总分</th></tr></thead><tbody id="detail"></tbody></table>
+<footer>箭头前为四位输入，箭头后为台架回答。2011 在正常时答 3，故障时答 1。0000 在两种状态下都答 0。原版指 T5 原程序，其余四行使用同一份 T7 改写版。每条流至多查询四次，每次查询占一步。</footer>
+</section>
+</main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id);
+const fixed=x=>x.toFixed(3), signed=x=>(x>0?'+':'')+fixed(x), pct=x=>(100*x).toFixed(1)+'%';
+const lateCount=data.C.filter(([s])=>s[2]>64).length;
+let means,area;
+function prepare(){
+ const rows=data[el('role').value];
+ const groups=[rows,rows.filter(([s])=>s[2]<=64),rows.filter(([s])=>s[2]>64)];
+ means=groups.map((g,i)=>{
+   const total=j=>g.reduce((v,row)=>v+row[1][+!!i][j][0],0)/g.length;
+   return [total(0),total(3),total(3)-total(0)]
+ });
+ el('means').innerHTML=['没有复发','至第 64 步已复发','此后才复发'].map((label,i)=>
+   '<tr><td>'+label+'</td><td>'+groups[i].length+'</td><td>'+fixed(means[i][0])+'</td><td>'+fixed(means[i][1])+'</td><td>'+signed(means[i][2])+'</td></tr>').join('');
+ update();detail()
+}
+function gain(p,q){return (1-p)*means[0][2]+p*((1-q)*means[1][2]+q*means[2][2])}
+function update(){
+ const p=el('share').value/1000,q=el('late').value/512;
+ el('p').textContent=pct(p);el('q').textContent=pct(q);
+ const v=gain(p,q),end=gain(1,q),base=gain(0,q);
+ el('gain').textContent=signed(v);el('gain').style.color=v>0?'#07685d':'#b74e2b';
+ el('balance').textContent=end>0?'按当前早晚比例，复发率超过 '+pct(-base/(end-base))+' 时，定向复查的平均收益转正。':'按当前早晚比例，复发率即使达到 100%，定向复查也没有净收益。';
+ const c=el('chart'),ctx=c.getContext('2d'),w=c.clientWidth,h=Math.round(w*.64);
+ c.width=2*w;c.height=2*h;c.style.height=h+'px';ctx.scale(2,2);
+ const x=42,y=25,W=w-57,H=h-69;area={x,y,W,H};
+ for(let j=0;j<80;j++)for(let i=0;i<100;i++){
+  const value=gain((i+.5)/100,1-(j+.5)/80);
+  ctx.fillStyle=(value>0?'rgba(16,143,126,':'rgba(229,110,55,')+(.06+Math.min(.87,.5*Math.abs(value)))+')';
+  ctx.fillRect(x+i*W/100,y+j*H/80,W/100+.35,H/80+.35)
+ }
+ ctx.fillStyle='#385166';ctx.font='12px system-ui';ctx.textAlign='left';ctx.fillText('晚复发占比',x,15);
+ for(const f of [0,.5,1]){
+  ctx.textAlign='right';ctx.fillText(f*100+'%',x-5,y+(1-f)*H+4);
+  ctx.textAlign='center';ctx.fillText(f*100+'%',x+f*W,y+H+16)
+ }
+ ctx.fillText('复发率',x+W/2,h-6);
+ ctx.strokeStyle='#193447';ctx.lineWidth=1.6;ctx.beginPath();
+ for(let i=0;i<=500;i++){
+  const late=i/500,edge=gain(1,late);
+  if(edge<0)break;
+  ctx.lineTo(x+W*(-base/(edge-base)),y+(1-late)*H)
+ }
+ ctx.stroke();ctx.beginPath();ctx.arc(x+p*W,y+(1-q)*H,5,0,Math.PI*2);
+ ctx.fillStyle='#172e42';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='white';ctx.stroke()
+}
+function detail(){
+ const [s,r]=data[el('role').value][+el('pair').value],k=+el('kind').value;
+ el('times').textContent='第 '+s[0]+' 步出现故障，第 '+s[1]+' 步恢复'+(k?'，第 '+s[2]+' 步复发。':'，随后保持正常。');
+ el('detail').innerHTML=['自主','只留额度','查对照点','定向复查','原版自主'].map((name,j)=>{
+  const [score,steps,z]=r[k][j];
+  return '<tr class="'+([0,3].includes(j)?'sel':'')+'"><td>'+name+'</td><td>'+(steps.join('、')||'无')+'</td><td>'+(z?z.slice(0,4)+' → '+z[4]:'—')+'</td><td>'+score+'</td></tr>'
+ }).join('')
+}
+function pick(e){
+ const b=el('chart').getBoundingClientRect();
+ el('share').value=Math.round(1000*(e.clientX-b.left-area.x)/area.W);
+ el('late').value=Math.round(512*(1-(e.clientY-b.top-area.y)/area.H));update()
+}
+for(let i=0;i<data.C.length;i++)el('pair').add(new Option('配对 '+i,i));
+el('chart').onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);pick(e)};
+el('chart').onpointermove=e=>{if(e.buttons)pick(e)};
+el('share').oninput=el('late').oninput=window.onresize=update;
+el('reset').onclick=()=>{el('share').value=500;el('late').value=lateCount;update()};
+el('role').onchange=prepare;el('kind').onchange=el('pair').onchange=detail;
+for(const [id,i] of [['early',0],['later',3]])el(id).onclick=()=>{el('pair').value=i;el('kind').value=1;detail()};
+el('late').value=lateCount;prepare()
+</script>
+</html>

@@ -1,0 +1,19 @@
+{
+  "time": "2026-12-31T11:55:16.827292+00:00",
+  "files": {
+    "experiments/reserve/protocol.md": "b51ba6947841987796588ec4724ef4d86dad09140690a3dd158523cfa477b08a",
+    "experiments/reserve/run.py": "9d6591efb8b53c058fac2c36a0c84e7d9e23f6ab88d7ea2f98f1804f63886d3e",
+    "experiments/relapse/campaign.py": "36508555c0dd1e7ade816d934122d8a8d34abe43855dfcf2dd567b63076d80e6",
+    "experiments/relapse/score.py": "8bb1bec20359acf909f28b1bb65da7ddcaa7e36629ec535c594ed1daef04a388",
+    "experiments/relapse/record/lock.json": "b2742c530251e10d9e889602ddf57b58ea8c2ac316473079e5e70b0f68542ff1",
+    "experiments/relapse/record/freeze.json": "e1e8ef48c69ccbe230b078756caa51bac0361234557b5e6cbdad29466cd09ebc",
+    "experiments/relapse/record/dev.json": "1d080870d47267150f1d8c81daf5b1adec1c8502abaad4d97ae6646eb78f8538",
+    "experiments/relapse/record/test.json": "8b6f2147292154ff4fc51e6b100ea6adced8e9d9b3ed051e72d0a5664d4a2546",
+    "experiments/timing/record/seeds.json": "b745309c3808c728d05400f11ac14e5d60ea6d0cd727dc145f9a22b9168204ef",
+    "experiments/reversion/record/seeds.json": "3aa4663424d73fe3fc43fe14473dcc99a76926efb03579268e8844b41c585e06",
+    "experiments/timing/programs/B.py": "eaaff64c4e410ecea400e8bb4b1efdbee72269fe5eff1d59c68c0b7d6e8ece63",
+    "experiments/relapse/programs/B1.py": "dd8f508c647920a4a3b6f5724eb612fbce99eb51f632cddf952e6956852d3e68",
+    "experiments/timing/programs/C.py": "5b6b33f8a9e3665c7d08ff4c1c8f073b92e5d16d83e098ca0950f036279846c4",
+    "experiments/relapse/programs/C1.py": "8f2a143bb805c28b6bab2de76bbe599b85e47923a7c4dad38fa9fdecaf46b0a3"
+  }
+}
