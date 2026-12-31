@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T16 · 把实验交换给其他设备</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#152f43;font:16px/1.56 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1000px;margin:auto;padding:24px 3vw 55px}small{font-weight:750;letter-spacing:.12em;color:#087163}
+h1{font-size:clamp(23px,3.5vw,33px);margin:5px 0}h2{font-size:18px;margin:0}
+p{color:#526474;margin:5px 0}nav{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0;align-items:center}
+button,select{font:inherit;color:inherit;border:1px solid #b8cbc8;background:white;padding:6px 10px;border-radius:7px;cursor:pointer;max-width:100%}
+section{background:white;border:1px solid #d3dfda;border-radius:13px;padding:16px 19px;margin:14px 0}
+#delta{padding:10px 13px;background:#dcefe7;border-radius:9px}
+#chart{display:grid;grid-template-columns:195px 1fr 65px 65px;gap:6px 10px;align-items:center;margin:10px 0}
+#chart button{text-align:left;padding:3px 8px;font-size:14px}#chart .focus{border-color:#0a6559;background:#e4f5ef}
+#chart span{text-align:right}#chart div{background:#edf1f1;border-radius:4px;overflow:hidden}
+#chart i{display:block;height:10px;background:#087962}#chart i+i{background:#cc8734;margin-top:2px}#chart b{font-size:14px}
+#chart b:nth-child(3){color:#00705c;text-align:right}#chart b:nth-child(4){color:#a66610;text-align:right}
+.caption{font-size:14px;color:#526474;margin:9px 0}
+#grid{display:grid;grid-template-columns:82px repeat(12,1fr);align-items:center;gap:4px;margin:12px 0;font-size:15px}
+#grid b{font-weight:500;padding:6px 0;background:#ecf1f3;text-align:center;border-radius:4px}
+#grid .hit{background:#ceebe1}#grid .miss{background:#f6d4bd}
+#cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+article{border-radius:9px;background:#f3f7f5;padding:9px 11px}
+code{font-size:15px;letter-spacing:.04em}
+@media(max-width:680px){main{padding:14px 2.5vw}body,button,select{font-size:14px}section{padding:10px}
+#chart{grid-template-columns:123px 1fr 44px 44px;gap:5px;font-size:12px}#chart button,#chart b{font-size:12px;padding:3px}
+#cards{grid-template-columns:1fr;gap:4px}.caption{font-size:12px}#grid{gap:2px;font-size:12px;grid-template-columns:64px repeat(12,1fr)}#grid b{padding:4px 0}}
+
+table{width:100%;border-collapse:collapse;text-align:right;margin:8px 0}td,th{padding:6px 3px;border-bottom:1px solid #e4ebe7}
+th{font-size:14px;color:#516675}td:first-child,th:first-child{text-align:left}
+#bars tr:nth-child(1){background:#e3f3e9}td i{display:block;background:#b9792a;height:9px;border-radius:3px}
+#bars tr:first-child i{background:#057363}td.track{width:32%}
+#sig{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px;margin-top:10px}
+#sig button{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px}
+#sig button.active{background:#e1f1e5;border-color:#168673}
+@media(max-width:660px){td,th,code{font-size:12px}#sig{grid-template-columns:1fr}#sig button{font-size:13px}.track{display:none}}
+</style>
+<main>
+<small>HEURISTIC LEARNING LAB　/　T16</small>
+<h1>把实验交换给其他设备，会少猜对多少？</h1>
+<p>每组 14 台。原配和打乱使用完全相同的一批八步取件序列。交换后在接收设备上重新取件，程序只看真实读数。</p>
+<nav><select id="role" aria-label="作者"><option>B</option><option>C</option></select>
+<select id="band" aria-label="汇总范围"><option value="all">全部规律</option><option value="known">七种旧规律</option><option value="hidden">七种新规律</option></select></nav>
+<div id="delta"></div>
+<section>
+<h2>十二步订单命中率</h2>
+<table><thead><tr><th>实验分配</th><th class="track"></th><th>整单正确</th><th>仅余真值</th><th>仍有错单</th></tr></thead><tbody id="bars"></tbody></table>
+<p class="caption" id="note"></p>
+</section>
+<section>
+<h2>到同一台柜子上试四种实验</h2>
+<nav><select id="block" aria-label="区组"></select><select id="kind" aria-label="设备"></select>
+<button id="win">找原配更准</button><button id="lose">找打乱更准</button></nav>
+<div id="log"></div>
+<table><thead><tr><th>分配</th><th>取件序列</th><th>实际位置</th><th>剩余规律</th><th>命中</th></tr></thead><tbody id="detail"></tbody></table>
+<p id="why" class="caption"></p>
+</section>
+<section>
+<h2>固定取 32414020，十四种读数</h2>
+<p class="caption">这些读数仅用于事后核对，程序没有收到这张表。点击任意一行可切换上方设备。</p>
+<div id="sig"></div>
+</section>
+</main>
+<script>
+const info=__DATA__,el=id=>document.getElementById(id)
+const names={standard:'默认移到最左端',inset:'固定插到位置 1',exchange:'固定与首件互换',even:'偶数步插到位置 1',repeat:'连续位置 4 时不动',item:'工具 2 插到位置 1',pair:'连续两次深位插到 1',odd:'奇数步插到位置 1',three:'工具 3 插到位置 1',repeat3:'连续位置 3 时不动',after4:'上次位置 4 则插到 1',triple:'连续三次深位插到 1',third:'固定插到位置 2',swap4:'上次位置 4 则交换'}
+
+const modes={matched:'原配',shuffled:'打乱',fixed:'固定',random:'随机'}
+function summary(){
+ const d=info.stats[el('role').value][el('band').value]
+ const e=d.scores.shuffled.matched_minus
+ el('delta').textContent='原配减打乱　'+e.mean.toFixed(2)+' 个百分点　配对 95% 区间 '+e.ci95[0].toFixed(2)+' 至 '+e.ci95[1].toFixed(2)
+ el('bars').replaceChildren()
+ for(const [k,m] of Object.entries(modes)){
+  const x=d.scores[k],row=el('bars').insertRow()
+  row.insertCell().textContent=m
+  const cell=row.insertCell();cell.className='track';cell.innerHTML='<i style="width:'+x.rate+'%"></i>'
+  for(const a of [x.rate.toFixed(2)+'%',x.unique,x.unique_error])row.insertCell().textContent=a
+ }
+ el('note').textContent='共 '+d.n+' 台，每台 32 笔订单。仅余真值指根据作业和实验，14 种真实机制中仅有一种吻合。最后一列是其中至少猜错一笔订单的设备数。分组选择只影响汇总表。'
+ show()
+}
+function show(){
+ const key=el('kind').value,i=+el('block').value
+ const x=info.blocks[el('role').value][i][key]
+ el('log').innerHTML='作业 <code>'+x.t+' → '+x.y+'</code>'
+ el('detail').replaceChildren()
+ for(const [k,m] of Object.entries(modes)){
+  const a=x.modes[k],row=el('detail').insertRow()
+  for(const n of [m,a.q,a.z,a.left,a.correct+'/32'])row.insertCell().textContent=n
+ }
+ el('why').textContent='打乱后拿到的序列最初用于「'+names[x.donor]+'」。'+(x.modes.matched.q===x.modes.shuffled.q?'两条序列恰好相同。':'两条序列不同。')+'剩余规律只在测试的十四种机制中计算。'
+ for(const btn of el('sig').children)btn.classList.toggle('active',btn.dataset.key===key)
+}
+function jump(sign){
+ const list=info.blocks[el('role').value]
+ const k=el('kind').value,i=+el('block').value
+ for(let n=1;n<=list.length;n++){
+  const j=(i+n)%list.length,d=list[j][k].modes
+  if(sign*(d.matched.correct-d.shuffled.correct)>0){el('block').value=j;show();return}
+ }
+ el('why').textContent='当前设备在所有组里都没有这种结果。'
+}
+for(let i=0;i<128;i++)el('block').add(new Option('组 '+i,i))
+for(const [k,v] of Object.entries(names)){
+ el('kind').add(new Option(v,k))
+ const b=document.createElement('button');b.dataset.key=k;b.innerHTML=v+' <code>'+info.fixed[k]+'</code>';b.onclick=()=>{el('kind').value=k;show()};el('sig').append(b)
+}
+el('role').onchange=summary;el('band').onchange=summary;el('kind').onchange=show;el('block').onchange=show
+el('win').onclick=()=>jump(1);el('lose').onclick=()=>jump(-1)
+el('kind').value='repeat3';el('block').value=1;summary()
+</script></html>

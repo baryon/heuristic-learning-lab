@@ -151,3 +151,9 @@ B、C 两个空白开发上下文各取得对应的 T5 原版和 24 条匿名运
 沿用 T14 两位作者，交付后才抽取 128 个基础种子。每台一条七步作业、一次八步实验，随后预测 64 条十二步订单。自选比随机更准。追加覆盖检查显示七种新机制都能在预先写好的候选表中找到吻合的解释。
 
 [研究报告](17-unlabeled.zh-CN.md) · [事前方案](../experiments/unlabeled/protocol.md) · [复核档案](../experiments/unlabeled/README.md) · [交互回放](unlabeled.html)
+
+## 24　把实验交换给其他设备，会少猜对多少？
+
+每组包含七种旧机制和七种新机制，先各自选实验，再随机排列这十四条序列，在接收设备上重测。两种安排使用同一批实验。原配有小幅优势。固定序列 32414020 能在十四种真实机制中唯一识别每一台，但程序的候选范围更广，仍有可能选错。
+
+[研究报告](18-shuffle.zh-CN.md) · [事前方案](../experiments/shuffle/protocol.md) · [复核档案](../experiments/shuffle/README.md) · [交互回放](shuffle.html)

@@ -1,0 +1,20 @@
+{
+  "time": 1798730222443373833,
+  "files": {
+    "shuffle/protocol.md": "6401927535da4ac7c81ef9ce03916c62617649c457444d461a34a1e767d089fe",
+    "shuffle/trial.py": "29c9865fd96037ee050974c76a675941df507f6d9bfbf439ed723c10d1bd28d6",
+    "unlabeled/setup.py": "a1088e46abd5eeba3d9958642a112a9cdd3e6a03e4aa79f9c04ca7557bccf9de",
+    "unlabeled/run.py": "9c616eb2c4f0e4caaaa2de450bcb8430aeb7db70807284e2ecdddb8f695ea101",
+    "unlabeled/world.py": "d10eaef8623880d6f0f3a0879afc5014fad69abb4f59e05c885857eb630070a1",
+    "unlabeled/record/B/induce.py": "fede840cfb7e4ad600da12bf16a9ca8997499b38d0f81413a1c375b2cc75b262",
+    "fleet/record/B/skill.py": "bf6e7e99f7af35982531e277e5d98d31dbd4e571321e1e3ca1f0619e2b5719cf",
+    "unlabeled/record/B.csv.gz": "687a1f220509993337236bffaf72338cb628ca15ba934229ed65ce7257bde08d",
+    "unlabeled/record/C/induce.py": "ec8a5fec1367195e4e0b0cc8bae6a47ceb4e2242eaa89d45069e02b4bb105cd5",
+    "fleet/record/C/skill.py": "03cdd3b8d1570038d79511951eba552d8f205a85f16063af95d743107042c44f",
+    "unlabeled/record/C.csv.gz": "f869796e731465ae67708546e98427d2629e9b7fc6d67b888eb747e6ef5a85ff"
+  },
+  "fixed": {
+    "B": "32414020",
+    "C": "32414020"
+  }
+}

@@ -1,0 +1,2555 @@
+{
+  "B": {
+    "all": {
+      "n": 1792,
+      "scores": {
+        "matched": {
+          "correct": 54990,
+          "alarm": 895,
+          "new_alarm": 621,
+          "unique": 1786,
+          "unique_error": 183,
+          "same": 1792,
+          "remaining": {
+            "1": 1786,
+            "2": 6
+          },
+          "rate": 95.89494977678571
+        },
+        "shuffled": {
+          "correct": 54427,
+          "alarm": 865,
+          "new_alarm": 591,
+          "unique": 1714,
+          "unique_error": 169,
+          "same": 628,
+          "remaining": {
+            "1": 1714,
+            "2": 78
+          },
+          "rate": 94.91315569196429,
+          "wins": 86,
+          "losses": 38,
+          "ties": 1668,
+          "matched_minus": {
+            "mean": 0.9817940848214286,
+            "ci95": [
+              0.5144391741071428,
+              1.4665876116071428
+            ]
+          }
+        },
+        "fixed": {
+          "correct": 54745,
+          "alarm": 896,
+          "new_alarm": 622,
+          "unique": 1792,
+          "unique_error": 212,
+          "same": 941,
+          "remaining": {
+            "1": 1792
+          },
+          "rate": 95.46770368303571,
+          "wins": 31,
+          "losses": 10,
+          "ties": 1751,
+          "matched_minus": {
+            "mean": 0.42724609375,
+            "ci95": [
+              0.18136160714285715,
+              0.6818498883928571
+            ]
+          }
+        },
+        "random": {
+          "correct": 44116,
+          "alarm": 493,
+          "new_alarm": 219,
+          "unique": 912,
+          "unique_error": 124,
+          "same": 0,
+          "remaining": {
+            "1": 912,
+            "10": 23,
+            "12": 5,
+            "13": 2,
+            "14": 3,
+            "2": 198,
+            "3": 139,
+            "4": 101,
+            "5": 72,
+            "6": 54,
+            "7": 97,
+            "8": 102,
+            "9": 84
+          },
+          "rate": 76.93219866071429,
+          "wins": 640,
+          "losses": 113,
+          "ties": 1039,
+          "matched_minus": {
+            "mean": 18.962751116071427,
+            "ci95": [
+              17.635672433035715,
+              20.303780691964285
+            ]
+          }
+        }
+      }
+    },
+    "known": {
+      "n": 896,
+      "scores": {
+        "matched": {
+          "correct": 28672,
+          "alarm": 0,
+          "new_alarm": 0,
+          "unique": 896,
+          "unique_error": 0,
+          "same": 896,
+          "remaining": {
+            "1": 896
+          },
+          "rate": 100.0
+        },
+        "shuffled": {
+          "correct": 28672,
+          "alarm": 0,
+          "new_alarm": 0,
+          "unique": 873,
+          "unique_error": 0,
+          "same": 317,
+          "remaining": {
+            "1": 873,
+            "2": 23
+          },
+          "rate": 100.0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 896,
+          "matched_minus": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "fixed": {
+          "correct": 28672,
+          "alarm": 0,
+          "new_alarm": 0,
+          "unique": 896,
+          "unique_error": 0,
+          "same": 472,
+          "remaining": {
+            "1": 896
+          },
+          "rate": 100.0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 896,
+          "matched_minus": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "random": {
+          "correct": 24482,
+          "alarm": 0,
+          "new_alarm": 0,
+          "unique": 450,
+          "unique_error": 0,
+          "same": 0,
+          "remaining": {
+            "1": 450,
+            "10": 6,
+            "13": 1,
+            "14": 3,
+            "2": 109,
+            "3": 76,
+            "4": 56,
+            "5": 30,
+            "6": 23,
+            "7": 45,
+            "8": 48,
+            "9": 49
+          },
+          "rate": 85.38643973214286,
+          "wins": 225,
+          "losses": 0,
+          "ties": 671,
+          "matched_minus": {
+            "mean": 14.613560267857142,
+            "ci95": [
+              13.005719866071429,
+              16.256277901785715
+            ]
+          }
+        }
+      }
+    },
+    "hidden": {
+      "n": 896,
+      "scores": {
+        "matched": {
+          "correct": 26318,
+          "alarm": 895,
+          "new_alarm": 621,
+          "unique": 890,
+          "unique_error": 183,
+          "same": 896,
+          "remaining": {
+            "1": 890,
+            "2": 6
+          },
+          "rate": 91.78989955357143
+        },
+        "shuffled": {
+          "correct": 25755,
+          "alarm": 865,
+          "new_alarm": 591,
+          "unique": 841,
+          "unique_error": 169,
+          "same": 311,
+          "remaining": {
+            "1": 841,
+            "2": 55
+          },
+          "rate": 89.82631138392857,
+          "wins": 86,
+          "losses": 38,
+          "ties": 772,
+          "matched_minus": {
+            "mean": 1.9635881696428572,
+            "ci95": [
+              1.0288783482142856,
+              2.9331752232142856
+            ]
+          }
+        },
+        "fixed": {
+          "correct": 26073,
+          "alarm": 896,
+          "new_alarm": 622,
+          "unique": 896,
+          "unique_error": 212,
+          "same": 469,
+          "remaining": {
+            "1": 896
+          },
+          "rate": 90.93540736607143,
+          "wins": 31,
+          "losses": 10,
+          "ties": 855,
+          "matched_minus": {
+            "mean": 0.8544921875,
+            "ci95": [
+              0.3627232142857143,
+              1.3636997767857142
+            ]
+          }
+        },
+        "random": {
+          "correct": 19634,
+          "alarm": 493,
+          "new_alarm": 219,
+          "unique": 462,
+          "unique_error": 124,
+          "same": 0,
+          "remaining": {
+            "1": 462,
+            "10": 17,
+            "12": 5,
+            "13": 1,
+            "2": 89,
+            "3": 63,
+            "4": 45,
+            "5": 42,
+            "6": 31,
+            "7": 52,
+            "8": 54,
+            "9": 35
+          },
+          "rate": 68.47795758928571,
+          "wins": 415,
+          "losses": 113,
+          "ties": 368,
+          "matched_minus": {
+            "mean": 23.311941964285715,
+            "ci95": [
+              21.257672991071427,
+              25.425502232142858
+            ]
+          }
+        }
+      }
+    },
+    "by_kind": {
+      "standard": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 128,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0
+          },
+          "shuffled": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 111,
+            "unique_error": 0,
+            "same": 43,
+            "remaining": {
+              "1": 111,
+              "2": 17
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 87,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "random": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 4,
+            "unique_error": 0,
+            "same": 0,
+            "remaining": {
+              "1": 4,
+              "10": 1,
+              "2": 23,
+              "3": 27,
+              "4": 20,
+              "5": 11,
+              "6": 9,
+              "7": 11,
+              "8": 9,
+              "9": 13
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          }
+        }
+      },
+      "inset": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 128,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0
+          },
+          "shuffled": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 127,
+            "unique_error": 0,
+            "same": 39,
+            "remaining": {
+              "1": 127,
+              "2": 1
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 67,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "random": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 109,
+            "unique_error": 0,
+            "same": 0,
+            "remaining": {
+              "1": 109,
+              "2": 15,
+              "3": 4
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          }
+        }
+      },
+      "exchange": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 128,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0
+          },
+          "shuffled": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 18,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 10,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "random": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 0,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          }
+        }
+      },
+      "even": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 128,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0
+          },
+          "shuffled": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 125,
+            "unique_error": 0,
+            "same": 45,
+            "remaining": {
+              "1": 125,
+              "2": 3
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 58,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "random": {
+            "correct": 3593,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 86,
+            "unique_error": 0,
+            "same": 0,
+            "remaining": {
+              "1": 86,
+              "14": 1,
+              "2": 19,
+              "3": 8,
+              "4": 3,
+              "5": 1,
+              "7": 2,
+              "8": 2,
+              "9": 6
+            },
+            "rate": 87.7197265625,
+            "wins": 17,
+            "losses": 0,
+            "ties": 111
+          }
+        }
+      },
+      "repeat": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 128,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0
+          },
+          "shuffled": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 52,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 70,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "random": {
+            "correct": 3294,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 37,
+            "unique_error": 0,
+            "same": 0,
+            "remaining": {
+              "1": 37,
+              "10": 1,
+              "14": 2,
+              "2": 13,
+              "3": 9,
+              "4": 15,
+              "5": 14,
+              "6": 7,
+              "7": 14,
+              "8": 10,
+              "9": 6
+            },
+            "rate": 80.419921875,
+            "wins": 81,
+            "losses": 0,
+            "ties": 47
+          }
+        }
+      },
+      "item": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 128,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0
+          },
+          "shuffled": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 59,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 83,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "random": {
+            "correct": 2653,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 46,
+            "unique_error": 0,
+            "same": 0,
+            "remaining": {
+              "1": 46,
+              "10": 3,
+              "13": 1,
+              "2": 17,
+              "3": 11,
+              "4": 15,
+              "5": 4,
+              "6": 7,
+              "7": 7,
+              "8": 9,
+              "9": 8
+            },
+            "rate": 64.7705078125,
+            "wins": 65,
+            "losses": 0,
+            "ties": 63
+          }
+        }
+      },
+      "pair": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 128,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0
+          },
+          "shuffled": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 126,
+            "unique_error": 0,
+            "same": 61,
+            "remaining": {
+              "1": 126,
+              "2": 2
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 97,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "random": {
+            "correct": 2654,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 40,
+            "unique_error": 0,
+            "same": 0,
+            "remaining": {
+              "1": 40,
+              "10": 1,
+              "2": 22,
+              "3": 17,
+              "4": 3,
+              "7": 11,
+              "8": 18,
+              "9": 16
+            },
+            "rate": 64.794921875,
+            "wins": 62,
+            "losses": 0,
+            "ties": 66
+          }
+        }
+      },
+      "odd": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4096,
+            "alarm": 128,
+            "new_alarm": 83,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 128,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0
+          },
+          "shuffled": {
+            "correct": 4038,
+            "alarm": 126,
+            "new_alarm": 81,
+            "unique": 126,
+            "unique_error": 0,
+            "same": 40,
+            "remaining": {
+              "1": 126,
+              "2": 2
+            },
+            "rate": 98.583984375,
+            "wins": 2,
+            "losses": 0,
+            "ties": 126
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 128,
+            "new_alarm": 83,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 58,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "random": {
+            "correct": 3313,
+            "alarm": 101,
+            "new_alarm": 56,
+            "unique": 91,
+            "unique_error": 0,
+            "same": 0,
+            "remaining": {
+              "1": 91,
+              "10": 3,
+              "12": 1,
+              "13": 1,
+              "2": 25,
+              "3": 4,
+              "4": 2,
+              "7": 1
+            },
+            "rate": 80.8837890625,
+            "wins": 27,
+            "losses": 0,
+            "ties": 101
+          }
+        }
+      },
+      "three": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4096,
+            "alarm": 128,
+            "new_alarm": 79,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 128,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0
+          },
+          "shuffled": {
+            "correct": 3935,
+            "alarm": 127,
+            "new_alarm": 78,
+            "unique": 125,
+            "unique_error": 3,
+            "same": 43,
+            "remaining": {
+              "1": 125,
+              "2": 3
+            },
+            "rate": 96.0693359375,
+            "wins": 6,
+            "losses": 0,
+            "ties": 122
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 128,
+            "new_alarm": 79,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 59,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "random": {
+            "correct": 2589,
+            "alarm": 95,
+            "new_alarm": 46,
+            "unique": 87,
+            "unique_error": 14,
+            "same": 0,
+            "remaining": {
+              "1": 87,
+              "10": 1,
+              "12": 2,
+              "2": 12,
+              "3": 10,
+              "4": 5,
+              "5": 3,
+              "6": 3,
+              "8": 2,
+              "9": 3
+            },
+            "rate": 63.2080078125,
+            "wins": 53,
+            "losses": 0,
+            "ties": 75
+          }
+        }
+      },
+      "repeat3": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 3265,
+            "alarm": 128,
+            "new_alarm": 112,
+            "unique": 128,
+            "unique_error": 87,
+            "same": 128,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 79.7119140625
+          },
+          "shuffled": {
+            "correct": 3038,
+            "alarm": 105,
+            "new_alarm": 89,
+            "unique": 105,
+            "unique_error": 82,
+            "same": 54,
+            "remaining": {
+              "1": 105,
+              "2": 23
+            },
+            "rate": 74.169921875,
+            "wins": 41,
+            "losses": 15,
+            "ties": 72
+          },
+          "fixed": {
+            "correct": 3033,
+            "alarm": 128,
+            "new_alarm": 112,
+            "unique": 128,
+            "unique_error": 109,
+            "same": 90,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 74.0478515625,
+            "wins": 22,
+            "losses": 0,
+            "ties": 106
+          },
+          "random": {
+            "correct": 2654,
+            "alarm": 47,
+            "new_alarm": 31,
+            "unique": 43,
+            "unique_error": 40,
+            "same": 0,
+            "remaining": {
+              "1": 43,
+              "10": 4,
+              "12": 1,
+              "2": 10,
+              "3": 9,
+              "4": 14,
+              "5": 8,
+              "6": 9,
+              "7": 9,
+              "8": 10,
+              "9": 11
+            },
+            "rate": 64.794921875,
+            "wins": 82,
+            "losses": 33,
+            "ties": 13
+          }
+        }
+      },
+      "after4": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4076,
+            "alarm": 127,
+            "new_alarm": 122,
+            "unique": 125,
+            "unique_error": 0,
+            "same": 128,
+            "remaining": {
+              "1": 125,
+              "2": 3
+            },
+            "rate": 99.51171875
+          },
+          "shuffled": {
+            "correct": 4009,
+            "alarm": 123,
+            "new_alarm": 118,
+            "unique": 115,
+            "unique_error": 0,
+            "same": 52,
+            "remaining": {
+              "1": 115,
+              "2": 13
+            },
+            "rate": 97.8759765625,
+            "wins": 5,
+            "losses": 1,
+            "ties": 122
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 128,
+            "new_alarm": 123,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 78,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 1,
+            "ties": 127
+          },
+          "random": {
+            "correct": 2263,
+            "alarm": 23,
+            "new_alarm": 18,
+            "unique": 17,
+            "unique_error": 0,
+            "same": 0,
+            "remaining": {
+              "1": 17,
+              "10": 2,
+              "2": 28,
+              "3": 18,
+              "4": 12,
+              "5": 10,
+              "6": 8,
+              "7": 16,
+              "8": 11,
+              "9": 6
+            },
+            "rate": 55.2490234375,
+            "wins": 105,
+            "losses": 1,
+            "ties": 22
+          }
+        }
+      },
+      "triple": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 2593,
+            "alarm": 128,
+            "new_alarm": 117,
+            "unique": 125,
+            "unique_error": 96,
+            "same": 128,
+            "remaining": {
+              "1": 125,
+              "2": 3
+            },
+            "rate": 63.3056640625
+          },
+          "shuffled": {
+            "correct": 2560,
+            "alarm": 128,
+            "new_alarm": 117,
+            "unique": 114,
+            "unique_error": 83,
+            "same": 51,
+            "remaining": {
+              "1": 114,
+              "2": 14
+            },
+            "rate": 62.5,
+            "wins": 31,
+            "losses": 22,
+            "ties": 75
+          },
+          "fixed": {
+            "correct": 2560,
+            "alarm": 128,
+            "new_alarm": 117,
+            "unique": 128,
+            "unique_error": 103,
+            "same": 89,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 62.5,
+            "wins": 9,
+            "losses": 9,
+            "ties": 110
+          },
+          "random": {
+            "correct": 2659,
+            "alarm": 33,
+            "new_alarm": 22,
+            "unique": 30,
+            "unique_error": 23,
+            "same": 0,
+            "remaining": {
+              "1": 30,
+              "10": 5,
+              "2": 8,
+              "3": 19,
+              "4": 9,
+              "5": 15,
+              "6": 8,
+              "7": 16,
+              "8": 12,
+              "9": 6
+            },
+            "rate": 64.9169921875,
+            "wins": 39,
+            "losses": 79,
+            "ties": 10
+          }
+        }
+      },
+      "third": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4096,
+            "alarm": 128,
+            "new_alarm": 18,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 128,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0
+          },
+          "shuffled": {
+            "correct": 4096,
+            "alarm": 128,
+            "new_alarm": 18,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 18,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 128,
+            "new_alarm": 18,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 19,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "random": {
+            "correct": 3740,
+            "alarm": 128,
+            "new_alarm": 18,
+            "unique": 128,
+            "unique_error": 12,
+            "same": 0,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 91.30859375,
+            "wins": 12,
+            "losses": 0,
+            "ties": 116
+          }
+        }
+      },
+      "swap4": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4096,
+            "alarm": 128,
+            "new_alarm": 90,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 128,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0
+          },
+          "shuffled": {
+            "correct": 4079,
+            "alarm": 128,
+            "new_alarm": 90,
+            "unique": 128,
+            "unique_error": 1,
+            "same": 53,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 99.5849609375,
+            "wins": 1,
+            "losses": 0,
+            "ties": 127
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 128,
+            "new_alarm": 90,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 76,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "random": {
+            "correct": 2416,
+            "alarm": 66,
+            "new_alarm": 28,
+            "unique": 66,
+            "unique_error": 35,
+            "same": 0,
+            "remaining": {
+              "1": 66,
+              "10": 2,
+              "12": 1,
+              "2": 6,
+              "3": 3,
+              "4": 3,
+              "5": 6,
+              "6": 3,
+              "7": 10,
+              "8": 19,
+              "9": 9
+            },
+            "rate": 58.984375,
+            "wins": 97,
+            "losses": 0,
+            "ties": 31
+          }
+        }
+      }
+    }
+  },
+  "C": {
+    "all": {
+      "n": 1792,
+      "scores": {
+        "matched": {
+          "correct": 55345,
+          "alarm": 853,
+          "new_alarm": 579,
+          "unique": 1708,
+          "unique_error": 96,
+          "same": 1792,
+          "remaining": {
+            "1": 1708,
+            "2": 84
+          },
+          "rate": 96.51402064732143
+        },
+        "shuffled": {
+          "correct": 54378,
+          "alarm": 841,
+          "new_alarm": 567,
+          "unique": 1657,
+          "unique_error": 119,
+          "same": 315,
+          "remaining": {
+            "1": 1657,
+            "2": 128,
+            "3": 7
+          },
+          "rate": 94.82770647321429,
+          "wins": 103,
+          "losses": 45,
+          "ties": 1644,
+          "matched_minus": {
+            "mean": 1.6863141741071428,
+            "ci95": [
+              0.9678431919642857,
+              2.3978097098214284
+            ]
+          }
+        },
+        "fixed": {
+          "correct": 54805,
+          "alarm": 896,
+          "new_alarm": 622,
+          "unique": 1792,
+          "unique_error": 137,
+          "same": 486,
+          "remaining": {
+            "1": 1792
+          },
+          "rate": 95.57233537946429,
+          "wins": 39,
+          "losses": 20,
+          "ties": 1733,
+          "matched_minus": {
+            "mean": 0.9416852678571429,
+            "ci95": [
+              0.5161830357142857,
+              1.3671875
+            ]
+          }
+        },
+        "random": {
+          "correct": 44866,
+          "alarm": 493,
+          "new_alarm": 219,
+          "unique": 912,
+          "unique_error": 76,
+          "same": 0,
+          "remaining": {
+            "1": 912,
+            "10": 23,
+            "12": 5,
+            "13": 2,
+            "14": 3,
+            "2": 198,
+            "3": 139,
+            "4": 101,
+            "5": 72,
+            "6": 54,
+            "7": 97,
+            "8": 102,
+            "9": 84
+          },
+          "rate": 78.24009486607143,
+          "wins": 606,
+          "losses": 91,
+          "ties": 1095,
+          "matched_minus": {
+            "mean": 18.27392578125,
+            "ci95": [
+              17.020089285714285,
+              19.546944754464285
+            ]
+          }
+        }
+      }
+    },
+    "known": {
+      "n": 896,
+      "scores": {
+        "matched": {
+          "correct": 28672,
+          "alarm": 0,
+          "new_alarm": 0,
+          "unique": 866,
+          "unique_error": 0,
+          "same": 896,
+          "remaining": {
+            "1": 866,
+            "2": 30
+          },
+          "rate": 100.0
+        },
+        "shuffled": {
+          "correct": 28604,
+          "alarm": 0,
+          "new_alarm": 0,
+          "unique": 829,
+          "unique_error": 0,
+          "same": 153,
+          "remaining": {
+            "1": 829,
+            "2": 65,
+            "3": 2
+          },
+          "rate": 99.76283482142857,
+          "wins": 4,
+          "losses": 0,
+          "ties": 892,
+          "matched_minus": {
+            "mean": 0.23716517857142858,
+            "ci95": [
+              0.020926339285714284,
+              0.537109375
+            ]
+          }
+        },
+        "fixed": {
+          "correct": 28672,
+          "alarm": 0,
+          "new_alarm": 0,
+          "unique": 896,
+          "unique_error": 0,
+          "same": 200,
+          "remaining": {
+            "1": 896
+          },
+          "rate": 100.0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 896,
+          "matched_minus": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "random": {
+          "correct": 24455,
+          "alarm": 0,
+          "new_alarm": 0,
+          "unique": 450,
+          "unique_error": 0,
+          "same": 0,
+          "remaining": {
+            "1": 450,
+            "10": 6,
+            "13": 1,
+            "14": 3,
+            "2": 109,
+            "3": 76,
+            "4": 56,
+            "5": 30,
+            "6": 23,
+            "7": 45,
+            "8": 48,
+            "9": 49
+          },
+          "rate": 85.29227120535714,
+          "wins": 226,
+          "losses": 0,
+          "ties": 670,
+          "matched_minus": {
+            "mean": 14.707728794642858,
+            "ci95": [
+              13.166155133928571,
+              16.298130580357142
+            ]
+          }
+        }
+      }
+    },
+    "hidden": {
+      "n": 896,
+      "scores": {
+        "matched": {
+          "correct": 26673,
+          "alarm": 853,
+          "new_alarm": 579,
+          "unique": 842,
+          "unique_error": 96,
+          "same": 896,
+          "remaining": {
+            "1": 842,
+            "2": 54
+          },
+          "rate": 93.02804129464286
+        },
+        "shuffled": {
+          "correct": 25774,
+          "alarm": 841,
+          "new_alarm": 567,
+          "unique": 828,
+          "unique_error": 119,
+          "same": 162,
+          "remaining": {
+            "1": 828,
+            "2": 63,
+            "3": 5
+          },
+          "rate": 89.892578125,
+          "wins": 99,
+          "losses": 45,
+          "ties": 752,
+          "matched_minus": {
+            "mean": 3.135463169642857,
+            "ci95": [
+              1.7473493303571428,
+              4.506138392857143
+            ]
+          }
+        },
+        "fixed": {
+          "correct": 26133,
+          "alarm": 896,
+          "new_alarm": 622,
+          "unique": 896,
+          "unique_error": 137,
+          "same": 286,
+          "remaining": {
+            "1": 896
+          },
+          "rate": 91.14467075892857,
+          "wins": 39,
+          "losses": 20,
+          "ties": 837,
+          "matched_minus": {
+            "mean": 1.8833705357142858,
+            "ci95": [
+              1.0323660714285714,
+              2.734375
+            ]
+          }
+        },
+        "random": {
+          "correct": 20411,
+          "alarm": 493,
+          "new_alarm": 219,
+          "unique": 462,
+          "unique_error": 76,
+          "same": 0,
+          "remaining": {
+            "1": 462,
+            "10": 17,
+            "12": 5,
+            "13": 1,
+            "2": 89,
+            "3": 63,
+            "4": 45,
+            "5": 42,
+            "6": 31,
+            "7": 52,
+            "8": 54,
+            "9": 35
+          },
+          "rate": 71.18791852678571,
+          "wins": 380,
+          "losses": 91,
+          "ties": 425,
+          "matched_minus": {
+            "mean": 21.840122767857142,
+            "ci95": [
+              19.9462890625,
+              23.807198660714285
+            ]
+          }
+        }
+      }
+    },
+    "by_kind": {
+      "standard": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 98,
+            "unique_error": 0,
+            "same": 128,
+            "remaining": {
+              "1": 98,
+              "2": 30
+            },
+            "rate": 100.0
+          },
+          "shuffled": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 75,
+            "unique_error": 0,
+            "same": 21,
+            "remaining": {
+              "1": 75,
+              "2": 53
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 57,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "random": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 4,
+            "unique_error": 0,
+            "same": 0,
+            "remaining": {
+              "1": 4,
+              "10": 1,
+              "2": 23,
+              "3": 27,
+              "4": 20,
+              "5": 11,
+              "6": 9,
+              "7": 11,
+              "8": 9,
+              "9": 13
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          }
+        }
+      },
+      "inset": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 128,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0
+          },
+          "shuffled": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 13,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 2,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "random": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 109,
+            "unique_error": 0,
+            "same": 0,
+            "remaining": {
+              "1": 109,
+              "2": 15,
+              "3": 4
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          }
+        }
+      },
+      "exchange": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 128,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0
+          },
+          "shuffled": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 9,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 0,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "random": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 0,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          }
+        }
+      },
+      "even": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 128,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0
+          },
+          "shuffled": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 127,
+            "unique_error": 0,
+            "same": 23,
+            "remaining": {
+              "1": 127,
+              "2": 1
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 30,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "random": {
+            "correct": 3593,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 86,
+            "unique_error": 0,
+            "same": 0,
+            "remaining": {
+              "1": 86,
+              "14": 1,
+              "2": 19,
+              "3": 8,
+              "4": 3,
+              "5": 1,
+              "7": 2,
+              "8": 2,
+              "9": 6
+            },
+            "rate": 87.7197265625,
+            "wins": 17,
+            "losses": 0,
+            "ties": 111
+          }
+        }
+      },
+      "repeat": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 128,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0
+          },
+          "shuffled": {
+            "correct": 4082,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 126,
+            "unique_error": 0,
+            "same": 31,
+            "remaining": {
+              "1": 126,
+              "2": 2
+            },
+            "rate": 99.658203125,
+            "wins": 2,
+            "losses": 0,
+            "ties": 126
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 27,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "random": {
+            "correct": 3269,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 37,
+            "unique_error": 0,
+            "same": 0,
+            "remaining": {
+              "1": 37,
+              "10": 1,
+              "14": 2,
+              "2": 13,
+              "3": 9,
+              "4": 15,
+              "5": 14,
+              "6": 7,
+              "7": 14,
+              "8": 10,
+              "9": 6
+            },
+            "rate": 79.8095703125,
+            "wins": 82,
+            "losses": 0,
+            "ties": 46
+          }
+        }
+      },
+      "item": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 128,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0
+          },
+          "shuffled": {
+            "correct": 4068,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 125,
+            "unique_error": 0,
+            "same": 30,
+            "remaining": {
+              "1": 125,
+              "2": 1,
+              "3": 2
+            },
+            "rate": 99.31640625,
+            "wins": 1,
+            "losses": 0,
+            "ties": 127
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 43,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "random": {
+            "correct": 2463,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 46,
+            "unique_error": 0,
+            "same": 0,
+            "remaining": {
+              "1": 46,
+              "10": 3,
+              "13": 1,
+              "2": 17,
+              "3": 11,
+              "4": 15,
+              "5": 4,
+              "6": 7,
+              "7": 7,
+              "8": 9,
+              "9": 8
+            },
+            "rate": 60.1318359375,
+            "wins": 73,
+            "losses": 0,
+            "ties": 55
+          }
+        }
+      },
+      "pair": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 128,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0
+          },
+          "shuffled": {
+            "correct": 4070,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 120,
+            "unique_error": 0,
+            "same": 26,
+            "remaining": {
+              "1": 120,
+              "2": 8
+            },
+            "rate": 99.365234375,
+            "wins": 1,
+            "losses": 0,
+            "ties": 127
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 41,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "random": {
+            "correct": 2842,
+            "alarm": 0,
+            "new_alarm": 0,
+            "unique": 40,
+            "unique_error": 0,
+            "same": 0,
+            "remaining": {
+              "1": 40,
+              "10": 1,
+              "2": 22,
+              "3": 17,
+              "4": 3,
+              "7": 11,
+              "8": 18,
+              "9": 16
+            },
+            "rate": 69.384765625,
+            "wins": 54,
+            "losses": 0,
+            "ties": 74
+          }
+        }
+      },
+      "odd": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4096,
+            "alarm": 128,
+            "new_alarm": 83,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 128,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0
+          },
+          "shuffled": {
+            "correct": 4071,
+            "alarm": 127,
+            "new_alarm": 82,
+            "unique": 127,
+            "unique_error": 0,
+            "same": 15,
+            "remaining": {
+              "1": 127,
+              "2": 1
+            },
+            "rate": 99.3896484375,
+            "wins": 1,
+            "losses": 0,
+            "ties": 127
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 128,
+            "new_alarm": 83,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 23,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "random": {
+            "correct": 3313,
+            "alarm": 101,
+            "new_alarm": 56,
+            "unique": 91,
+            "unique_error": 0,
+            "same": 0,
+            "remaining": {
+              "1": 91,
+              "10": 3,
+              "12": 1,
+              "13": 1,
+              "2": 25,
+              "3": 4,
+              "4": 2,
+              "7": 1
+            },
+            "rate": 80.8837890625,
+            "wins": 27,
+            "losses": 0,
+            "ties": 101
+          }
+        }
+      },
+      "three": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4096,
+            "alarm": 128,
+            "new_alarm": 79,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 128,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0
+          },
+          "shuffled": {
+            "correct": 4096,
+            "alarm": 128,
+            "new_alarm": 79,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 20,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 128,
+            "new_alarm": 79,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 37,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "random": {
+            "correct": 3020,
+            "alarm": 95,
+            "new_alarm": 46,
+            "unique": 87,
+            "unique_error": 0,
+            "same": 0,
+            "remaining": {
+              "1": 87,
+              "10": 1,
+              "12": 2,
+              "2": 12,
+              "3": 10,
+              "4": 5,
+              "5": 3,
+              "6": 3,
+              "8": 2,
+              "9": 3
+            },
+            "rate": 73.73046875,
+            "wins": 38,
+            "losses": 0,
+            "ties": 90
+          }
+        }
+      },
+      "repeat3": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 3624,
+            "alarm": 85,
+            "new_alarm": 69,
+            "unique": 85,
+            "unique_error": 2,
+            "same": 128,
+            "remaining": {
+              "1": 85,
+              "2": 43
+            },
+            "rate": 88.4765625
+          },
+          "shuffled": {
+            "correct": 3076,
+            "alarm": 86,
+            "new_alarm": 70,
+            "unique": 86,
+            "unique_error": 30,
+            "same": 19,
+            "remaining": {
+              "1": 86,
+              "2": 40,
+              "3": 2
+            },
+            "rate": 75.09765625,
+            "wins": 55,
+            "losses": 17,
+            "ties": 56
+          },
+          "fixed": {
+            "correct": 3093,
+            "alarm": 128,
+            "new_alarm": 112,
+            "unique": 128,
+            "unique_error": 34,
+            "same": 50,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 75.5126953125,
+            "wins": 32,
+            "losses": 13,
+            "ties": 83
+          },
+          "random": {
+            "correct": 3061,
+            "alarm": 47,
+            "new_alarm": 31,
+            "unique": 43,
+            "unique_error": 8,
+            "same": 0,
+            "remaining": {
+              "1": 43,
+              "10": 4,
+              "12": 1,
+              "2": 10,
+              "3": 9,
+              "4": 14,
+              "5": 8,
+              "6": 9,
+              "7": 9,
+              "8": 10,
+              "9": 11
+            },
+            "rate": 74.7314453125,
+            "wins": 59,
+            "losses": 10,
+            "ties": 59
+          }
+        }
+      },
+      "after4": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4096,
+            "alarm": 128,
+            "new_alarm": 123,
+            "unique": 124,
+            "unique_error": 0,
+            "same": 128,
+            "remaining": {
+              "1": 124,
+              "2": 4
+            },
+            "rate": 100.0
+          },
+          "shuffled": {
+            "correct": 3853,
+            "alarm": 120,
+            "new_alarm": 115,
+            "unique": 113,
+            "unique_error": 5,
+            "same": 33,
+            "remaining": {
+              "1": 113,
+              "2": 13,
+              "3": 2
+            },
+            "rate": 94.0673828125,
+            "wins": 13,
+            "losses": 0,
+            "ties": 115
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 128,
+            "new_alarm": 123,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 38,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "random": {
+            "correct": 2093,
+            "alarm": 23,
+            "new_alarm": 18,
+            "unique": 17,
+            "unique_error": 7,
+            "same": 0,
+            "remaining": {
+              "1": 17,
+              "10": 2,
+              "2": 28,
+              "3": 18,
+              "4": 12,
+              "5": 10,
+              "6": 8,
+              "7": 16,
+              "8": 11,
+              "9": 6
+            },
+            "rate": 51.0986328125,
+            "wins": 116,
+            "losses": 0,
+            "ties": 12
+          }
+        }
+      },
+      "triple": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 2584,
+            "alarm": 128,
+            "new_alarm": 117,
+            "unique": 121,
+            "unique_error": 93,
+            "same": 128,
+            "remaining": {
+              "1": 121,
+              "2": 7
+            },
+            "rate": 63.0859375
+          },
+          "shuffled": {
+            "correct": 2623,
+            "alarm": 125,
+            "new_alarm": 114,
+            "unique": 119,
+            "unique_error": 78,
+            "same": 29,
+            "remaining": {
+              "1": 119,
+              "2": 8,
+              "3": 1
+            },
+            "rate": 64.0380859375,
+            "wins": 23,
+            "losses": 27,
+            "ties": 78
+          },
+          "fixed": {
+            "correct": 2560,
+            "alarm": 128,
+            "new_alarm": 117,
+            "unique": 128,
+            "unique_error": 103,
+            "same": 47,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 62.5,
+            "wins": 7,
+            "losses": 6,
+            "ties": 115
+          },
+          "random": {
+            "correct": 2577,
+            "alarm": 33,
+            "new_alarm": 22,
+            "unique": 30,
+            "unique_error": 25,
+            "same": 0,
+            "remaining": {
+              "1": 30,
+              "10": 5,
+              "2": 8,
+              "3": 19,
+              "4": 9,
+              "5": 15,
+              "6": 8,
+              "7": 16,
+              "8": 12,
+              "9": 6
+            },
+            "rate": 62.9150390625,
+            "wins": 42,
+            "losses": 81,
+            "ties": 5
+          }
+        }
+      },
+      "third": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4096,
+            "alarm": 128,
+            "new_alarm": 18,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 128,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0
+          },
+          "shuffled": {
+            "correct": 4096,
+            "alarm": 128,
+            "new_alarm": 18,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 24,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 128,
+            "new_alarm": 18,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 58,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          },
+          "random": {
+            "correct": 4096,
+            "alarm": 128,
+            "new_alarm": 18,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 0,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 128
+          }
+        }
+      },
+      "swap4": {
+        "n": 128,
+        "scores": {
+          "matched": {
+            "correct": 4081,
+            "alarm": 128,
+            "new_alarm": 90,
+            "unique": 128,
+            "unique_error": 1,
+            "same": 128,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 99.6337890625
+          },
+          "shuffled": {
+            "correct": 3959,
+            "alarm": 127,
+            "new_alarm": 89,
+            "unique": 127,
+            "unique_error": 6,
+            "same": 22,
+            "remaining": {
+              "1": 127,
+              "2": 1
+            },
+            "rate": 96.6552734375,
+            "wins": 7,
+            "losses": 1,
+            "ties": 120
+          },
+          "fixed": {
+            "correct": 4096,
+            "alarm": 128,
+            "new_alarm": 90,
+            "unique": 128,
+            "unique_error": 0,
+            "same": 33,
+            "remaining": {
+              "1": 128
+            },
+            "rate": 100.0,
+            "wins": 0,
+            "losses": 1,
+            "ties": 127
+          },
+          "random": {
+            "correct": 2251,
+            "alarm": 66,
+            "new_alarm": 28,
+            "unique": 66,
+            "unique_error": 36,
+            "same": 0,
+            "remaining": {
+              "1": 66,
+              "10": 2,
+              "12": 1,
+              "2": 6,
+              "3": 3,
+              "4": 3,
+              "5": 6,
+              "6": 3,
+              "7": 10,
+              "8": 19,
+              "9": 9
+            },
+            "rate": 54.9560546875,
+            "wins": 98,
+            "losses": 0,
+            "ties": 30
+          }
+        }
+      }
+    }
+  }
+}
