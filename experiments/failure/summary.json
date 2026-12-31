@@ -1,0 +1,1138 @@
+{
+  "maps": 820,
+  "calibration": {
+    "wins": [
+      282,
+      209
+    ],
+    "n": 360,
+    "p": 0.45
+  },
+  "train": {
+    "1": {
+      "A1": {
+        "wins": 36,
+        "n": 60,
+        "rate": 0.6,
+        "outcomes": {
+          "hole": 24,
+          "won": 36
+        }
+      },
+      "B1_1": {
+        "wins": 34,
+        "n": 60,
+        "rate": 0.566667,
+        "outcomes": {
+          "hole": 26,
+          "won": 34
+        }
+      },
+      "B1_2": {
+        "wins": 36,
+        "n": 60,
+        "rate": 0.6,
+        "outcomes": {
+          "hole": 24,
+          "won": 36
+        }
+      },
+      "C1_1": {
+        "wins": 35,
+        "n": 60,
+        "rate": 0.583333,
+        "outcomes": {
+          "hole": 23,
+          "won": 35,
+          "expired": 2
+        }
+      },
+      "C1_2": {
+        "wins": 35,
+        "n": 60,
+        "rate": 0.583333,
+        "outcomes": {
+          "hole": 23,
+          "won": 35,
+          "expired": 2
+        }
+      }
+    },
+    "2": {
+      "A2": {
+        "wins": 36,
+        "n": 60,
+        "rate": 0.6,
+        "outcomes": {
+          "won": 36,
+          "hole": 23,
+          "expired": 1
+        }
+      },
+      "B2_1": {
+        "wins": 34,
+        "n": 60,
+        "rate": 0.566667,
+        "outcomes": {
+          "won": 34,
+          "hole": 25,
+          "expired": 1
+        }
+      },
+      "B2_2": {
+        "wins": 33,
+        "n": 60,
+        "rate": 0.55,
+        "outcomes": {
+          "won": 33,
+          "hole": 27
+        }
+      },
+      "C2_1": {
+        "wins": 32,
+        "n": 60,
+        "rate": 0.533333,
+        "outcomes": {
+          "won": 32,
+          "hole": 28
+        }
+      },
+      "C2_2": {
+        "wins": 34,
+        "n": 60,
+        "rate": 0.566667,
+        "outcomes": {
+          "won": 34,
+          "hole": 26
+        }
+      }
+    },
+    "3": {
+      "A3": {
+        "wins": 36,
+        "n": 60,
+        "rate": 0.6,
+        "outcomes": {
+          "won": 36,
+          "hole": 24
+        }
+      },
+      "B3_1": {
+        "wins": 37,
+        "n": 60,
+        "rate": 0.616667,
+        "outcomes": {
+          "won": 37,
+          "hole": 23
+        }
+      },
+      "B3_2": {
+        "wins": 39,
+        "n": 60,
+        "rate": 0.65,
+        "outcomes": {
+          "won": 39,
+          "hole": 21
+        }
+      },
+      "C3_1": {
+        "wins": 38,
+        "n": 60,
+        "rate": 0.633333,
+        "outcomes": {
+          "won": 38,
+          "hole": 22
+        }
+      },
+      "C3_2": {
+        "wins": 37,
+        "n": 60,
+        "rate": 0.616667,
+        "outcomes": {
+          "won": 37,
+          "hole": 23
+        }
+      }
+    },
+    "4": {
+      "A4": {
+        "wins": 44,
+        "n": 60,
+        "rate": 0.733333,
+        "outcomes": {
+          "hole": 16,
+          "won": 44
+        }
+      },
+      "B4_1": {
+        "wins": 41,
+        "n": 60,
+        "rate": 0.683333,
+        "outcomes": {
+          "hole": 19,
+          "won": 41
+        }
+      },
+      "B4_2": {
+        "wins": 40,
+        "n": 60,
+        "rate": 0.666667,
+        "outcomes": {
+          "hole": 20,
+          "won": 40
+        }
+      },
+      "C4_1": {
+        "wins": 42,
+        "n": 60,
+        "rate": 0.7,
+        "outcomes": {
+          "hole": 18,
+          "won": 42
+        }
+      },
+      "C4_2": {
+        "wins": 41,
+        "n": 60,
+        "rate": 0.683333,
+        "outcomes": {
+          "won": 41,
+          "hole": 18,
+          "expired": 1
+        }
+      }
+    },
+    "5": {
+      "A5": {
+        "wins": 37,
+        "n": 60,
+        "rate": 0.616667,
+        "outcomes": {
+          "won": 37,
+          "hole": 23
+        }
+      },
+      "B5_1": {
+        "wins": 35,
+        "n": 60,
+        "rate": 0.583333,
+        "outcomes": {
+          "won": 35,
+          "hole": 25
+        }
+      },
+      "B5_2": {
+        "wins": 35,
+        "n": 60,
+        "rate": 0.583333,
+        "outcomes": {
+          "won": 35,
+          "hole": 25
+        }
+      },
+      "C5_1": {
+        "wins": 35,
+        "n": 60,
+        "rate": 0.583333,
+        "outcomes": {
+          "won": 35,
+          "hole": 24,
+          "expired": 1
+        }
+      },
+      "C5_2": {
+        "wins": 35,
+        "n": 60,
+        "rate": 0.583333,
+        "outcomes": {
+          "won": 35,
+          "hole": 24,
+          "expired": 1
+        }
+      }
+    },
+    "6": {
+      "A6": {
+        "wins": 38,
+        "n": 60,
+        "rate": 0.633333,
+        "outcomes": {
+          "won": 38,
+          "hole": 22
+        }
+      },
+      "B6_1": {
+        "wins": 37,
+        "n": 60,
+        "rate": 0.616667,
+        "outcomes": {
+          "won": 37,
+          "hole": 23
+        }
+      },
+      "B6_2": {
+        "wins": 37,
+        "n": 60,
+        "rate": 0.616667,
+        "outcomes": {
+          "won": 37,
+          "hole": 23
+        }
+      },
+      "C6_1": {
+        "wins": 41,
+        "n": 60,
+        "rate": 0.683333,
+        "outcomes": {
+          "won": 41,
+          "expired": 1,
+          "hole": 18
+        }
+      },
+      "C6_2": {
+        "wins": 41,
+        "n": 60,
+        "rate": 0.683333,
+        "outcomes": {
+          "won": 41,
+          "hole": 19
+        }
+      }
+    }
+  },
+  "test": {
+    "pairs": {
+      "1": {
+        "A": {
+          "wins": 187,
+          "n": 300,
+          "rate": 0.623333,
+          "outcomes": {
+            "won": 187,
+            "hole": 113
+          }
+        },
+        "B": {
+          "wins": 185,
+          "n": 300,
+          "rate": 0.616667,
+          "outcomes": {
+            "won": 185,
+            "hole": 115
+          }
+        },
+        "C": {
+          "wins": 197,
+          "n": 300,
+          "rate": 0.656667,
+          "outcomes": {
+            "won": 197,
+            "hole": 102,
+            "expired": 1
+          }
+        },
+        "AB": {
+          "gains": 9,
+          "losses": 11,
+          "both_won": 176,
+          "both_failed": 104,
+          "net": -2,
+          "identical_paths": 200
+        },
+        "AC": {
+          "gains": 23,
+          "losses": 13,
+          "both_won": 174,
+          "both_failed": 90,
+          "net": 10,
+          "identical_paths": 72
+        },
+        "BC": {
+          "gains": 26,
+          "losses": 14,
+          "both_won": 171,
+          "both_failed": 89,
+          "net": 12,
+          "identical_paths": 66
+        }
+      },
+      "2": {
+        "A": {
+          "wins": 185,
+          "n": 300,
+          "rate": 0.616667,
+          "outcomes": {
+            "won": 185,
+            "hole": 114,
+            "expired": 1
+          }
+        },
+        "B": {
+          "wins": 184,
+          "n": 300,
+          "rate": 0.613333,
+          "outcomes": {
+            "won": 184,
+            "hole": 115,
+            "expired": 1
+          }
+        },
+        "C": {
+          "wins": 187,
+          "n": 300,
+          "rate": 0.623333,
+          "outcomes": {
+            "won": 187,
+            "hole": 109,
+            "expired": 4
+          }
+        },
+        "AB": {
+          "gains": 14,
+          "losses": 15,
+          "both_won": 170,
+          "both_failed": 101,
+          "net": -1,
+          "identical_paths": 78
+        },
+        "AC": {
+          "gains": 23,
+          "losses": 21,
+          "both_won": 164,
+          "both_failed": 92,
+          "net": 2,
+          "identical_paths": 53
+        },
+        "BC": {
+          "gains": 27,
+          "losses": 24,
+          "both_won": 160,
+          "both_failed": 89,
+          "net": 3,
+          "identical_paths": 73
+        }
+      },
+      "3": {
+        "A": {
+          "wins": 181,
+          "n": 300,
+          "rate": 0.603333,
+          "outcomes": {
+            "won": 181,
+            "hole": 117,
+            "expired": 2
+          }
+        },
+        "B": {
+          "wins": 182,
+          "n": 300,
+          "rate": 0.606667,
+          "outcomes": {
+            "won": 182,
+            "hole": 118
+          }
+        },
+        "C": {
+          "wins": 199,
+          "n": 300,
+          "rate": 0.663333,
+          "outcomes": {
+            "won": 199,
+            "hole": 100,
+            "expired": 1
+          }
+        },
+        "AB": {
+          "gains": 8,
+          "losses": 7,
+          "both_won": 174,
+          "both_failed": 111,
+          "net": 1,
+          "identical_paths": 211
+        },
+        "AC": {
+          "gains": 28,
+          "losses": 10,
+          "both_won": 171,
+          "both_failed": 91,
+          "net": 18,
+          "identical_paths": 66
+        },
+        "BC": {
+          "gains": 32,
+          "losses": 15,
+          "both_won": 167,
+          "both_failed": 86,
+          "net": 17,
+          "identical_paths": 65
+        }
+      },
+      "4": {
+        "A": {
+          "wins": 186,
+          "n": 300,
+          "rate": 0.62,
+          "outcomes": {
+            "won": 186,
+            "hole": 110,
+            "expired": 4
+          }
+        },
+        "B": {
+          "wins": 183,
+          "n": 300,
+          "rate": 0.61,
+          "outcomes": {
+            "won": 183,
+            "hole": 117
+          }
+        },
+        "C": {
+          "wins": 185,
+          "n": 300,
+          "rate": 0.616667,
+          "outcomes": {
+            "won": 185,
+            "hole": 111,
+            "expired": 4
+          }
+        },
+        "AB": {
+          "gains": 11,
+          "losses": 14,
+          "both_won": 172,
+          "both_failed": 103,
+          "net": -3,
+          "identical_paths": 92
+        },
+        "AC": {
+          "gains": 15,
+          "losses": 16,
+          "both_won": 170,
+          "both_failed": 99,
+          "net": -1,
+          "identical_paths": 92
+        },
+        "BC": {
+          "gains": 19,
+          "losses": 17,
+          "both_won": 166,
+          "both_failed": 98,
+          "net": 2,
+          "identical_paths": 75
+        }
+      },
+      "5": {
+        "A": {
+          "wins": 181,
+          "n": 300,
+          "rate": 0.603333,
+          "outcomes": {
+            "won": 181,
+            "hole": 118,
+            "expired": 1
+          }
+        },
+        "B": {
+          "wins": 186,
+          "n": 300,
+          "rate": 0.62,
+          "outcomes": {
+            "won": 186,
+            "hole": 114
+          }
+        },
+        "C": {
+          "wins": 177,
+          "n": 300,
+          "rate": 0.59,
+          "outcomes": {
+            "won": 177,
+            "hole": 120,
+            "expired": 3
+          }
+        },
+        "AB": {
+          "gains": 11,
+          "losses": 6,
+          "both_won": 175,
+          "both_failed": 108,
+          "net": 5,
+          "identical_paths": 177
+        },
+        "AC": {
+          "gains": 20,
+          "losses": 24,
+          "both_won": 157,
+          "both_failed": 99,
+          "net": -4,
+          "identical_paths": 88
+        },
+        "BC": {
+          "gains": 18,
+          "losses": 27,
+          "both_won": 159,
+          "both_failed": 96,
+          "net": -9,
+          "identical_paths": 83
+        }
+      },
+      "6": {
+        "A": {
+          "wins": 192,
+          "n": 300,
+          "rate": 0.64,
+          "outcomes": {
+            "won": 192,
+            "hole": 105,
+            "expired": 3
+          }
+        },
+        "B": {
+          "wins": 190,
+          "n": 300,
+          "rate": 0.633333,
+          "outcomes": {
+            "won": 190,
+            "hole": 110
+          }
+        },
+        "C": {
+          "wins": 204,
+          "n": 300,
+          "rate": 0.68,
+          "outcomes": {
+            "won": 204,
+            "hole": 94,
+            "expired": 2
+          }
+        },
+        "AB": {
+          "gains": 10,
+          "losses": 12,
+          "both_won": 180,
+          "both_failed": 98,
+          "net": -2,
+          "identical_paths": 158
+        },
+        "AC": {
+          "gains": 25,
+          "losses": 13,
+          "both_won": 179,
+          "both_failed": 83,
+          "net": 12,
+          "identical_paths": 83
+        },
+        "BC": {
+          "gains": 27,
+          "losses": 13,
+          "both_won": 177,
+          "both_failed": 83,
+          "net": 14,
+          "identical_paths": 70
+        }
+      }
+    },
+    "arms": {
+      "A": {
+        "wins": 1112,
+        "n": 1800,
+        "rate": 0.617778,
+        "outcomes": {
+          "won": 1112,
+          "hole": 677,
+          "expired": 11
+        }
+      },
+      "B": {
+        "wins": 1110,
+        "n": 1800,
+        "rate": 0.616667,
+        "outcomes": {
+          "won": 1110,
+          "hole": 689,
+          "expired": 1
+        }
+      },
+      "C": {
+        "wins": 1149,
+        "n": 1800,
+        "rate": 0.638333,
+        "outcomes": {
+          "won": 1149,
+          "hole": 636,
+          "expired": 15
+        }
+      }
+    },
+    "AB": {
+      "gains": 63,
+      "losses": 65,
+      "both_won": 1047,
+      "both_failed": 625,
+      "net": -2,
+      "identical_paths": 916
+    },
+    "AC": {
+      "gains": 134,
+      "losses": 97,
+      "both_won": 1015,
+      "both_failed": 554,
+      "net": 37,
+      "identical_paths": 454
+    },
+    "BC": {
+      "gains": 149,
+      "losses": 110,
+      "both_won": 1000,
+      "both_failed": 541,
+      "net": 39,
+      "identical_paths": 432
+    },
+    "C_minus_B": {
+      "rate": 0.021667,
+      "map_bootstrap95": [
+        -0.008333,
+        0.051667
+      ],
+      "positive": 5,
+      "negative": 1,
+      "ties": 0,
+      "sign_test_p": 0.21875
+    },
+    "diagnostic": {
+      "known_p_optimal": 0.643199,
+      "A": {
+        "mean_gap": 0.0058392,
+        "count": 1800
+      },
+      "B": {
+        "mean_gap": 0.0055312,
+        "count": 1800
+      },
+      "C": {
+        "mean_gap": 0.0025583,
+        "count": 1800
+      }
+    }
+  },
+  "stress": {
+    "pairs": {
+      "1": {
+        "A": {
+          "wins": 24,
+          "n": 100,
+          "rate": 0.24,
+          "outcomes": {
+            "won": 24,
+            "hole": 76
+          }
+        },
+        "B": {
+          "wins": 25,
+          "n": 100,
+          "rate": 0.25,
+          "outcomes": {
+            "won": 25,
+            "hole": 75
+          }
+        },
+        "C": {
+          "wins": 23,
+          "n": 100,
+          "rate": 0.23,
+          "outcomes": {
+            "won": 23,
+            "hole": 76,
+            "expired": 1
+          }
+        },
+        "AB": {
+          "gains": 3,
+          "losses": 2,
+          "both_won": 22,
+          "both_failed": 73,
+          "net": 1,
+          "identical_paths": 68
+        },
+        "AC": {
+          "gains": 4,
+          "losses": 5,
+          "both_won": 19,
+          "both_failed": 72,
+          "net": -1,
+          "identical_paths": 39
+        },
+        "BC": {
+          "gains": 4,
+          "losses": 6,
+          "both_won": 19,
+          "both_failed": 71,
+          "net": -2,
+          "identical_paths": 39
+        }
+      },
+      "2": {
+        "A": {
+          "wins": 26,
+          "n": 100,
+          "rate": 0.26,
+          "outcomes": {
+            "won": 26,
+            "hole": 74
+          }
+        },
+        "B": {
+          "wins": 24,
+          "n": 100,
+          "rate": 0.24,
+          "outcomes": {
+            "won": 24,
+            "hole": 76
+          }
+        },
+        "C": {
+          "wins": 27,
+          "n": 100,
+          "rate": 0.27,
+          "outcomes": {
+            "won": 27,
+            "hole": 73
+          }
+        },
+        "AB": {
+          "gains": 3,
+          "losses": 5,
+          "both_won": 21,
+          "both_failed": 71,
+          "net": -2,
+          "identical_paths": 40
+        },
+        "AC": {
+          "gains": 8,
+          "losses": 7,
+          "both_won": 19,
+          "both_failed": 66,
+          "net": 1,
+          "identical_paths": 30
+        },
+        "BC": {
+          "gains": 7,
+          "losses": 4,
+          "both_won": 20,
+          "both_failed": 69,
+          "net": 3,
+          "identical_paths": 29
+        }
+      },
+      "3": {
+        "A": {
+          "wins": 25,
+          "n": 100,
+          "rate": 0.25,
+          "outcomes": {
+            "won": 25,
+            "hole": 75
+          }
+        },
+        "B": {
+          "wins": 25,
+          "n": 100,
+          "rate": 0.25,
+          "outcomes": {
+            "won": 25,
+            "hole": 75
+          }
+        },
+        "C": {
+          "wins": 23,
+          "n": 100,
+          "rate": 0.23,
+          "outcomes": {
+            "won": 23,
+            "hole": 76,
+            "expired": 1
+          }
+        },
+        "AB": {
+          "gains": 1,
+          "losses": 1,
+          "both_won": 24,
+          "both_failed": 74,
+          "net": 0,
+          "identical_paths": 73
+        },
+        "AC": {
+          "gains": 4,
+          "losses": 6,
+          "both_won": 19,
+          "both_failed": 71,
+          "net": -2,
+          "identical_paths": 34
+        },
+        "BC": {
+          "gains": 4,
+          "losses": 6,
+          "both_won": 19,
+          "both_failed": 71,
+          "net": -2,
+          "identical_paths": 37
+        }
+      },
+      "4": {
+        "A": {
+          "wins": 27,
+          "n": 100,
+          "rate": 0.27,
+          "outcomes": {
+            "won": 27,
+            "hole": 73
+          }
+        },
+        "B": {
+          "wins": 26,
+          "n": 100,
+          "rate": 0.26,
+          "outcomes": {
+            "won": 26,
+            "hole": 74
+          }
+        },
+        "C": {
+          "wins": 21,
+          "n": 100,
+          "rate": 0.21,
+          "outcomes": {
+            "won": 21,
+            "hole": 79
+          }
+        },
+        "AB": {
+          "gains": 2,
+          "losses": 3,
+          "both_won": 24,
+          "both_failed": 71,
+          "net": -1,
+          "identical_paths": 33
+        },
+        "AC": {
+          "gains": 1,
+          "losses": 7,
+          "both_won": 20,
+          "both_failed": 72,
+          "net": -6,
+          "identical_paths": 36
+        },
+        "BC": {
+          "gains": 1,
+          "losses": 6,
+          "both_won": 20,
+          "both_failed": 73,
+          "net": -5,
+          "identical_paths": 38
+        }
+      },
+      "5": {
+        "A": {
+          "wins": 27,
+          "n": 100,
+          "rate": 0.27,
+          "outcomes": {
+            "hole": 73,
+            "won": 27
+          }
+        },
+        "B": {
+          "wins": 24,
+          "n": 100,
+          "rate": 0.24,
+          "outcomes": {
+            "hole": 76,
+            "won": 24
+          }
+        },
+        "C": {
+          "wins": 26,
+          "n": 100,
+          "rate": 0.26,
+          "outcomes": {
+            "won": 26,
+            "hole": 74
+          }
+        },
+        "AB": {
+          "gains": 2,
+          "losses": 5,
+          "both_won": 22,
+          "both_failed": 71,
+          "net": -3,
+          "identical_paths": 69
+        },
+        "AC": {
+          "gains": 5,
+          "losses": 6,
+          "both_won": 21,
+          "both_failed": 68,
+          "net": -1,
+          "identical_paths": 31
+        },
+        "BC": {
+          "gains": 8,
+          "losses": 6,
+          "both_won": 18,
+          "both_failed": 68,
+          "net": 2,
+          "identical_paths": 29
+        }
+      },
+      "6": {
+        "A": {
+          "wins": 29,
+          "n": 100,
+          "rate": 0.29,
+          "outcomes": {
+            "won": 29,
+            "hole": 71
+          }
+        },
+        "B": {
+          "wins": 32,
+          "n": 100,
+          "rate": 0.32,
+          "outcomes": {
+            "won": 32,
+            "hole": 68
+          }
+        },
+        "C": {
+          "wins": 26,
+          "n": 100,
+          "rate": 0.26,
+          "outcomes": {
+            "won": 26,
+            "hole": 73,
+            "expired": 1
+          }
+        },
+        "AB": {
+          "gains": 4,
+          "losses": 1,
+          "both_won": 28,
+          "both_failed": 67,
+          "net": 3,
+          "identical_paths": 64
+        },
+        "AC": {
+          "gains": 3,
+          "losses": 6,
+          "both_won": 23,
+          "both_failed": 68,
+          "net": -3,
+          "identical_paths": 48
+        },
+        "BC": {
+          "gains": 1,
+          "losses": 7,
+          "both_won": 25,
+          "both_failed": 67,
+          "net": -6,
+          "identical_paths": 39
+        }
+      }
+    },
+    "arms": {
+      "A": {
+        "wins": 158,
+        "n": 600,
+        "rate": 0.263333,
+        "outcomes": {
+          "won": 158,
+          "hole": 442
+        }
+      },
+      "B": {
+        "wins": 156,
+        "n": 600,
+        "rate": 0.26,
+        "outcomes": {
+          "won": 156,
+          "hole": 444
+        }
+      },
+      "C": {
+        "wins": 146,
+        "n": 600,
+        "rate": 0.243333,
+        "outcomes": {
+          "won": 146,
+          "hole": 451,
+          "expired": 3
+        }
+      }
+    },
+    "AB": {
+      "gains": 15,
+      "losses": 17,
+      "both_won": 141,
+      "both_failed": 427,
+      "net": -2,
+      "identical_paths": 347
+    },
+    "AC": {
+      "gains": 25,
+      "losses": 37,
+      "both_won": 121,
+      "both_failed": 417,
+      "net": -12,
+      "identical_paths": 218
+    },
+    "BC": {
+      "gains": 25,
+      "losses": 35,
+      "both_won": 121,
+      "both_failed": 419,
+      "net": -10,
+      "identical_paths": 211
+    },
+    "C_minus_B": {
+      "rate": -0.016667,
+      "map_bootstrap95": [
+        -0.063333,
+        0.026667
+      ],
+      "positive": 2,
+      "negative": 4,
+      "ties": 0,
+      "sign_test_p": 0.6875
+    },
+    "diagnostic": {
+      "known_p_optimal": 0.305653,
+      "A": {
+        "mean_gap": 0.0085951,
+        "count": 600
+      },
+      "B": {
+        "mean_gap": 0.0084075,
+        "count": 600
+      },
+      "C": {
+        "mean_gap": 0.0033351,
+        "count": 600
+      }
+    }
+  },
+  "totals": {
+    "actions": 852808,
+    "episodes": 9720,
+    "won": 5433,
+    "hole": 4247,
+    "expired": 40
+  },
+  "feedback": {
+    "hole": 94,
+    "ambiguous": 887,
+    "slip": 4700,
+    "straight": 3419,
+    "expired": 2
+  }
+}

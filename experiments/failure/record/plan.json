@@ -1,0 +1,31 @@
+{
+  "created": "2026-12-31T10:34:44.511042+00:00",
+  "inputs": {
+    "files": {
+      "task/task.json": "4b6ac443bac15c381534908e9563fa58db411af43e8d7ebedeebf9c1e19f8d97",
+      "task/judge.py": "352c45f4c829e399602870969d56b60e6e4477283e6cd9b6f7e867639c630b12",
+      "protocol.md": "68f6933a8949b74c186de3abdda1210d28fa7de77d2647d4a6dea1b80e1907e3",
+      "requirements.txt": "7567258260afe60c8bf38a66427beb8c38928d6729fa32ad5b8617a5d5152839",
+      "record/assignment.json": "74d7fc04d33ae87b0a8532481b596addf29c36774fe1e9f9f400755f5081c572",
+      "record/initial.md": "ec591781a25f2032dc757f18b119d8875e22dbabba667502e03bfbd1b8f8700d",
+      "record/revise.md": "892b1e31d1f0d49a5b881a9570678d186e2f57e5742e4d64a2f0acab3a39dff5"
+    },
+    "core": {
+      "run.py": "f05c8fe950fc040a9781a0c5d8db2fcb7774788a93b80eafd4a1304cab994302",
+      "viewer.html": "52e60e1b8bf27feb90cb4a6650eac942558fd153b81c80b2d490b8bb139435a3",
+      "worker.py": "ea2d311b2c85525c767adac593839735b2238c4acf814673cab6e413d2bba8ae",
+      "lab.py": "3b93f9a0393364805e3603200ea1c23cd8a760e49c5b5de62a9a2707181fa2d1",
+      "metrics.py": "fb3c4bd679a7947e04fa2141b00efb7f676487b0dff8f68e592e72de281cdb7b",
+      "../SKILL.md": "8c3f520c2179793a6c3f55427c01d5da8d68b9036a8edbbbad970f75a84a7e99"
+    },
+    "initial": {
+      "A1": "10141709caef6257480222938f39f6420e94083ea5e70ffa688c295fe0c1d8b1",
+      "A2": "e33d3aee1ecdfcaa1c1008c357db9aad8032887cd935ca9cda563a5466b1433c",
+      "A3": "df92789fafb955ba6a093126b43488f0a0c083ff18da94f7467b3b9f45467a63",
+      "A4": "7eac2515e632e2851ce0c38d44931c9e69d7948bac297e0f235114257d1a1a16",
+      "A5": "f14753d923d22cf45ab69b770a8d6f568d91714535292feb28e97152e079b460",
+      "A6": "427ff07d4b6d27f0a825cdaf2d7074051607098fc6a68ee2131228014a0ef509"
+    }
+  },
+  "python": "3.14.4"
+}

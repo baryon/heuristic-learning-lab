@@ -19,3 +19,9 @@
 [研究复盘](docs/04-feedback-comparison.zh-CN.md) · [交互图](docs/feedback-comparison.html) · [档案与复算](experiments/feedback/README.md)
 
 标准组中，一次生成、只看规则改两轮、带训练反馈改两轮分别平均用 91.95、70.42、64.53 步。三对开发方向相同，跨开发的双侧符号检验 p = 0.25。训练集全部完成，提供给 C 的是最慢局。重跑 4,100 条轨迹一致。仅复核汇总可执行 `python3 -ISB experiments/feedback/report.py`。
+
+## T3 · 真实败局反馈的六对比较已完成
+
+[研究复盘](docs/05-failure-feedback.zh-CN.md) · [三栏回放](docs/ice-comparison.html) · [档案与复算](experiments/failure/README.md)
+
+随机冰湖的标准组中，A、B、C 胜率分别为 61.78%、61.67%、63.83%。C 相对 B 救回 149 局、丢掉 110 局，净增 39 胜。压力组净少 10 胜。两组胜率差的 95% 区间都包含零。9,720 局按原种子重跑一致。可执行 `python3 -ISB experiments/failure/report.py` 复核。T3 留下的一个问题是，控制可见的转移次数后，看败局与看随机轨迹有何区别。

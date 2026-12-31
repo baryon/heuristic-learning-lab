@@ -2,7 +2,7 @@
 
 **让编程智能体从失败中改写程序，再让程序独立完成任务。**
 
-本项目从翁家翌的 [Heuristic Learning 实验](https://trinkle23897.github.io/beating-neural-nets/) 和 [5 KB 机器人挑战](https://x.com/Trinkle23897/status/2138156935421755597) 出发，调查九份公开实现，复测相机标定对控制程序的影响，并在两款原创游戏和两项自建任务中检验可执行 Skill。项目还用双摆比较不同的反馈方式，用装架实验检验初始假设和环境变化怎样影响策略选择。记录截至 2026 年 12 月 31 日。
+本项目从翁家翌的 [Heuristic Learning 实验](https://trinkle23897.github.io/beating-neural-nets/) 和 [5 KB 机器人挑战](https://x.com/Trinkle23897/status/2138156935421755597) 出发，调查九份公开实现，复测相机标定对控制程序的影响，并在两款原创游戏和两项自建任务中检验可执行 Skill。项目还用双摆和随机冰湖比较不同的反馈方式，用装架实验检验初始假设和环境变化怎样影响策略选择。记录截至 2026 年 12 月 31 日。
 
 ## 研究正文
 
@@ -22,6 +22,7 @@
 ## A/B/C 配对实验
 
 - **T2**　**[多改写两轮之后，训练反馈还能省下多少步？](docs/04-feedback-comparison.zh-CN.md)**　双摆控制的 A/B/C 配对实验。首版平均用 91.95 步，只看规则改写后用 70.42 步，加入训练反馈后用 64.53 步。[打开本地交互图](docs/feedback-comparison.html)
+- **T3**　**[看过落水记录，能多赢几局？](docs/05-failure-feedback.zh-CN.md)**　六对程序从各自的首版出发，各改写两轮。看过败局的程序在标准组净多赢 39 局，压力组少赢 10 局。[逐步对照三版路线](docs/ice-comparison.html)
 
 ## T1 · 同一个生成器能否换题
 
@@ -99,12 +100,17 @@ python3 -ISB experiments/feedback-bit/check.py
 # 复核 T2 的配对结果和交互图，重跑仿真见 experiments/feedback/README.md
 python3 -ISB experiments/feedback/report.py
 python3 -ISB experiments/feedback/chart.py --check
+
+# 复核 T3 的胜负和回放，比较第 1 对在地图 15 和 79 上首次分歧时的动作胜算
+python3 -ISB experiments/failure/report.py
+python3 -ISB experiments/failure/viewer.py --check
+python3 -ISB tools/inspect_ice.py 15 79
 ```
 
 重跑物理仿真需另外取得上游源码并安装 MuJoCo，见[相机实验指南](experiments/camera/README.md)。原始 250 个开局分别在五种设置下运行，统计时应按开局配对。仓库保留本次实验脚本和记录，第三方代码、论文和演示材料通过原始链接引用。
 
 ## 进展与下一步
 
-T1 在两个自建任务上复用了相同的评测和打包流程，两题均由同一会话设计和求解。T2 用双摆做了三对开发比较。
+T1 在两个自建任务上复用了相同的评测和打包流程，两题均由同一会话设计和求解。T2 用双摆做了三对开发比较。T3 在随机冰湖上做了六对开发比较，真实败局反馈带来的胜率差在标准组为 +2.17 个百分点，在压力组为 −1.67 个百分点，两组区间都包含零。
 
 [研究任务书](prompts/Codex_Heuristic_Learning_Skill_Lab.md) 中的完整验收仍在进行。重跑固定候选只复核结果。项目尚未验证任意网页或桌面游戏控制、真机执行和完整系统隔离。

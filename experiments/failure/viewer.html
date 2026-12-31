@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>落水之后 · 随机冰湖实验</title>
+<style>
+:root{--bg:#f1f4f0;--text:#183348;--muted:#4b6374;--teal:#08645b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:0 auto;padding:28px 4vw 48px}h1{font-size:clamp(24px,3vw,36px);line-height:1.25;letter-spacing:-.03em;margin:6px 0}small{color:var(--teal);letter-spacing:.08em}
+p{color:var(--muted);margin:7px 0}nav,header{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:16px 0}
+select,button{font:inherit;background:white;padding:7px 12px;border-radius:7px;border:1px solid #d3dcd9;cursor:pointer;color:var(--text)}
+button:hover{border-color:var(--teal)}#play{background:var(--teal);color:white}
+#summary{padding:16px 20px;background:#dcebe5;border-radius:10px}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+article{padding:16px;background:white;min-width:0;border:1px solid #dce4e2;border-radius:12px}
+h2{margin:0;font-size:17px}strong{font-size:28px}canvas{width:100%;display:block;margin:10px 0;border-radius:8px}
+input{width:100%;accent-color:var(--teal)}footer{font-size:14px;color:var(--muted);margin-top:12px}
+@media(max-width:680px){#cards{gap:4px}article{padding:5px;font-size:12px}h2{font-size:13px}strong{font-size:18px}select,button{font-size:13px;padding:5px}main{padding:16px 2vw}nav{gap:6px}}
+</style>
+<main>
+<small>HEURISTIC LEARNING LAB　 /　T3　 ·　随机冰湖</small>
+<h1>看过落水记录，能多赢几局？</h1>
+<p>每对程序从同一首版出发，各改两轮。切换开发对，逐步检查相同地图、相同侧滑随机数下的选择。</p>
+<header><select id="group" aria-label="分布"><option value="test">标准组 · 300 张</option><option value="stress">压力组 · 100 张</option></select>
+<select id="pair" aria-label="选择开发对"></select></header>
+<div id="summary"></div>
+<nav>
+<select id="filter" aria-label="筛选结果"><option value="gain">C 救回</option><option value="loss">C 退步</option><option value="all">全部地图</option><option value="both">两版均失败</option></select>
+<select id="case" aria-label="地图索引"></select>
+<button id="prev">上一步</button><button id="play">播放</button><button id="next">下一步</button>
+<button id="jump">首次分歧</button><span id="count"></span>
+</nav>
+<input type="range" id="step" value="0" min="0" aria-label="动作步数">
+<div id="cards"></div>
+<footer>青色箭头表示程序打算移动的方向。红色圆点是冰洞，金色方块是终点。细线连接之前的位置。当前画面在行动之前，结束后停留在最后一次行动前。分歧按 B、C 的第一个不同动作计算。上方胜率覆盖所选开发对的全部开局。</footer>
+</main>
+<script>
+const data=/*STUDY*/;
+const $=id=>document.getElementById(id);
+let set,series,timer,first;
+const names=['A　首版','B　只看规则','C　看败局'];
+const statusNames={won:'到达',hole:'落水',expired:'耗尽步数',error:'异常',illegal:'非法动作',timeout:'超时'};
+function stop(){clearInterval(timer);timer=null;$('play').textContent='播放'}
+function board(canvas,map,path,t){
+ const c=canvas.getContext('2d');
+ const XY=s=>[s%8*40+20,Math.floor(s/8)*40+20];
+ c.fillStyle='#142537';c.fillRect(0,0,320,320);
+ for(let s=0;s<64;s++){
+  const [x,y]=XY(s);
+  c.fillStyle='#233e55';c.fillRect(x-19,y-19,38,38);
+  if(map[s]==='H'){c.fillStyle='#f97c68';c.beginPath();c.arc(x,y,12,0,2*Math.PI);c.fill()}
+  if(map[s]==='G'){c.fillStyle='#ffcf70';c.fillRect(x-11,y-11,22,22)}
+ }
+ if(!path.length)return;
+ c.strokeStyle='#91bcbe';c.lineWidth=3;c.beginPath();
+ for(let j=0;j<=t;j++)c.lineTo(...XY(+path.slice(3*j,3*j+2)));
+ c.stroke();
+ const [x,y]=XY(+path.slice(3*t,3*t+2));
+ c.translate(x,y);c.rotate(Math.PI-Number(path[3*t+2])*Math.PI/2);
+ c.fillStyle='#70f4d2';c.beginPath();
+ for(const [a,b] of [[15,0],[-12,12],[-7,0],[-12,-12]])c.lineTo(a,b);
+ c.closePath();c.fill();
+}
+function render(){
+ const idx=+$('case').value,t=+$('step').value;
+ $('count').textContent=(t+1)+' / '+(+ $('step').max+1);
+ $('cards').replaceChildren();
+ series.forEach((arr,i)=>{
+  const [moves,status,finalPos]=arr[idx],n=moves.length/3,j=Math.min(n-1,t);
+  const from=Number(moves.slice(j*3,j*3+2)),to=j+1<n?Number(moves.slice((j+1)*3,(j+1)*3+2)):Number(finalPos);
+  const actual=({'-1':'左','8':'下','1':'右','-8':'上','0':'原地'})[to-from]||'未知';
+  const info=set.stats.pairs[$('pair').value]['ABC'[i]];
+  const box=document.createElement('article');
+  box.innerHTML='<h2>'+names[i]+'</h2><strong>'+(100*info.rate).toFixed(1)+'%</strong>　'+info.wins+'/'+info.n+
+   '<canvas width="320" height="320"></canvas><b>'+statusNames[status]+' · '+n+' 步</b><p>'+
+   (t>=n?'本局已结束':'第 '+(t+1)+' 步，向'+'左下右上'[moves[j*3+2]]+' → 实际'+actual)+'</p>';
+  $('cards').append(box);board(box.querySelector('canvas'),set.maps[idx],moves,j)
+ });
+}
+function select(){
+ stop();
+ const paths=series.map(s=>s[+$('case').value][0]);
+ $('step').max=Math.max(0,...paths.map(p=>p.length/3-1));
+ first=-1;
+ for(let j=2;j<Math.min(paths[1].length,paths[2].length);j+=3)
+   if(paths[1][j]!==paths[2][j]){first=(j-2)/3;break}
+ $('jump').disabled=first<0;$('jump').textContent=first<0?'动作一致':'分歧 · 第 '+(first+1)+' 步';
+ $('step').value=Math.max(0,first);render()
+}
+function refresh(){
+ stop();
+ set=data[$('group').value];
+ const i=$('pair').value,row=set.stats.pairs[i],full=set.stats.BC;
+ series=['A'+i,'B'+i+'_2','C'+i+'_2'].map(v=>set.series[v]);
+ $('summary').textContent='本对 C 相比 B 救回 '+row.BC.gains+' 局，丢掉 '+row.BC.losses+' 局。六对合计救回 '+full.gains+' 局，丢掉 '+full.losses+' 局。';
+ const list=$('case');list.replaceChildren();
+ set.maps.forEach((m,j)=>{
+   const b=series[1][j][1]==='won',c=series[2][j][1]==='won';
+   if(({all:true,gain:c&&!b,loss:b&&!c,both:!b&&!c})[$('filter').value])list.add(new Option('地图 '+j,j))
+ });
+ if(!list.length){$('filter').value='all';return refresh()}
+ select();
+}
+function move(by){$('step').value=+$('step').value+by;render();if($('step').value===$('step').max)stop()}
+for(let i=1;i<=6;i++)$('pair').add(new Option('开发对 '+i,i));
+for(const id of ['pair','group','filter'])$(id).onchange=refresh;
+$('case').onchange=select;$('step').oninput=render;
+$('next').onclick=()=>move(1);$('prev').onclick=()=>move(-1);
+$('jump').onclick=()=>{stop();$('step').value=first;render()};
+$('play').onclick=()=>{
+ if(timer)return stop();
+ if($('step').value===$('step').max)$('step').value=0;
+ render();$('play').textContent='暂停';timer=setInterval(()=>move(1),250)
+};
+refresh();
+</script>
+</html>

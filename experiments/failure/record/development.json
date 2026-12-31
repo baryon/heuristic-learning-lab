@@ -1,0 +1,470 @@
+{
+  "A1": {
+    "provided": {
+      "task.json": "task/task.json",
+      "initial.md": "record/initial.md"
+    },
+    "submitted": {
+      "A.py": {
+        "file": "policies/A1.py",
+        "bytes": 2057,
+        "modified": "2026-12-31T10:32:21.341347+00:00"
+      },
+      "note.md": {
+        "file": "record/A1.md",
+        "bytes": 304,
+        "modified": "2026-12-31T10:32:21.342347+00:00"
+      }
+    }
+  },
+  "B1": {
+    "provided": {
+      "task.json": "task/task.json",
+      "revise.md": "record/revise.md",
+      "A.py": "policies/A1.py"
+    },
+    "submitted": {
+      "v1.py": {
+        "file": "policies/B1_1.py",
+        "bytes": 2331,
+        "modified": "2026-12-31T10:35:44.563395+00:00"
+      },
+      "note1.md": {
+        "file": "record/B1_1.md",
+        "bytes": 289,
+        "modified": "2026-12-31T10:35:44.564395+00:00"
+      },
+      "v2.py": {
+        "file": "policies/B1_2.py",
+        "bytes": 2689,
+        "modified": "2026-12-31T10:36:47.048640+00:00"
+      },
+      "note2.md": {
+        "file": "record/B1_2.md",
+        "bytes": 292,
+        "modified": "2026-12-31T10:36:55.793814+00:00"
+      }
+    }
+  },
+  "C1": {
+    "provided": {
+      "task.json": "task/task.json",
+      "revise.md": "record/revise.md",
+      "A.py": "policies/A1.py",
+      "examples1.txt": "record/examples-A1.txt",
+      "examples2.txt": "record/examples-C1_1.txt"
+    },
+    "submitted": {
+      "v1.py": {
+        "file": "policies/C1_1.py",
+        "bytes": 2234,
+        "modified": "2026-12-31T10:36:12.860959+00:00"
+      },
+      "note1.md": {
+        "file": "record/C1_1.md",
+        "bytes": 298,
+        "modified": "2026-12-31T10:36:12.861959+00:00"
+      },
+      "v2.py": {
+        "file": "policies/C1_2.py",
+        "bytes": 3001,
+        "modified": "2026-12-31T10:37:28.559467+00:00"
+      },
+      "note2.md": {
+        "file": "record/C1_2.md",
+        "bytes": 283,
+        "modified": "2026-12-31T10:37:28.561466+00:00"
+      }
+    }
+  },
+  "A2": {
+    "provided": {
+      "task.json": "task/task.json",
+      "initial.md": "record/initial.md"
+    },
+    "submitted": {
+      "A.py": {
+        "file": "policies/A2.py",
+        "bytes": 2115,
+        "modified": "2026-12-31T10:32:47.944113+00:00"
+      },
+      "note.md": {
+        "file": "record/A2.md",
+        "bytes": 286,
+        "modified": "2026-12-31T10:32:32.646572+00:00"
+      }
+    }
+  },
+  "B2": {
+    "provided": {
+      "task.json": "task/task.json",
+      "revise.md": "record/revise.md",
+      "A.py": "policies/A2.py"
+    },
+    "submitted": {
+      "v1.py": {
+        "file": "policies/B2_1.py",
+        "bytes": 2522,
+        "modified": "2026-12-31T10:36:33.900378+00:00"
+      },
+      "note1.md": {
+        "file": "record/B2_1.md",
+        "bytes": 295,
+        "modified": "2026-12-31T10:36:33.901378+00:00"
+      },
+      "v2.py": {
+        "file": "policies/B2_2.py",
+        "bytes": 2872,
+        "modified": "2026-12-31T10:38:08.497262+00:00"
+      },
+      "note2.md": {
+        "file": "record/B2_2.md",
+        "bytes": 325,
+        "modified": "2026-12-31T10:38:08.499262+00:00"
+      }
+    }
+  },
+  "C2": {
+    "provided": {
+      "task.json": "task/task.json",
+      "revise.md": "record/revise.md",
+      "A.py": "policies/A2.py",
+      "examples1.txt": "record/examples-A2.txt",
+      "examples2.txt": "record/examples-C2_1.txt"
+    },
+    "submitted": {
+      "v1.py": {
+        "file": "policies/C2_1.py",
+        "bytes": 1973,
+        "modified": "2026-12-31T10:37:56.596025+00:00"
+      },
+      "note1.md": {
+        "file": "record/C2_1.md",
+        "bytes": 304,
+        "modified": "2026-12-31T10:37:56.598025+00:00"
+      },
+      "v2.py": {
+        "file": "policies/C2_2.py",
+        "bytes": 1978,
+        "modified": "2026-12-31T10:39:11.387515+00:00"
+      },
+      "note2.md": {
+        "file": "record/C2_2.md",
+        "bytes": 307,
+        "modified": "2026-12-31T10:39:11.389515+00:00"
+      }
+    }
+  },
+  "A3": {
+    "provided": {
+      "task.json": "task/task.json",
+      "initial.md": "record/initial.md"
+    },
+    "submitted": {
+      "A.py": {
+        "file": "policies/A3.py",
+        "bytes": 2086,
+        "modified": "2026-12-31T10:32:35.416627+00:00"
+      },
+      "note.md": {
+        "file": "record/A3.md",
+        "bytes": 316,
+        "modified": "2026-12-31T10:32:35.418627+00:00"
+      }
+    }
+  },
+  "C3": {
+    "provided": {
+      "task.json": "task/task.json",
+      "revise.md": "record/revise.md",
+      "A.py": "policies/A3.py",
+      "examples1.txt": "record/examples-A3.txt",
+      "examples2.txt": "record/examples-C3_1.txt"
+    },
+    "submitted": {
+      "v1.py": {
+        "file": "policies/C3_1.py",
+        "bytes": 2174,
+        "modified": "2026-12-31T10:39:18.482656+00:00"
+      },
+      "note1.md": {
+        "file": "record/C3_1.md",
+        "bytes": 304,
+        "modified": "2026-12-31T10:39:18.485656+00:00"
+      },
+      "v2.py": {
+        "file": "policies/C3_2.py",
+        "bytes": 2587,
+        "modified": "2026-12-31T10:40:47.064420+00:00"
+      },
+      "note2.md": {
+        "file": "record/C3_2.md",
+        "bytes": 304,
+        "modified": "2026-12-31T10:40:47.066421+00:00"
+      }
+    }
+  },
+  "B3": {
+    "provided": {
+      "task.json": "task/task.json",
+      "revise.md": "record/revise.md",
+      "A.py": "policies/A3.py"
+    },
+    "submitted": {
+      "v1.py": {
+        "file": "policies/B3_1.py",
+        "bytes": 2202,
+        "modified": "2026-12-31T10:39:00.464297+00:00"
+      },
+      "note1.md": {
+        "file": "record/B3_1.md",
+        "bytes": 316,
+        "modified": "2026-12-31T10:39:00.466297+00:00"
+      },
+      "v2.py": {
+        "file": "policies/B3_2.py",
+        "bytes": 3001,
+        "modified": "2026-12-31T10:40:23.817957+00:00"
+      },
+      "note2.md": {
+        "file": "record/B3_2.md",
+        "bytes": 304,
+        "modified": "2026-12-31T10:40:30.042081+00:00"
+      }
+    }
+  },
+  "A4": {
+    "provided": {
+      "task.json": "task/task.json",
+      "initial.md": "record/initial.md"
+    },
+    "submitted": {
+      "A.py": {
+        "file": "policies/A4.py",
+        "bytes": 1851,
+        "modified": "2026-12-31T10:33:15.390424+00:00"
+      },
+      "note.md": {
+        "file": "record/A4.md",
+        "bytes": 292,
+        "modified": "2026-12-31T10:33:15.391424+00:00"
+      }
+    }
+  },
+  "C4": {
+    "provided": {
+      "task.json": "task/task.json",
+      "revise.md": "record/revise.md",
+      "A.py": "policies/A4.py",
+      "examples1.txt": "record/examples-A4.txt",
+      "examples2.txt": "record/examples-C4_1.txt"
+    },
+    "submitted": {
+      "v1.py": {
+        "file": "policies/C4_1.py",
+        "bytes": 1859,
+        "modified": "2026-12-31T10:40:30.780096+00:00"
+      },
+      "note1.md": {
+        "file": "record/C4_1.md",
+        "bytes": 304,
+        "modified": "2026-12-31T10:40:30.781096+00:00"
+      },
+      "v2.py": {
+        "file": "policies/C4_2.py",
+        "bytes": 1889,
+        "modified": "2026-12-31T10:42:11.833109+00:00"
+      },
+      "note2.md": {
+        "file": "record/C4_2.md",
+        "bytes": 288,
+        "modified": "2026-12-31T10:42:11.835109+00:00"
+      }
+    }
+  },
+  "B4": {
+    "provided": {
+      "task.json": "task/task.json",
+      "revise.md": "record/revise.md",
+      "A.py": "policies/A4.py"
+    },
+    "submitted": {
+      "v1.py": {
+        "file": "policies/B4_1.py",
+        "bytes": 3365,
+        "modified": "2026-12-31T10:41:47.933633+00:00"
+      },
+      "note1.md": {
+        "file": "record/B4_1.md",
+        "bytes": 304,
+        "modified": "2026-12-31T10:41:53.526744+00:00"
+      },
+      "v2.py": {
+        "file": "policies/B4_2.py",
+        "bytes": 3820,
+        "modified": "2026-12-31T10:42:53.075931+00:00"
+      },
+      "note2.md": {
+        "file": "record/B4_2.md",
+        "bytes": 298,
+        "modified": "2026-12-31T10:43:00.235073+00:00"
+      }
+    }
+  },
+  "A5": {
+    "provided": {
+      "task.json": "task/task.json",
+      "initial.md": "record/initial.md"
+    },
+    "submitted": {
+      "A.py": {
+        "file": "policies/A5.py",
+        "bytes": 2281,
+        "modified": "2026-12-31T10:33:35.749829+00:00"
+      },
+      "note.md": {
+        "file": "record/A5.md",
+        "bytes": 316,
+        "modified": "2026-12-31T10:33:35.750829+00:00"
+      }
+    }
+  },
+  "C5": {
+    "provided": {
+      "task.json": "task/task.json",
+      "revise.md": "record/revise.md",
+      "A.py": "policies/A5.py",
+      "examples1.txt": "record/examples-A5.txt",
+      "examples2.txt": "record/examples-C5_1.txt"
+    },
+    "submitted": {
+      "v1.py": {
+        "file": "policies/C5_1.py",
+        "bytes": 2233,
+        "modified": "2026-12-31T10:41:36.617408+00:00"
+      },
+      "note1.md": {
+        "file": "record/C5_1.md",
+        "bytes": 268,
+        "modified": "2026-12-31T10:41:36.619408+00:00"
+      },
+      "v2.py": {
+        "file": "policies/C5_2.py",
+        "bytes": 2477,
+        "modified": "2026-12-31T10:42:18.060594+00:00"
+      },
+      "note2.md": {
+        "file": "record/C5_2.md",
+        "bytes": 301,
+        "modified": "2026-12-31T10:42:18.063233+00:00"
+      }
+    }
+  },
+  "B5": {
+    "provided": {
+      "task.json": "task/task.json",
+      "revise.md": "record/revise.md",
+      "A.py": "policies/A5.py"
+    },
+    "submitted": {
+      "v1.py": {
+        "file": "policies/B5_1.py",
+        "bytes": 2261,
+        "modified": "2026-12-31T10:43:07.222212+00:00"
+      },
+      "note1.md": {
+        "file": "record/B5_1.md",
+        "bytes": 298,
+        "modified": "2026-12-31T10:43:07.223212+00:00"
+      },
+      "v2.py": {
+        "file": "policies/B5_2.py",
+        "bytes": 2684,
+        "modified": "2026-12-31T10:44:12.133505+00:00"
+      },
+      "note2.md": {
+        "file": "record/B5_2.md",
+        "bytes": 304,
+        "modified": "2026-12-31T10:44:12.134505+00:00"
+      }
+    }
+  },
+  "A6": {
+    "provided": {
+      "task.json": "task/task.json",
+      "initial.md": "record/initial.md"
+    },
+    "submitted": {
+      "A.py": {
+        "file": "policies/A6.py",
+        "bytes": 1704,
+        "modified": "2026-12-31T10:33:44.961013+00:00"
+      },
+      "note.md": {
+        "file": "record/A6.md",
+        "bytes": 310,
+        "modified": "2026-12-31T10:33:44.963013+00:00"
+      }
+    }
+  },
+  "B6": {
+    "provided": {
+      "task.json": "task/task.json",
+      "revise.md": "record/revise.md",
+      "A.py": "policies/A6.py"
+    },
+    "submitted": {
+      "v1.py": {
+        "file": "policies/B6_1.py",
+        "bytes": 2579,
+        "modified": "2026-12-31T10:43:22.190511+00:00"
+      },
+      "note1.md": {
+        "file": "record/B6_1.md",
+        "bytes": 280,
+        "modified": "2026-12-31T10:43:22.192511+00:00"
+      },
+      "v2.py": {
+        "file": "policies/B6_2.py",
+        "bytes": 2693,
+        "modified": "2026-12-31T10:44:26.560793+00:00"
+      },
+      "note2.md": {
+        "file": "record/B6_2.md",
+        "bytes": 310,
+        "modified": "2026-12-31T10:44:26.561793+00:00"
+      }
+    }
+  },
+  "C6": {
+    "provided": {
+      "task.json": "task/task.json",
+      "revise.md": "record/revise.md",
+      "A.py": "policies/A6.py",
+      "examples1.txt": "record/examples-A6.txt",
+      "examples2.txt": "record/examples-C6_1.txt"
+    },
+    "submitted": {
+      "v1.py": {
+        "file": "policies/C6_1.py",
+        "bytes": 1873,
+        "modified": "2026-12-31T10:44:16.484592+00:00"
+      },
+      "note1.md": {
+        "file": "record/C6_1.md",
+        "bytes": 292,
+        "modified": "2026-12-31T10:44:16.486592+00:00"
+      },
+      "v2.py": {
+        "file": "policies/C6_2.py",
+        "bytes": 1979,
+        "modified": "2026-12-31T10:45:38.336222+00:00"
+      },
+      "note2.md": {
+        "file": "record/C6_2.md",
+        "bytes": 303,
+        "modified": "2026-12-31T10:45:38.337222+00:00"
+      }
+    }
+  }
+}

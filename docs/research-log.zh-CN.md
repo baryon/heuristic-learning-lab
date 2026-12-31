@@ -71,3 +71,9 @@
 ## 10　把额外改写和训练反馈分开
 
 用同一首版和六个独立开发上下文，对比不改写、只依据规则改写和可看训练反馈三组。标准新开局上，C 相对 B 平均少用 5.89 步，压力组少用 2.65 步。所有训练局均成功，因此只能检验对较慢轨迹提供反馈的效果。完整数据与限制见[T2 研究复盘](04-feedback-comparison.zh-CN.md)、[事前约定](../experiments/feedback/protocol.md)和[逐局结果](../experiments/feedback/results/)。
+
+## 11　用真实败局检验反馈
+
+六份首版在独立校准组的合计胜率为 58.06%。每份首版分别交给两个新开发者，改写两轮，只有 C 看到训练败局。封存 30 份程序后，另抽 300 张标准图和 100 张压力图。C 相对 B 的胜率差分别为 +2.17 和 −1.67 个百分点。按已知直行概率复查，C 的平均动作价值损失在两组都较小。实际胜负仍有较大波动，且败局给出了额外的侧滑信息。
+
+[T3 研究复盘](05-failure-feedback.zh-CN.md) · [事前约定](../experiments/failure/protocol.md) · [附加诊断方案](decisions/failure-diagnostic.md) · [逐局结果](../experiments/failure/results/) · [三栏回放](ice-comparison.html)
