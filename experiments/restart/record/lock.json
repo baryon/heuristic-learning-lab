@@ -1,0 +1,18 @@
+{
+  "time": "2026-12-31T13:05:50.981815+00:00",
+  "files": {
+    "experiments/restart/protocol.md": "7df4c67ab10e7f465e32ff05b165915e98fbd99c3d57eb0a7fb066bc35c97346",
+    "experiments/restart/brief.md": "2adbdb615d9d3be32b59273444d3b7403552f9de7d882c91e009a41fdad64aec",
+    "experiments/restart/world.py": "a7be1fd241e08807533113cd132c56bd33f013992b1c2b284245e57d3c189ae7",
+    "experiments/restart/setup.py": "d57ac3a27e0d6f2c04d1246d1a3a5704176ea05d3f0d307911408ed00ff1ee9b",
+    "experiments/stopping/brief.md": "8a0ae9535b1f48291ba2e0d1e96ae83cdf2450964d8e420cf3bbf8e1fde3e4ae",
+    ".agents/skills/learn-observable-task/scripts/worker.py": "ea2d311b2c85525c767adac593839735b2238c4acf814673cab6e413d2bba8ae",
+    "experiments/stopping/world.py": "bf9a8edcb02b507624d043c0e38dac32b120da10aa7750d736aecda565f87d38",
+    "experiments/stopping/programs/B.py": "a2133931b1f7cbc8651df724fd057de70bb1021168d9bae235c429bdc48e6f54",
+    "experiments/stopping/record/B-auto.csv": "fe707f13d115f4a6f6f4ea9b7530c600e605eaa1421c5a330e5e0a9e0a2b1739",
+    "experiments/stopping/record/B-note.md": "fd5ce362caa6cf7b4d824cf114f270b595ac01c381edc832f84463acfaa395b9",
+    "experiments/stopping/programs/C.py": "d4833e271a2f0e3e3dbc6a7a6c46026c11533098a6a0ee3759a6ee6607f7dc38",
+    "experiments/stopping/record/C-auto.csv": "69336800cb5256699ccf7c254a00c70ccb586b6da18b03a06f676fabc82d9ab8",
+    "experiments/stopping/record/C-note.md": "c4cd727480b38f0d7ed14dc22b657e2d0c239335f51d4c124adacd273f6815f8"
+  }
+}

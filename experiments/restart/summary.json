@@ -1,0 +1,2370 @@
+{
+  "B": {
+    "noisy": {
+      "scores": {
+        "auto": {
+          "stable": {
+            "total": 25534,
+            "errors": 0,
+            "cost": 66,
+            "tested": 28,
+            "exhausted": 0,
+            "starts": 28,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "hot": {
+            "total": 25542,
+            "errors": 0,
+            "cost": 58,
+            "tested": 21,
+            "exhausted": 0,
+            "starts": 21,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "single": {
+            "total": 24181,
+            "errors": 0,
+            "cost": 834,
+            "tested": 159,
+            "exhausted": 0,
+            "starts": 184,
+            "correct_days": 2968,
+            "every_day": 62,
+            "before": 14,
+            "changed": {
+              "cost": {
+                "hit": 159,
+                "miss": 1,
+                "median": 1
+              },
+              "correct": {
+                "hit": 160,
+                "miss": 0,
+                "median": 1.0
+              }
+            }
+          },
+          "both": {
+            "total": 24132,
+            "errors": 0,
+            "cost": 1200,
+            "tested": 160,
+            "exhausted": 0,
+            "starts": 185,
+            "correct_days": 3121,
+            "every_day": 109,
+            "before": 14,
+            "changed": {
+              "cost": {
+                "hit": 160,
+                "miss": 0,
+                "median": 0.0
+              },
+              "correct": {
+                "hit": 160,
+                "miss": 0,
+                "median": 0.0
+              }
+            }
+          },
+          "return": {
+            "total": 23502,
+            "errors": 0,
+            "cost": 1605,
+            "tested": 160,
+            "exhausted": 0,
+            "starts": 326,
+            "correct_days": 3060,
+            "every_day": 80,
+            "before": 14,
+            "changed": {
+              "cost": {
+                "hit": 160,
+                "miss": 0,
+                "median": 0.0
+              },
+              "correct": {
+                "hit": 160,
+                "miss": 0,
+                "median": 0.0
+              }
+            },
+            "recovered": {
+              "cost": {
+                "hit": 140,
+                "miss": 20,
+                "median": 0.0
+              },
+              "correct": {
+                "hit": 159,
+                "miss": 1,
+                "median": 0
+              }
+            },
+            "conditional": {
+              "hit": 159,
+              "miss": 1,
+              "median": 0
+            }
+          }
+        },
+        "trigger": {
+          "stable": {
+            "total": 23392,
+            "errors": 0,
+            "cost": 2208,
+            "tested": 134,
+            "exhausted": 37,
+            "starts": 256,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "hot": {
+            "total": 23392,
+            "errors": 0,
+            "cost": 2208,
+            "tested": 134,
+            "exhausted": 37,
+            "starts": 256,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "single": {
+            "total": 21633,
+            "errors": 0,
+            "cost": 3053,
+            "tested": 160,
+            "exhausted": 72,
+            "starts": 364,
+            "correct_days": 2872,
+            "every_day": 74,
+            "before": 756,
+            "changed": {
+              "cost": {
+                "hit": 159,
+                "miss": 1,
+                "median": 0
+              },
+              "correct": {
+                "hit": 146,
+                "miss": 14,
+                "median": 0.0
+              }
+            }
+          },
+          "both": {
+            "total": 21673,
+            "errors": 0,
+            "cost": 3082,
+            "tested": 160,
+            "exhausted": 76,
+            "starts": 368,
+            "correct_days": 2979,
+            "every_day": 118,
+            "before": 756,
+            "changed": {
+              "cost": {
+                "hit": 159,
+                "miss": 1,
+                "median": 0
+              },
+              "correct": {
+                "hit": 146,
+                "miss": 14,
+                "median": 0.0
+              }
+            }
+          },
+          "return": {
+            "total": 19189,
+            "errors": 0,
+            "cost": 3660,
+            "tested": 160,
+            "exhausted": 125,
+            "starts": 449,
+            "correct_days": 2502,
+            "every_day": 41,
+            "before": 756,
+            "changed": {
+              "cost": {
+                "hit": 159,
+                "miss": 1,
+                "median": 0
+              },
+              "correct": {
+                "hit": 146,
+                "miss": 14,
+                "median": 0.0
+              }
+            },
+            "recovered": {
+              "cost": {
+                "hit": 127,
+                "miss": 33,
+                "median": 0
+              },
+              "correct": {
+                "hit": 88,
+                "miss": 72,
+                "median": 0.0
+              }
+            },
+            "conditional": {
+              "hit": 74,
+              "miss": 72,
+              "median": 0.0
+            }
+          }
+        },
+        "hold": {
+          "stable": {
+            "total": 25600,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "hot": {
+            "total": 25600,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "single": {
+            "total": 19509,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 1035,
+            "every_day": 0,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              }
+            }
+          },
+          "both": {
+            "total": 16955,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 1035,
+            "every_day": 0,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              }
+            }
+          },
+          "return": {
+            "total": 22166,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 2319,
+            "every_day": 0,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              }
+            },
+            "recovered": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 160,
+                "miss": 0,
+                "median": 0.0
+              }
+            },
+            "conditional": {
+              "hit": 0,
+              "miss": 0,
+              "median": null
+            }
+          }
+        },
+        "passive": {
+          "stable": {
+            "total": 25600,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "hot": {
+            "total": 25594,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 3195,
+            "every_day": 158
+          },
+          "single": {
+            "total": 23830,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 2436,
+            "every_day": 6,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 155,
+                "miss": 5,
+                "median": 4
+              }
+            }
+          },
+          "both": {
+            "total": 22649,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 2145,
+            "every_day": 0,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 152,
+                "miss": 8,
+                "median": 5.0
+              }
+            }
+          },
+          "return": {
+            "total": 22976,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 2348,
+            "every_day": 0,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 59,
+                "miss": 101,
+                "median": 3
+              }
+            },
+            "recovered": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 159,
+                "miss": 1,
+                "median": 0
+              }
+            },
+            "conditional": {
+              "hit": 53,
+              "miss": 1,
+              "median": 0
+            }
+          }
+        }
+      },
+      "effects": {
+        "trigger": {
+          "overall": {
+            "mean": 17.015,
+            "ci95": [
+              15.48,
+              18.544999999999998
+            ]
+          },
+          "conditions": {
+            "stable": {
+              "net": 2142,
+              "extra_cost": -2142,
+              "gross": 0,
+              "wins": 134,
+              "ties": 26,
+              "losses": 0
+            },
+            "hot": {
+              "net": 2150,
+              "extra_cost": -2150,
+              "gross": 0,
+              "wins": 134,
+              "ties": 25,
+              "losses": 1
+            },
+            "single": {
+              "net": 2548,
+              "extra_cost": -2219,
+              "gross": 329,
+              "wins": 156,
+              "ties": 1,
+              "losses": 3
+            },
+            "both": {
+              "net": 2459,
+              "extra_cost": -1882,
+              "gross": 577,
+              "wins": 152,
+              "ties": 4,
+              "losses": 4
+            },
+            "return": {
+              "net": 4313,
+              "extra_cost": -2055,
+              "gross": 2258,
+              "wins": 160,
+              "ties": 0,
+              "losses": 0
+            }
+          }
+        },
+        "hold": {
+          "overall": {
+            "mean": 16.326249999999998,
+            "ci95": [
+              15.6125,
+              17.035
+            ]
+          },
+          "conditions": {
+            "stable": {
+              "net": -66,
+              "extra_cost": 66,
+              "gross": 0,
+              "wins": 0,
+              "ties": 132,
+              "losses": 28
+            },
+            "hot": {
+              "net": -58,
+              "extra_cost": 58,
+              "gross": 0,
+              "wins": 0,
+              "ties": 139,
+              "losses": 21
+            },
+            "single": {
+              "net": 4672,
+              "extra_cost": 834,
+              "gross": 5506,
+              "wins": 160,
+              "ties": 0,
+              "losses": 0
+            },
+            "both": {
+              "net": 7177,
+              "extra_cost": 1200,
+              "gross": 8377,
+              "wins": 160,
+              "ties": 0,
+              "losses": 0
+            },
+            "return": {
+              "net": 1336,
+              "extra_cost": 1605,
+              "gross": 2941,
+              "wins": 136,
+              "ties": 8,
+              "losses": 16
+            }
+          }
+        },
+        "passive": {
+          "overall": {
+            "mean": 2.8025,
+            "ci95": [
+              2.24375,
+              3.34875
+            ]
+          },
+          "conditions": {
+            "stable": {
+              "net": -66,
+              "extra_cost": 66,
+              "gross": 0,
+              "wins": 0,
+              "ties": 132,
+              "losses": 28
+            },
+            "hot": {
+              "net": -52,
+              "extra_cost": 58,
+              "gross": 6,
+              "wins": 1,
+              "ties": 139,
+              "losses": 20
+            },
+            "single": {
+              "net": 351,
+              "extra_cost": 834,
+              "gross": 1185,
+              "wins": 73,
+              "ties": 17,
+              "losses": 70
+            },
+            "both": {
+              "net": 1483,
+              "extra_cost": 1200,
+              "gross": 2683,
+              "wins": 132,
+              "ties": 4,
+              "losses": 24
+            },
+            "return": {
+              "net": 526,
+              "extra_cost": 1605,
+              "gross": 2131,
+              "wins": 103,
+              "ties": 8,
+              "losses": 49
+            }
+          }
+        }
+      }
+    },
+    "clean": {
+      "scores": {
+        "auto": {
+          "stable": {
+            "total": 25600,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "hot": {
+            "total": 25597,
+            "errors": 0,
+            "cost": 3,
+            "tested": 1,
+            "exhausted": 0,
+            "starts": 1,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "single": {
+            "total": 24264,
+            "errors": 0,
+            "cost": 759,
+            "tested": 158,
+            "exhausted": 0,
+            "starts": 158,
+            "correct_days": 2974,
+            "every_day": 61,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 158,
+                "miss": 2,
+                "median": 1.0
+              },
+              "correct": {
+                "hit": 160,
+                "miss": 0,
+                "median": 1.0
+              }
+            }
+          },
+          "both": {
+            "total": 24210,
+            "errors": 0,
+            "cost": 1136,
+            "tested": 160,
+            "exhausted": 0,
+            "starts": 164,
+            "correct_days": 3124,
+            "every_day": 110,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 160,
+                "miss": 0,
+                "median": 0.0
+              },
+              "correct": {
+                "hit": 160,
+                "miss": 0,
+                "median": 0.0
+              }
+            }
+          },
+          "return": {
+            "total": 23590,
+            "errors": 0,
+            "cost": 1531,
+            "tested": 160,
+            "exhausted": 0,
+            "starts": 303,
+            "correct_days": 3063,
+            "every_day": 83,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 160,
+                "miss": 0,
+                "median": 0.0
+              },
+              "correct": {
+                "hit": 160,
+                "miss": 0,
+                "median": 0.0
+              }
+            },
+            "recovered": {
+              "cost": {
+                "hit": 139,
+                "miss": 21,
+                "median": 0
+              },
+              "correct": {
+                "hit": 159,
+                "miss": 1,
+                "median": 0
+              }
+            },
+            "conditional": {
+              "hit": 159,
+              "miss": 1,
+              "median": 0
+            }
+          }
+        },
+        "trigger": {
+          "stable": {
+            "total": 25600,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "hot": {
+            "total": 25600,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "single": {
+            "total": 23627,
+            "errors": 0,
+            "cost": 1487,
+            "tested": 160,
+            "exhausted": 0,
+            "starts": 160,
+            "correct_days": 3009,
+            "every_day": 69,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 160,
+                "miss": 0,
+                "median": 1.0
+              },
+              "correct": {
+                "hit": 160,
+                "miss": 0,
+                "median": 1.0
+              }
+            }
+          },
+          "both": {
+            "total": 23939,
+            "errors": 0,
+            "cost": 1475,
+            "tested": 160,
+            "exhausted": 0,
+            "starts": 160,
+            "correct_days": 3147,
+            "every_day": 121,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 160,
+                "miss": 0,
+                "median": 0.0
+              },
+              "correct": {
+                "hit": 160,
+                "miss": 0,
+                "median": 0.0
+              }
+            }
+          },
+          "return": {
+            "total": 22263,
+            "errors": 0,
+            "cost": 2942,
+            "tested": 160,
+            "exhausted": 0,
+            "starts": 319,
+            "correct_days": 3091,
+            "every_day": 92,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 160,
+                "miss": 0,
+                "median": 0.0
+              },
+              "correct": {
+                "hit": 160,
+                "miss": 0,
+                "median": 0.0
+              }
+            },
+            "recovered": {
+              "cost": {
+                "hit": 159,
+                "miss": 1,
+                "median": 0
+              },
+              "correct": {
+                "hit": 159,
+                "miss": 1,
+                "median": 0
+              }
+            },
+            "conditional": {
+              "hit": 159,
+              "miss": 1,
+              "median": 0
+            }
+          }
+        },
+        "hold": {
+          "stable": {
+            "total": 25600,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "hot": {
+            "total": 25600,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "single": {
+            "total": 19509,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 1035,
+            "every_day": 0,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              }
+            }
+          },
+          "both": {
+            "total": 16955,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 1035,
+            "every_day": 0,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              }
+            }
+          },
+          "return": {
+            "total": 22166,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 2319,
+            "every_day": 0,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              }
+            },
+            "recovered": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 160,
+                "miss": 0,
+                "median": 0.0
+              }
+            },
+            "conditional": {
+              "hit": 0,
+              "miss": 0,
+              "median": null
+            }
+          }
+        },
+        "passive": {
+          "stable": {
+            "total": 25600,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "hot": {
+            "total": 25600,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "single": {
+            "total": 23948,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 2481,
+            "every_day": 6,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 156,
+                "miss": 4,
+                "median": 3.0
+              }
+            }
+          },
+          "both": {
+            "total": 22756,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 2181,
+            "every_day": 0,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 154,
+                "miss": 6,
+                "median": 5.0
+              }
+            }
+          },
+          "return": {
+            "total": 23067,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 2371,
+            "every_day": 0,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 68,
+                "miss": 92,
+                "median": 3.0
+              }
+            },
+            "recovered": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 159,
+                "miss": 1,
+                "median": 0
+              }
+            },
+            "conditional": {
+              "hit": 61,
+              "miss": 1,
+              "median": 0
+            }
+          }
+        }
+      },
+      "effects": {
+        "trigger": {
+          "overall": {
+            "mean": 2.79,
+            "ci95": [
+              2.6100000000000003,
+              2.9699999999999998
+            ]
+          },
+          "conditions": {
+            "stable": {
+              "net": 0,
+              "extra_cost": 0,
+              "gross": 0,
+              "wins": 0,
+              "ties": 160,
+              "losses": 0
+            },
+            "hot": {
+              "net": -3,
+              "extra_cost": 3,
+              "gross": 0,
+              "wins": 0,
+              "ties": 159,
+              "losses": 1
+            },
+            "single": {
+              "net": 637,
+              "extra_cost": -728,
+              "gross": -91,
+              "wins": 156,
+              "ties": 0,
+              "losses": 4
+            },
+            "both": {
+              "net": 271,
+              "extra_cost": -339,
+              "gross": -68,
+              "wins": 114,
+              "ties": 32,
+              "losses": 14
+            },
+            "return": {
+              "net": 1327,
+              "extra_cost": -1411,
+              "gross": -84,
+              "wins": 157,
+              "ties": 0,
+              "losses": 3
+            }
+          }
+        },
+        "hold": {
+          "overall": {
+            "mean": 16.78875,
+            "ci95": [
+              16.0825,
+              17.49125
+            ]
+          },
+          "conditions": {
+            "stable": {
+              "net": 0,
+              "extra_cost": 0,
+              "gross": 0,
+              "wins": 0,
+              "ties": 160,
+              "losses": 0
+            },
+            "hot": {
+              "net": -3,
+              "extra_cost": 3,
+              "gross": 0,
+              "wins": 0,
+              "ties": 159,
+              "losses": 1
+            },
+            "single": {
+              "net": 4755,
+              "extra_cost": 759,
+              "gross": 5514,
+              "wins": 160,
+              "ties": 0,
+              "losses": 0
+            },
+            "both": {
+              "net": 7255,
+              "extra_cost": 1136,
+              "gross": 8391,
+              "wins": 160,
+              "ties": 0,
+              "losses": 0
+            },
+            "return": {
+              "net": 1424,
+              "extra_cost": 1531,
+              "gross": 2955,
+              "wins": 137,
+              "ties": 7,
+              "losses": 16
+            }
+          }
+        },
+        "passive": {
+          "overall": {
+            "mean": 2.8625,
+            "ci95": [
+              2.3137499999999998,
+              3.415
+            ]
+          },
+          "conditions": {
+            "stable": {
+              "net": 0,
+              "extra_cost": 0,
+              "gross": 0,
+              "wins": 0,
+              "ties": 160,
+              "losses": 0
+            },
+            "hot": {
+              "net": -3,
+              "extra_cost": 3,
+              "gross": 0,
+              "wins": 0,
+              "ties": 159,
+              "losses": 1
+            },
+            "single": {
+              "net": 316,
+              "extra_cost": 759,
+              "gross": 1075,
+              "wins": 71,
+              "ties": 14,
+              "losses": 75
+            },
+            "both": {
+              "net": 1454,
+              "extra_cost": 1136,
+              "gross": 2590,
+              "wins": 132,
+              "ties": 6,
+              "losses": 22
+            },
+            "return": {
+              "net": 523,
+              "extra_cost": 1531,
+              "gross": 2054,
+              "wins": 104,
+              "ties": 7,
+              "losses": 49
+            }
+          }
+        }
+      }
+    }
+  },
+  "C": {
+    "noisy": {
+      "scores": {
+        "auto": {
+          "stable": {
+            "total": 25554,
+            "errors": 0,
+            "cost": 28,
+            "tested": 10,
+            "exhausted": 0,
+            "starts": 10,
+            "correct_days": 3194,
+            "every_day": 157
+          },
+          "hot": {
+            "total": 25547,
+            "errors": 0,
+            "cost": 44,
+            "tested": 11,
+            "exhausted": 0,
+            "starts": 11,
+            "correct_days": 3178,
+            "every_day": 153
+          },
+          "single": {
+            "total": 24106,
+            "errors": 0,
+            "cost": 708,
+            "tested": 136,
+            "exhausted": 0,
+            "starts": 143,
+            "correct_days": 2881,
+            "every_day": 44,
+            "before": 9,
+            "changed": {
+              "cost": {
+                "hit": 134,
+                "miss": 26,
+                "median": 1.0
+              },
+              "correct": {
+                "hit": 159,
+                "miss": 1,
+                "median": 1
+              }
+            }
+          },
+          "both": {
+            "total": 23988,
+            "errors": 0,
+            "cost": 1075,
+            "tested": 158,
+            "exhausted": 0,
+            "starts": 168,
+            "correct_days": 3042,
+            "every_day": 81,
+            "before": 9,
+            "changed": {
+              "cost": {
+                "hit": 157,
+                "miss": 3,
+                "median": 0
+              },
+              "correct": {
+                "hit": 160,
+                "miss": 0,
+                "median": 0.0
+              }
+            }
+          },
+          "return": {
+            "total": 23608,
+            "errors": 0,
+            "cost": 1183,
+            "tested": 157,
+            "exhausted": 0,
+            "starts": 204,
+            "correct_days": 2967,
+            "every_day": 54,
+            "before": 9,
+            "changed": {
+              "cost": {
+                "hit": 155,
+                "miss": 5,
+                "median": 0
+              },
+              "correct": {
+                "hit": 156,
+                "miss": 4,
+                "median": 0.0
+              }
+            },
+            "recovered": {
+              "cost": {
+                "hit": 40,
+                "miss": 120,
+                "median": 0.0
+              },
+              "correct": {
+                "hit": 159,
+                "miss": 1,
+                "median": 0
+              }
+            },
+            "conditional": {
+              "hit": 155,
+              "miss": 1,
+              "median": 0
+            }
+          }
+        },
+        "trigger": {
+          "stable": {
+            "total": 23380,
+            "errors": 0,
+            "cost": 2220,
+            "tested": 134,
+            "exhausted": 38,
+            "starts": 258,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "hot": {
+            "total": 23380,
+            "errors": 0,
+            "cost": 2220,
+            "tested": 134,
+            "exhausted": 38,
+            "starts": 258,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "single": {
+            "total": 21698,
+            "errors": 0,
+            "cost": 3061,
+            "tested": 160,
+            "exhausted": 72,
+            "starts": 367,
+            "correct_days": 2895,
+            "every_day": 76,
+            "before": 754,
+            "changed": {
+              "cost": {
+                "hit": 159,
+                "miss": 1,
+                "median": 0
+              },
+              "correct": {
+                "hit": 147,
+                "miss": 13,
+                "median": 0
+              }
+            }
+          },
+          "both": {
+            "total": 21658,
+            "errors": 0,
+            "cost": 3088,
+            "tested": 160,
+            "exhausted": 75,
+            "starts": 368,
+            "correct_days": 2980,
+            "every_day": 117,
+            "before": 754,
+            "changed": {
+              "cost": {
+                "hit": 159,
+                "miss": 1,
+                "median": 0
+              },
+              "correct": {
+                "hit": 146,
+                "miss": 14,
+                "median": 0.0
+              }
+            }
+          },
+          "return": {
+            "total": 19121,
+            "errors": 0,
+            "cost": 3677,
+            "tested": 160,
+            "exhausted": 125,
+            "starts": 450,
+            "correct_days": 2507,
+            "every_day": 41,
+            "before": 754,
+            "changed": {
+              "cost": {
+                "hit": 159,
+                "miss": 1,
+                "median": 0
+              },
+              "correct": {
+                "hit": 146,
+                "miss": 14,
+                "median": 0.0
+              }
+            },
+            "recovered": {
+              "cost": {
+                "hit": 128,
+                "miss": 32,
+                "median": 0.0
+              },
+              "correct": {
+                "hit": 88,
+                "miss": 72,
+                "median": 0.0
+              }
+            },
+            "conditional": {
+              "hit": 74,
+              "miss": 72,
+              "median": 0.0
+            }
+          }
+        },
+        "hold": {
+          "stable": {
+            "total": 25600,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "hot": {
+            "total": 25600,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "single": {
+            "total": 19509,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 1035,
+            "every_day": 0,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              }
+            }
+          },
+          "both": {
+            "total": 16955,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 1035,
+            "every_day": 0,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              }
+            }
+          },
+          "return": {
+            "total": 22166,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 2319,
+            "every_day": 0,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              }
+            },
+            "recovered": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 160,
+                "miss": 0,
+                "median": 0.0
+              }
+            },
+            "conditional": {
+              "hit": 0,
+              "miss": 0,
+              "median": null
+            }
+          }
+        },
+        "passive": {
+          "stable": {
+            "total": 25556,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 3180,
+            "every_day": 150
+          },
+          "hot": {
+            "total": 25578,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 3150,
+            "every_day": 145
+          },
+          "single": {
+            "total": 23837,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 2435,
+            "every_day": 8,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 155,
+                "miss": 5,
+                "median": 4
+              }
+            }
+          },
+          "both": {
+            "total": 22670,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 2107,
+            "every_day": 0,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 152,
+                "miss": 8,
+                "median": 6.0
+              }
+            }
+          },
+          "return": {
+            "total": 22843,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 2278,
+            "every_day": 0,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 54,
+                "miss": 106,
+                "median": 4.0
+              }
+            },
+            "recovered": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 159,
+                "miss": 1,
+                "median": 1
+              }
+            },
+            "conditional": {
+              "hit": 52,
+              "miss": 1,
+              "median": 1.0
+            }
+          }
+        }
+      },
+      "effects": {
+        "trigger": {
+          "overall": {
+            "mean": 16.9575,
+            "ci95": [
+              15.413749999999999,
+              18.56875
+            ]
+          },
+          "conditions": {
+            "stable": {
+              "net": 2174,
+              "extra_cost": -2192,
+              "gross": -18,
+              "wins": 133,
+              "ties": 26,
+              "losses": 1
+            },
+            "hot": {
+              "net": 2167,
+              "extra_cost": -2176,
+              "gross": -9,
+              "wins": 134,
+              "ties": 26,
+              "losses": 0
+            },
+            "single": {
+              "net": 2408,
+              "extra_cost": -2353,
+              "gross": 55,
+              "wins": 150,
+              "ties": 2,
+              "losses": 8
+            },
+            "both": {
+              "net": 2330,
+              "extra_cost": -2013,
+              "gross": 317,
+              "wins": 146,
+              "ties": 4,
+              "losses": 10
+            },
+            "return": {
+              "net": 4487,
+              "extra_cost": -2494,
+              "gross": 1993,
+              "wins": 158,
+              "ties": 0,
+              "losses": 2
+            }
+          }
+        },
+        "hold": {
+          "overall": {
+            "mean": 16.21625,
+            "ci95": [
+              15.461250000000001,
+              16.96875
+            ]
+          },
+          "conditions": {
+            "stable": {
+              "net": -46,
+              "extra_cost": 28,
+              "gross": -18,
+              "wins": 0,
+              "ties": 148,
+              "losses": 12
+            },
+            "hot": {
+              "net": -53,
+              "extra_cost": 44,
+              "gross": -9,
+              "wins": 0,
+              "ties": 145,
+              "losses": 15
+            },
+            "single": {
+              "net": 4597,
+              "extra_cost": 708,
+              "gross": 5305,
+              "wins": 160,
+              "ties": 0,
+              "losses": 0
+            },
+            "both": {
+              "net": 7033,
+              "extra_cost": 1075,
+              "gross": 8108,
+              "wins": 160,
+              "ties": 0,
+              "losses": 0
+            },
+            "return": {
+              "net": 1442,
+              "extra_cost": 1183,
+              "gross": 2625,
+              "wins": 132,
+              "ties": 7,
+              "losses": 21
+            }
+          }
+        },
+        "passive": {
+          "overall": {
+            "mean": 2.89875,
+            "ci95": [
+              2.33125,
+              3.4612499999999997
+            ]
+          },
+          "conditions": {
+            "stable": {
+              "net": -2,
+              "extra_cost": 28,
+              "gross": 26,
+              "wins": 3,
+              "ties": 150,
+              "losses": 7
+            },
+            "hot": {
+              "net": -31,
+              "extra_cost": 44,
+              "gross": 13,
+              "wins": 1,
+              "ties": 150,
+              "losses": 9
+            },
+            "single": {
+              "net": 269,
+              "extra_cost": 708,
+              "gross": 977,
+              "wins": 65,
+              "ties": 31,
+              "losses": 64
+            },
+            "both": {
+              "net": 1318,
+              "extra_cost": 1075,
+              "gross": 2393,
+              "wins": 128,
+              "ties": 9,
+              "losses": 23
+            },
+            "return": {
+              "net": 765,
+              "extra_cost": 1183,
+              "gross": 1948,
+              "wins": 118,
+              "ties": 10,
+              "losses": 32
+            }
+          }
+        }
+      }
+    },
+    "clean": {
+      "scores": {
+        "auto": {
+          "stable": {
+            "total": 25600,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "hot": {
+            "total": 25600,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "single": {
+            "total": 24154,
+            "errors": 0,
+            "cost": 657,
+            "tested": 131,
+            "exhausted": 0,
+            "starts": 131,
+            "correct_days": 2888,
+            "every_day": 45,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 131,
+                "miss": 29,
+                "median": 1
+              },
+              "correct": {
+                "hit": 159,
+                "miss": 1,
+                "median": 1
+              }
+            }
+          },
+          "both": {
+            "total": 24054,
+            "errors": 0,
+            "cost": 1043,
+            "tested": 157,
+            "exhausted": 0,
+            "starts": 159,
+            "correct_days": 3057,
+            "every_day": 85,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 157,
+                "miss": 3,
+                "median": 0
+              },
+              "correct": {
+                "hit": 160,
+                "miss": 0,
+                "median": 0.0
+              }
+            }
+          },
+          "return": {
+            "total": 23710,
+            "errors": 0,
+            "cost": 1126,
+            "tested": 157,
+            "exhausted": 0,
+            "starts": 190,
+            "correct_days": 2985,
+            "every_day": 59,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 156,
+                "miss": 4,
+                "median": 0.0
+              },
+              "correct": {
+                "hit": 157,
+                "miss": 3,
+                "median": 0
+              }
+            },
+            "recovered": {
+              "cost": {
+                "hit": 32,
+                "miss": 128,
+                "median": 0.0
+              },
+              "correct": {
+                "hit": 159,
+                "miss": 1,
+                "median": 0
+              }
+            },
+            "conditional": {
+              "hit": 156,
+              "miss": 1,
+              "median": 0.0
+            }
+          }
+        },
+        "trigger": {
+          "stable": {
+            "total": 25600,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "hot": {
+            "total": 25600,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "single": {
+            "total": 23632,
+            "errors": 0,
+            "cost": 1482,
+            "tested": 160,
+            "exhausted": 0,
+            "starts": 160,
+            "correct_days": 3009,
+            "every_day": 69,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 160,
+                "miss": 0,
+                "median": 1.0
+              },
+              "correct": {
+                "hit": 160,
+                "miss": 0,
+                "median": 1.0
+              }
+            }
+          },
+          "both": {
+            "total": 23930,
+            "errors": 0,
+            "cost": 1484,
+            "tested": 160,
+            "exhausted": 0,
+            "starts": 160,
+            "correct_days": 3147,
+            "every_day": 121,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 160,
+                "miss": 0,
+                "median": 0.0
+              },
+              "correct": {
+                "hit": 160,
+                "miss": 0,
+                "median": 0.0
+              }
+            }
+          },
+          "return": {
+            "total": 22258,
+            "errors": 0,
+            "cost": 2947,
+            "tested": 160,
+            "exhausted": 0,
+            "starts": 319,
+            "correct_days": 3091,
+            "every_day": 92,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 160,
+                "miss": 0,
+                "median": 0.0
+              },
+              "correct": {
+                "hit": 160,
+                "miss": 0,
+                "median": 0.0
+              }
+            },
+            "recovered": {
+              "cost": {
+                "hit": 159,
+                "miss": 1,
+                "median": 0
+              },
+              "correct": {
+                "hit": 159,
+                "miss": 1,
+                "median": 0
+              }
+            },
+            "conditional": {
+              "hit": 159,
+              "miss": 1,
+              "median": 0
+            }
+          }
+        },
+        "hold": {
+          "stable": {
+            "total": 25600,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "hot": {
+            "total": 25600,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "single": {
+            "total": 19509,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 1035,
+            "every_day": 0,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              }
+            }
+          },
+          "both": {
+            "total": 16955,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 1035,
+            "every_day": 0,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              }
+            }
+          },
+          "return": {
+            "total": 22166,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 2319,
+            "every_day": 0,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              }
+            },
+            "recovered": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 160,
+                "miss": 0,
+                "median": 0.0
+              }
+            },
+            "conditional": {
+              "hit": 0,
+              "miss": 0,
+              "median": null
+            }
+          }
+        },
+        "passive": {
+          "stable": {
+            "total": 25600,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "hot": {
+            "total": 25600,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 3200,
+            "every_day": 160
+          },
+          "single": {
+            "total": 23960,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 2489,
+            "every_day": 10,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 156,
+                "miss": 4,
+                "median": 4.0
+              }
+            }
+          },
+          "both": {
+            "total": 22815,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 2171,
+            "every_day": 0,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 153,
+                "miss": 7,
+                "median": 6
+              }
+            }
+          },
+          "return": {
+            "total": 22946,
+            "errors": 0,
+            "cost": 0,
+            "tested": 0,
+            "exhausted": 0,
+            "starts": 0,
+            "correct_days": 2311,
+            "every_day": 0,
+            "before": 0,
+            "changed": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 59,
+                "miss": 101,
+                "median": 4
+              }
+            },
+            "recovered": {
+              "cost": {
+                "hit": 0,
+                "miss": 160,
+                "median": null
+              },
+              "correct": {
+                "hit": 159,
+                "miss": 1,
+                "median": 1
+              }
+            },
+            "conditional": {
+              "hit": 58,
+              "miss": 1,
+              "median": 1.0
+            }
+          }
+        }
+      },
+      "effects": {
+        "trigger": {
+          "overall": {
+            "mean": 2.6225,
+            "ci95": [
+              2.30875,
+              2.91
+            ]
+          },
+          "conditions": {
+            "stable": {
+              "net": 0,
+              "extra_cost": 0,
+              "gross": 0,
+              "wins": 0,
+              "ties": 160,
+              "losses": 0
+            },
+            "hot": {
+              "net": 0,
+              "extra_cost": 0,
+              "gross": 0,
+              "wins": 0,
+              "ties": 160,
+              "losses": 0
+            },
+            "single": {
+              "net": 522,
+              "extra_cost": -825,
+              "gross": -303,
+              "wins": 135,
+              "ties": 11,
+              "losses": 14
+            },
+            "both": {
+              "net": 124,
+              "extra_cost": -441,
+              "gross": -317,
+              "wins": 104,
+              "ties": 22,
+              "losses": 34
+            },
+            "return": {
+              "net": 1452,
+              "extra_cost": -1821,
+              "gross": -369,
+              "wins": 150,
+              "ties": 4,
+              "losses": 6
+            }
+          }
+        },
+        "hold": {
+          "overall": {
+            "mean": 16.61,
+            "ci95": [
+              15.875,
+              17.34375
+            ]
+          },
+          "conditions": {
+            "stable": {
+              "net": 0,
+              "extra_cost": 0,
+              "gross": 0,
+              "wins": 0,
+              "ties": 160,
+              "losses": 0
+            },
+            "hot": {
+              "net": 0,
+              "extra_cost": 0,
+              "gross": 0,
+              "wins": 0,
+              "ties": 160,
+              "losses": 0
+            },
+            "single": {
+              "net": 4645,
+              "extra_cost": 657,
+              "gross": 5302,
+              "wins": 160,
+              "ties": 0,
+              "losses": 0
+            },
+            "both": {
+              "net": 7099,
+              "extra_cost": 1043,
+              "gross": 8142,
+              "wins": 160,
+              "ties": 0,
+              "losses": 0
+            },
+            "return": {
+              "net": 1544,
+              "extra_cost": 1126,
+              "gross": 2670,
+              "wins": 142,
+              "ties": 4,
+              "losses": 14
+            }
+          }
+        },
+        "passive": {
+          "overall": {
+            "mean": 2.74625,
+            "ci95": [
+              2.2225,
+              3.2725
+            ]
+          },
+          "conditions": {
+            "stable": {
+              "net": 0,
+              "extra_cost": 0,
+              "gross": 0,
+              "wins": 0,
+              "ties": 160,
+              "losses": 0
+            },
+            "hot": {
+              "net": 0,
+              "extra_cost": 0,
+              "gross": 0,
+              "wins": 0,
+              "ties": 160,
+              "losses": 0
+            },
+            "single": {
+              "net": 194,
+              "extra_cost": 657,
+              "gross": 851,
+              "wins": 55,
+              "ties": 38,
+              "losses": 67
+            },
+            "both": {
+              "net": 1239,
+              "extra_cost": 1043,
+              "gross": 2282,
+              "wins": 126,
+              "ties": 13,
+              "losses": 21
+            },
+            "return": {
+              "net": 764,
+              "extra_cost": 1126,
+              "gross": 1890,
+              "wins": 120,
+              "ties": 13,
+              "losses": 27
+            }
+          }
+        }
+      }
+    }
+  }
+}
