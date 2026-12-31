@@ -1,0 +1,119 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T22 · 如何从错单发现缺失的假设？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f0;color:#142f42;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1020px;padding:24px 3vw 48px;margin:auto}
+small{color:#06715d;letter-spacing:.12em;font-weight:750}
+h1{font-size:clamp(23px,3.4vw,33px);margin:4px 0}h2{font-size:18px;margin:0}
+p{margin:7px 0;color:#536372}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+section{background:white;border:1px solid #d3dfda;border-radius:13px;padding:16px 18px;margin:0 0 14px;min-width:0}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:9px 0}
+button,select{font:inherit;border:1px solid #b8cbc8;border-radius:7px;color:inherit;background:white;padding:5px 9px;cursor:pointer;max-width:100%}
+button:disabled{opacity:.53;cursor:default}
+button[aria-pressed=true]{background:#076a59;color:white}
+table{width:100%;border-collapse:collapse;text-align:right;margin:8px 0}
+td,th{padding:6px 2px;border-bottom:1px solid #e4ebe7}
+th{font-size:14px;color:#526474}
+td:first-child,th:first-child{text-align:left}
+#probes td{font-family:ui-monospace,monospace;font-size:14px}
+.hit{background:#d3eee4}.miss{background:#f8d7c4}
+#probes .hit,#probes .miss{border-radius:4px;padding:2px 1px}
+.caption{font-size:14px;color:#526474}
+#grid{display:grid;grid-template-columns:4em repeat(12,1fr);align-items:center;gap:4px;margin:12px 0}
+#grid b{font-weight:550;text-align:center;border-radius:4px;padding:6px 0}
+#grid b.base{background:#edf1f4}
+#summary{padding:7px 11px;border-radius:7px;background:#e2f2ec}
+#jump{color:#006653}
+@media(max-width:840px){.split{grid-template-columns:1fr;gap:0}}
+@media(max-width:600px){
+main{padding:15px 2.6vw}body,select,button{font-size:14px}
+section{padding:11px}td,th,#probes td{font-size:12px}#grid{gap:2px;font-size:12px;grid-template-columns:3em repeat(12,1fr)}
+.caption{font-size:13px}#grid b{padding:4px 0}}
+
+#summary{margin-bottom:14px}
+code{font:14px ui-monospace,monospace;letter-spacing:.01em}
+.call{display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap;padding:8px 10px;border-radius:8px;background:#e5f5ee}
+.warn{background:#fff0d9}
+.case th,.case td{font-size:13px;text-align:center}
+.case td:nth-child(2),.case td:nth-child(3){font-family:ui-monospace,monospace;font-size:13px}
+.diff{font-size:14px;color:#975012;background:#fff5e9;border-radius:8px;padding:8px 11px;overflow-wrap:anywhere}
+#probe b{padding:2px;border-radius:3px}
+@media(max-width:600px){
+code{font-size:11px}.case th,.case td,.case td:nth-child(2),.case td:nth-child(3){font-size:11px}
+#probe td{font-size:11px;padding:5px 1px}
+#probe b{padding:1px}}
+@media(max-width:600px){#probe{table-layout:fixed}#probe th:first-child{width:10%}#probe code{font-size:min(11px,2.48vw)}#probe b{padding:0}}
+</style>
+<main>
+<small>自动工具柜　/　实验 22</small>
+<h1>如何从错单发现缺失的假设？</h1>
+<p>一笔订单推翻了所有工具共享计数上限的解释。两位作者先提交假设和预报，再用实测修订程序。切换设备，查看新版如何逐次检验。</p>
+<nav>
+<label>设备组 <select id="group"></select></label>
+<label>上限 <select id="kind"></select></label>
+<label>预算 <select id="budget"><option>16</option><option selected>60</option></select></label>
+<label>批次 <select id="i"><option>0</option><option>1</option><option>2</option></select></label>
+</nav>
+<div id="summary"></div>
+<div class="split" id="traces"></div>
+<section>
+<h2>固定轮换与自选实验</h2>
+<p class="caption">始终比较 60 步预算，两种方案均使用同一份修订程序。下表汇总当前设备组的全部批次，每个案例各有 100 笔定向订单。</p>
+<table><thead><tr><th>程序</th><th>定向总数</th><th>固定命中</th><th>自选命中</th><th>自选多对</th></tr></thead><tbody id="matched"></tbody></table>
+</section>
+<section>
+<h2>回到开发阶段，核对两种竞争解释</h2>
+<p>两人都优先考虑只有工具 0 封顶 5。B 的竞争解释只让工具 1 持续累计，C 的竞争解释让最长连续取用次数也参与计分。</p>
+<nav>检查谁的预测 <button id="B">B</button><button id="C">C</button></nav>
+<table id="probe"><thead><tr><th>实验<br>作者</th><th>取件串</th><th>主假设</th><th>竞争假设</th><th>实测</th></tr></thead><tbody id="tests"></tbody></table>
+<p class="caption">橙色末位预报错误，绿色末位正确。两人的预测都由封存函数生成，另一位作者的实验用于事后交叉比较。</p>
+<p id="impact"></p>
+</section>
+</main>
+<script>
+const data=__DATA__,$=id=>document.getElementById(id);
+const groups={single:"单件封顶 5",old:"统一上限",combo:"多件封顶 5",transfer:"单件封顶 3 或 4"};
+for(const [k,v] of Object.entries(groups)) $("group").add(new Option(v,k));
+function row(cells){return "<tr>"+cells.map(v=>"<td>"+v+"</td>").join("")+"</tr>"}
+function author(r){
+ for(const x of ["B","C"])$(x).setAttribute("aria-pressed",r===x);
+ const m=data.development[r],p=m.posthoc;
+ const col=(s,a)=>"<code>"+s.slice(0,-1)+'<b class="'+(s===a?"hit":"miss")+'">'+s.at(-1)+'</b></code>';
+ $("tests").innerHTML=["B","C"].flatMap(x=>m.probes[x].map(v=>row([x,"<code>"+v.tape+"</code>",col(v.primary,v.slots),col(v.rival,v.slots),"<code>"+v.slots+"</code>"]))).join("");
+ $("impact").textContent="若只考虑逐件上限，"+r+" 的两次实测使相容的组合数从 "+p.before+" 变为 "+p.after_first+"，再变为 "+p.after_both+"。";
+}
+function trace(r){
+ const key=[r,$("i").value,$("kind").value,$("budget").value].join("-");
+ const v=data.cases[key],s=v.stats;
+ let html="<section><h2>程序 "+r+" · 已取 "+s.cost+" 次</h2>";
+ html+='<p class="call'+(s.wrong_sure||s.unsupported?" warn":"")+'"><strong>'+(s.certain?"确信":"未确信")+"</strong><span>"+(s.reported?"排除统一上限":"未排除统一上限")+"</span></p>";
+ html+='<table class="case"><thead><tr><th>次序</th><th>取件</th><th>实测</th><th>相容数</th></tr></thead><tbody>';
+ html+=v.rounds.map((x,j)=>row([j||"初始",j?v.rounds[j-1].test:"—",j?v.rounds[j-1].answer:"—",x.left])).join("")+"</tbody></table>";
+ html+='<p>定向 '+s.directed+'/100　均匀 '+s.random+'/512</p>';
+ if(v.miss)html+='<div class="diff">首笔错单 <code>'+v.miss.tape+"</code><br>预测 <code>"+v.miss.prediction+"</code><br>实测 <code>"+v.miss.expected+"</code></div>";
+ else html+='<p class="caption">该批全部评分订单预测正确。</p>';
+ return html+"</section>";
+}
+function update(){
+ const k=$("kind").value;
+ $("summary").textContent="工具 0 至 4 的上限依次为 "+[...k].map(x=>x==="0"?"累计":x).join("、")+"。相容数由评测端从 46 种设备中逐条筛选。";
+ $("traces").innerHTML=trace("B")+trace("C");
+ $("matched").innerHTML=["B","C"].map(r=>{
+  const d=data.control[r][$("group").value];
+  return row([r,d.n*100,d.directed_fixed,d.directed_self,d.directed_self-d.directed_fixed]);
+ }).join("");
+}
+function select(){
+ $("kind").replaceChildren();
+ for(const k of data.groups[$("group").value])$("kind").add(new Option(k.replaceAll("0","∞"),k));
+ if($("group").value==="single")$("kind").value="00500";
+ update();
+}
+$("group").onchange=select;
+for(const id of ["kind","budget","i"])$(id).onchange=update;
+for(const x of ["B","C"])$(x).onclick=()=>author(x);
+author("B");select();
+</script></html>

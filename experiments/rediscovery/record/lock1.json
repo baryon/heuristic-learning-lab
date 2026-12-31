@@ -1,0 +1,13 @@
+{
+  "time": 1798735782125494339,
+  "files": {
+    "rediscovery/record/B/hypotheses.py": "01ab9c097f1ef7960cb04cd18db5dc9740e82828d51e72544d058407dc0217cc",
+    "rediscovery/record/B/plan.json": "ac2c3bf165447a295c8bb9810812ddada744846d359bbc6693c47d699376ddae",
+    "rediscovery/record/B/stage1.md": "f0d448493538e7c87d5d08a591faf939e28d02f776c4db3fed2bc3134826cf81",
+    "rediscovery/record/B/claims.json": "f2bfe61acf804aa9914638138d832ad7e9c23b320bdadb3672735d63ceee94c9",
+    "rediscovery/record/C/hypotheses.py": "587206fcf9c3df6f174ffe2b4e2c86baf671b33297d5bada3e6bacfac0d19bca",
+    "rediscovery/record/C/plan.json": "1ba433203cfcf99c66d579c7f6b4b72de227548ba64732c066f28d9b709a0144",
+    "rediscovery/record/C/stage1.md": "c24a9e4a58c832ecbd415b6606d3851ca825f7f653db4404357ccf7292c58d06",
+    "rediscovery/record/C/claims.json": "fa3625cfee36d25ec0e1859ea78f75d5e5a963992d5295043340122852b90753"
+  }
+}
