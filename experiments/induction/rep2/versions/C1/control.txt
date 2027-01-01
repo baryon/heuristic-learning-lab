@@ -1,0 +1,67 @@
+def _control(tables, targets):
+    # 每列用位集合表示它在本行能命中的候选表。
+    weights = list(tables.values())
+    n = len(weights)
+    bits = [1 << k for k in range(n)]
+    by_row = []
+    parent = []
+    choices = []
+    cost = n
+    for x, target in enumerate(targets):
+        votes = [0] * 7
+        masks = [0] * 7
+        offset = 7 * x
+        for k, t in enumerate(tables):
+            delta = [abs(z - target) for z in t[offset:offset+7]]
+            best = min(delta)
+            for y, d in enumerate(delta):
+                if d == best:
+                    votes[y] += weights[k]
+                    masks[y] |= bits[k]
+        parent.append(votes.index(max(votes)))
+        by_row.append(masks)
+        ys = [y for y, a in enumerate(masks)
+              if a not in masks[:y] and all(a == b or a & b != a for b in masks)]
+        choices.append(ys)
+        cost *= len(ys)
+
+    # 控制联合搜索的最坏用时，按叶节点数乘以候选数设限。
+    if cost == n or cost > 80000:
+        return parent
+
+    def evaluate(controls):
+        hits = [0] * n
+        for x, y in enumerate(controls):
+            m = by_row[x][y]
+            for k, bit in enumerate(bits):
+                if m & bit:
+                    hits[k] += 1
+        wins = 0
+        winners = 0
+        points = 0
+        for k, h in enumerate(hits):
+            if h >= 6:
+                winners |= bits[k]
+                wins += weights[k]
+            points += weights[k] * (100*h // 7)
+        return winners, (wins, points)
+
+    required, score = evaluate(parent)
+    if required == (1 << n) - 1:
+        return parent
+    best_result = [score, parent]
+
+    def visit(controls):
+        x = len(controls)
+        if x < 7:
+            for y in choices[x]:
+                visit(controls + [y])
+        else:
+            winners, quality = evaluate(controls)
+            if winners & required == required and quality > best_result[0]:
+                best_result[0] = quality
+                best_result[1] = controls
+    visit([])
+    return best_result[1]
+
+

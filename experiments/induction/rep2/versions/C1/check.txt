@@ -1,0 +1,5 @@
+parent pred[36] 2 control [3, 0, 2, 2, 2, 0, 3] hits [5, 7]
+revision pred[36] 2 control [3, 0, 2, 2, 2, 0, 4] hits [6, 6]
+stress True games 2500 exact, unseen, old wins, new wins, old points, new points, changed [1804, 93838, 2371, 2417, 242598, 241977, 192]
+stress False games 2500 exact, unseen, old wins, new wins, old points, new points, changed [1883, 94321, 2390, 2422, 243386, 242786, 172]
+simulated 15602 revision p95 0.0012717589999997614 max 0.017499178000000004 seconds 4.622111422

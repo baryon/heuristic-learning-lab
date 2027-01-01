@@ -1,0 +1,3 @@
+first visible {32: 8, 23: 6} versions 38
+compare spot (9, 46, [1, 1, 1, 1, 13, 3, 4, 0, 11, 3])
+CPU 0.013814891000000001
