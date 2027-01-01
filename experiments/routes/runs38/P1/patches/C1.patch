@@ -1,0 +1,33 @@
+--- parent
++++ C1
+@@ -3,0 +4,22 @@
++
++
++def _ceiling(rotations, hits, left):
++    # 每次主动拉动，若不传动，只有自己产生一次非联动位移。
++    # 若传动，自己计零，下一行至多计一。因此四行的总费用不超过步数。
++    costs = [0]
++    for phases, values in zip(rotations, hits):
++        least = [left + 1] * 4
++        cost = 0
++        for row, value in zip(phases, values):
++            if cost < least[value]:
++                least[value] = cost
++            cost += (row[9] != 255)
++        # 多转整圈只会多计七次，故只需最短正向位移。
++        merged = [left + 1] * (len(costs) + 3)
++        for current, used in enumerate(costs):
++            if used <= left:
++                for extra, more in enumerate(least):
++                    if used + more < merged[current + extra]:
++                        merged[current + extra] = used + more
++        costs = merged
++    return max(k for k, cost in enumerate(costs) if cost <= left)
+@@ -22,0 +45 @@
++    ceiling = _ceiling(rotations, hits, left)
+@@ -42 +65 @@
+-                if best == 12:
++                if best == ceiling:
+@@ -52 +75 @@
+-        if best == 12 or not pending:
++        if best == ceiling or not pending:
