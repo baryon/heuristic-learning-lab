@@ -149,6 +149,9 @@ def main():
     data = result()
     check(load(ROOT/"summary.json")==data and not data["errors"],"summary")
     from tables import publish
+    from calls import inspect_calls
+    for label in ("explicit","natural"):
+        inspect_calls(label)
     publish()
     if args.full:
         from viewer import render
