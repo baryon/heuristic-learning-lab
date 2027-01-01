@@ -143,6 +143,7 @@ def main():
         check_splits(t)
     if args.full:
         subprocess.run([sys.executable,"-ISB",ROOT/"calibrate.py"],check=True)
+        subprocess.run([sys.executable,"-ISB",ROOT/"test_routes.py"],check=True)
     for i in IDS:
         audit(i,args.full)
     data = result()
