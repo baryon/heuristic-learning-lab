@@ -1,0 +1,147 @@
+--- parent
++++ A1
+@@ -1 +1 @@
+-"""公开盘面下枚举四个有序列的交织，求剩余原始分的最大值。"""
++"""按已走步数逐层求出最优前缀，保留完整动作序列。"""
+@@ -3,6 +3,3 @@
+-from itertools import product
+-
+-
+-_BACKGROUND = b'\x10\x18\x27'
+-_PREVIOUS = {b'\x59\x68\x82': 0, b'\x53\xe4\xe4': 1, b'\xff\x9f\x48': 2}
+-_OFFSETS = tuple(3 * (21 * dy + dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1))
++_COLORS = {b'\xffia': 0, b'\xff\xd1f': 4, b'@\xd6\xa0': 8, b'd\xad\xff': 12}
++_LINKS = {b'Yh\x82': 0, b'S\xe4\xe4': 1, b'\xff\x9fH': 2}
++_PATTERNS = {(1, 1, 1): 0, (0, 1, 1): 1, (1, 0, 0): 2, (1, 1, 0): 3}
+@@ -12,4 +9,3 @@
+-    def bead(x, y):
+-        i = 3 * (y * 21 + x)
+-        color = rgb[i:i + 3]
+-        if color == _BACKGROUND:
++    def bead(i):
++        c = rgb[i:i+3]
++        if c == b'\x10\x18\x27':
+@@ -17,2 +13,3 @@
+-        pattern = tuple(rgb[i + d:i + d + 3] == color for d in _OFFSETS)
+-        return color, pattern
++        # 仅检查左上、上、左三个位置即可区分四种纹样。
++        key = (rgb[i-66:i-63] == c, rgb[i-63:i-60] == c, rgb[i-3:i] == c)
++        return _COLORS[c] + _PATTERNS[key]
+@@ -22 +19 @@
+-        stack = []
++        items = []
+@@ -24,2 +21,2 @@
+-            item = bead(x, y)
+-            if item is None:
++            b = bead((y * 21 + x) * 3)
++            if b is None:
+@@ -27,4 +24,3 @@
+-            stack.append(item)
+-        columns.append(tuple(stack))
+-    i = 3 * (2 * 21 + 17)
+-    return tuple(columns), bead(2, 2), _PREVIOUS[rgb[i:i + 3]]
++            items.append(b)
++        columns.append(tuple(items))
++    return tuple(columns), bead(132), _LINKS[rgb[177:180]]
+@@ -33 +29,8 @@
+-_END = (0, None, None, None)
++def _link(a, b):
++    if a == b:
++        return 0
++    if a // 4 == b // 4:
++        return 1
++    if a % 4 == b % 4:
++        return 2
++    return 0
+@@ -36,16 +39 @@
+-def _best(tail, options):
+-    # 三种上一接法分别选优。路径节点依次记录总收益、列、本次接法、后续节点。
+-    if not options:
+-        return (_END,) * 3
+-    best = [(-1,)] * 3
+-    for column, item, children in options:
+-        color = item[0] == tail[0]
+-        shape = item[1] == tail[1]
+-        link = 0 if color == shape else (1 if color else 2)
+-        child = children[link]
+-        points = child[0] + (6 if link else 0)
+-        for previous in range(3):
+-            score = points - (2 if link and previous == link else 0)
+-            if score > best[previous][0]:
+-                best[previous] = (score, column, link, child)
+-    return best
++_MATCH = tuple(tuple(_link(a, b) for b in range(16)) for a in range(16))
+@@ -54,18 +42,23 @@
+-def _plan(columns, tail, previous):
+-    # counts 为各列已取的个数。逆序保证每个后继都已求解。
+-    # 非初始位置的串尾由最近取的列唯一确定。
+-    sizes = tuple(map(len, columns))
+-    strides = (1, 5, 25, 125)
+-    table = [None] * 625
+-    for counts in product(*(range(n, -1, -1) for n in sizes)):
+-        a, b, c, d = counts
+-        pos = a + 5 * b + 25 * c + 125 * d
+-        options = []
+-        for j, k in enumerate(counts):
+-            if k < sizes[j]:
+-                children = table[pos + strides[j]][j]
+-                options.append((j, columns[j][k], children))
+-        if pos == 0:
+-            return _best(tail, options)[previous]
+-        table[pos] = [_best(columns[j][k - 1], options) if k else None
+-                      for j, k in enumerate(counts)]
++def _plan(board, tail, previous):
++    # 各列已取数占三位。相同位置、串尾和接法有完全相同的后续选择。
++    layer = {(0, tail, previous): (0, 0, 0)}
++    size = sum(map(len, board))
++    for _ in range(size):
++        new = {}
++        for (pos, bead, prev), (total, gains, moves) in layer.items():
++            for j, col in enumerate(board):
++                offset = 3 * j
++                n = (pos >> offset) & 7
++                if n == len(col):
++                    continue
++                item = col[n]
++                link = _MATCH[bead][item]
++                gain = (4 if prev == link else 6) if link else 0
++                key = (pos + (1 << offset), item, link)
++                # 总分相同时，先比较各步收益，再优先选靠左的列。
++                candidate = (total + gain, (gains << 3) + gain, (moves << 2) + 3 - j)
++                if candidate > new.get(key, ()):
++                    new[key] = candidate
++        layer = new
++    total, gains, moves = max(layer.values())
++    return total, [3 - ((moves >> (2 * i)) & 3) for i in range(size)]
+@@ -75 +68,2 @@
+-_path = None
++_actions = []
++_remaining = 0
+@@ -79 +73 @@
+-    global _expected, _path
++    global _expected, _actions, _remaining
+@@ -81 +75 @@
+-    columns, tail, previous = state
++    board, tail, prev = state
+@@ -83,10 +77,11 @@
+-        _path = _plan(columns, tail, previous)
+-    total, col, link, child = _path
+-    if col is None:
+-        return 0, '珠盘已空。'
+-    new_columns = columns[:col] + (columns[col][1:],) + columns[col + 1:]
+-    _expected = (new_columns, columns[col][0], link)
+-    _path = child
+-    message = ('更换串尾', '同色异纹', '异色同纹')[link]
+-    gain = total - child[0]
+-    return col, message + '，本步得' + str(gain) + '分，含本步最多再得' + str(total) + '原始分。'
++        _remaining, _actions = _plan(*state)
++    if not _actions:
++        return 0, '无珠可取。'
++    j = _actions.pop()
++    item = board[j][0]
++    link = _MATCH[tail][item]
++    gain = (4 if prev == link else 6) if link else 0
++    _expected = board[:j] + (board[j][1:],) + board[j+1:], item, link
++    _remaining -= gain
++    reason = ('调整串尾', '同色异纹', '异色同纹')[link]
++    return j, reason + '，本步原始分' + str(gain) + '，之后至多再得' + str(_remaining) + '分。'

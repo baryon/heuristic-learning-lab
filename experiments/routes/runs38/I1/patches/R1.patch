@@ -1,0 +1,157 @@
+--- parent
++++ R1
+@@ -1,2 +1 @@
+-"""公开盘面下枚举四个有序列的交织，求剩余原始分的最大值。"""
+-
++"""正向枚举有效前缀。相同剩余列、串尾、上一接法仅保留最高分。"""
+@@ -5,4 +4,3 @@
+-
+-_BACKGROUND = b'\x10\x18\x27'
+-_PREVIOUS = {b'\x59\x68\x82': 0, b'\x53\xe4\xe4': 1, b'\xff\x9f\x48': 2}
+-_OFFSETS = tuple(3 * (21 * dy + dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1))
++_PALETTE = {bytes.fromhex(c): 4*i for i,c in enumerate(('FF6961','FFD166','40D6A0','64ADFF'))}
++_MARK = {0x59:0, 0x53:1, 0xff:2}
++_GLYPH = {7:0, 6:1, 1:2, 3:3}
+@@ -11,20 +9,8 @@
+-def _read(rgb):
+-    def bead(x, y):
+-        i = 3 * (y * 21 + x)
+-        color = rgb[i:i + 3]
+-        if color == _BACKGROUND:
+-            return None
+-        pattern = tuple(rgb[i + d:i + d + 3] == color for d in _OFFSETS)
+-        return color, pattern
+-
+-    columns = []
+-    for x in (2, 7, 12, 17):
+-        stack = []
+-        for y in (7, 12, 17, 22):
+-            item = bead(x, y)
+-            if item is None:
+-                break
+-            stack.append(item)
+-        columns.append(tuple(stack))
+-    i = 3 * (2 * 21 + 17)
+-    return tuple(columns), bead(2, 2), _PREVIOUS[rgb[i:i + 3]]
++def _item(rgb, x, y):
++    p = (21*y+x)*3
++    hue = _PALETTE.get(rgb[p:p+3])
++    if hue is None:
++        return None
++    # 左上、中上、左中的填充情况唯一确定四种纹样。
++    pattern = (rgb[p-66]!=16) + 2*(rgb[p-63]!=16) + 4*(rgb[p-3]!=16)
++    return hue + _GLYPH[pattern]
+@@ -33 +19,6 @@
+-_END = (0, None, None, None)
++def _transition(tail, previous, item):
++    same_hue = item//4 == tail//4
++    same_pattern = item%4 == tail%4
++    link = 0 if same_hue == same_pattern else 1 if same_hue else 2
++    gain = (4 if previous == link else 6) if link else 0
++    return item*3 + link, gain
+@@ -36,16 +27,2 @@
+-def _best(tail, options):
+-    # 三种上一接法分别选优。路径节点依次记录总收益、列、本次接法、后续节点。
+-    if not options:
+-        return (_END,) * 3
+-    best = [(-1,)] * 3
+-    for column, item, children in options:
+-        color = item[0] == tail[0]
+-        shape = item[1] == tail[1]
+-        link = 0 if color == shape else (1 if color else 2)
+-        child = children[link]
+-        points = child[0] + (6 if link else 0)
+-        for previous in range(3):
+-            score = points - (2 if link and previous == link else 0)
+-            if score > best[previous][0]:
+-                best[previous] = (score, column, link, child)
+-    return best
++_TRANS = tuple(tuple(_transition(t, prev, a) for a in range(16))
++               for t in range(16) for prev in range(3))
+@@ -54,18 +31,37 @@
+-def _plan(columns, tail, previous):
+-    # counts 为各列已取的个数。逆序保证每个后继都已求解。
+-    # 非初始位置的串尾由最近取的列唯一确定。
+-    sizes = tuple(map(len, columns))
+-    strides = (1, 5, 25, 125)
+-    table = [None] * 625
+-    for counts in product(*(range(n, -1, -1) for n in sizes)):
+-        a, b, c, d = counts
+-        pos = a + 5 * b + 25 * c + 125 * d
+-        options = []
+-        for j, k in enumerate(counts):
+-            if k < sizes[j]:
+-                children = table[pos + strides[j]][j]
+-                options.append((j, columns[j][k], children))
+-        if pos == 0:
+-            return _best(tail, options)[previous]
+-        table[pos] = [_best(columns[j][k - 1], options) if k else None
+-                      for j, k in enumerate(counts)]
++def _solve(rgb):
++    board = []
++    for x in (2,7,12,17):
++        col = []
++        for y in (7,12,17,22):
++            bead = _item(rgb,x,y)
++            if bead is None:
++                break
++            col.append(bead)
++        board.append(col)
++    lengths = tuple(map(len, board))
++    start = _item(rgb,2,2)*3 + _MARK[rgb[177]]
++    frontiers = [None]*625
++    frontiers[0] = {start: 0}
++    for counts in product(*(range(n+1) for n in lengths)):
++        a,b,c,d = counts
++        idx = a+5*b+25*c+125*d
++        states = frontiers[idx]
++        frontiers[idx] = None
++        if counts == lengths:
++            # 高位是原始分，低位的每两位存一步列号。
++            best = max(states.values())
++            return [(best >> (2*i)) & 3 for i in range(sum(lengths))]
++        shift = 2*sum(counts)
++        for j,stride in enumerate((1,5,25,125)):
++            if counts[j] >= lengths[j]:
++                continue
++            following = frontiers[idx+stride]
++            if following is None:
++                following = frontiers[idx+stride] = {}
++            bead = board[j][counts[j]]
++            bits = j << shift
++            for state, value in states.items():
++                target, gain = _TRANS[state][bead]
++                score = value + (gain << 32) + bits
++                if score > following.get(target,-1):
++                    following[target] = score
+@@ -74,3 +70 @@
+-_expected = None
+-_path = None
+-
++_moves = []
+@@ -79,7 +73,6 @@
+-    global _expected, _path
+-    state = _read(rgb)
+-    columns, tail, previous = state
+-    if _expected != state:
+-        _path = _plan(columns, tail, previous)
+-    total, col, link, child = _path
+-    if col is None:
++    global _moves
++    # 局内无外源变化。由步数条核对缓存位置。
++    step = rgb[(21*26+2)*3:(21*26+18)*3:3].count(241)
++    if step == 0 or len(_moves) != 16-step:
++        _moves = _solve(rgb)[::-1]
++    if not _moves:
+@@ -87,6 +80,5 @@
+-    new_columns = columns[:col] + (columns[col][1:],) + columns[col + 1:]
+-    _expected = (new_columns, columns[col][0], link)
+-    _path = child
+-    message = ('更换串尾', '同色异纹', '异色同纹')[link]
+-    gain = total - child[0]
+-    return col, message + '，本步得' + str(gain) + '分，含本步最多再得' + str(total) + '原始分。'
++    action = _moves.pop()
++    item = _item(rgb,2+5*action,7)
++    start = _item(rgb,2,2)*3 + _MARK[rgb[177]]
++    target, gain = _TRANS[start][item]
++    return action, ('更换串尾','同色异纹','异色同纹')[target%3] + '，最优交织本步得' + str(gain) + '分。'

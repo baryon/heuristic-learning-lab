@@ -1,0 +1,164 @@
+--- parent
++++ C1
+@@ -1 +1 @@
+-"""串珠换纹。首步求出最优列序，局内按进度条取回。"""
++"""串珠换纹。以列进度为序，向前传播带最优路径的分数。"""
+@@ -3,2 +3,3 @@
+-_BG = b"\x10\x18\x27"
+-_LINK = {b"\x59\x68\x82": 0, b"\x53\xe4\xe4": 1, b"\xff\x9f\x48": 2}
++_COLORS = tuple(bytes.fromhex(s) for s in ("FF6961", "FFD166", "40D6A0", "64ADFF"))
++_PATTERNS = (0b111111111, 0b010111010, 0b101010101, 0b111010010)
++_PREV = tuple(bytes.fromhex(s) for s in ("596882", "53E4E4", "FF9F48"))
+@@ -5,0 +7,2 @@
++_UNIT = 1 << 32
++_STRIDE = (1, 5, 25, 125)
+@@ -9,8 +12,6 @@
+-def _bead(rgb, x, y):
+-    i = 3 * (21 * y + x)
+-    color = rgb[i:i + 3]
+-    if color == _BG:
+-        return None
+-    # 左上、正上、正左对方块、十字、交叉、丁字分别是 111、011、100、110。
+-    shape = tuple(rgb[i + d:i + d + 3] == color for d in (-66, -63, -3))
+-    return color, shape
++def _link(a, b):
++    color = a // 4 == b // 4
++    shape = a % 4 == b % 4
++    if color == shape:
++        return 0
++    return 1 if color else 2
+@@ -19,12 +20 @@
+-def _read(rgb):
+-    stacks = []
+-    for x in (2, 7, 12, 17):
+-        stack = []
+-        for y in (7, 12, 17, 22):
+-            bead = _bead(rgb, x, y)
+-            if bead is None:
+-                break
+-            stack.append(bead)
+-        stacks.append(stack)
+-    i = 3 * (2 * 21 + 17)
+-    return stacks, _bead(rgb, 2, 2), _LINK[rgb[i:i + 3]]
++_LINK = tuple(tuple(_link(i, j) for j in range(16)) for i in range(16))
+@@ -33,3 +23,11 @@
+-def _solve(stacks, tail, previous):
+-    lengths = tuple(map(len, stacks))
+-    table = {}
++def _read(rgb, x, y):
++    i = 3 * (x + 21*y)
++    color = rgb[i:i+3]
++    if color == b"\x10\x18\x27":
++        return None
++    mask = 0
++    for dy in (-63, 0, 63):
++        for dx in (-3, 0, 3):
++            j = i + dy + dx
++            mask = mask*2 + (rgb[j:j+3] == color)
++    return 4*_COLORS.index(color) + _PATTERNS.index(mask)
+@@ -37,9 +35,18 @@
+-    def best(pos, last, prev):
+-        # 固定列进度后，末珠只可能来自四列中某一列的刚取出位置。
+-        key = (pos, last, prev)
+-        if key in table:
+-            return table[key][0]
+-        optimum = -1
+-        for c in range(4):
+-            k = pos[c]
+-            if k == lengths[c]:
++
++def _solve(cols, start, prev):
++    lengths = tuple(map(len, cols))
++    end = sum(n*w for n, w in zip(lengths, _STRIDE))
++    count = sum(lengths)
++    # 高位为原始分，低32位是按步拼接的反向列号，平分时选字典序最小的路径。
++    penalty = 2*_UNIT
++    bonus = 6*_UNIT
++    table = [{} for _ in range(end+1)]
++    table[0][start] = (0, -penalty*(prev == 1), -penalty*(prev == 2))
++    for i in range(end):
++        states = table[i]
++        if not states:
++            continue
++        pos = tuple(i//w % 5 for w in _STRIDE)
++        shift = 2 * (count - sum(pos) - 1)
++        for col, k in enumerate(pos):
++            if k == lengths[col]:
+@@ -47,26 +54,31 @@
+-            bead = stacks[c][k]
+-            color = bead[0] == last[0]
+-            shape = bead[1] == last[1]
+-            link = 0 if color == shape else (1 if color else 2)
+-            points = 0 if not link else (4 if link == prev else 6)
+-            nxt = pos[:c] + (k + 1,) + pos[c + 1:]
+-            after = (nxt, bead, link)
+-            total = points + best(*after)
+-            if total > optimum:
+-                optimum = total
+-                move = (total, c, points, after)
+-        if optimum == -1:
+-            table[key] = (0, None, 0, None)
+-            return 0
+-        table[key] = move
+-        return optimum
+-
+-    state = ((0, 0, 0, 0), tail, previous)
+-    best(*state)
+-    result = []
+-    while state[0] != lengths:
+-        value, column, gain, state = table[state]
+-        name = _NAMES[state[2]]
+-        result.append((column, f"{name}得{gain}分，含本步最多可得{value}原始分。"))
+-    table.clear()
+-    return result
++            bead = cols[col][k]
++            dest = table[i + _STRIDE[col]]
++            tag = (3-col) << shift
++            links = _LINK[bead]
++            # 前缀已扣除将要重复的接法所少得的两分。无匹配重新开始。
++            for tail, values in states.items():
++                link = links[tail]
++                val = values[link] + (bonus if link else 0) + tag
++                color = val - penalty if link == 1 else val
++                shape = val - penalty if link == 2 else val
++                old = dest.get(bead)
++                if old is None:
++                    dest[bead] = (val, color, shape)
++                elif val > old[0] or color > old[1] or shape > old[2]:
++                    dest[bead] = (max(val, old[0]), max(color, old[1]), max(shape, old[2]))
++        states.clear()
++    best = max(values[0] for values in table[end].values())
++    remaining = best // _UNIT
++    pos = [0]*4
++    tail = start
++    route = []
++    for shift in range(2*count-2, -1, -2):
++        c = 3 - ((best >> shift) & 3)
++        bead = cols[c][pos[c]]
++        pos[c] += 1
++        link = _LINK[tail][bead]
++        gain = (4 if link == prev else 6) if link else 0
++        route.append((c, f"{_NAMES[link]}得{gain}分，含本步最多可得{remaining}原始分。"))
++        remaining -= gain
++        tail, prev = bead, link
++    return route
+@@ -77,2 +89 @@
+-    i = 3 * (26 * 21 + 2)
+-    step = rgb[i:i + 48:3].count(241)
++    step = rgb[1644:1692:3].count(241)
+@@ -80,2 +91,13 @@
+-        _plan = dict(enumerate(_solve(*_read(rgb)), step))
+-    return _plan.get(step, (0, "所有珠子已取完。"))
++        cols = []
++        for x in (2, 7, 12, 17):
++            col = []
++            for y in (7, 12, 17, 22):
++                bead = _read(rgb, x, y)
++                if bead is None:
++                    break
++                col.append(bead)
++            cols.append(col)
++        p = 3*(2*21+17)
++        route = _solve(cols, _read(rgb, 2, 2), _PREV.index(rgb[p:p+3]))
++        _plan = dict(enumerate(route, step))
++    return _plan.get(step, (0, "已无剩余珠。"))
