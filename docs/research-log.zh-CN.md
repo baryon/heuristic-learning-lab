@@ -279,3 +279,9 @@ T35 让六位设计者先写下各层翻胜和退步的预测，再分配 130 �
 下一阶段研究 Codex 能否自主判断任务需要显式算法、学习所得的小模型，还是两者协同。将运行依赖、选型依据与实际收益一同验收。此条为阶段总结与研究计划，不计为新实验。
 
 [审计与复核](audits/T30-T35/) · [研究设计](skill-representation.zh-CN.md) · [执行提示词](../prompts/Codex_Adaptive_Skill.md)
+
+## 44　小模型能帮供水程序多赢几局吗？
+
+T36 在 38 个可见前缀上比较蓄水与立即供水。相同未来下原蓄水选择赢 746 次，立即供水赢 651 次。保留合法动作展开，用合成局拟合各时域的库存价值。最后四天的预告处理在训练中多赢两局，但该版本在验证压力组落后。首版 V0 最终交付，压力净增 3 胜、标准净增 8 胜。两组区间都包含零。查看压力 1 号和 3 号可对比获益与退步。若检验迁移，应冻结选择流程，在独立新题上重新开发。
+
+[研究报告](38-adaptive.zh-CN.md) · [事前协议](../experiments/adaptive/protocol.md) · [选型与可证伪预测](../experiments/adaptive/decision.md) · [逐步回放](../experiments/adaptive/replay.html) · [复现命令](../experiments/adaptive/README.md)

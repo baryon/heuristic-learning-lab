@@ -1,6 +1,6 @@
 # 一个任务需要多少代码，多少学习？
 
-**下一阶段核心课题 · 研究设计，待实验**
+**研究设计 · 供水首轮实验已完成，见 [T36 报告](38-adaptive.zh-CN.md)。跨任务迁移仍待检验。**
 
 [给 Codex 的执行提示词](../prompts/Codex_Adaptive_Skill.md) · [T30–T35 审计](audits/T30-T35/heuristic-learning-review-T30-T35.md) · [逐局证据与复核](audits/T30-T35/)
 

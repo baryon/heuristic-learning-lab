@@ -1,0 +1,27 @@
+{
+  "version": "v0",
+  "route": "hybrid",
+  "weights": {
+    "symbol": "COEFFICIENTS",
+    "parameters": 1408,
+    "bytes": 25677,
+    "sha256": "d1dc7ecf0ef63c9e256d6b594b6bf3b07ca34e173d2e8b18b1133149e5f622bd",
+    "storage": "Python literal"
+  },
+  "runtime": [
+    "Python >= 3.10",
+    "Linux libseccomp.so.2 for filtered workers"
+  ],
+  "task": {
+    "task.json": "2c757ee0221e4ce15c944d6d48e46bc35dcd7c6f8431d56ce0f04b2ff74ed4d9",
+    "judge.py": "8f2446035fc35405d6f3bbad9fbb1b6dea2256b828978fe900d3fcee9316d0a9"
+  },
+  "files": {
+    "SKILL.md": "0dcfe524e8dcfdec5fc44b9a97902beb81f61a591a4a3a2a4ab4e3318afcb2fb",
+    "scripts/check.py": "933ddaada7982ad9151d8b5cc6ad129aaae4c55b13cca02509d6108a39d994e4",
+    "scripts/policy.py": "55adaf4828d3bf9f0ae046e4c6dba59f0a71602c907e9a92fce89678d36fffe0",
+    "scripts/run.py": "f05c8fe950fc040a9781a0c5d8db2fcb7774788a93b80eafd4a1304cab994302",
+    "scripts/viewer.html": "52e60e1b8bf27feb90cb4a6650eac942558fd153b81c80b2d490b8bb139435a3",
+    "scripts/worker.py": "ea2d311b2c85525c767adac593839735b2238c4acf814673cab6e413d2bba8ae"
+  }
+}
