@@ -1,0 +1,2 @@
+patches/*.patch -text whitespace=-blank-at-eof,-blank-at-eol
+records/** -text whitespace=-blank-at-eof,-blank-at-eol
