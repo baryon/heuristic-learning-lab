@@ -1,0 +1,162 @@
+--- parent
++++ R2
+@@ -1 +1 @@
+-"""公开盘面下枚举四个有序列的交织，求剩余原始分的最大值。"""
++"""以两分为单位，对每步损失为 0、1、3 的完整动作图做最短路。"""
+@@ -3 +3,13 @@
+-from itertools import product
++_COLORS = {0xff6961:0, 0xffd166:4, 0x40d6a0:8, 0x64adff:12}
++_PREVIOUS = {0x59:0, 0x53:1, 0xff:2}
++_PATTERNS = {0b111111111:0,0b010111010:1,0b101010101:2,0b111010010:3}
++_OFFSETS = tuple(3*(21*y+x) for y in (-1,0,1) for x in (-1,0,1))
++
++def _bead(rgb,x,y):
++    center = 3*(21*y+x)
++    if rgb[center] == 16:
++        return None
++    pattern = 0
++    for d in _OFFSETS:
++        pattern = 2*pattern + (rgb[center+d] != 16)
++    return _COLORS[int.from_bytes(rgb[center:center+3],'big')] + _PATTERNS[pattern]
+@@ -6,3 +18,11 @@
+-_BACKGROUND = b'\x10\x18\x27'
+-_PREVIOUS = {b'\x59\x68\x82': 0, b'\x53\xe4\xe4': 1, b'\xff\x9f\x48': 2}
+-_OFFSETS = tuple(3 * (21 * dy + dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1))
++def _edge(old,item):
++    tail, prev = divmod(old,3)
++    if tail == item:
++        link = 0
++    elif tail >> 2 == item >> 2:
++        link = 1
++    elif tail & 3 == item & 3:
++        link = 2
++    else:
++        link = 0
++    return 3*item+link, (int(prev == link) if link else 3)
+@@ -11,8 +31 @@
+-def _read(rgb):
+-    def bead(x, y):
+-        i = 3 * (y * 21 + x)
+-        color = rgb[i:i + 3]
+-        if color == _BACKGROUND:
+-            return None
+-        pattern = tuple(rgb[i + d:i + d + 3] == color for d in _OFFSETS)
+-        return color, pattern
++_EDGES = tuple(tuple(_edge(old,n) for n in range(16)) for old in range(48))
+@@ -19,0 +33 @@
++def _solve(rgb,left):
+@@ -21,10 +35,30 @@
+-    for x in (2, 7, 12, 17):
+-        stack = []
+-        for y in (7, 12, 17, 22):
+-            item = bead(x, y)
+-            if item is None:
+-                break
+-            stack.append(item)
+-        columns.append(tuple(stack))
+-    i = 3 * (2 * 21 + 17)
+-    return tuple(columns), bead(2, 2), _PREVIOUS[rgb[i:i + 3]]
++    for x in (2,7,12,17):
++        columns.append([_bead(rgb,x,y) for y in (7,12,17,22)]+[None])
++    start = 3*_bead(rgb,2,2)+_PREVIOUS[rgb[177]]
++    # 状态包含四个三位列进度、六位串尾及上一接法、当前步数。
++    buckets = [[] for _ in range(left*3+1)]
++    buckets[0].append((0,start,0,0))
++    settled = set()
++    for loss,queue in enumerate(buckets):
++        while queue:
++            pos,old,step,path = queue.pop()
++            if step == left:
++                return [(path >> (2*i)) & 3 for i in range(left)]
++            key = pos | (old << 12) | (step << 18)
++            if key in settled:
++                continue
++            settled.add(key)
++            skipped = False
++            for j,col in enumerate(columns):
++                shift = j*3
++                nxt = col[(pos >> shift) & 7]
++                if nxt is None:
++                    if skipped:
++                        continue
++                    # 所有空列的效果相同，仅入队一次。
++                    after, new, cost = pos, old, 3
++                    skipped = True
++                else:
++                    after = pos + (1 << shift)
++                    new,cost = _EDGES[old][nxt]
++                buckets[loss+cost].append((after,new,step+1,path | (j << (2*step))))
+@@ -33,44 +67 @@
+-_END = (0, None, None, None)
+-
+-
+-def _best(tail, options):
+-    # 三种上一接法分别选优。路径节点依次记录总收益、列、本次接法、后续节点。
+-    if not options:
+-        return (_END,) * 3
+-    best = [(-1,)] * 3
+-    for column, item, children in options:
+-        color = item[0] == tail[0]
+-        shape = item[1] == tail[1]
+-        link = 0 if color == shape else (1 if color else 2)
+-        child = children[link]
+-        points = child[0] + (6 if link else 0)
+-        for previous in range(3):
+-            score = points - (2 if link and previous == link else 0)
+-            if score > best[previous][0]:
+-                best[previous] = (score, column, link, child)
+-    return best
+-
+-
+-def _plan(columns, tail, previous):
+-    # counts 为各列已取的个数。逆序保证每个后继都已求解。
+-    # 非初始位置的串尾由最近取的列唯一确定。
+-    sizes = tuple(map(len, columns))
+-    strides = (1, 5, 25, 125)
+-    table = [None] * 625
+-    for counts in product(*(range(n, -1, -1) for n in sizes)):
+-        a, b, c, d = counts
+-        pos = a + 5 * b + 25 * c + 125 * d
+-        options = []
+-        for j, k in enumerate(counts):
+-            if k < sizes[j]:
+-                children = table[pos + strides[j]][j]
+-                options.append((j, columns[j][k], children))
+-        if pos == 0:
+-            return _best(tail, options)[previous]
+-        table[pos] = [_best(columns[j][k - 1], options) if k else None
+-                      for j, k in enumerate(counts)]
+-
+-
+-_expected = None
+-_path = None
+-
++_moves = []
+@@ -79,14 +70,13 @@
+-    global _expected, _path
+-    state = _read(rgb)
+-    columns, tail, previous = state
+-    if _expected != state:
+-        _path = _plan(columns, tail, previous)
+-    total, col, link, child = _path
+-    if col is None:
+-        return 0, '珠盘已空。'
+-    new_columns = columns[:col] + (columns[col][1:],) + columns[col + 1:]
+-    _expected = (new_columns, columns[col][0], link)
+-    _path = child
+-    message = ('更换串尾', '同色异纹', '异色同纹')[link]
+-    gain = total - child[0]
+-    return col, message + '，本步得' + str(gain) + '分，含本步最多再得' + str(total) + '原始分。'
++    global _moves
++    left = 16-rgb[1644:1692:3].count(241)
++    if left == 16 or left != len(_moves):
++        _moves = _solve(rgb,left)[::-1]
++    if not _moves:
++        return 0,'已走完。'
++    action = _moves.pop()
++    nxt = _bead(rgb,2+5*action,7)
++    if nxt is None:
++        return action,'空列耗步，保持当前串尾，终局分数仍最优。'
++    state = 3*_bead(rgb,2,2)+_PREVIOUS[rgb[177]]
++    new,cost = _EDGES[state][nxt]
++    return action, ('更换串尾','同色异纹','异色同纹')[new%3] + '，本步得' + str(6-2*cost) + '分，累计损失最小。'
