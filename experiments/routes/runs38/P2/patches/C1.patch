@@ -1,0 +1,185 @@
+--- parent
++++ C1
+@@ -1 +1 @@
+-"""每行用低十位表示。位 x 对应画面的第 x 列。"""
++"""第 a+10b+100c+1000d 位代表四条花带各自右移 a,b,c,d 格。"""
+@@ -2,0 +3,11 @@
++_UNIT = (1, 10, 100, 1000)
++_ALL = (1 << 10000) - 1
++
++
++def _digits(p):
++    # 第零个区间长度 p，每 10p 位重复一次。
++    zero = (_ALL // ((1 << (10*p)) - 1)) * ((1 << p) - 1)
++    return tuple(zero << (j*p) for j in range(10))
++
++
++_MASKS = tuple(_digits(p) for p in _UNIT)
+@@ -5 +16 @@
+-_final_hits = 0
++_total = 0
+@@ -8,10 +19,4 @@
+-def _moves(state, rotate):
+-    # 先按原图读取全部联动条件。被带动的一行不能再次触发。
+-    a, b, c, d = state
+-    aa, bb, cc, dd = rotate[a], rotate[b], rotate[c], rotate[d]
+-    return (
+-        (aa, bb if a & 512 else b, c, d),
+-        (a, bb, cc if b & 512 else c, d),
+-        (a, b, cc, dd if c & 512 else d),
+-        (aa if d & 512 else a, b, c, dd),
+-    )
++def _advance(group, i):
++    p = _UNIT[i]
++    wrap = _MASKS[i][9]
++    return ((group & (_ALL ^ wrap)) << p) | ((group & wrap) >> (9*p))
+@@ -20,11 +25,7 @@
+-def _search(start, goal, budget):
+-    rotate = {}
+-    hits = [{}, {}, {}, {}]
+-    for i in range(4):
+-        row = start[i]
+-        for _ in range(10):
+-            hits[i][row] = (row & goal[i]).bit_count()
+-            rotated = ((row << 1) & 1023) | (row >> 9)
+-            rotate[row] = rotated
+-            row = rotated
+-    ha, hb, hc, hd = hits
++def _expand(front, trigger):
++    out = 0
++    for i, mask in enumerate(trigger):
++        linked = front & mask
++        # 联动位只取决于动作前的主动行，两行位移可交换顺序。
++        out |= _advance((front ^ linked) | _advance(linked, (i+1)%4), i)
++    return out
+@@ -32,8 +33,46 @@
+-    best = start
+-    count = sum(hits[i][start[i]] for i in range(4))
+-    depth = 0
+-    previous = {start: None}
+-    frontier = [start]
+-    # 同一图案先到的一条路径可用空等补足时间，支配所有晚到路径。
+-    for step in range(1, budget + 1):
+-        if count == 12 or not frontier:
++
++def _select(reached, scores):
++    # 按已处理的行的对准总数分桶，排除所有不可达位置。
++    buckets = [reached]
++    for row in scores:
++        following = [0] * (len(buckets)+3)
++        for total, group in enumerate(buckets):
++            if group:
++                for k, subset in enumerate(row):
++                    following[total+k] |= group & subset
++        buckets = following
++    for total in range(12, -1, -1):
++        if buckets[total]:
++            return buckets[total].bit_length()-1, total
++
++
++def _retreat(code, i):
++    p = _UNIT[i]
++    return code - p if code // p % 10 else code + 9*p
++
++
++def _solve(start, goal, turns):
++    trigger, scores, patterns = [], [], []
++    exact = 0
++    for i, row in enumerate(start):
++        lever = 0
++        points = [0] * 4
++        images = []
++        for j, mask in enumerate(_MASKS[i]):
++            images.append(row)
++            if row & 512:
++                lever |= mask
++            k = (row & goal[i]).bit_count()
++            points[k] |= mask
++            if k == 3:
++                exact += j*_UNIT[i]
++            row = ((row << 1) & 1023) | (row >> 9)
++        trigger.append(lever)
++        scores.append(points)
++        patterns.append(images)
++    # 三个凸钉不可能有非平凡旋转周期，因此完全对齐对应唯一状态。
++    layers = [1]
++    reached = 1
++    target = 1 << exact
++    for _ in range(turns):
++        if reached & target:
+@@ -41,14 +80,25 @@
+-        following = []
+-        for state in frontier:
+-            for action, child in enumerate(_moves(state, rotate)):
+-                if child in previous:
+-                    continue
+-                previous[child] = state, action
+-                following.append(child)
+-                a, b, c, d = child
+-                k = ha[a] + hb[b] + hc[c] + hd[d]
+-                if k > count:
+-                    best, count, depth = child, k, step
+-                    if k == 12:
+-                        break
+-            if count == 12:
++        fresh = _expand(layers[-1], trigger) & ~reached
++        if not fresh:
++            break
++        layers.append(fresh)
++        reached |= fresh
++    if reached & target:
++        code, total = exact, 12
++    else:
++        code, total = _select(reached, scores)
++
++    def image(s):
++        return tuple(patterns[i][s // p % 10] for i, p in enumerate(_UNIT))
++
++    while not layers[-1] & (1 << code):
++        layers.pop()
++    plan = [(image(code), 4)] * (turns-len(layers)+1)
++    for layer in reversed(layers[:-1]):
++        for i in range(4):
++            old = _retreat(code, i)
++            # 先还原主动行，才能判断邻行是否也要退格。
++            if trigger[i] & (1 << old):
++                old = _retreat(old, (i+1)%4)
++            if layer & (1 << old):
++                plan.append((image(old), i))
++                code = old
+@@ -56,8 +106 @@
+-        frontier = following
+-
+-    # 栈顶始终放下一个动作和执行它之前应看到的图案。
+-    plan = [(best, 4)] * (budget - depth)
+-    while best != start:
+-        best, action = previous[best]
+-        plan.append((best, action))
+-    return plan, count
++    return plan, total
+@@ -67,3 +110,3 @@
+-    global _plan, _goal, _final_hits
+-    rows = tuple(sum(1 << x for x in range(10) if rgb[p + 3*x] == color)
+-                 for p, color in zip(range(0, 240, 30), (255, 70) * 4))
++    global _plan, _goal, _total
++    rows = tuple(sum(1 << x for x in range(10) if rgb[p+3*x] == col)
++                 for p, col in zip(range(0, 240, 30), (255, 70)*4))
+@@ -71,6 +114,5 @@
+-    remaining = rgb[240:261:3].count(240) + rgb[270:291:3].count(240)
+-    if not remaining:
+-        return 4, "步数已用完。"
+-    if (remaining == 14 or len(_plan) != remaining
+-            or goal != _goal or state != _plan[-1][0]):
+-        _plan, _final_hits = _search(state, goal, remaining)
++    left = rgb[240:261:3].count(240) + rgb[270:291:3].count(240)
++    if left == 0:
++        return 4, "本轮已结束。"
++    if left == 14 or len(_plan) != left or _goal != goal or _plan[-1][0] != state:
++        _plan, _total = _solve(state, goal, left)
+@@ -80,3 +122,3 @@
+-        return 4, f"已达可得的最高对准数{_final_hits}，空等保持。"
+-    linked = f"并联动{(action + 1) % 4}号带" if state[action] & 512 else ""
+-    return action, f"拉动{action}号带{linked}，预计最终对准{_final_hits}处。"
++        return 4, f"空等保持最高的{_total}处对准。"
++    linked = f"并带动{(action+1)%4}号" if state[action] & 512 else ""
++    return action, f"拉动{action}号{linked}，终局可对准{_total}处。"

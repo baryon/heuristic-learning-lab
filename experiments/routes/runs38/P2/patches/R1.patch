@@ -1,0 +1,164 @@
+--- parent
++++ R1
+@@ -1 +1,8 @@
+-# 每个整数的千、百、十、个位分别记录花带 3、2、1、0 的右移量。
++# 位编号由四个右移量按十进制拼出，0 号花带占个位。
++_UNIT = (1, 10, 100, 1000)
++_ALL = (1 << 10000) - 1
++_DIGIT = []
++for u in _UNIT:
++    base = (_ALL // ((1 << (u * 10)) - 1)) * ((1 << u) - 1)
++    _DIGIT.append(tuple(base << (k*u) for k in range(10)))
++_KEEP = tuple(_ALL ^ row[9] for row in _DIGIT)
+@@ -5,10 +12,10 @@
+-def _search(edges, low, high, remaining):
+-    # 空等可以移到路径末尾。先到同一状态的路径可以替代后到的路径。
+-    previous = [-1] * 10000
+-    previous[0] = 0
+-    moves = [4] * 10000
+-    best = 0
+-    hits = low[0] + high[0]
+-    layer = [0]
+-    for turn in range(remaining):
+-        if hits == 12 or not layer:
++def _turn(group, i):
++    u = _UNIT[i]
++    return ((group & _KEEP[i]) << u) | ((group & _DIGIT[i][9]) >> (9*u))
++
++
++def _layers(triggers, perfect, remaining):
++    layer = seen = 1
++    layers = [layer]
++    for _ in range(remaining):
++        if layer & perfect:
+@@ -16,22 +23,28 @@
+-        following = []
+-        for pos in layer:
+-            a = pos % 10
+-            b = pos // 10 % 10
+-            c = pos // 100 % 10
+-            d = pos // 1000
+-            changes = (edges[0][a][b], edges[1][b][c],
+-                       edges[2][c][d], edges[3][d][a])
+-            for action, delta in enumerate(changes):
+-                nxt = pos + delta
+-                if previous[nxt] >= 0:
+-                    continue
+-                previous[nxt] = pos
+-                moves[nxt] = action
+-                following.append(nxt)
+-                count = low[nxt % 100] + high[nxt // 100]
+-                if count > hits:
+-                    best, hits = nxt, count
+-                    if hits == 12:
+-                        return best, hits, previous, moves
+-        layer = following
+-    return best, hits, previous, moves
++        moved = 0
++        for i, trigger in enumerate(triggers):
++            linked = layer & trigger
++            other = _turn(linked, (i+1) % 4)
++            moved |= _turn((layer ^ linked) | other, i)
++        layer = moved & ~seen
++        if not layer:
++            break
++        layers.append(layer)
++        seen |= layer
++    return layers, seen
++
++
++def _best(scores, candidates):
++    # 每条带贡献两个二进制位。用掩码在各状态独立做加法。
++    bits = [0, 0, 0, 0]
++    for i, values in enumerate(scores):
++        for j in range(2):
++            carry = sum(mask for mask, value in zip(_DIGIT[i], values) if (value >> j) & 1)
++            while carry:
++                carry, bits[j] = bits[j] & carry, bits[j] ^ carry
++                j += 1
++    hits = 0
++    for j in (3, 2, 1, 0):
++        if candidates & bits[j]:
++            candidates &= bits[j]
++            hits |= 1 << j
++    return hits, candidates
+@@ -41,11 +54,12 @@
+-    rotations = []
+-    overlap = []
+-    changes = []
+-    for i in range(4):
+-        row = bands[i]
+-        cycle = [row[10-k:] + row[:10-k] for k in range(10)]
+-        rotations.append(cycle)
+-        overlap.append([sum(a == 255 and b == 70 for a, b in zip(r, targets[i]))
+-                        for r in cycle])
+-        unit = 10 ** i
+-        changes.append([unit] * 9 + [-9 * unit])
++    turns = []
++    scores = []
++    triggers = []
++    perfect = _ALL
++    for i, (band, target) in enumerate(zip(bands, targets)):
++        cycle = [band[-k:] + band[:-k] for k in range(10)]
++        turns.append(cycle)
++        holes = [j for j in range(10) if target[j] == 70]
++        values = [sum(row[j] == 255 for j in holes) for row in cycle]
++        scores.append(values)
++        perfect &= sum(mask for mask, v in zip(_DIGIT[i], values) if v == 3)
++        triggers.append(sum(mask for mask, row in zip(_DIGIT[i], cycle) if row[9] == 255))
+@@ -53,12 +67,8 @@
+-    # 一次动作最多移动两条带，判断联动只看主动带移动前的最后一格。
+-    edges = []
+-    for i in range(4):
+-        neighbor = (i + 1) % 4
+-        table = []
+-        for k, row in enumerate(rotations[i]):
+-            delta = changes[i][k]
+-            if row[9] == 255:
+-                table.append([delta + x for x in changes[neighbor]])
+-            else:
+-                table.append([delta] * 10)
+-        edges.append(table)
++    layers, seen = _layers(triggers, perfect, remaining)
++    if perfect & seen:
++        hits, winners = 12, perfect
++    else:
++        hits, winners = _best(scores, seen)
++    depth = next(j for j, layer in enumerate(layers) if layer & winners)
++    best = layers[depth] & winners
++    pos = (best & -best).bit_length() - 1
+@@ -66,3 +76,2 @@
+-    low = [x + y for y in overlap[1] for x in overlap[0]]
+-    high = [x + y for y in overlap[3] for x in overlap[2]]
+-    best, hits, previous, moves = _search(edges, low, high, remaining)
++    def state(p):
++        return tuple(turns[i][p // u % 10] for i, u in enumerate(_UNIT))
+@@ -70,14 +79,14 @@
+-    def state(pos):
+-        return (rotations[0][pos % 10], rotations[1][pos // 10 % 10],
+-                rotations[2][pos // 100 % 10], rotations[3][pos // 1000])
+-
+-    # 逆序保存计划，校验下一次观察后即可从末尾弹出动作。
+-    rev = []
+-    cur = best
+-    while cur != 0:
+-        action = moves[cur]
+-        cur = previous[cur]
+-        reason = f"拉动{action}号带，含本步共拉动{len(rev) + 1}次可对准{hits}处。"
+-        rev.append((state(cur), targets, action, reason))
+-    wait = (state(best), targets, 4, f"已达到可得的最高对准数{hits}，空等保持。")
+-    return [wait] * (remaining - len(rev)) + rev
++    wait = (state(pos), targets, 4, f"已达最高对准数{hits}，空等保持。")
++    pending = [wait] * (remaining - depth)
++    for j in range(depth, 0, -1):
++        for i, u in enumerate(_UNIT):
++            # 先撤销主动带的转动，再检查动作前的联动条件。
++            p = pos + (9*u if pos // u % 10 == 0 else -u)
++            if triggers[i] & (1 << p):
++                v = _UNIT[(i+1) % 4]
++                p += 9*v if p // v % 10 == 0 else -v
++            if layers[j-1] & (1 << p):
++                pending.append((state(p), targets, i, f"拉动{i}号带，含本步再拉{j}次可对准{hits}处。"))
++                pos = p
++                break
++    return pending
