@@ -20,9 +20,10 @@ python3 -ISB experiments/induction/test_task.py -v
 python3 -ISB experiments/induction/test_study.py -v
 python3 -ISB experiments/induction/verify.py
 python3 -ISB experiments/induction/verify.py --full
+python3 -ISB experiments/induction/findings.py
 ```
 
-常规复核按封存顺序检查证据、角色、题目去重和预算。用原始决定重建每帧 RGB、采样通道、预测、控制、可辨识性和全部配对差，核对回放与交付。完整复验还会重放所有训练、验证、盲测，重建每个离线包，在临时目录通过禁网检查与十局复算。需 /usr/bin/python3、/usr/bin/strace 和可用的 Linux 进程隔离。耗时与内存为原始测量，复跑不要求这些值一致。两个命令都读取已归档的独立调用记录，不重新请求模型。
+常规复核按封存顺序检查证据、角色、题目去重和预算。用原始决定重建每帧 RGB、采样通道、预测、控制、可辨识性和全部配对差，核对回放与交付。完整复验还会重放所有训练、验证、盲测，重建每个离线包，在临时目录通过禁网检查与十局复算。需 /usr/bin/python3、/usr/bin/strace 和可用的 Linux 进程隔离。耗时与内存为原始测量，复跑不要求这些值一致。两种复验都读取已归档的独立调用记录，不重新请求模型。最后一条命令核对同样随机读数下的终版一致性、四个出厂筛选反例和各步可辨识台数。
 
 ```sh
 bash experiments/induction/regression/check.sh
