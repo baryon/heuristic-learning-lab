@@ -11,6 +11,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from metrics import *
 from delivery import baseline,release,inspect_batch
 from diagnose import diagnostics
+from beads import audit_beads
 
 
 def encoded(item):
@@ -124,6 +125,8 @@ def audit(i,full=False):
             evaluate(i,g,versions,True)
     if full:
         diagnostics(i)
+        if i.startswith("I"):
+            audit_beads(i)
         baseline(i,False)
         release(i,False)
     print(i,"OK",flush=True)

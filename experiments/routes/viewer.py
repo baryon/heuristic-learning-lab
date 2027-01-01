@@ -10,7 +10,7 @@ from metrics import *
 def trial(i,study):
     judge = task(i)
     variants = list(study["blind"])
-    upper = load(root(i)/"maxima.json")["blind"] if i[0]!="I" else None
+    upper = load(root(i)/"maxima.json")["blind"]
     demo = load(root(i)/"agreement.json") if i[0]=="I" else None
     cases = []
     for idx,(mode,seed,_) in enumerate(pairs(i,"blind")):
