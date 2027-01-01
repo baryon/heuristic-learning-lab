@@ -18,6 +18,10 @@ button:disabled{cursor:default;opacity:.45}.panel,article,details{background:#ff
 h2{font-size:1.12rem}strong{font-size:1.22rem;font-variant-numeric:tabular-nums}
 .win{color:#006c5e}.lost{color:#9c481a}.note,.meta,details{color:var(--ink);font-size:.93rem}
 .screen{background:#101d2b;display:grid;place-items:center;border-radius:10px;margin:12px 0;min-height:300px;padding:12px}
+.caption{margin:4px 0;font-size:.93rem;color:var(--ink)}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);font-variant-numeric:tabular-nums;margin:7px 0 12px;text-align:center;font-size:.9rem;gap:4px}
+.meters div{padding:6px 0;border-radius:5px;background:#f3f5f0}
+.meters b{display:block}.meters small{color:#526a70}.meters div.sel{background:#ffedc0}
 canvas{image-rendering:pixelated;max-width:100%;width:100%;height:auto}
 .track{margin-top:9px;display:grid;gap:2px;grid-auto-flow:column;grid-auto-columns:1fr}
 .track span{text-align:center;background:#edf2ef;font:600 .85rem/1.8 ui-monospace,monospace;border-radius:3px}
@@ -126,7 +130,7 @@ function render(){
     const [status,score,actions,start,scores,demo]=data[1][v], at=Math.min(n,scores.length-1);
     const w=study.by[v][$("mode").value][0],ok=status==="won";
     let card=document.createElement("article");
-    card.innerHTML='<header><h2></h2><b></b></header><div class="meta"></div><div class="screen"><canvas></canvas></div><header><strong></strong><span></span></header><div class="track"></div>';
+    card.innerHTML='<header><h2></h2><b></b></header><div class="meta"></div><div class="screen"><canvas></canvas></div><div class="caption"></div><header><strong></strong><span></span></header><div class="track"></div>';
     card.querySelector("h2").textContent=labels[j]+" · "+v;
     let badge=card.querySelector("b");badge.textContent=(ok?"胜":status==="lost"?"负":"异常")+" · 终局 "+score+" 分";badge.className=ok?"win":"lost";
     card.querySelector(".meta").textContent=code[study.route[v]]+"　该组 "+w+" / 300 胜";
@@ -142,6 +146,23 @@ function render(){
       image.data[i]=buf[p++];image.data[i+1]=buf[p++];image.data[i+2]=buf[p++];image.data[i+3]=255
     }
     ctx.putImageData(image,0,0);
+    const caption=card.querySelector(".caption");
+    if(t==="S"){
+      caption.textContent="各台相机当前及随后两拍的分值";
+      const meters=document.createElement("div");meters.className="meters";
+      for(let row=0;row<4;row++){
+        const count=(x,w,r)=>{let k=0;for(let j=0;j<w;j++)if(image.data[(row*20+x+j)*4]===r)k++;return k};
+        const cool=count(0,4,242),nums=[count(5,5,255),count(10,5,62),count(15,5,96)];
+        const tile=document.createElement("div");tile.className=actions[n]===row+1?"sel":"";
+        tile.innerHTML=(row+1)+" 号<b>"+nums.map(x=>x||"–").join(" · ")+"</b><small>"+(cool?"冷却 "+cool+" 拍":"可用")+"</small>";
+        meters.append(tile)
+      }
+      caption.append(meters)
+    }else if(t==="I"){
+      caption.textContent="上方是串尾和上次接法。动作 0 至 3 对应从左到右四列。"
+    }else{
+      caption.textContent="橙色凸钉要对准下方青色孔。0 至 3 从上到下，4 空等。"
+    }
     actions.forEach((a,k)=>{let cell=document.createElement("span");cell.textContent=a;cell.title=action(a);cell.className=k<n?"past":k===n?"next":"";card.querySelector(".track").append(cell)});
     area.append(card)
  })
