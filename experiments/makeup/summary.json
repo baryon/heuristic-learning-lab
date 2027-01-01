@@ -1,0 +1,570 @@
+{
+  "B": {
+    "direct": {
+      "plan": {
+        "n": 800,
+        "days": 13384,
+        "reached": 728,
+        "full": 67473,
+        "gap": 0,
+        "carried": 0,
+        "probes": 8000,
+        "miss": 0
+      },
+      "focus": {
+        "n": 800,
+        "days": 9902,
+        "reached": 621,
+        "full": 63253,
+        "gap": 0,
+        "carried": 0,
+        "probes": 8000,
+        "miss": 0
+      },
+      "once": {
+        "n": 800,
+        "days": 9989,
+        "reached": 625,
+        "full": 61912,
+        "gap": 0,
+        "carried": 0,
+        "probes": 8000,
+        "miss": 0
+      },
+      "roll": {
+        "n": 800,
+        "days": 10713,
+        "reached": 711,
+        "full": 64784,
+        "gap": 0,
+        "carried": 0,
+        "probes": 8000,
+        "miss": 0
+      },
+      "once_pair": {
+        "wins": 2602,
+        "losses": 2515,
+        "saved": 107,
+        "plan_saved": 107,
+        "lost": 103,
+        "earlier": 0,
+        "later": 0,
+        "same": 518,
+        "neither": 72,
+        "interval": {
+          "mean": 0.10875,
+          "lo": 0.025,
+          "hi": 0.22125
+        }
+      },
+      "roll_pair": {
+        "wins": 2602,
+        "losses": 1791,
+        "saved": 107,
+        "plan_saved": 107,
+        "lost": 17,
+        "earlier": 0,
+        "later": 207,
+        "same": 397,
+        "neither": 72,
+        "interval": {
+          "mean": 1.01375,
+          "lo": 0.8175,
+          "hi": 1.21625
+        }
+      }
+    },
+    "later": {
+      "plan": {
+        "n": 800,
+        "days": 13658,
+        "reached": 685,
+        "full": 58043,
+        "gap": 7564,
+        "carried": 0,
+        "probes": 8000,
+        "miss": 0
+      },
+      "focus": {
+        "n": 800,
+        "days": 13658,
+        "reached": 685,
+        "full": 64999,
+        "gap": 14520,
+        "carried": 0,
+        "probes": 8000,
+        "miss": 0
+      },
+      "once": {
+        "n": 800,
+        "days": 13658,
+        "reached": 685,
+        "full": 64999,
+        "gap": 14520,
+        "carried": 0,
+        "probes": 8000,
+        "miss": 0
+      },
+      "roll": {
+        "n": 800,
+        "days": 16131,
+        "reached": 747,
+        "full": 68272,
+        "gap": 14520,
+        "carried": 0,
+        "probes": 8000,
+        "miss": 0
+      },
+      "once_pair": {
+        "wins": 0,
+        "losses": 0,
+        "saved": 0,
+        "plan_saved": 0,
+        "lost": 0,
+        "earlier": 0,
+        "later": 0,
+        "same": 685,
+        "neither": 115,
+        "interval": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      },
+      "roll_pair": {
+        "wins": 3085,
+        "losses": 612,
+        "saved": 62,
+        "plan_saved": 0,
+        "lost": 0,
+        "earlier": 37,
+        "later": 81,
+        "same": 567,
+        "neither": 53,
+        "interval": {
+          "mean": 3.09125,
+          "lo": 2.63875,
+          "hi": 3.5375
+        }
+      }
+    },
+    "again": {
+      "plan": {
+        "n": 200,
+        "days": 4265,
+        "reached": 171,
+        "full": 15355,
+        "gap": 1891,
+        "carried": 99,
+        "probes": 2000,
+        "miss": 1
+      },
+      "focus": {
+        "n": 200,
+        "days": 3315,
+        "reached": 171,
+        "full": 16144,
+        "gap": 3630,
+        "carried": 0,
+        "probes": 2000,
+        "miss": 1
+      },
+      "once": {
+        "n": 200,
+        "days": 3315,
+        "reached": 171,
+        "full": 16144,
+        "gap": 3630,
+        "carried": 0,
+        "probes": 2000,
+        "miss": 1
+      },
+      "roll": {
+        "n": 200,
+        "days": 701,
+        "reached": 72,
+        "full": 11680,
+        "gap": 3630,
+        "carried": 0,
+        "probes": 2000,
+        "miss": 1
+      },
+      "once_pair": {
+        "wins": 0,
+        "losses": 0,
+        "saved": 0,
+        "plan_saved": 0,
+        "lost": 0,
+        "earlier": 0,
+        "later": 0,
+        "same": 171,
+        "neither": 29,
+        "interval": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      },
+      "roll_pair": {
+        "wins": 0,
+        "losses": 2614,
+        "saved": 0,
+        "plan_saved": 0,
+        "lost": 99,
+        "earlier": 0,
+        "later": 0,
+        "same": 72,
+        "neither": 29,
+        "interval": {
+          "mean": -13.07,
+          "lo": -14.94,
+          "hi": -11.175
+        }
+      }
+    },
+    "clear": {
+      "plan": {
+        "n": 200,
+        "days": 4159,
+        "reached": 183,
+        "full": 17686,
+        "gap": 0,
+        "carried": 0,
+        "probes": 2000,
+        "miss": 0
+      },
+      "focus": {
+        "n": 200,
+        "days": 6830,
+        "reached": 200,
+        "full": 20375,
+        "gap": 0,
+        "carried": 0,
+        "probes": 2000,
+        "miss": 0
+      },
+      "once": {
+        "n": 200,
+        "days": 6830,
+        "reached": 200,
+        "full": 20375,
+        "gap": 0,
+        "carried": 0,
+        "probes": 2000,
+        "miss": 0
+      },
+      "roll": {
+        "n": 200,
+        "days": 6830,
+        "reached": 200,
+        "full": 20375,
+        "gap": 0,
+        "carried": 0,
+        "probes": 2000,
+        "miss": 0
+      },
+      "once_pair": {
+        "wins": 0,
+        "losses": 0,
+        "interval": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      },
+      "roll_pair": {
+        "wins": 0,
+        "losses": 0,
+        "interval": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      }
+    }
+  },
+  "C": {
+    "direct": {
+      "plan": {
+        "n": 800,
+        "days": 9232,
+        "reached": 535,
+        "full": 61394,
+        "gap": 0,
+        "carried": 0,
+        "probes": 8000,
+        "miss": 0
+      },
+      "focus": {
+        "n": 800,
+        "days": 6275,
+        "reached": 438,
+        "full": 56201,
+        "gap": 0,
+        "carried": 0,
+        "probes": 8000,
+        "miss": 0
+      },
+      "once": {
+        "n": 800,
+        "days": 6275,
+        "reached": 438,
+        "full": 55146,
+        "gap": 0,
+        "carried": 0,
+        "probes": 8000,
+        "miss": 0
+      },
+      "roll": {
+        "n": 800,
+        "days": 6514,
+        "reached": 478,
+        "full": 58221,
+        "gap": 0,
+        "carried": 0,
+        "probes": 8000,
+        "miss": 0
+      },
+      "once_pair": {
+        "wins": 1863,
+        "losses": 1863,
+        "saved": 97,
+        "plan_saved": 97,
+        "lost": 97,
+        "earlier": 0,
+        "later": 0,
+        "same": 341,
+        "neither": 265,
+        "interval": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      },
+      "roll_pair": {
+        "wins": 1863,
+        "losses": 1624,
+        "saved": 97,
+        "plan_saved": 97,
+        "lost": 57,
+        "earlier": 0,
+        "later": 123,
+        "same": 258,
+        "neither": 265,
+        "interval": {
+          "mean": 0.29875,
+          "lo": 0.20625,
+          "hi": 0.39625
+        }
+      }
+    },
+    "later": {
+      "plan": {
+        "n": 800,
+        "days": 11560,
+        "reached": 605,
+        "full": 56196,
+        "gap": 8240,
+        "carried": 0,
+        "probes": 8000,
+        "miss": 0
+      },
+      "focus": {
+        "n": 800,
+        "days": 11560,
+        "reached": 605,
+        "full": 61816,
+        "gap": 13860,
+        "carried": 0,
+        "probes": 8000,
+        "miss": 0
+      },
+      "once": {
+        "n": 800,
+        "days": 11560,
+        "reached": 605,
+        "full": 61476,
+        "gap": 13860,
+        "carried": 0,
+        "probes": 8000,
+        "miss": 0
+      },
+      "roll": {
+        "n": 800,
+        "days": 13284,
+        "reached": 702,
+        "full": 64551,
+        "gap": 13860,
+        "carried": 0,
+        "probes": 8000,
+        "miss": 0
+      },
+      "once_pair": {
+        "wins": 1430,
+        "losses": 1430,
+        "saved": 41,
+        "plan_saved": 0,
+        "lost": 41,
+        "earlier": 0,
+        "later": 0,
+        "same": 564,
+        "neither": 154,
+        "interval": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      },
+      "roll_pair": {
+        "wins": 3113,
+        "losses": 1389,
+        "saved": 97,
+        "plan_saved": 0,
+        "lost": 0,
+        "earlier": 0,
+        "later": 149,
+        "same": 456,
+        "neither": 98,
+        "interval": {
+          "mean": 2.155,
+          "lo": 1.8,
+          "hi": 2.5225
+        }
+      }
+    },
+    "again": {
+      "plan": {
+        "n": 200,
+        "days": 4496,
+        "reached": 147,
+        "full": 15591,
+        "gap": 2060,
+        "carried": 97,
+        "probes": 2000,
+        "miss": 1
+      },
+      "focus": {
+        "n": 200,
+        "days": 2728,
+        "reached": 147,
+        "full": 15228,
+        "gap": 3465,
+        "carried": 0,
+        "probes": 2000,
+        "miss": 1
+      },
+      "once": {
+        "n": 200,
+        "days": 2728,
+        "reached": 147,
+        "full": 15228,
+        "gap": 3465,
+        "carried": 0,
+        "probes": 2000,
+        "miss": 1
+      },
+      "roll": {
+        "n": 200,
+        "days": 1004,
+        "reached": 50,
+        "full": 11626,
+        "gap": 3465,
+        "carried": 0,
+        "probes": 2000,
+        "miss": 1
+      },
+      "once_pair": {
+        "wins": 0,
+        "losses": 0,
+        "saved": 0,
+        "plan_saved": 0,
+        "lost": 0,
+        "earlier": 0,
+        "later": 0,
+        "same": 147,
+        "neither": 53,
+        "interval": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      },
+      "roll_pair": {
+        "wins": 0,
+        "losses": 1724,
+        "saved": 0,
+        "plan_saved": 0,
+        "lost": 97,
+        "earlier": 0,
+        "later": 0,
+        "same": 50,
+        "neither": 53,
+        "interval": {
+          "mean": -8.62,
+          "lo": -10.09,
+          "hi": -7.2
+        }
+      }
+    },
+    "clear": {
+      "plan": {
+        "n": 200,
+        "days": 3947,
+        "reached": 143,
+        "full": 17033,
+        "gap": 0,
+        "carried": 0,
+        "probes": 2000,
+        "miss": 0
+      },
+      "focus": {
+        "n": 200,
+        "days": 6665,
+        "reached": 200,
+        "full": 20206,
+        "gap": 0,
+        "carried": 0,
+        "probes": 2000,
+        "miss": 0
+      },
+      "once": {
+        "n": 200,
+        "days": 6665,
+        "reached": 200,
+        "full": 20206,
+        "gap": 0,
+        "carried": 0,
+        "probes": 2000,
+        "miss": 0
+      },
+      "roll": {
+        "n": 200,
+        "days": 6665,
+        "reached": 200,
+        "full": 20206,
+        "gap": 0,
+        "carried": 0,
+        "probes": 2000,
+        "miss": 0
+      },
+      "once_pair": {
+        "wins": 0,
+        "losses": 0,
+        "interval": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      },
+      "roll_pair": {
+        "wins": 0,
+        "losses": 0,
+        "interval": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      }
+    }
+  }
+}
