@@ -1,0 +1,106 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T24 · 检查日期不变，只换工具会怎样？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5ef;color:#143044;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;padding:24px 3vw 48px;margin:auto}
+small{color:#076e60;letter-spacing:.13em;font-weight:720}
+h1{font-size:clamp(23px,3.4vw,33px);margin:6px 0}h2{font-size:18px;margin:0}
+p{margin:7px 0;color:#516578}
+section{background:white;border:1px solid #cfdfd8;border-radius:13px;padding:15px 18px;margin:0 0 14px;min-width:0}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+button,select{font:inherit;border:1px solid #b4c9c5;border-radius:7px;color:inherit;background:white;padding:5px 9px;cursor:pointer;max-width:100%}
+button:disabled{opacity:.53;cursor:default}button[aria-pressed=true]{background:#086958;color:white}
+table{width:100%;border-collapse:collapse;text-align:right;margin:8px 0}td,th{padding:6px 3px;border-bottom:1px solid #e4ebe7}
+th{font-size:14px;color:#526474}td:first-child,th:first-child{text-align:left}
+.caption{font-size:14px;color:#526474}
+.call{background:#dfefe9;padding:9px 12px;border-radius:8px;margin:11px 0}
+code{font-family:ui-monospace,monospace;letter-spacing:.03em}
+@media(max-width:600px){
+ main{padding:15px 2.6vw}body,select,button{font-size:14px}
+ section{padding:11px}td,th{font-size:12px;padding:5px 2px}.caption{font-size:13px}nav{gap:6px}code{font-size:12px}
+}
+
+.series{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:10px 0}
+.series div{padding:6px;border-radius:7px;text-align:center;background:#eef2f3}
+.series div.edit{background:#d3eee4}
+.series div b{display:block;margin-top:4px;line-height:1.75;border-radius:5px;background:white}
+.series small{letter-spacing:0;font-weight:500;color:#536778}
+#summary{font-size:17px;font-weight:600}
+#plot{display:grid;grid-template-columns:5em 1fr 4em;gap:8px 6px;align-items:center;font-size:14px}
+.band{display:flex;cursor:pointer;height:26px;border-radius:4px;overflow:hidden;background:#edf2ef}
+.band span{flex:1;position:relative}.band .right{background:#208a75}.band .wrong{background:#df8950}
+.band .now{background:#162e45}
+#day{flex:1;min-width:90px;accent-color:#126d60}
+@media(max-width:600px){.series{gap:3px}.series div{padding:3px 1px}.series small{font-size:10px}
+#plot{font-size:12px;grid-template-columns:4.5em 1fr 3em;gap:6px 3px}#summary{font-size:15px}}
+</style><main>
+<small>自动工具柜　/　实验 24</small>
+<h1>检查日期不变，只换工具会怎样？</h1>
+<p>两份程序都能按天安排十次检查。命中后若把复查目标换成昨天报告的工具，判断会从哪天开始改变？</p>
+<nav><label>程序 <select id="role"><option>B</option><option>C</option></select></label>
+<select aria-label="情境" id="kind"></select><label>新作业流 <select id="index"></select></label>
+<button id="next">下一个判断有变化的案例</button></nav>
+<section>
+<h2>十个日期，逐次对照</h2>
+<p id="scenario"></p>
+<div id="agenda" class="series"></div>
+<p class="caption">每列上方为日期，第一行数字是原计划检查的工具，第二行是改用追查规则后的工具。浅绿列标出改查。</p>
+<div class="call" id="summary"></div>
+</section>
+<section>
+<h2>每天收工时的状态</h2>
+<p class="caption">绿色表示真实变化或正确识别变化，橙色表示判断错误，灰色表示正常。右列是报对的天数。</p>
+<div id="plot"></div>
+<nav><label id="date" for="day"></label><input type="range" id="day" min="1" max="120"><button id="change">下一个不同日</button></nav>
+<table><thead><tr><th>方案</th><th>实际检查工具</th><th>收工判断</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="caption">定期每 12 天轮换，原计划沿用设备正常时的检查安排，追查只换目标，完全自主同时调整日期和工具。</p>
+</section>
+</main><script>
+const data=__DATA__,$=id=>document.getElementById(id);
+const names={return:"变化后恢复",brief:"短暂变化",again:"换件复发",persist:"持续变化",stable:"一直正常"};
+for(const k of Object.keys(names))$("kind").add(new Option(names[k],k));
+data.forEach((v,i)=>$("index").add(new Option(i+1,i)));
+const labels=["定期","原计划","追查","完全自主"];
+const name=s=>s==="-"?"正常":"工具 "+s+" 封顶";
+function get(i){
+ const x=data[i][$("kind").value],r=$("role").value;
+ return [x,...["periodic","plan","focus","auto"].map(t=>x[r+t])];
+}
+let v,rows,days;
+function draw(){
+ const d=+$("day").value;
+ $("date").textContent="第 "+d+" 天 · "+name(v.actual[d-1]);
+ document.querySelectorAll(".band").forEach(b=>{
+  b.querySelector(".now")?.classList.remove("now");b.children[d-1].classList.add("now")
+ });
+ $("rows").innerHTML=rows.map((a,i)=>"<tr><td>"+labels[i]+"</td><td>"+(a.choices.find(z=>z[0]===d)?.[1]??"—")+"</td><td>"+name(a.states[d-1])+"</td></tr>").join("");
+}
+function update(){
+ [v,...rows]=get(+$("index").value);
+ const p=rows[1],q=rows[2],hit=s=>[...s].filter((z,i)=>z===v.actual[i]).length;
+ $("scenario").textContent=v.events.map(([a,b,x])=>"第 "+a+" 至 "+(b-1)+" 天，工具 "+x+" 封顶").join("。")||"始终正常";
+ $("agenda").innerHTML=p.choices.map(([day,x],j)=>{
+  const y=q.choices[j][1];return '<div class="'+(x===y?"":"edit")+'"><small>'+day+'日</small><b>'+x+'</b><b>'+y+'</b></div>'
+ }).join("");
+ const diff=hit(q.states)-hit(p.states);
+ $("summary").textContent="追查与原计划相比"+(diff===0?"，报对天数相同。":(diff>0?"多":"少")+"报对 "+Math.abs(diff)+" 天。");
+ days=[...p.states].flatMap((s,i)=>s===q.states[i]?[]:[i+1]);
+ $("plot").innerHTML=[v.actual,...rows.map(a=>a.states)].map((s,i)=>
+  "<span>"+(i?labels[i-1]:"真实")+'</span><div class="band">'+[...s].map((c,j)=>'<span class="'+(c!==v.actual[j]?"wrong":c==="-"?"":"right")+'"></span>').join("")+"</div><span>"+(i?hit(s)+" 天":"")+"</span>").join("");
+ document.querySelectorAll(".band").forEach(b=>b.onclick=e=>{$("day").value=1+Math.floor(120*(e.clientX-b.getBoundingClientRect().left)/b.clientWidth);draw()});
+ $("day").value=days[0]??v.events[0]?.[0]??1;
+ $("change").disabled=!days.length;
+ $("next").disabled=!data.some((_,i)=>{const a=get(i);return a[2].states!==a[3].states});
+ draw();
+}
+$("day").oninput=draw;$("change").onclick=()=>{$("day").value=days.find(d=>d>+$("day").value)??days[0];draw()};
+$("next").onclick=()=>{
+ for(let i=1;i<=data.length;i++){
+  const n=(i+ +$("index").value)%data.length,x=get(n);
+  if(x[2].states!==x[3].states){$("index").value=n;update();return}
+ }
+};
+document.querySelectorAll("select").forEach(e=>e.onchange=update);update();
+</script></html>
