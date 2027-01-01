@@ -32,7 +32,11 @@ def data(i):
                 pred=[digits(t) for p,t,y in frames],control=[digits(y) for p,t,y in frames],
                 suggested=[p for p,t,y in frames],exact=r["exact"],hits=r["controlled"])
         games.append(dict(id=n+1,truth=digits(d["truth"]),goals=digits(d["goals"]),arms=programs))
-    return dict(versions=selected,stress=games[:300],standard=games[300:])
+    demos = {}
+    for m,values in load(ROOT/"evidence.json")[i].items():
+        demos[m] = {a:[r["example"]["id"],r["example"]["first_distinguishing_active_probe"]]
+                    for a,r in values.items() if r["example"] and a!="A"}
+    return dict(versions=selected,stress=games[:300],standard=games[300:],demos=demos)
 
 
 def render(write):

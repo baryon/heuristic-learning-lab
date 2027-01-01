@@ -16,7 +16,7 @@ select,button{background:#fffdf7;border:1px solid #b9c6be;border-radius:7px;padd
 button:hover,button:focus-visible{background:#e0f1e5;border-color:#006960}
 #desk{background:#fffdf7;border:1px solid #d9dad0;border-radius:14px;padding:16px 20px}
 nav{gap:8px}#case{max-width:150px}.seek{border-top:1px solid #e7e5dc;margin-top:14px;padding-top:14px}
-#play{background:#106960;color:white;border:none;min-width:75px}#step{flex:1;min-width:90px}#stepLabel{font-weight:650}
+#example{margin-left:auto;color:#0e625c;font-size:14px}#play{background:#106960;color:white;border:none;min-width:75px}#step{flex:1;min-width:90px}#stepLabel{font-weight:650}
 #grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:15px 0}
 article{min-width:0;padding:20px;border:1px solid #d9dad0;border-radius:14px;background:#fffdf7}
 .title{justify-content:space-between}h2{font-size:19px}
@@ -44,8 +44,10 @@ footer{max-width:900px}footer p{margin:.4em 0}#truth{width:16px;height:16px;vert
 <select id="pair" aria-label="程序对照"></select>
 <select id="filter" aria-label="筛选结局"></select>
 <select id="case" aria-label="设备"></select><button id="prev" aria-label="上一台">←</button><button id="next" aria-label="下一台">→</button>
+<button id="example" hidden>看歧义实例</button>
 </nav>
 <div class="seek"><button id="play">播放</button><label id="stepLabel" for="step"></label><input id="step" value="0" min="0" max="7" type="range"><label><input id="truth" type="checkbox" checked> 标出预测错误</label></div>
+<p id="detail" class="minor" hidden></p>
 </section>
 <section id="grid" aria-live="polite">正在读取本地回放…</section>
 <footer>
@@ -74,10 +76,20 @@ function category(d){const [u,v]=keys.map(k=>d.arms[k].exact);return u?v?3:1:v?2
 function selectPair(){
  keys=$("pair").value.split("-")
  const bins=[300,0,0,0,0];all.forEach(d=>bins[category(d)]++)
- const choices=["全部","仅左侧全对","仅右侧全对","双方全对","双方有误"].map((text,k)=>{
+ const choices=["全部","仅第一组全对","仅第二组全对","双方全对","双方有误"].map((text,k)=>{
   let option=new Option(text+" · "+bins[k],k);option.disabled=!bins[k];return option
  })
  $("filter").replaceChildren(...choices);pick()
+}
+function demo(){
+ return keys[0]==="A"&&study.demos[$("mode").value][keys[1]]
+}
+$("example").onclick=()=>{
+ const [id,j]=demo()
+ $("filter").value="0";pick()
+ $("case").value=group.findIndex(d=>d.id===id)
+ $("truth").checked=true
+ seek(group[+$("case").value].arms.A.at.indexOf(j)-2)
 }
 function pick(){
  stop();let n=+$("filter").value
@@ -92,7 +104,14 @@ function seek(n){$("step").value=n;paint()}
 function paint(){
  const n=+$("step").value,game=group[+$("case").value],reveal=$("truth").checked
  $("stepLabel").textContent="新增 "+n+" / 7　已测 "+(n+2)+" 格"
- $("grid").replaceChildren(...keys.map((key,index)=>{
+ const example=demo()
+ $("example").hidden=!example
+ $("detail").hidden=!example||example[0]!==game.id||!reveal
+ if(!$("detail").hidden){
+   const j=example[1],t=game.arms.A.at.indexOf(j)-1
+   $("detail").textContent="歧义实例　第二组的终版和真值在它看到的九个格子上完全相同。主动组第 "+t+" 次追加测量选了 "+coord(j)+"，实测 "+game.truth[j]+"，第二组终版在该处为 "+game.arms[keys[1]].pred[7][j]+"。"
+ }
+ $("grid").replaceChildren(...keys.map(key=>{
    const r=game.arms[key],card=document.createElement("article")
    const title='<div class="title"><h2>'+labels[key]+'</h2><span class="cap">'+study.versions[key]+'</span></div>'
    if(r.error){card.textContent=labels[key]+" · "+r.error;return card}
