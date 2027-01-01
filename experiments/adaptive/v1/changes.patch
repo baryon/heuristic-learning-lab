@@ -1,0 +1,17 @@
+--- v0
++++ v1
+@@ -121,8 +121,13 @@
+         return lambda g:s+g+300*(s+g>=81)
+     if n==2:
+         return lambda g:e(w,c,s+g)
++    import math
+     r=e(w,c,s)
+-    return lambda g:r+g
++    scale=3*math.sqrt(2*(n-1))
++    def utility(g):
++        total=r+g
++        return total+150*math.erfc((80.5-total)/scale)
++    return utility
+
+ def third(lines,peak,w,c,s,e,n):
+     refill=-100000
