@@ -1,0 +1,26 @@
+--- v3
++++ v5
+@@ -165,6 +165,7 @@
+         e=None
+     best=None
+     cache={}
++    ready = []
+     for action,b,h,g in choices(w,c,today,lines):
+         if n==2 and action not in winners:
+             continue
+@@ -189,9 +190,15 @@
+         if n:
+             alt.sort()
+             t=sum(x*(2*i+1) for i,x in enumerate(alt))
++            if n>2 and action<4 and c[today[action//2][0]]==1:
++                ready.append((t,action))
+             if best is None or t>best:
+                 act=action
+                 best=t
++    if ready:
++        value,immediate = max(ready,key=lambda pair:pair[0])
++        if best-value<=0.5*3969:
++            act=immediate
+     return act,"联合前瞻两日，按下一批订单的条件分布评估后续最优选择"
+
+
