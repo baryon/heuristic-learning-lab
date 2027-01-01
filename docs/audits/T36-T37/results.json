@@ -1,0 +1,159 @@
+{
+  "T36": {
+    "archive": {
+      "episodes": 2500,
+      "promoted": [
+        "v2",
+        "v3"
+      ],
+      "selected": [
+        "v0"
+      ],
+      "steps": 30000,
+      "wins": 1381
+    },
+    "curves": 1200,
+    "parameters": 1408,
+    "replayed": {
+      "episodes": 1200,
+      "steps": 14400
+    },
+    "standard": {
+      "actions_changed": 232,
+      "both_missed": 44,
+      "ci95_pp": [
+        -1.33,
+        6.33
+      ],
+      "early": 41,
+      "gains": 22,
+      "impossible": 7,
+      "losses": 14,
+      "net": 8,
+      "score_net": 70,
+      "score_net_same_outcome": 5,
+      "v0_missed": 58,
+      "wins": [
+        227,
+        235
+      ]
+    },
+    "stress": {
+      "actions_changed": 220,
+      "both_missed": 106,
+      "ci95_pp": [
+        -3.67,
+        5.67
+      ],
+      "early": 112,
+      "gains": 26,
+      "impossible": 38,
+      "losses": 23,
+      "net": 3,
+      "score_net": 121,
+      "score_net_same_outcome": 114,
+      "v0_missed": 129,
+      "wins": [
+        130,
+        133
+      ]
+    }
+  },
+  "T37": {
+    "archive": {
+      "episodes": 3040,
+      "promoted": [],
+      "selected": [
+        "Bv0",
+        "Cv0"
+      ],
+      "steps": 48392,
+      "wins": 2023
+    },
+    "replayed": {
+      "episodes": 1800,
+      "steps": 28659
+    },
+    "standard": {
+      "B_vs_C": {
+        "actions_changed": 214,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "score_net": 0,
+        "score_net_same_outcome": 0,
+        "wins": [
+          275,
+          275
+        ]
+      },
+      "B_vs_base": {
+        "actions_changed": 279,
+        "ci95_pp": [
+          43.33,
+          54.67
+        ],
+        "gains": 147,
+        "losses": 0,
+        "net": 147,
+        "score_net": 3241,
+        "score_net_same_outcome": 905,
+        "wins": [
+          128,
+          275
+        ]
+      },
+      "maxima": {
+        "9": 1,
+        "10": 24,
+        "11": 109,
+        "12": 166
+      }
+    },
+    "stress": {
+      "B_vs_C": {
+        "actions_changed": 214,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "score_net": 0,
+        "score_net_same_outcome": 0,
+        "wins": [
+          223,
+          223
+        ]
+      },
+      "B_vs_base": {
+        "actions_changed": 291,
+        "ci95_pp": [
+          44.33,
+          55.67
+        ],
+        "gains": 150,
+        "losses": 0,
+        "net": 150,
+        "score_net": 3719,
+        "score_net_same_outcome": 1234,
+        "wins": [
+          73,
+          223
+        ]
+      },
+      "maxima": {
+        "8": 1,
+        "9": 7,
+        "10": 69,
+        "11": 127,
+        "12": 96
+      }
+    }
+  }
+}
