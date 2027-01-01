@@ -1,0 +1,108 @@
+# 第四拍的四机值向量按 5 进制顺序排列。
+# 第四、第五拍各自都有共用分与独立分两种情况。
+def _lift(stress, row):
+    # row 是每个第五拍动作、分值对应的最好路径价值
+    wait = row[0]
+    events = []
+    counts = [5] * 5
+    common = [wait]*5
+    for i in (1,2,3,4):
+        vals = row[5*i-4:5*i+1]
+        if vals[-1] <= wait:
+            continue
+        counts[i] = 0
+        for j,val in enumerate(vals):
+            if val < wait:
+                val = wait
+            events.append((val,i))
+            if stress and val > common[j]:
+                common[j] = val
+    if not events:
+        return wait*2500
+    events.sort()
+    previous = value = 0
+    for val,i in events:
+        counts[i] += 1
+        total = counts[1]*counts[2]*counts[3]*counts[4]
+        value += (total-previous)*val
+        previous = total
+    return value*3+sum(common)*125 if stress else value*4
+
+
+def _plan(stress, state, values, n, need):
+    first, second, third = values
+    # 胜算计数的最小差是 1，乘足够大的整数即可优先于所有得分差。
+    unit = _UNIT[n]
+    factor = 128*_UNIT[n+2]
+    @lru_cache(None)
+    def integrate(row):
+        if need is None:
+            row = (row[0],) + tuple(x+r*unit for x in row[1:] for r in range(1,6))
+        return _lift(stress, row)
+
+    @lru_cache(None)
+    def plan_after_two(after_b, given):
+        # 表的一个格子为固定第四拍动作 d 与得分 r、第五拍动作 e
+        # 与得分 v 时，最好的第三拍选择。只求期望时 v 可最后补加。
+        size = 21 if need is not None else 5
+        empty = -16*unit
+        table = [[[empty]*size for r in range(5)] for d in range(5)]
+        for c,sc in _moves(after_b):
+            subtotal = given + third[c]
+            for d,sd in _moves(sc):
+                for e,se in _moves(sd):
+                    if need is None:
+                        base = subtotal*unit + _tail(stress,se,n,None)[1]
+                        for r in (range(1,6) if d else (0,)):
+                            row = table[d][r-1]
+                            value = base+r*unit
+                            if value > row[e]:
+                                row[e] = value
+                    else:
+                        for r in (range(1,6) if d else (0,)):
+                            row = table[d][r-1]
+                            for v in (range(1,6) if e else (0,)):
+                                j = 5*e-5+v if e else 0
+                                score = subtotal+r+v
+                                p,y = _tail(stress,se,n,need-score)
+                                value = p*factor + score*unit + y
+                                if value > row[j]:
+                                    row[j] = value
+        # 按第四拍分值依次更新各第五拍候选的价值。相同向量归并。
+        wait = tuple(table[0][-1])
+        keys = [0]
+        rows = [wait]
+        for alternatives in table[1:]:
+            if alternatives[-1][0] == empty:
+                keys = [k for k in keys for _ in range(5)]
+                continue
+            merged = {}
+            index = []
+            for base in rows:
+                for alt in alternatives:
+                    row = tuple(a if a>b else b for a,b in zip(base,alt))
+                    index.append(merged.setdefault(row,len(merged)))
+            keys = [index[j] for k in keys for j in range(5*k,5*k+5)]
+            rows = merged
+        scores = [integrate(row) for row in rows]
+        return [scores[k] for k in keys]
+
+    best = None
+    for a,sa in _moves(state):
+        possible = [(sb,first[a]+second[b]) for b,sb in _moves(sa)]
+        candidates = []
+        for sb,given in possible:
+            if any(g >= given and other != sb and all(x<=y for x,y in zip(other,sb))
+                   for other,g in possible):
+                continue
+            candidates.append(plan_after_two(sb,given))
+        # 第二拍知道第四拍，还不能看第五拍。
+        row = list(map(max,zip(*candidates))) if len(candidates)>1 else candidates[0]
+        total = 3*sum(row)+125*sum(row[::156]) if stress else 4*sum(row)
+        key = (total,first[a],-a)
+        if best is None or key > best:
+            best = key
+            action = a
+    integrate.cache_clear()
+    plan_after_two.cache_clear()
+    return action

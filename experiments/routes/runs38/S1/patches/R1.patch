@@ -1,0 +1,117 @@
+--- parent
++++ R1
+@@ -1 +1 @@
+-"""三拍预告和第四拍的条件规划。只缓存公开规则的递推值。"""
++"""三拍预告和后两拍的条件规划。只缓存公开规则的递推值。"""
+@@ -115,0 +116,106 @@
++# 第四拍四元组的顺序按相机 1 到 4 作字典序排列。
++def _options(stress, state, third, prefix, n, need, unit):
++    # d 为第四拍动作，x 为所得分；列表中每列分别表示某个
++    # 第五拍动作、分值。按该列择优选取第三拍动作 c。
++    groups = [[] for _ in range(5)]
++    for c, after_c in _moves(state):
++        k = prefix + third[c]
++        for d, after_d in _moves(after_c):
++            for e, after_e in _moves(after_d):
++                groups[d].append((k, e, after_e))
++    width = 5 if need is None else 21
++    current = [(-1,) * width]
++    for d, paths in enumerate(groups):
++        if not paths:
++            current = [a for a in current for _ in range(5)]
++            continue
++        if need is None:
++            base = [-1] * width
++            for k, e, state in paths:
++                score = k * unit + _tail(stress, state, n, None)[1]
++                if score > base[e]:
++                    base[e] = score
++            rows = [tuple(v + x*unit if v >= 0 else v for v in base)
++                    for x in (range(1,6) if d else (0,))]
++        else:
++            rows = []
++            for x in (range(1,6) if d else (0,)):
++                base = [-1] * width
++                for k, e, state in paths:
++                    for y in (range(1,6) if e else (0,)):
++                        q = k + x + y
++                        p, v = _tail(stress, state, n, need-q)
++                        value = p * (128 * _UNIT[n+2]) + v + q * unit
++                        j = (e-1)*5+y if e else 0
++                        if value > base[j]:
++                            base[j] = value
++                rows.append(tuple(base))
++        if d == 0:
++            current = rows
++        else:
++            current = [tuple(map(max, a, b)) for a in current for b in rows]
++    return current
++
++
++def _fifth(stress, vals, need, unit):
++    # 等待可行；第五拍四机各有五档，期望分分支只需存每机的截距。
++    wait = vals[0]
++    events = []
++    common = [wait]*5
++    counts = [0]*4
++    for i in range(4):
++        if need is None:
++            gain = vals[i+1]
++            if gain < 0 or gain + 5*unit <= wait:
++                counts[i] = 5
++                continue
++            row = (gain+y*unit for y in range(1,6))
++        else:
++            row = vals[i*5+1:i*5+6]
++        for j, v in enumerate(row):
++            if v <= wait:
++                counts[i] += 1
++                continue
++            events.append((v,i))
++            if stress and v > common[j]:
++                common[j] = v
++    events.sort()
++    # 从最低值向上积分尾概率
++    last = wait
++    result = wait * 625
++    for v,i in events:
++        if v > last:
++            result += (v-last)*(625-counts[0]*counts[1]*counts[2]*counts[3])
++            last = v
++        counts[i] += 1
++    return 3*result+125*sum(common) if stress else 4*result
++
++
++def _two_draws(stress, after_a, values, first, n, need, cache, mem):
++    unit = _UNIT[n]
++    best = []
++    for b, after_b in _moves(after_a):
++        prefix = first + values[1][b]
++        key = (after_b, prefix if need is not None else None)
++        if key not in mem:
++            opts = _options(stress,after_b,values[2],prefix if need is not None else 0,n,need,unit)
++            combined = []
++            for v in opts:
++                score = cache.get(v)
++                if score is None:
++                    score = cache[v] = _fifth(stress,v,need,unit)
++                combined.append(score)
++            mem[key] = combined
++        candidates = mem[key]
++        if need is None:
++            offset = prefix*2500*unit
++            candidates = [v+offset for v in candidates]
++        best = list(map(max,best,candidates)) if best else candidates
++    result = sum(best)
++    if stress:
++        result = 3*result+125*sum(best[::156])
++    else:
++        result *= 4
++    return result
++
++
+@@ -131,0 +238 @@
++    cache, mem = {}, {}
+@@ -135,0 +243,2 @@
++        elif left > 4:
++            result = _two_draws(stress,after_a,values,first,left-5,threshold,cache,mem)

@@ -1,0 +1,191 @@
+--- parent
++++ C1
+@@ -1 +1 @@
+-"""云隙测星。前三拍已知，随后两拍按实际揭晓顺序积分。"""
++"""在五拍以后的保守信息模型下，按全局达标概率、期望分依次选动作。"""
+@@ -5,2 +4,0 @@
+-
+-# 每拍使用 2500 个等权份额。整数递推可精确处理概率相等的情况。
+@@ -8,2 +6,2 @@
+-# 最后五拍，胜率优先于期望分。两次积分后总分的分子至多 25*DEN**2。
+-BONUS = 26 * DEN ** 2
++# 余下最多十七个随机拍，概率最小非零差至少 DEN**-17。
++BONUS = 101 * DEN ** 17
+@@ -32,5 +30,4 @@
+-def average(row, unit, stress, goal=None):
+-    """候选收益为 row[0] 或 row[i]+unit*随机分(i)，求最大值的加权和。
+-
+-    独立部分由各自不超过某值的份数连乘得到最大值分布；
+-    共用部分只需考虑最大偏移。返回分子，分母额外乘 DEN。
++
++def average(row, stress):
++    """每个相机有五个按观测分排序的效用，未就绪时填 -1。
++    独立分支按事件扫过最大效用分布，共用分支按相同分数取最大。
+@@ -39,3 +35,0 @@
+-    high = max(row[1:])
+-    if high < 0 or wait >= high + 5 * unit:
+-        return DEN * (wait + (BONUS if goal is not None and wait >= goal else 0))
+@@ -43,4 +37,4 @@
+-    counts = [5, 5, 5, 5, 5]
+-    for i in range(1, 5):
+-        offset = row[i]
+-        if offset >= 0 and offset + 5 * unit > wait:
++    counts = [5,5,5,5]
++    for i in range(4):
++        j = 5*i+1
++        if row[j+4] > wait:
+@@ -48,2 +42,3 @@
+-            for k in range(1, 6):
+-                events.append((max(wait, offset + unit * k), i))
++            events.extend((q,i) for q in row[j:j+5])
++    if not events:
++        return DEN*wait
+@@ -51,2 +46,2 @@
+-    value = previous = 0
+-    for points, i in events:
++    previous = value = 0
++    for q,i in events:
+@@ -54 +49 @@
+-        total = counts[1] * counts[2] * counts[3] * counts[4]
++        total = counts[0]*counts[1]*counts[2]*counts[3]
+@@ -56 +51 @@
+-            value += (total - previous) * (points + (BONUS if goal is not None and points >= goal else 0))
++            value += (total-previous)*max(wait,q)
+@@ -59,6 +54,3 @@
+-        return 4 * value
+-    common = 0
+-    for k in range(1, 6):
+-        points = max(wait, high + k * unit)
+-        common += points + (BONUS if goal is not None and points >= goal else 0)
+-    return 3 * value + 125 * common
++        return 4*value
++    common = sum(max(wait,row[i],row[i+5],row[i+10],row[i+15]) for i in range(1,6))
++    return 3*value + 125*common
+@@ -69,2 +61,2 @@
+-    """更远的尾段近似为只见本拍，每次选择立即分与剩余期望之和最高的动作。"""
+-    values = {state: 0 for state in NEXT}
++    """远端每拍仅知本拍分值。表按冷却与分数缺口索引，负缺口和不可能缺口合并。"""
++    values = {s: (BONUS,0) for s in NEXT}
+@@ -72,2 +64,2 @@
+-    result = [(unit, values)]
+-    for _ in range(15):
++    layers = [(unit, values)]
++    for n in range(1,16):
+@@ -75,5 +67,17 @@
+-        for state, actions in NEXT.items():
+-            offsets = [-1] * 5
+-            for a, child in actions:
+-                offsets[a] = values[child]
+-            layer[state] = average(offsets, unit, stress)
++        # 已过 20-n 拍，最多得 5*(20-n) 分，较小缺口不会被访问。
++        floor = max(0,76-5*(20-n))
++        cap = 5*n+1
++        # 缓存所有选择在同一后继的五个收益档。
++        choices = {}
++        for s,table in values.items():
++            m = len(table)-1
++            choices[s] = [tuple(table[min(m,max(0,g-k))]+unit*k for k in range(1,6))
++                          for g in range(floor,cap+1)]
++        blank = [(-1,)*5]*(cap+1)
++        for s,actions in NEXT.items():
++            wait = values[actions[0][1]]
++            rows = [blank]*4
++            for a,t in actions[1:]:
++                rows[a-1] = choices[t]
++            layer[s] = [None]*floor+[average((q,)+a+b+c+d,stress)
++                        for q,a,b,c,d in zip((tuple(wait)+(wait[-1],)*5)[floor:],*rows)]
+@@ -82,2 +86,2 @@
+-        result.append((unit, values))
+-    return result
++        layers.append((unit,values))
++    return layers
+@@ -98,5 +102,4 @@
+-def reveal(matrix, unit, stress, goal, cache):
+-    """给定前两动作，依次枚举第四拍分值，再对第五拍求期望。
+-
+-    matrix[d][e] 已在固定第四、五动作时最大化第三拍的收益。每个第四拍
+-    向量下，按列对 d 取最大，保留各 e 对应的偏移供第五拍揭晓后选择。
++
++def reveal(matrix,stress,cache):
++    """每个格子的效用向量由第四、五拍分值之和索引。
++    第四拍分值给定后，保留第五拍每个动作及每个分数的最好效用。
+@@ -104 +106,0 @@
+-    profiles = [tuple(matrix[0])]
+@@ -106,3 +108,3 @@
+-    for d in range(1, 5):
+-        row = matrix[d]
+-        if row[0] < 0:
++    profiles = []
++    for d,(a,b,c,e,f) in enumerate(matrix):
++        if a[0] < 0:
+@@ -110,3 +112,7 @@
+-        active.append(d)
+-        shifts = [tuple(x + unit*k if x >= 0 else -1 for x in row) for k in range(1, 6)]
+-        profiles = [tuple(map(max, base, shifted)) for base in profiles for shifted in shifts]
++        if not d:
++            profiles = [(a[0],)+b[1:6]+c[1:6]+e[1:6]+f[1:6]]
++        else:
++            active.append(d)
++            candidates = [(a[k],)+b[k+1:k+6]+c[k+1:k+6]+e[k+1:k+6]+f[k+1:k+6]
++                          for k in range(1,6)]
++            profiles = [tuple(map(max,old,new)) for old in profiles for new in candidates]
+@@ -117 +123 @@
+-            value = average(profile, unit, stress, goal)
++            value = average(profile, stress)
+@@ -123,2 +129,2 @@
+-def evaluate(s1, first_points, second, third, remaining, stress, goal, unit, tail, cache):
+-    """固定第一拍，第二拍能见第四拍，不能见第五拍。"""
++def evaluate(s1, first_points, second, third, remaining, stress, deficit, unit, tail, cache, lookup):
++    """第二拍见第四拍，第三拍见第五拍，五拍后按只见本拍近似。"""
+@@ -126,5 +132,6 @@
+-    for b, s2 in NEXT[s1]:
+-        matrix = [[-1] * 5 for _ in range(5)]
+-        for c, s3 in NEXT[s2]:
+-            points = (first_points + second[b] + third[c]) * unit
+-            for d, s4 in NEXT[s3]:
++    empty = (-1,)*11
++    for b,s2 in NEXT[s1]:
++        matrix = [[empty]*5 for _ in range(5)]
++        for c,s3 in NEXT[s2]:
++            p = first_points + second[b] + third[c]
++            for d,s4 in NEXT[s3]:
+@@ -132,8 +139,14 @@
+-                if remaining == 4:
+-                    row[0] = max(row[0], points)
+-                else:
+-                    for e, s5 in NEXT[s4]:
+-                        row[e] = max(row[e], points + tail[s5])
+-        options.append(reveal(matrix, unit, stress, goal, cache))
+-    # 同一第四拍向量下，选对第五拍求期望后最优的第二拍方案。
+-    best = list(map(max, *options)) if len(options) > 1 else list(options[0])
++                for e,s5 in (NEXT[s4] if remaining >= 5 else ((0,s4),)):
++                    key = (p,s5)
++                    profile = lookup.get(key)
++                    if profile is None:
++                        t = tail[s5]
++                        cap = len(t)-1
++                        profile = tuple(t[min(cap,max(0,deficit-q))]+q*unit for q in range(p,p+11))
++                        lookup[key] = profile
++                    if row[e] is empty:
++                        row[e] = profile
++                    else:
++                        row[e] = tuple(map(max,row[e],profile))
++        options.append(reveal(matrix,stress,cache))
++    best = list(map(max,*options)) if len(options)>1 else list(options[0])
+@@ -141,2 +154,2 @@
+-        return 3 * sum(best) + 125 * sum(best[::156])
+-    return 4 * sum(best)
++        return 3*sum(best)+125*sum(best[::156])
++    return 4*sum(best)
+@@ -156 +169 @@
+-    goal = deficit if remaining <= 5 else None
++    lookup = {}
+@@ -163 +176 @@
+-                         stress, goal, unit, tail, cache)
++                         stress, deficit, unit, tail, cache, lookup)
+@@ -183,2 +195,0 @@
+-    elif remaining <= 5:
+-        aim = "按未知分布优先争取达标，同概率再比均分"
+@@ -186 +197 @@
+-        aim = "结合三拍预告、随后两拍分布与冷却代价比较期望总分"
++        aim = "依次比较预计达标概率与期望分"
