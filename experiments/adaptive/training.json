@@ -1,0 +1,11 @@
+{
+  "compiler": "c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "compile_s": 0.6973023070022464,
+  "fit_s": 1.092708040960133,
+  "flags": [
+    "c++",
+    "-std=c++17",
+    "-O3",
+    "-ffp-contract=off"
+  ]
+}
