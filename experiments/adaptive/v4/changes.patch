@@ -1,0 +1,53 @@
+--- v3
++++ v4
+@@ -119,7 +119,7 @@
+ def values(lines,w,c,s,e,n):
+     if n==1:
+         return lambda g:s+g+300*(s+g>=81)
+-    if n==2:
++    if n in (2,3):
+         return lambda g:e(w,c,s+g)
+     r=e(w,c,s)
+     return lambda g:r+g
+@@ -156,6 +156,8 @@
+     n=len(season)
+     if n>2:
+         e=forecast(lines,season[1:])
++        if n==3:
++            e=preview_end(e,lines,season[-1])
+     elif n==2:
+         winners=four_days(w,c,score,lines,today,tomorrow,season)
+         if len(winners)==1:
+@@ -270,3 +272,32 @@
+         totals[a] = numer
+     best = max(totals.values())
+     return {a for a,t in totals.items() if t==best}
++
++
++def two_day_probability(w,c,points,lines,peak):
++    if points>=81:
++        return 1.
++    if points<53:
++        return 0.
++    masks = terminal_masks(w,c,points,lines,peak)
++    mass = {}
++    for i,m in enumerate(masks):
++        mass[m] = mass.get(m,0)+(3 if i//9==peak else 1)
++    failure = 0
++    values = list(mass.items())
++    for i,(m,count) in enumerate(values):
++        failure += count*count*(63-m.bit_count())**2
++        for other,n in values[:i]:
++            failure += 2*count*n*(63-(m|other).bit_count())**2
++    return 1-failure/(63**4)
++
++
++def preview_end(estimate,lines,peak):
++    cache = {}
++    def value(w,c,points):
++        key = tuple(w),tuple(min(2,x) for x in c),points
++        if key not in cache:
++            prob = two_day_probability(w,c,points,lines,peak)
++            cache[key] = estimate(w,c,points)+300*prob
++        return cache[key]
++    return value
