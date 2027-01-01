@@ -136,7 +136,7 @@ def main():
         import subprocess
         for group,names in phases().items():
             evaluate(group,names,True)
-        for program in ("certificate.py","deploy.py","test_study.py","viewer.py"):
+        for program in ("certificate.py","deploy.py","test_study.py","viewer.py","performance.py"):
             subprocess.run([sys.executable,"-ISB",ROOT/program],check=True)
         print("T37 full replay passed")
 
