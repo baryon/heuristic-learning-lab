@@ -1,0 +1,350 @@
+--- Cv0
++++ Cv2
+@@ -1,192 +1,174 @@
+-"""双馆巡签。用单馆最短巡回距离剪枝，搜索共同的指令串。"""
++"""按漏签下界分桶，并剔除同车位、时间与进度都不占优的节点。"""
+ 
+ 
+-def _read(rgb, offset):
+-    wall = gold = 0
+-    for p in range(25):
+-        y, x = divmod(p, 5)
+-        red = rgb[3 * (11 * y + x + offset)]
+-        if red == 116:
+-            wall |= 1 << p
+-        elif red == 255:
+-            gold |= 1 << p
+-        elif red == 79:
+-            car = p
+-    return wall, gold, car
++def _groups():
++    # 对每个未签集合 m，把其子集按漏签数分组；位 i 代表子集 i。
++    groups = []
++    for mask in range(64):
++        row = [0] * (mask.bit_count() + 1)
++        sub = mask
++        while True:
++            row[(mask ^ sub).bit_count()] |= 1 << sub
++            if not sub:
++                break
++            sub = (sub - 1) & mask
++        groups.append(row)
++    return groups
+ 
+ 
+-class _Hall:
+-    def __init__(self, view, time):
+-        wall, gold, car = view
+-        self.wall = wall
+-        self.time = time
+-        targets = [p for p in range(25) if gold >> p & 1]
+-        nsets = 1 << len(targets)
+-        self.start = (car << 6) | (nsets - 1)
+-        # 用六个低位表示本次规划开始时可见的点，保留到画面坐标的映射。
+-        self.visible = [0]
+-        clear = [63] * 25
+-        for i, p in enumerate(targets):
+-            clear[p] ^= 1 << i
+-            self.visible += [m | (1 << p) for m in self.visible]
+-
+-        adj = [None] * 25
+-        self.moves = [None] * 1600
+-        for p in range(25):
+-            if wall >> p & 1:
+-                continue
+-            y, x = divmod(p, 5)
+-            near = (p-5 if y else p, p+1 if x < 4 else p,
+-                    p+5 if y < 4 else p, p-1 if x else p)
+-            adj[p] = tuple(p if wall >> q & 1 else q for q in near)
+-            for mask in range(nsets):
+-                self.moves[(p << 6) | mask] = tuple(
+-                    (q << 6) | (mask & clear[q]) for q in adj[p])
+-
+-        # 每个点作一次广度优先搜索，取得其到所有格的真实步数。
+-        self.options = [[] for _ in range(nsets)]
+-        for i, p in enumerate(targets):
+-            dist = [100] * 25
+-            dist[p] = 0
+-            queue = [p]
+-            for c in queue:
+-                for q in adj[c]:
+-                    if dist[q] == 100:
+-                        dist[q] = dist[c] + 1
+-                        queue.append(q)
+-            for mask in range(nsets):
+-                if mask & (1 << i):
+-                    after = (p << 6) | (mask ^ (1 << i))
+-                    self.options[mask].append((dist, after))
+-        self.cost = [None] * 1600
+-        self.miss = [None] * 1600
+-
+-    def view(self, s):
+-        return self.wall, self.visible[s & 63], s >> 6
+-
+-    def lengths(self, s):
+-        """第 k 项为单独控制该车再签至少 k 点所需的最短距离。"""
+-        cached = self.cost[s]
+-        if cached is not None:
+-            return cached
+-        p, mask = divmod(s, 64)
+-        count = mask.bit_count()
+-        result = [0] + [1000] * count
+-        for dist, after in self.options[mask]:
+-            d = dist[p]
+-            tail = self.lengths(after)
+-            for k in range(count):
+-                candidate = d + tail[k]
+-                if candidate < result[k + 1]:
+-                    result[k + 1] = candidate
+-        self.cost[s] = result
+-        return result
+-
+-    def lower(self, s):
+-        """按剩余时间索引，返回即使单独控制该车也至少会漏掉的点数。"""
+-        table = self.miss[s]
+-        if table is None:
+-            lens = self.lengths(s)
+-            n = len(lens) - 1
+-            table = []
+-            for k in range(n):
+-                table.extend([n - k] * (lens[k + 1] - lens[k]))
+-            table.extend([0] * (self.time + 1 - len(table)))
+-            self.miss[s] = table
+-        return table
+-
+-    def nearest(self, s, nxt):
+-        if (s ^ nxt) & 63:
+-            return 0
+-        return self.lengths(nxt)[1] if s & 63 else 20
++_GROUPS = _groups()
++_WITHOUT = {b: sum(1 << m for m in range(64) if not m & b)
++            for b in (0, 1, 2, 4, 8, 16, 32)}
+ 
+ 
+-def _remaining(l, r):
+-    return (l & 63).bit_count() + (r & 63).bit_count()
++def _read(rgb, start):
++    walls = points = 0
++    for y in range(5):
++        for x in range(5):
++            pos = y * 5 + x
++            red = rgb[3 * (y * 11 + start + x)]
++            if red == 116:
++                walls |= 1 << pos
++            elif red == 255:
++                points |= 1 << pos
++            elif red == 79:
++                car = pos
++    return walls, points, car
+ 
+ 
+-def _greedy(left, right, time):
+-    l, r = left.start, right.start
+-    route = []
+-    for _ in range(time):
+-        if not _remaining(l, r):
+-            break
+-        best = (21, 41)
+-        for d in range(4):
+-            a = left.nearest(l, left.moves[l][d])
+-            b = right.nearest(r, right.moves[r][d])
+-            key = min(a, b), a + b
+-            if key < best:
+-                best, move = key, d
+-        route.append(move)
+-        l, r = left.moves[l][move], right.moves[r][move]
+-    return route, _remaining(l, r)
++class _Board:
++    def __init__(self, view, time):
++        self.walls, points, self.car = view
++        self.visible = [0]
++        self.tags = [0] * 25
++        self.next = [None] * 25
++        cells = []
++        for p in range(25):
++            if self.walls & (1 << p):
++                continue
++            cells.append(p)
++            if points & (1 << p):
++                self.tags[p] = len(self.visible)
++                self.visible += [m | (1 << p) for m in self.visible]
++            row, col = divmod(p, 5)
++            neighbors = []
++            for dy, dx in ((-1, 0), (0, 1), (1, 0), (0, -1)):
++                y, x = row + dy, col + dx
++                if 0 <= y < 5 and 0 <= x < 5 and not self.walls >> (5 * y + x) & 1:
++                    neighbors.append(5 * y + x)
++                else:
++                    neighbors.append(p)
++            self.next[p] = tuple(neighbors)
++        self.mask = len(self.visible) - 1
++
++        # 不发指令时只能覆盖空集。多一步时，把落点加入该格此前可覆盖的
++        # 每个子集，保留原有子集，再对所有可选方向取并集。
++        prev = [1] * 25
++        self.can = [prev]
++        for _ in range(time):
++            arrive = [0] * 25
++            for q in cells:
++                b = self.tags[q]
++                arrive[q] = prev[q] | ((prev[q] & _WITHOUT[b]) << b)
++            prev = [0] * 25
++            for p in cells:
++                a, b, c, d = self.next[p]
++                prev[p] = arrive[a] | arrive[b] | arrive[c] | arrive[d]
++            self.can.append(prev)
++
++    def view(self, p, mask):
++        return self.walls, self.visible[mask], p
+ 
+ 
+-def _plan(left, right, time):
+-    fallback, missed = _greedy(left, right, time)
+-    start_l, start_r = left.start, right.start
+-    expanded = 0
+-    cap = 50000
+-    path = []
+-
+-    def visit(l, r, t):
+-        nonlocal expanded
+-        if _remaining(l, r) <= allowed:
+-            return True
+-        # 同一位置及未签点集，有更多剩余时间的节点可覆盖当前分支。
+-        key = (l << 11) | r
+-        if visited.get(key, 0) >= t or expanded >= cap:
+-            return False
+-        visited[key] = t
+-        expanded += 1
+-        children = []
+-        for d in range(4):
+-            a, b = left.moves[l][d], right.moves[r][d]
+-            if a == l and b == r:
+-                continue
+-            bound = left.lower(a)[t - 1] + right.lower(b)[t - 1]
+-            if bound <= allowed:
+-                children.append((bound, _remaining(a, b), d, a, b))
+-        children.sort()
+-        for _, _, d, a, b in children:
+-            path.append(d)
+-            if visit(a, b, t - 1):
+-                return True
+-            path.pop()
+-            if expanded >= cap:
+-                break
+-        return False
+-
+-    minimum = left.lower(start_l)[time] + right.lower(start_r)[time]
+-    for allowed in range(minimum, missed):
+-        visited = {}
+-        if visit(start_l, start_r, time):
+-            return path + [0] * (time - len(path)), expanded
+-        if expanded >= cap:
+-            break
+-    return fallback, expanded
++def _loss(possible, left):
++    if possible & (1 << left):
++        return 0
++    missed = 1
++    groups = _GROUPS[left]
++    while not possible & groups[missed]:
++        missed += 1
++    return missed
+ 
+ 
+-# 仅保存本局计划中尚未执行的动作，每一步都要核对完整可见局面。
++def _admit(front, mask, time):
++    # 同一对车位上，12 位掩码的子集关系等价于两馆各自的子集关系。
++    # 已有点集更少且时间更多时，可直接照走新路线的后缀，故新状态无用。
++    if front.get(mask, -1) >= time:
++        return False
++    discard = []
++    for old, t in front.items():
++        common = old & mask
++        if common == old and t >= time:
++            return False
++        if common == mask and t <= time:
++            discard.append(old)
++    for old in discard:
++        del front[old]
++    front[mask] = time
++    return True
++
++
++def _search(left, right, time):
++    # 低位开始，每两位存一步。没用完的步数可任意补齐。
++    a, b, m, n = left.car, right.car, left.mask, right.mask
++    best = m.bit_count() + n.bit_count()
++    code = expanded = 0
++    buckets = [[] for _ in range(best + 1)]
++    first = _loss(left.can[time][a], m) + _loss(right.can[time][b], n)
++    buckets[first].append((time, a, b, m, n, 0))
++    fronts = [{} for _ in range(625)]
++    fronts[25 * a + b][(m << 6) | n] = time
++    for lower in range(first, len(buckets)):
++        # 任意共同动作也是各馆的可用动作，走一步后单馆漏签下界不会降低。
++        stack = buckets[lower]
++        while stack and lower < best:
++            t, a, b, m, n, route = stack.pop()
++            # 延迟删除：更优节点可能在这个节点入队之后才出现。
++            if fronts[25 * a + b].get((m << 6) | n) != t:
++                continue
++            if expanded >= 50000:
++                return code, expanded, True
++            expanded += 1
++            t -= 1
++            reach_l, reach_r = left.can[t], right.can[t]
++            shift = 2 * (time - t - 1)
++            for d in range(4):
++                p, q = left.next[a][d], right.next[b][d]
++                i, j = m & ~left.tags[p], n & ~right.tags[q]
++                path = route | (d << shift)
++                remaining = i.bit_count() + j.bit_count()
++                if remaining < best:
++                    best, code = remaining, path
++                    if best == lower:
++                        return code, expanded, False
++                if t:
++                    bound = _loss(reach_l[p], i) + _loss(reach_r[q], j)
++                    if bound < best and _admit(fronts[25 * p + q], (i << 6) | j, t):
++                        buckets[bound].append((t, p, q, i, j, path))
++    return code, expanded, False
++
++
+ _pending = []
+ 
+ 
+ def decide(rgb):
+     time = rgb[165::3].count(124)
+     lv, rv = _read(rgb, 0), _read(rgb, 6)
+-    if time == 16 or not _pending or _pending[-1][:3] != (time, lv, rv):
+-        _pending.clear()
+-        left, right = _Hall(lv, time), _Hall(rv, time)
+-        route, expanded = _plan(left, right, time)
+-        l, r = left.start, right.start
+-        for i, d in enumerate(route):
+-            _pending.append((time - i, left.view(l), right.view(r), d))
+-            l, r = left.moves[l][d], right.moves[r][d]
+-            if not _remaining(l, r):
+-                break
+-        _pending.reverse()
+-        reason = "联合搜索展开%d个状态，路线可签%d点。" % (expanded, 12 - _remaining(l, r))
+-    else:
+-        reason = "画面符合预期，继续双馆联合路线。"
++    if time < 16 and _pending and _pending[-1][:3] == (time, lv, rv):
++        return _pending.pop()[3], "两馆状态一致，执行已选指令。"
++    _pending.clear()
++    left, right = _Board(lv, time), _Board(rv, time)
++    code, expanded, capped = _search(left, right, time)
++    a, b, m, n = left.car, right.car, left.mask, right.mask
++    for remaining in range(time, 0, -1):
++        d = code & 3
++        code >>= 2
++        _pending.append((remaining, left.view(a, m), right.view(b, n), d))
++        a, b = left.next[a][d], right.next[b][d]
++        m, n = m & ~left.tags[a], n & ~right.tags[b]
++        if not m and not n:
++            break
++    _pending.reverse()
++    reason = "支配剪枝后展开%d个状态，%s可签%d点。" % (
++        expanded, "达上限，" if capped else "", 12 - m.bit_count() - n.bit_count())
+     return _pending.pop()[3], reason

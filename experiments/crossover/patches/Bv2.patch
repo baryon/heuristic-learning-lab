@@ -1,0 +1,165 @@
+--- Bv0
++++ Bv2
+@@ -1,4 +1,4 @@
+-"""按单馆最短覆盖距离剪枝，逐个检验双馆总漏签上限。"""
++"""单馆子集位集逆推可达性，再按联合指令搜索。"""
+ 
+ _CELLS = tuple(3 * (11 * (i // 5) + i % 5) for i in range(25))
+ _BARS = tuple(3 * (11 * y + x) for y in (5, 6) for x in (1, 2, 3, 4, 6, 7, 8, 9))
+@@ -20,64 +20,69 @@
+ 
+ 
+ def _hall(board, steps):
+-    walls, robot, marks = board
+-    floor = [p for p in range(25) if not (walls >> p & 1)]
+-    index = {p: i for i, p in enumerate(floor)}
+-    size = len(floor)
+-    points = [p for p in floor if marks >> p & 1]
+-    bits = {p: 1 << i for i, p in enumerate(points)}
++    walls, _, marks = board
++    floor = {p for p in range(25) if not (walls >> p & 1)}
+     moves = []
+-    for p in floor:
++    for p in range(25):
+         x = p % 5
+         dest = (p - 5, p + 1 if x < 4 else p, p + 5, p - 1 if x else p)
+-        moves.append([(index.get(q, index[p]), ~bits.get(q, 0)) for q in dest])
++        moves.append(tuple(q if q in floor else p for q in dest))
+ 
+-    # 单馆状态编号为 余点掩码 * 可行格数 + 车所在格编号。
+-    trans, counts, expanded = [], [], []
+-    for mask in range(1 << len(points)):
+-        counts.extend([mask.bit_count()] * size)
+-        expanded.append(sum(1 << p for p in points if mask & bits[p]))
+-        for directions in moves:
+-            trans.append(tuple((mask & keep) * size + q for q, keep in directions))
++    expanded = [0]
++    keep = [-1] * 25
++    for p in range(25):
++        if marks >> p & 1:
++            keep[p] = ~len(expanded)
++            expanded += [s | (1 << p) for s in expanded]
++    size = len(expanded)
++    all_bits = (1 << size) - 1
++    # 位集第 m 位对应余点掩码 m。low 保留掩码中缺少目标 k 的位。
++    pickups = [(p, ~v, all_bits // ((1 << ~v) + 1))
++               for p, v in enumerate(keep) if v != -1]
++    tables = []
+ 
+-    # need[t][s] 是从 s 出发，独走 t 步后最少剩几处。
+-    # 首次降到 k 的 t 是覆盖到只余 k 处的最短距离。
+-    need = [counts]
+-    for t in range(steps):
+-        prev = need[-1]
+-        need.append([min(prev[a], prev[b], prev[c], prev[d]) for a, b, c, d in trans])
+-    order = list(map(sum, zip(*need)))
++    def cover(quota):
++        while len(tables) <= quota:
++            k = len(tables)
++            initial = sum(1 << s for s in range(size) if s.bit_count() <= k)
++            layers = [[initial] * 25]
++            for _ in range(steps):
++                via = layers[-1].copy()
++                for p, bit, low in pickups:
++                    # 走入 p 先签一点，再查余下步数能否满足漏签额度。
++                    via[p] |= (via[p] & low) << bit
++                layers.append([via[a] | via[b] | via[c] | via[d] for a,b,c,d in moves])
++            tables.append(layers)
++        return tables
+ 
+-    def visible(s):
+-        mask, p = divmod(s, size)
+-        return walls, floor[p], expanded[mask]
+-
+-    start = (len(expanded) - 1) * size + index[robot]
+-    return start, trans, need, order, visible
++    return moves, keep, expanded, cover
+ 
+ 
+ def _solve(steps, left, right):
+-    a, lt, ln, lo, lv = _hall(left, steps)
+-    b, rt, rn, ro, rv = _hall(right, steps)
+-    best = ln[0][a] + rn[0][b]
+-    path = ()
++    lt, lk, le, lc = _hall(left, steps)
++    rt, rk, re, rc = _hall(right, steps)
++    a, b = left[1], right[1]
++    m0, n0 = len(le) - 1, len(re) - 1
++    best = m0.bit_count() + n0.bit_count()
+     quota = min(1, best - 1)
+     visits = 0
++    path = ()
+     capped = False
+ 
+     while 0 <= quota < best:
++        l, r = lc(quota), rc(quota)
++        # 若不存在满足两馆独行下界的额度分配，共用方向也不可能。
++        pairs = [[(l[i][t], r[quota-i][t]) for i in range(quota + 1)]
++                 for t in range(steps + 1)]
+         seen = {}
+-        stack = []
+-        if ln[steps][a] + rn[steps][b] <= quota:
+-            stack.append((a, b, steps, ()))
++        stack = [(a, b, m0, n0, steps, ())]
+         while stack:
+-            x, y, t, prefix = stack.pop()
+-            key = (x << 11) | y
+-            # 相同位置和余点，先到者可执行晚到者的全部续步。
++            x, y, m, n, t, prefix = stack.pop()
++            key = (x << 17) | (y << 12) | (m << 6) | n
+             if seen.get(key, -1) >= t:
+                 continue
+             seen[key] = t
+-            missing = ln[0][x] + rn[0][y]
++            missing = m.bit_count() + n.bit_count()
+             if missing < best:
+                 best, path = missing, prefix
+             if missing <= quota:
+@@ -87,22 +92,24 @@
+                 capped = True
+                 break
+             t -= 1
+-            lbound, rbound = ln[t], rn[t]
+             choices = []
+             for d in range(4):
+                 u, v = lt[x][d], rt[y][d]
+-                if lbound[u] + rbound[v] > quota:
++                j, k = m & lk[u], n & rk[v]
++                new = (u << 17) | (v << 12) | (j << 6) | k
++                if seen.get(new, -1) >= t:
+                     continue
+-                if seen.get((u << 11) | v, -1) >= t:
+-                    continue
+-                choices.append((lo[u] + ro[v], d, u, v))
++                sj, sk = 1 << j, 1 << k
++                for L, R in pairs[t]:
++                    if L[u] & sj and R[v] & sk:
++                        choices.append((j.bit_count() + k.bit_count(), d, u, v, j, k))
++                        break
+             choices.sort(reverse=True)
+-            for _, d, u, v in choices:
+-                stack.append((u, v, t, prefix + (d,)))
++            for _, d, u, v, j, k in choices:
++                stack.append((u, v, j, k, t, prefix + (d,)))
+ 
+         if capped or quota == 0:
+             break
+-        # 先找十一点，再争满分。十一点不可达才逐级放宽。
+         if best <= quota:
+             if quota > 1:
+                 break
+@@ -110,11 +117,12 @@
+         else:
+             quota += 1
+ 
+-    reason = ("触及预算，保留" if capped else "搜索完成，最优") + str(12 - best) + "点"
++    reason = ("触及预算，保留" if capped else "子集搜索完成，最优") + str(12 - best) + "点"
+     _PLAN.clear()
+     for t, d in zip(range(steps, 0, -1), path + (0,) * (steps - len(path))):
+-        _PLAN[t, lv(a), rv(b)] = d, reason
++        _PLAN[t, (left[0], a, le[m0]), (right[0], b, re[n0])] = d, reason
+         a, b = lt[a][d], rt[b][d]
++        m0, n0 = m0 & lk[a], n0 & rk[b]
+ 
+ 
+ def decide(rgb):

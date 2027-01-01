@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双馆巡签 · 比较三条路线</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5ed;color:#122f34;font:16px/1.55 system-ui,"Noto Sans CJK SC",sans-serif}
+.page{max-width:1330px;margin:auto;padding:32px 4vw}header,section,.row,.tabs,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,.row{justify-content:space-between}.kicker{letter-spacing:.18em;text-transform:uppercase;font:700 13px monospace;color:#01755c}
+h1{font-size:clamp(27px,3.6vw,43px);letter-spacing:-.04em;line-height:1.24;margin:14px 0}
+p{margin:.5em 0}h2{margin:0;font-size:18px}small,.sub{font-size:14px;color:#536968}
+button,select{font:inherit;padding:8px 12px;border:1px solid #b5c7c0;background:white;color:inherit;border-radius:8px;cursor:pointer;max-width:100%}
+button:hover{background:#eaf3ef}button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #df7b32}
+.feature,#play{background:#11644f;color:white;border-color:#11644f}.feature:hover,#play:hover{background:#084a3a}
+.panel{padding:18px 20px;background:#fff;border-radius:14px;border:1px solid #d7dfda;margin:22px 0 16px}
+#totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.column{min-width:0;border:1px solid #d5dfdc;background:white;border-radius:15px;padding:18px}
+.column.selected{border-color:#13876a;box-shadow:0 2px 0 #13876a}
+.dark{background:#152b35;border-radius:10px;color:white;padding:12px;margin:14px 0}
+.score{font-size:24px;font-weight:700}.pill{border-radius:20px;background:#e4eee6;color:#11644f;font-size:13px;padding:4px 9px}
+.muted{color:#64807d}#slide{flex:1;min-width:92px;accent-color:#087658}
+.rooms{display:flex;gap:8%;justify-content:center}.rooms>div{flex:1;min-width:0}.roomtitle{color:#c5d1cf;font-size:13px;margin-bottom:6px}
+svg{display:block;width:100%;height:auto}
+.actions{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;min-height:62px}
+.actions b{background:#f1f4ef;color:#6d7c7a;display:grid;place-items:center;border-radius:5px;height:29px}
+.actions b.past{background:#e0efe6;color:#0f5e4b}
+.actions b.now{background:#12614f;color:white}
+#detail{min-height:42px;margin-top:13px;font-size:15px;color:#3d5655}
+number{font-variant-numeric:tabular-nums}.track{background:#e0e6e0;height:6px;border-radius:6px;overflow:hidden;margin:5px 0 12px}.track i{display:block;height:100%;background:#147458}
+#play{min-width:75px}#pos{font:700 15px monospace}
+footer{margin:15px 0 0;font-size:14px;color:#48625d}
+.key{display:inline-block;vertical-align:middle;width:12px;height:12px;margin-right:4px}
+.bonus{color:#955c14;font-weight:700}#ceiling{font-weight:700}
+@media(max-width:900px){#totals{grid-template-columns:1fr}.column{padding:15px}.rooms{gap:6%}.page{max-width:630px}.dark{padding:14px}.panel{padding:14px}.column h2{font-size:19px}.actions{grid-template-columns:repeat(16,1fr);gap:2px;min-height:29px}.actions b{font-size:14px}}
+@media(max-width:480px){.actions{grid-template-columns:repeat(8,1fr)}.page{padding-top:20px}.tabs,.row,section{gap:7px}button,select{padding:7px 9px;font-size:14px}#pos{font-size:13px}#play{min-width:53px}.panel{padding:12px}.sub{font-size:13px}}
+</style>
+<div class="page">
+<header><div><div class="kicker">Heuristic learning lab　/　T37</div><h1>双馆巡签 · 三条路线对照</h1></div>
+<div class="tabs"><button id="pressure">压力组</button><button id="regular">标准组</button></div></header>
+<p>两辆车同时接收一个方向。遇墙的车留在原地，另一辆照常走。16 步内收集 12 个点中的 11 个即可获胜。</p>
+<div class="panel">
+<div class="row">
+<section><select id="filter" aria-label="筛选开局"><option value="all">所有开局</option><option value="flip">自主组翻胜</option><option value="no">无获胜路线</option><option value="different">同分不同路线</option><option value="lose">自主组退步</option></select>
+<select id="case" aria-label="选择局号"></select>
+<button id="next">下一局</button></section><span id="ceiling"></span>
+</div>
+<section style="margin-top:18px"><button id="play">播放</button><button id="back">上一步</button><input type="range" id="slide" min="0" max="16" value="0" aria-label="共同行动进度"><span id="pos"></span><button id="advance">下一步</button></section>
+<div id="detail"></div></div>
+<div id="totals"></div>
+<footer><span><i class="key" style="background:#f2bb43;border-radius:50%"></i>巡签点</span><span><i class="key" style="background:#58dfd1;border-radius:50%"></i>巡检车</span><span><i class="key" style="background:#687e89"></i>墙</span><span>虚线为已走路线。胜局统计包含当前档位的全部开局。上限由独立穷举得出。</span></footer>
+</div>
+<script>
+"use strict"
+const data=/*DATA*/
+const $=id=>document.getElementById(id)
+let mode='stress',idx=0,t=0,timer=null
+const arrows=['↑','→','↓','←'],titles=['简单基线','自主选型','固定纯代码']
+function advanceHall(s,k){
+ const x=s.p%5+[0,1,0,-1][k],y=Math.floor(s.p/5)+[-1,0,1,0][k],n=y*5+x
+ if(x>=0&&x<5&&y>=0&&y<5&&s.map[n]!=='#'){s.p=n;s.map[n]='.'}
+ s.path.push(s.p)
+}
+function scene(board,moves,step){
+ return [0,1].map(i=>{
+  const s={map:[...board.slice(25*i,25*i+25)],p:12,path:[12]}
+  for(const k of moves.slice(0,step))advanceHall(s,+k)
+  return s
+ })
+}
+function count(rooms){return 12-rooms.reduce((n,h)=>n+h.map.filter(c=>c==='*').length,0)}
+function draw(s,i){
+ let body=''
+ s.map.forEach((c,j)=>{
+ const x=j%5*28,y=Math.floor(j/5)*28
+ body+='<rect x="'+(x+1)+'" y="'+(y+1)+'" width="26" height="26" rx="4" fill="'+(c==='#'?'#687e89':'#223f4c')+'"/>'
+ if(c==='*')body+='<circle cx="'+(x+14)+'" cy="'+(y+14)+'" r="5.5" fill="#f2bb43"/>'
+ })
+ const coord=j=>(j%5*28+14)+','+(Math.floor(j/5)*28+14)
+ body+='<polyline points="'+s.path.map(coord).join(' ')+'" fill="none" stroke="#8bd9ce" stroke-dasharray="3 3" stroke-linecap="round" stroke-width="2"/>'
+ body+='<g transform="translate('+coord(s.p)+')"><circle r="9" fill="#58dfd1"/><circle r="4" fill="#113239"/></g>'
+ return '<div><div class="roomtitle">'+(i?'右馆':'左馆')+'</div><svg viewBox="0 0 140 140" role="img" aria-label="巡签路线">'+body+'</svg></div>'
+}
+function paint(){
+ const [variant,board,maximum,records]=data.cases[idx]
+ const pool=data.cases.filter(r=>r[0]===mode)
+ $('pressure').className=mode==='stress'?'feature':''
+ $('regular').className=mode==='standard'?'feature':''
+ $('slide').value=t
+ $('pos').textContent=t+' / 16'
+ $('back').disabled=t===0
+ $('advance').disabled=t===16
+ $('ceiling').textContent='本局最多 '+maximum+' 点 · '+(maximum>=11?'可获胜':'无法获胜')
+ $('detail').textContent=records[1][1]===records[2][1]?'两组开发者在这局给出的指令完全相同。':'两份程序的第一次分歧在第 '+(1+[...records[1][1].padEnd(16,'-')].findIndex((a,i)=>a!==records[2][1].padEnd(16,'-')[i]))+' 步。'
+ $('totals').innerHTML=records.map(([score,moves],i)=>{
+ const state=scene(board,moves,t),n=count(state)
+ const win=pool.filter(c=>c[3][i][0]>=91).length
+ const line='<div class="row"><h2>'+titles[i]+'</h2><span class="pill">'+(score>=91?'胜':'负')+' · 终局 '+score+' 分</span></div>'
+ const summary='<div class="sub" style="margin-top:10px">本组胜局 '+win+' / '+pool.length+'</div><div class="track"><i style="width:'+100*win/pool.length+'%"></i></div>'
+ const stat='<div class="row"><span class="score">'+n+' <small>/ 12 点</small></span><span class="sub">'+(t>=moves.length?'已结束':('下一步 '+arrows[moves[t]]))+'</span></div>'
+ const actions=[...moves].map((a,j)=>'<b class="'+(j===t-1?'now':j<t?'past':'')+'">'+arrows[a]+'</b>').join('')
+ return '<article class="column '+(i===1?'selected':'')+'">'+line+summary+stat+'<div class="dark"><div class="rooms">'+state.map(draw).join('')+'</div></div><div class="actions">'+actions+'</div></article>'
+ }).join('')
+}
+function match(r,k){
+ const scores=r[3]
+ if(k==='all')return true
+ if(k==='flip')return scores[1][0]>=91&&scores[0][0]<91
+ if(k==='lose')return scores[1][0]<91&&scores[0][0]>=91
+ if(k==='no')return r[2]<11
+ return scores[1][1]!==scores[2][1]&&scores[1][0]===scores[2][0]
+}
+function stop(){
+ clearInterval(timer);timer=null;$('play').textContent='播放'
+}
+function selectCase(){
+ stop();t=0;idx=+$('case').value;paint()
+}
+function refresh(){
+ const filter=$('filter')
+ for(const o of filter.options)o.disabled=!data.cases.some(c=>c[0]===mode&&match(c,o.value))
+ if(filter.selectedOptions[0].disabled)filter.value='all'
+ $('case').replaceChildren()
+ data.cases.forEach((r,i)=>{
+  if(r[0]===mode&&match(r,filter.value))$('case').add(new Option('开局 '+(i%300+1),String(i)))
+ })
+ selectCase()
+}
+$('filter').onchange=refresh
+$('case').onchange=selectCase
+$('next').onclick=()=>{$('case').selectedIndex=($('case').selectedIndex+1)%$('case').length;selectCase()}
+$('pressure').onclick=()=>{mode='stress';refresh()}
+$('regular').onclick=()=>{mode='standard';refresh()}
+$('slide').oninput=e=>{stop();t=+e.target.value;paint()}
+$('back').onclick=()=>{stop();t=Math.max(0,t-1);paint()}
+$('advance').onclick=()=>{stop();t=Math.min(16,t+1);paint()}
+$('play').onclick=()=>{
+ if(timer){stop();return}
+ if(t===16){t=0;paint()}
+ $('play').textContent='暂停'
+ timer=setInterval(()=>{t++;paint();if(t>=16)stop()},570)
+}
+$('filter').value='flip'
+refresh()
+</script>
+</html>
