@@ -1,0 +1,160 @@
+--- parent
++++ C1
+@@ -1,6 +1,7 @@
+-"""按四列的取珠进度求可达最高原始分。"""
+-
+-_BACKGROUND = b'\x10\x18\x27'
+-_WHITE = b'\xf1\xf5\xff'
+-_PREVIOUS = {b'\x59\x68\x82': 0, b'\x53\xe4\xe4': 1, b'\xff\x9f\x48': 2}
+-_NAMES = ('无匹配', '同色', '同纹')
++"""从起点向前搜索。相同列进度、末珠和接法只留最高分前缀。"""
++_COLORS = [bytes.fromhex(s) for s in ('ff6961', 'ffd166', '40d6a0', '64adff')]
++_PREV = [bytes.fromhex(s) for s in ('596882', '53e4e4', 'ff9f48')]
++_WHITE = bytes.fromhex('f1f5ff')
++_NAMES = ('未匹配', '同色', '同纹')
++_expected = None
++_suffix = ()
+@@ -9,3 +10,26 @@
+-def _pixel(rgb, x, y):
+-    i = 3 * (21 * y + x)
+-    return rgb[i:i + 3]
++def _read(rgb):
++    def pixel(x, y):
++        i = 3 * (21 * y + x)
++        return rgb[i:i+3]
++
++    def bead(x, y):
++        c = pixel(x, y)
++        if c not in _COLORS:
++            return None
++        if pixel(x-1, y+1) == c:
++            shape = 0 if pixel(x, y+1) == c else 2
++        else:
++            shape = 1 if pixel(x+1, y) == c else 3
++        return 4 * _COLORS.index(c) + shape
++
++    cols = []
++    for x in (2, 7, 12, 17):
++        col = []
++        for y in (7, 12, 17, 22):
++            b = bead(x, y)
++            if b is None:
++                break
++            col.append(b)
++        cols.append(tuple(col))
++    left = 16 - sum(pixel(x, 26) == _WHITE for x in range(2, 18))
++    return tuple(cols), bead(2, 2), _PREV.index(pixel(17, 2)), left
+@@ -14,9 +38,8 @@
+-def _bead(rgb, x, y):
+-    color = _pixel(rgb, x, y)
+-    if color == _BACKGROUND:
+-        return None
+-    # 左上、正上、正左三点对方、十、叉、丁依次为 111、011、100、110。
+-    pattern = (_pixel(rgb, x - 1, y - 1) == color,
+-               _pixel(rgb, x, y - 1) == color,
+-               _pixel(rgb, x - 1, y) == color)
+-    return color, pattern
++def _link(a, b):
++    if a == b:
++        return 0
++    if a // 4 == b // 4:
++        return 1
++    if a % 4 == b % 4:
++        return 2
++    return 0
+@@ -25,13 +48,4 @@
+-def _decode(rgb):
+-    columns = []
+-    for c in range(4):
+-        column = []
+-        for r in range(4):
+-            bead = _bead(rgb, 2 + 5 * c, 7 + 5 * r)
+-            if bead is None:
+-                break
+-            column.append(bead)
+-        columns.append(column)
+-    previous = _PREVIOUS[_pixel(rgb, 17, 2)]
+-    used = sum(_pixel(rgb, x, 26) == _WHITE for x in range(2, 18))
+-    return columns, _bead(rgb, 2, 2), previous, 16 - used
++def _transition(key, b):
++    kind = _link(key // 3, b)
++    points = (4 if key % 3 == kind else 6) if kind else 0
++    return b * 3 + kind, points
+@@ -40,11 +54,16 @@
+-def _best(columns, pos, tail, previous, left, memo):
+-    if left == 0:
+-        return 0, 0, 0, 0
+-    # 每次递归恰取一珠，同一帧内 pos 唯一确定剩余步数。
+-    key = pos, tail, previous
+-    if key in memo:
+-        return memo[key]
+-    best = -1, 0, 0, 0
+-    for c, p in enumerate(pos):
+-        if p == len(columns[c]):
+-            # 空列只耗步。删去空步后，末尾补取一珠不会损失分数。
++_TABLE = tuple(tuple(_transition(k, b) for b in range(16)) for k in range(48))
++
++
++def _solve(cols, last, prev, left):
++    # 各列进度从零到该列长度，序号加一个对应位的权重即取一次珠。
++    size = 1
++    strides = []
++    for col in cols:
++        strides.append(size)
++        size *= len(col) + 1
++    layers = [{} for _ in range(size)]
++    layers[0][3 * last + prev] = (0, 0)
++    n = min(left, sum(map(len, cols)))
++    best = (-1, 0)
++    for i, states in enumerate(layers):
++        if not states:
+@@ -52,16 +71,15 @@
+-        bead = columns[c][p]
+-        color = bead[0] == tail[0]
+-        shape = bead[1] == tail[1]
+-        if color == shape:
+-            link = gain = 0
+-        else:
+-            link = 1 if color else 2
+-            gain = 4 if previous == link else 6
+-        after = pos[:c] + (p + 1,) + pos[c + 1:]
+-        score = gain + _best(columns, after, bead, link, left - 1, memo)[0]
+-        if score > best[0]:
+-            best = score, c, gain, link
+-    if best[0] < 0:
+-        best = 0, 0, 0, 0
+-    memo[key] = best
+-    return best
++        taken = [i // w % (len(col) + 1) for w, col in zip(strides, cols)]
++        if sum(taken) == n:
++            best = max(best, max(states.values()))
++            continue
++        for a, p in enumerate(taken):
++            if p == len(cols[a]):
++                continue
++            bead = cols[a][p]
++            dest = layers[i + strides[a]]
++            for key, (value, path) in states.items():
++                new, gain = _TABLE[key][bead]
++                candidate = (value + gain, 4 * path + a)
++                if candidate > dest.get(new, (-1, 0)):
++                    dest[new] = candidate
++    return tuple((best[1] >> (2 * k)) & 3 for k in reversed(range(n)))
+@@ -71,4 +89,13 @@
+-    columns, tail, previous, left = _decode(rgb)
+-    score, action, gain, link = _best(columns, (0, 0, 0, 0), tail, previous, left, {})
+-    reason = _NAMES[link] + '得' + str(gain) + '分，含本步最多再得' + str(score) + '原始分。'
+-    return action, reason
++    global _expected, _suffix
++    state = _read(rgb)
++    cols, last, prev, left = state
++    if state != _expected or not _suffix:
++        _suffix = _solve(*state)
++    if not _suffix:
++        return 0, '无可取珠。'
++    a, _suffix = _suffix[0], _suffix[1:]
++    b = cols[a][0]
++    key, points = _TABLE[3 * last + prev][b]
++    new_cols = cols[:a] + (cols[a][1:],) + cols[a+1:]
++    _expected = new_cols, b, key % 3, left - 1
++    return a, '全程最高分路径，本步' + _NAMES[key % 3] + '得' + str(points) + '原始分。'

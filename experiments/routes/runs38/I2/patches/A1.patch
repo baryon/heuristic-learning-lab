@@ -1,0 +1,139 @@
+--- parent
++++ A1
+@@ -1,2 +1 @@
+-"""串珠换纹。全盘可见，逐状态求出剩余原始分的最大值。"""
+-
++"""逐层最大化前缀得分。"""
+@@ -7,3 +6,8 @@
+-    def pixel(x, y):
+-        i = (y * 21 + x) * 3
+-        return rgb[i:i + 3]
++    def bead(x, y):
++        # 绿通道足以区分四种颜色和底色。左边中点、左下角可区分四种纹样。
++        i = 3 * (21 * y + x) + 1
++        green = rgb[i]
++        if green == 24:
++            return None
++        color = {105: 0, 209: 1, 214: 2, 173: 3}[green]
++        return color * 4 + 2 * (rgb[i-3] == green) + (rgb[i+60] == green)
+@@ -11,9 +15 @@
+-    def bead(x, y):
+-        color = pixel(x, y)
+-        if color == b'\x10\x18\x27':
+-            return None
+-        shape = tuple(pixel(x + dx, y + dy) == color
+-                      for dy in (-1, 0, 1) for dx in (-1, 0, 1))
+-        return color, shape
+-
+-    columns = []
++    cols = []
+@@ -27,3 +23,3 @@
+-        columns.append(tuple(col))
+-    prev = {b'\x53\xe4\xe4': 1, b'\xff\x9f\x48': 2}.get(pixel(17, 2), 0)
+-    return tuple(columns), bead(2, 2), prev
++        cols.append(tuple(col))
++    prev = {83: 1, 255: 2}.get(rgb[3 * (2*21+17)], 0)
++    return tuple(cols), bead(2, 2), prev
+@@ -32,8 +28,9 @@
+-def _solve(columns, tail, prev):
+-    # 每颗珠子在本次规划中有固定位置编号，0 代表当前串尾。
+-    beads = [tail]
+-    ids = []
+-    for col in columns:
+-        start = len(beads)
+-        beads.extend(col)
+-        ids.append(tuple(range(start, len(beads))))
++def _link(old, new):
++    d = old ^ new
++    if not d:
++        return 0
++    if d < 4:
++        return 1
++    if d & 3 == 0:
++        return 2
++    return 0
+@@ -41,11 +37,0 @@
+-    links = []
+-    for color, shape in beads:
+-        row = []
+-        for c, s in beads:
+-            if (c == color) == (s == shape):
+-                row.append(0)
+-            else:
+-                row.append(1 if c == color else 2)
+-        links.append(row)
+-    gains = ((0, 6, 6), (0, 4, 6), (0, 6, 4))
+-    memo = {}
+@@ -53,19 +39,2 @@
+-    def best(pos, last, previous):
+-        key = pos, last, previous
+-        saved = memo.get(key)
+-        if saved is not None:
+-            return saved[0]
+-        value, move = -1, -1
+-        for c, i in enumerate(pos):
+-            if i == len(ids[c]):
+-                continue
+-            nxt = ids[c][i]
+-            kind = links[last][nxt]
+-            after = pos[:c] + (i + 1,) + pos[c + 1:]
+-            total = gains[previous][kind] + best(after, nxt, kind)
+-            if total > value:
+-                value, move = total, c
+-        if move == -1:
+-            value = 0
+-        memo[key] = value, move
+-        return value
++_links = tuple(tuple(_link(i, j) for j in range(16)) for i in range(16))
++_gain = ((0, 6, 6), (0, 4, 6), (0, 6, 4))
+@@ -73,2 +42,25 @@
+-    pos, last = (0, 0, 0, 0), 0
+-    best(pos, last, prev)
++
++def _solve(cols, tail, prev):
++    n = sum(map(len, cols))
++    # 列深各占三位。比较值由总分、各步半分、各步动作依次组成。
++    layer = {(0, tail, prev): 0}
++    for t in range(n):
++        dest = {}
++        shift = 2 * (n - t - 1)
++        for (depth, old, how), value in layer.items():
++            for c, col in enumerate(cols):
++                i = (depth >> (3*c)) & 7
++                if i == len(col):
++                    continue
++                new = col[i]
++                kind = _links[old][new]
++                key = (depth + (1 << (3*c)), new, kind)
++                points = _gain[how][kind]
++                # 16 步每步最多取 3 个半分单位，动作亦只需两位。
++                score = value + (points << 64) + ((points//2) << (32+shift)) + (c << shift)
++                if score > dest.get(key, -1):
++                    dest[key] = score
++        layer = dest
++
++    result = max(layer.values())
++    value = result >> 64
+@@ -76,7 +68,5 @@
+-    while True:
+-        value, move = memo[pos, last, prev]
+-        if move < 0:
+-            break
+-        nxt = ids[move][pos[move]]
+-        kind = links[last][nxt]
+-        gain = gains[prev][kind]
++    for i in reversed(range(n)):
++        move = (result >> (2*i)) & 3
++        new = cols[move][0]
++        kind = _links[tail][new]
++        gain = _gain[prev][kind]
+@@ -85,5 +75,4 @@
+-        remaining = tuple(col[i:] for col, i in zip(columns, pos))
+-        path.append(((remaining, beads[last], prev), (move, reason)))
+-        pos = pos[:move] + (pos[move] + 1,) + pos[move + 1:]
+-        last, prev = nxt, kind
+-    memo.clear()
++        path.append(((cols, tail, prev), (move, reason)))
++        cols = cols[:move] + (cols[move][1:],) + cols[move+1:]
++        tail, prev = new, kind
++        value -= gain

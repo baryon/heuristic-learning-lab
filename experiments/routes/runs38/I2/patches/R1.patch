@@ -1,0 +1,167 @@
+--- parent
++++ R1
+@@ -1 +1 @@
+-"""串珠换纹。全盘可见，逐状态求出剩余原始分的最大值。"""
++"""每种列深和串尾列只需保留最优前缀和一个不同接法的并列前缀。"""
+@@ -2,0 +3,6 @@
++_places = (1, 5, 25, 125)
++_arcs = [
++    tuple((i + w, c, 4 * c + i // w % 5)
++          for c, w in enumerate(_places) if i // w % 5 < 4)
++    for i in range(625)
++]
+@@ -6,24 +12,8 @@
+-def _read(rgb):
+-    def pixel(x, y):
+-        i = (y * 21 + x) * 3
+-        return rgb[i:i + 3]
+-
+-    def bead(x, y):
+-        color = pixel(x, y)
+-        if color == b'\x10\x18\x27':
+-            return None
+-        shape = tuple(pixel(x + dx, y + dy) == color
+-                      for dy in (-1, 0, 1) for dx in (-1, 0, 1))
+-        return color, shape
+-
+-    columns = []
+-    for x in (2, 7, 12, 17):
+-        col = []
+-        for y in (7, 12, 17, 22):
+-            item = bead(x, y)
+-            if item is None:
+-                break
+-            col.append(item)
+-        columns.append(tuple(col))
+-    prev = {b'\x53\xe4\xe4': 1, b'\xff\x9f\x48': 2}.get(pixel(17, 2), 0)
+-    return tuple(columns), bead(2, 2), prev
++def _read(rgb, x, y):
++    p = 3 * (21 * y + x) + 1
++    # 四种珠子的绿色分量各异，背景为 24。
++    color = rgb[p]
++    if color == 24:
++        return None
++    shape = (rgb[p - 66] == color, rgb[p - 63] == color, rgb[p - 3] == color)
++    return color, shape
+@@ -32,8 +22,6 @@
+-def _solve(columns, tail, prev):
+-    # 每颗珠子在本次规划中有固定位置编号，0 代表当前串尾。
+-    beads = [tail]
+-    ids = []
+-    for col in columns:
+-        start = len(beads)
+-        beads.extend(col)
+-        ids.append(tuple(range(start, len(beads))))
++def _link(old, new):
++    same_c = old[0] == new[0]
++    same_s = old[1] == new[1]
++    if same_c == same_s:
++        return 0
++    return 1 if same_c else 2
+@@ -41,11 +28,0 @@
+-    links = []
+-    for color, shape in beads:
+-        row = []
+-        for c, s in beads:
+-            if (c == color) == (s == shape):
+-                row.append(0)
+-            else:
+-                row.append(1 if c == color else 2)
+-        links.append(row)
+-    gains = ((0, 6, 6), (0, 4, 6), (0, 6, 4))
+-    memo = {}
+@@ -53,8 +30,20 @@
+-    def best(pos, last, previous):
+-        key = pos, last, previous
+-        saved = memo.get(key)
+-        if saved is not None:
+-            return saved[0]
+-        value, move = -1, -1
+-        for c, i in enumerate(pos):
+-            if i == len(ids[c]):
++def _solve(rgb):
++    beads = []
++    initial = 0
++    for c, w in enumerate(_places):
++        x = 2 + 5 * c
++        col = [_read(rgb, x, y) for y in (7, 12, 17, 22)]
++        used = col.count(None)
++        initial += used * w
++        beads.extend([None] * used + col[:4 - used])
++    tail = _read(rgb, 2, 2)
++    mode = {228: 1, 159: 2}.get(rgb[3 * (21 * 2 + 17) + 1], 0)
++    if initial == 624:
++        return []
++    links = [[_link(a, b) if a and b else 0 for b in beads] for a in beads + [tail]]
++    entries = [[None] * 4 for i in range(625)]
++    entries[initial][0] = [0, mode, 0, None, 16]
++    # 记录依次为原始分、上次接法、路径、异接法并列路径、末珠编号。
++    for i in range(initial, 624):
++        for record in entries[i]:
++            if not record:
+@@ -62,29 +51,26 @@
+-            nxt = ids[c][i]
+-            kind = links[last][nxt]
+-            after = pos[:c] + (i + 1,) + pos[c + 1:]
+-            total = gains[previous][kind] + best(after, nxt, kind)
+-            if total > value:
+-                value, move = total, c
+-        if move == -1:
+-            value = 0
+-        memo[key] = value, move
+-        return value
+-
+-    pos, last = (0, 0, 0, 0), 0
+-    best(pos, last, prev)
+-    path = []
+-    while True:
+-        value, move = memo[pos, last, prev]
+-        if move < 0:
+-            break
+-        nxt = ids[move][pos[move]]
+-        kind = links[last][nxt]
+-        gain = gains[prev][kind]
+-        reason = ('换珠', '同色', '同纹')[kind] + '，本步得' + str(gain)
+-        reason += '分，含本步余程最高' + str(value) + '原始分。'
+-        remaining = tuple(col[i:] for col, i in zip(columns, pos))
+-        path.append(((remaining, beads[last], prev), (move, reason)))
+-        pos = pos[:move] + (pos[move] + 1,) + pos[move + 1:]
+-        last, prev = nxt, kind
+-    memo.clear()
+-    return path
++            score, old, path, other, last = record
++            for j, c, bead in _arcs[i]:
++                kind = links[last][bead]
++                use_other = kind and old == kind and other is not None
++                gain = (6 if old != kind or use_other else 4) if kind else 0
++                total = score + gain
++                best = entries[j][c]
++                if best is None or total > best[0]:
++                    steps = ((other if use_other else path) << 2) | c
++                    entries[j][c] = [total, kind, steps, None, bead]
++                elif total == best[0] and kind != best[1] and best[3] is None:
++                    best[3] = ((other if use_other else path) << 2) | c
++    score, _, path, _, _ = max((e for e in entries[624] if e), key=lambda e: e[0])
++    result = []
++    depth = [initial // w % 5 for w in _places]
++    for k in range(15 - sum(depth), -1, -1):
++        move = (path >> (2 * k)) & 3
++        new = beads[4 * move + depth[move]]
++        depth[move] += 1
++        kind = _link(tail, new)
++        gain = (4 if kind == mode else 6) if kind else 0
++        result.append((move, ('换珠', '同色', '同纹')[kind] +
++                       '，本步得%d分，含本步余程最高%d原始分。' % (gain, score)))
++        score -= gain
++        mode, tail = kind, new
++    return result
+@@ -94,4 +80,2 @@
+-    state = _read(rgb)
+-    if not _plan or _plan[-1][0] != state:
+-        _plan.clear()
+-        _plan.extend(reversed(_solve(*state)))
++    if not _plan or rgb[3 * (21 * 26 + 2)] != 241:
++        _plan[:] = reversed(_solve(rgb))
+@@ -100 +84 @@
+-    return _plan.pop()[1]
++    return _plan.pop()
