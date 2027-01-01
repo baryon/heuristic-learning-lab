@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T41 · 纸镇夜灯巡检</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1e9;color:#152f39;font:15px/1.55 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1060px;margin:auto;padding:30px 24px 48px}
+header,nav,.row,.title,.seek{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:18px}
+h1,h2,p{margin:0}h1{font:700 clamp(28px,4vw,44px)/1.3 serif;letter-spacing:.08em}
+small,footer,.minor{font-size:13px;color:#486068}.cap{font:600 12px monospace;letter-spacing:.13em;color:#136961}
+button,select,input{font:inherit;color:inherit;min-width:0;accent-color:#006960}
+select,button{background:#fffdf7;border:1px solid #b9c6be;border-radius:7px;padding:7px 10px;cursor:pointer}
+button:hover,button:focus-visible{background:#e0f1e5;border-color:#006960}
+#desk{background:#fffdf7;border:1px solid #d9dad0;border-radius:14px;padding:16px 20px}
+nav{gap:8px}#case{max-width:150px}.seek{border-top:1px solid #e7e5dc;margin-top:14px;padding-top:14px}
+#example{margin-left:auto;color:#0e625c;font-size:14px}#play{background:#106960;color:white;border:none;min-width:75px}#step{flex:1;min-width:90px}#stepLabel{font-weight:650}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:15px 0}
+article{min-width:0;padding:20px;border:1px solid #d9dad0;border-radius:14px;background:#fffdf7}
+.title{justify-content:space-between}h2{font-size:19px}
+b{color:#006960}.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(118px,.54fr);gap:14px;margin:14px 0}
+.map{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;align-self:center}
+.cell{display:grid;place-items:center;aspect-ratio:1;border-radius:4px;position:relative;font-size:16px;line-height:1}
+.seen:before{position:absolute;content:"";width:5px;height:5px;border-radius:50%;top:3px;left:3px;background:currentColor}
+.next{outline:3px solid #be4c25;z-index:1}.wrong:after{content:"";position:absolute;border:4px solid transparent;border-right-color:#e44c30;border-bottom-color:#e44c30;bottom:0;right:0}
+.info{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:6px 0}
+strong{display:block;font-size:26px;line-height:1.2}aside{border-top:1px solid #dcded8;padding-top:10px;font-size:14px}
+.track{display:flex;gap:3px;margin:6px 0 10px}
+.track button{flex:1;font:12px monospace;padding:6px 0;background:#efeee6;border:0}
+.track .now{background:#106960;color:white}.track .later{color:#778989;background:#f6f5ef}
+footer{max-width:900px}footer p{margin:.4em 0}#truth{width:16px;height:16px;vertical-align:middle}
+@media(max-width:860px){#grid{grid-template-columns:1fr}.cards{grid-template-columns:minmax(0,300px) minmax(96px,1fr)}}
+@media(max-width:510px){main{padding:18px 10px}article,#desk{padding:12px}.cards{gap:9px}.cell{font-size:14px}nav{gap:5px}select,button{font-size:14px;padding:7px}#step{order:4;flex-basis:100%}.track button{font-size:11px}.info{gap:6px}.row{gap:5px}strong{font-size:21px}}
+#quick{margin:16px 0 10px}
+#quick button{font-size:14px;color:#0c6056}
+#detail{font-size:14px;margin-top:7px;color:#476064}
+.state{color:#006960;font-weight:650}
+.state.changing{color:#ad411e}
+h2{font-size:18px}
+.track{align-items:flex-end;height:47px;gap:2px;margin-top:6px}
+.track button{background:#87bbb0;padding:0;border:0;border-radius:2px;color:transparent}
+.track button.err{background:#dd926a}.track button.current{outline:2px solid #163849;outline-offset:1px}
+.track button.mark{border-bottom:4px solid #153947}
+#desk{padding:14px 18px}aside{min-height:52px}.info strong{font-size:22px}
+@media(max-width:520px){#quick button{padding:5px 7px}.info strong{font-size:18px}.seek{gap:7px}#desk{padding:10px}.track{gap:3px}.track button{min-width:0}}
+</style>
+<main>
+<header><div><div class="cap">T41　 /　 纸镇夜灯巡检</div><h1>旧模型失效了吗？</h1></div><div>
+<p>400 台灯 · 五种情形 · 五种策略</p><small>请比较同一盏灯在相同时间测到的新证据</small></div></header>
+<nav id="quick">
+<button data-example="gain">主动修复</button><button data-example="loss">随机先恢复</button>
+<button data-example="false">两次错报</button><button data-example="miss">漏检</button>
+</nav>
+<section id="desk">
+<nav>
+<select id="mode" aria-label="情形"><option value="X">X　新形状</option><option value="K">K　光带平移</option><option value="E1">E1　错报 1 次</option><option value="E2">E2　错报 2 次</option><option value="N">N　设备正常</option></select>
+<select id="arm" aria-label="对照"><option value="R">R　随机测点</option><option value="S">S　仅原三角形</option><option value="I">I　一次即报警</option><option value="T">T　三次确认</option></select>
+<select id="filter" aria-label="按第十二次测量结果筛选"></select>
+<select id="case" aria-label="设备"></select>
+<button id="prev" aria-label="上一台">←</button><button id="next" aria-label="下一台">→</button>
+</nav>
+<div class="seek"><button id="play">播放</button><label id="stepLabel" for="step"></label><input id="step" value="0" min="0" max="28" type="range"><button id="jump">到起点</button><button id="primary">看第 12 次</button></div>
+<p id="detail"></p></section>
+<section id="grid" aria-live="polite">正在读取本地轨迹…</section>
+<footer>
+<p>格内为当前预测，橙框为刚测位置，右下红角为预测错误。指向格子可比较原标定、当前真值和预测。小柱高度表示错格数，绿色表示全对。黑色底边标出隐藏起点，点击小柱可跳到对应时刻。</p>
+<p>筛选看从隐藏起点算起第 12 次测量后的整表。起点和真值只在事后展示。相容数只考虑改变一条带的 166 个旧参数候选，报警前不计算。控制至少命中六行算胜。</p>
+</footer></main>
+<script>
+const packed="/*DATA*/"
+const $=id=>document.getElementById(id)
+const labels={A:"二次确认 · 主动",R:"二次确认 · 随机",I:"一次即报警",T:"三次确认",S:"仅原三角形"}
+const method={original:"原标定",triangle:"三角峰",profile:"放宽剖面",residual:"近似旧表"}
+const reasons={watch:"巡查",confirm:"复测",test:"检验候选",recheck:"复核首个异常",end:"结算"}
+const palette=["#e7ede8","#cadfd8","#a4cec4","#7fbaac","#53a290","#348479","#1c6965","#115154","#0b4049","#0b2e3a"]
+
+let cases,group,timer
+const mode=()=>$("mode").value
+const arm=()=>$("arm").value
+const current=()=>group[+$("case").value]
+const truth=(d,n)=>n>=d.start&&["X","K"].includes(mode())?d[mode()]:d.old
+const coord=j=>"("+Math.floor(j/7)+", "+j%7+")"
+const count=(d,n,a)=>[...d.arms[mode()][a][n][2]].filter((v,j)=>v!==truth(d,n)[j]).length
+function stop(){clearInterval(timer);timer=null;$("play").textContent="播放"}
+function category(d){
+ const n=d.start+11,good=count(d,n,"A")===0,other=count(d,n,arm())===0
+ return good?(other?3:1):(other?2:4)
+}
+function setup(){
+ const bins=[cases.length,0,0,0,0]
+ cases.forEach(d=>bins[category(d)]++)
+ $("filter").replaceChildren(...["全部","仅主动全对","仅对照全对","双方全对","双方有误"].map((v,i)=>{
+  const o=new Option(v+" · "+bins[i],i);o.disabled=!bins[i];return o
+ }))
+ pick()
+}
+function pick(){
+ stop()
+ const id=group?.[+$("case").value]?.id
+ const k=+$("filter").value
+ group=cases.filter(d=>!k||category(d)===k)
+ $("case").replaceChildren(...group.map((d,i)=>new Option("设备 "+String(d.id).padStart(3,"0"),i)))
+ $("case").value=Math.max(0,group.findIndex(d=>d.id===id))
+ seek(current().start+11)
+}
+function example(k){
+ $("mode").value=k==="false"?"E2":"X"
+ $("arm").value=k==="false"?"T":"R";setup()
+ $("case").value=k==="gain"?1:k==="loss"?206:k==="false"?0:
+  cases.findIndex(d=>d.arms.X.A.slice(0,d.start+16).every(r=>r[4]===0))
+ seek(current().start+(k==="false"?1:k==="miss"?15:11))
+}
+function seek(n){$("step").value=n;paint()}
+function move(n){stop();$("case").value=(+$("case").value+n+group.length)%group.length;seek(current().start+11)}
+function paint(){
+ const d=current(),n=+$("step").value,t=truth(d,n),m=mode(),since=n-d.start+1
+ const kind=m==="X"?(d.kind==="notch"?"局部变暗":"叠加第二峰"):{N:"正常对照",K:"光带平移",E1:"一次错报",E2:"连续两次错报"}[m]
+ $("stepLabel").textContent=n===0?"初始标定":"第 "+n+" / 28 次测量"
+ $("detail").textContent=kind+"　·　隐藏起点为第 "+d.start+" 次　·　"+(since>0?"从起点算第 "+since+" 次":"起点前")+"　·　实际改变 "+[...t].filter((v,j)=>v!==d.old[j]).length+" 格"
+ $("grid").replaceChildren(...["A",arm()].map(a=>{
+   const r=d.arms[m][a],[pos,val,pred,y,state,why,model,num,dir]=r[n]
+   const card=document.createElement("article")
+   let map="",hits=0
+   for(let j=0;j<49;j++){
+     const z=+pred[j],bad=pred[j]!==t[j]
+     const tip=coord(j)+" 原值 "+d.old[j]+"，真值 "+t[j]+"，预测 "+z
+     map+='<span title="'+tip+'" style="color:'+(z>4?"white":"#12383c")+';background:'+palette[z]+'" class="cell'+(j===pos?' next':'')+(bad?' wrong':'')+'">'+z+'</span>'
+   }
+   for(let x=0;x<7;x++){
+     const errs=Array.from(t.slice(7*x,7*x+7),z=>Math.abs(z-d.goals[x]))
+     hits+=Number(errs[y[x]]===Math.min(...errs))
+   }
+   const note=pos<0?"已载入完整旧标定":reasons[r[n-1][5]]+" "+coord(pos)+"，原值 "+d.old[pos]+"，读到 "+val+"，真值 "+t[pos]
+   const plan=n===28?"测量结束":"下一步"+reasons[why]+" "+coord(r[n+1][0])
+   const track=r.slice(1).map((row,i)=>{
+     const j=i+1,e=count(d,j,a)
+     return '<button style="height:'+(7+e*.78)+'px" class="'+(e?"err ":"")+(j===n?"current ":"")+(j===d.start?"mark":"")+'" data-n="'+j+'" title="第 '+j+' 次 · 错 '+e+' 格">'+j+'</button>'
+   }).join("")
+   card.innerHTML='<div class="title"><h2>'+a+'　'+labels[a]+'</h2><span class="state '+(state?"changing":"")+'">'+["监测中","待确认","已报警"][state]+'</span></div><div class="cards"><div class="map">'+map+'</div><div class="info"><div><small>当前解释</small><strong>'+method[model]+'</strong></div><div><small>预测正确</small><strong>'+(49-count(d,n,a))+' / 49</strong></div><div><small>控制命中</small><strong>'+hits+' / 7</strong></div></div></div><aside>'+note+'<br>'+plan+'　·　相容旧参数 '+(num<0?"—":num)+'</aside><div class="track">'+track+'</div><div class="minor" style="display:flex;justify-content:space-between"><span>第 1 次</span><span>第 28 次</span></div>'
+   return card
+ }))
+}
+$("quick").onclick=e=>{if(e.target.dataset.example)example(e.target.dataset.example)}
+$("grid").onclick=e=>{if(e.target.dataset.n){stop();seek(+e.target.dataset.n)}}
+$("step").oninput=()=>{stop();paint()}
+$("mode").onchange=$("arm").onchange=setup
+$("case").onchange=()=>{stop();seek(current().start+11)}
+$("filter").onchange=pick
+$("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1)
+$("jump").onclick=()=>{stop();seek(current().start)}
+$("primary").onclick=()=>{stop();seek(current().start+11)}
+$("play").onclick=()=>{
+ if(timer)return stop()
+ if(+$("step").value===28)seek(0)
+ $("play").textContent="暂停"
+ timer=setInterval(()=>{seek(+$("step").value+1);if(+$("step").value===28)stop()},750)
+}
+async function start(){
+ const stream=new Blob([Uint8Array.from(atob(packed),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("deflate"))
+ cases=await new Response(stream).json();example("gain")
+}
+start().catch(e=>{$("grid").textContent="请用支持 DecompressionStream 的现代浏览器打开。"+e.message})
+</script></html>
