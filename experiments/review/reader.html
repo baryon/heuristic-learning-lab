@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>能拒绝退步版本吗？ · T33</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f4f3;color:#172e37;font:16px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1130px;margin:auto;padding:30px clamp(12px,3vw,32px)}
+h1,h2,h3,p{margin:0 0 .45em}
+h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.025em}
+h2{font-size:19px}h3{font-size:16px}
+small,.note{color:#526971;font-size:14px}
+.kicker{font-weight:700;color:#076954;font-size:14px;letter-spacing:.1em}
+header,nav,.flex{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+section{border:1px solid #d9e1df;border-radius:18px;margin:16px 0;background:white;padding:clamp(14px,2.5vw,24px)}
+button,select{font:inherit;font-size:15px;cursor:pointer;color:inherit;background:white;border:1px solid #a6b7bc;border-radius:9px;padding:7px 10px}
+button:hover,select:hover,button[aria-pressed=true]{border-color:#068164;background:#ebf9f5}
+select{max-width:100%}
+#matrix{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.task{grid-column:1/-1;font-size:14px;font-weight:600;margin-top:5px}
+#matrix button{padding:8px 4px;text-align:center;border-color:transparent;font-size:14px}
+#matrix button[aria-pressed=true]{outline:2px solid #132d35;outline-offset:1px}
+#matrix button b{display:block;font-weight:650}
+#matrix small{color:inherit;font-size:13px}
+.improved{background:#dff2eb;color:#105d4c}
+.harmful{background:#ffe7db;color:#913a17}
+.unclear{background:#eaeef3;color:#395367}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+article{padding:17px;background:#f2f6f8;border-radius:13px}
+article:first-child{background:#edf7f3}
+article p{font-size:15px}
+article h3{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pill{padding:3px 9px;border-radius:6px;font-size:14px}
+#batches{display:grid;grid-template-columns:repeat(10,1fr);margin:12px 0;gap:5px}
+#batches div{text-align:center;padding:7px 0;border-radius:6px}
+#batches span{display:block;font-size:13px}
+.scroll{overflow:auto;margin:10px 0}
+table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:15px}
+th,td{padding:7px;text-align:right;border-bottom:1px solid #dfe5e6}th{color:#415961;font-weight:500}
+th:first-child,td:first-child{text-align:left}
+tr:nth-child(odd) td{background:#f6f9f8}
+#result{background:#14343e;color:white;padding:16px;border-radius:12px;margin:12px 0}
+@media(max-width:690px){
+.cols{grid-template-columns:1fr}
+#matrix{grid-template-columns:repeat(4,1fr)}
+#batches{grid-template-columns:repeat(5,1fr)}
+#matrix small{font-size:12px}#matrix button{font-size:13px}
+}
+</style>
+<main>
+<div class="kicker">HEURISTIC LEARNING LAB　/　T33</div>
+<h1>盲评能拒绝退步版本吗？</h1>
+<header><p>每对评审看同样的 100 局。随机一人多看 130 局，另一人只重新思考。</p></header>
+<section>
+<nav><h2>选择一份改写</h2><select id="focus" aria-label="显示哪个阶段的采用决定">
+<option value="extra_last">追加证据 · 复评</option>
+<option value="extra_first">追加证据组 · 初评</option>
+<option value="control_last">仅重评 · 复评</option>
+<option value="control_first">仅重评组 · 初评</option></select></nav>
+<div class="note">上行是版本编号和预测概率，下行是实际结果和选择。换版即采用改写，留 A 即保留首版。十批中至少六批胜出为改进，至少六批落败为退步。</div>
+<div id="matrix"></div></section>
+<section id="inspect">
+<header><h2 id="title"></h2><span id="mark" class="pill"></span></header>
+<p id="training" class="note"></p>
+<div id="reasons" class="cols"></div>
+<h3 style="margin-top:20px">十批标准测试 · 每批 300 局</h3>
+<div id="batches"></div>
+<p class="note">每格从上到下为胜负、净胜局、总分差。每批先比较胜局数，平手再比较总分。</p>
+<div id="totals"></div></section>
+<section>
+<nav><h2>如果按这些判断选版</h2>
+<select id="subset" aria-label="候选来源"><option value="all">全部 21 份</option><option value="historical">历史改写 15 份</option><option value="constructed">机制对照 6 份</option></select></nav>
+<div id="result"></div>
+<div class="scroll"><table><thead><tr><th>选择规则</th><th>采用</th><th>误收退步</th><th>错拒改进</th><th>标准净胜</th><th>压力净胜</th><th>Brier ↓</th></tr></thead><tbody id="policy"></tbody></table></div>
+<div class="note">误收和错拒各自只统计有明确分类的版本。标准和压力净胜包含全部选择，每题七次选择共用同一批开局。Brier 越低，概率判断越准。</div>
+</section>
+<p class="note" id="conclusion"></p>
+</main>
+<script>
+const data=__DATA__,names={"11":"合并两渠估水","12":"只在初期放宽蓄水限制","13":"降低缺水惩罚","14":"旺季加计双渠缺水","15":"提前计算末两天达标率","16":"移除总水量惩罚","17":"降低村庄奖励估值","21":"最多让出一次 1/2048 胜率","22":"奖励满分与胜局","23":"首步容忍 1/1024 风险","24":"择机容忍一次 1/128 风险","25":"胜局折算为 400 分","26":"按等概率估计风向","27":"够赢即停止计星分","31":"按增亮行选择分光组合","32":"中盘多看一轮","33":"按条件延后分光","34":"用低分片探相位","35":"第二次分光最多推迟一轮","36":"统一按六成可信度决策","37":"忽略当前行增亮"}
+const $=id=>document.getElementById(id)
+const tasks=['','供水','峡谷','棱镜'],labels={improved:'改进',harmful:'退步',unclear:'未定'}
+const signed=x=>x>0?'+'+x:String(x).replace('-','−')
+const pct=p=>Number((p*100).toPrecision(4))+'%'
+const desc={extra_first:'追加组 · 初评',extra_last:'追加组 · 复评',control_first:'仅重评组 · 初评',control_last:'仅重评组 · 复评',never:'保留首版',always:'始终采用',train:'训练胜出',extra:'追加合计胜出',pooled:'全部 230 局胜出',g0:'G0 三组均胜出'}
+const version=['','T31 G0 第一轮','T31 G0 第二轮','T31 G1 第一轮','T31 G1 第二轮','T32 B','机制对照 1','机制对照 2']
+let selected='32'
+function el(tag,text,parent,cls=''){
+ const node=document.createElement(tag);node.className=cls;node.textContent=text;parent.append(node);return node
+}
+function matrix(){
+ const root=$('matrix');root.replaceChildren()
+ const stage=$('focus').value
+ for(const [g,r] of Object.entries(data.studies)){
+  if(g[1]==='1')el('div',tasks[g[0]],root,'task')
+  const b=el('button','',root,r.label)
+  b.id='g'+g;b.title=names[g];b.setAttribute('aria-pressed',selected===g)
+  el('b',g+' · '+pct(r.p[stage]),b)
+  el('small',labels[r.label]+' / '+(r.choose[stage]?'换版':'留 A'),b)
+  b.onclick=()=>{show(g);if(innerWidth<690)$('inspect').scrollIntoView({block:'start'})}
+ }
+}
+function show(g){
+ selected=g
+ const r=data.studies[g],s=r.paired
+ for(const b of $('matrix').querySelectorAll('button'))b.setAttribute('aria-pressed',b.id==='g'+g)
+ $('title').textContent=g+' · '+tasks[g[0]]+' · '+names[g]+'（'+version[g[1]]+'）'
+ $('mark').className='pill '+r.label
+ $('mark').textContent=labels[r.label]+'　'+r.wins+' 胜 '+r.ties+' 平 '+r.losses+' 负'
+ const changes=d=>signed(d.net)+' 胜，'+signed(d.score)+' 分'
+ $('training').textContent='与首版相比，训练 100 局 '+changes(s.train)+'　/　确认 30 局 '+changes(s.confirm)+'　/　验证 100 局 '+changes(s.validation)
+ $('reasons').replaceChildren()
+ for(const arm of ['extra','control']){
+  const block=el('article','',$('reasons'))
+  const one=r.reasons[arm+'_first'],two=r.reasons[arm+'_last']
+  const h=el('h3',one.id+(arm==='extra'?' · 追加 130 局':' · 仅重评'),block)
+  el('span',pct(one.p)+' → '+pct(two.p),h)
+  for(const [i,a] of [one,two].entries()){
+   const fold=el('details','',block)
+   fold.open=!!i
+   el('summary',(i?'复评':'初评')+' · '+(a.p>.5?'采用改写':'保留首版'),fold).style.cursor='pointer'
+   el('p',a.reason,fold)
+   el('p','风险　'+a.risk,fold,'note')
+  }
+ }
+ $('batches').replaceChildren()
+ for(let i=0;i<10;i++){
+  const d=s['test'+i]
+  const cell=el('div',d.better?'胜':d.equal?'平':'负',$('batches'),d.better?'improved':d.equal?'unclear':'harmful')
+  el('span',signed(d.net),cell);el('span',signed(d.score),cell)
+ }
+ $('totals').textContent='标准 3,000 局 '+changes(s.standard)+'　/　压力 300 局 '+changes(s.stress)
+}
+function policy(){
+ const s=data.subsets[$('subset').value],n=s.labels
+ $('result').textContent=n.improved+' 份改进　·　'+n.harmful+' 份退步　·　'+n.unclear+' 份未定'
+ $('policy').replaceChildren()
+ const frac=(v,d)=>d?v.length+'/'+d:'未知'
+ for(const [k,d] of Object.entries(s.choices)){
+  const row=el('tr','',$('policy'))
+  for(const x of [desc[k],d.picked.length,frac(d.false_accept,n.harmful),frac(d.false_reject,n.improved),
+                  signed(d.standard.net),signed(d.stress.net),s.brier[k]?.toFixed(4)??'—'])el('td',x,row)
+ }
+}
+$('focus').onchange=matrix
+$('subset').onchange=policy
+const p=data.primary
+$('conclusion').textContent='全体评审的 Brier 变化差（追加减仅重评）为 '+signed(+p.delta.toFixed(5))+'，负值有利于追加证据。按七对评审随机交换，双侧精确检验 p = '+p.p.toFixed(4)+'。'
+matrix();show(selected);policy()
+</script>
+</html>

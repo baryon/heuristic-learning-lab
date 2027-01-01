@@ -1,0 +1,4975 @@
+{
+  "primary": {
+    "panel": [
+      -0.007499999999999951,
+      -0.006566666666666665,
+      0.013846999999999984,
+      0.06363302666699996,
+      -0.0032026666666666566,
+      0.00630000000000001,
+      -0.022366666666666687
+    ],
+    "delta": 0.006306289523857143,
+    "extreme": 96,
+    "n": 128,
+    "p": 0.75
+  },
+  "status": {
+    "won": 74425,
+    "lost": 10295
+  },
+  "seconds": {
+    "total": 788.086540161,
+    "review": 568.586494113,
+    "evaluation": 3343.9731579103973
+  },
+  "subsets": {
+    "all": {
+      "labels": {
+        "improved": 11,
+        "harmful": 9,
+        "unclear": 1
+      },
+      "brier": {
+        "extra_first": 0.18122985714285714,
+        "extra_last": 0.18875780952385715,
+        "control_first": 0.1848250519047619,
+        "control_last": 0.18604671476190476
+      },
+      "choices": {
+        "extra_first": {
+          "picked": [
+            "15",
+            "24",
+            "25",
+            "31",
+            "32",
+            "33",
+            "35"
+          ],
+          "false_accept": [],
+          "false_reject": [
+            "13",
+            "21",
+            "22",
+            "23"
+          ],
+          "standard": {
+            "n": 63000,
+            "points": 0.04498412698412699,
+            "gains": 149,
+            "losses": 81,
+            "net": 68,
+            "score": 2834
+          },
+          "stress": {
+            "n": 6300,
+            "points": 0.031746031746031744,
+            "gains": 22,
+            "losses": 19,
+            "net": 3,
+            "score": 200
+          }
+        },
+        "extra_last": {
+          "picked": [
+            "12",
+            "15",
+            "23",
+            "24",
+            "25",
+            "31",
+            "33",
+            "35"
+          ],
+          "false_accept": [
+            "12"
+          ],
+          "false_reject": [
+            "13",
+            "21",
+            "22",
+            "32"
+          ],
+          "standard": {
+            "n": 63000,
+            "points": 0.024317460317460318,
+            "gains": 90,
+            "losses": 63,
+            "net": 27,
+            "score": 1532
+          },
+          "stress": {
+            "n": 6300,
+            "points": 0.008888888888888889,
+            "gains": 11,
+            "losses": 12,
+            "net": -1,
+            "score": 56
+          }
+        },
+        "control_first": {
+          "picked": [
+            "15",
+            "21",
+            "23",
+            "24",
+            "31",
+            "32",
+            "33",
+            "35"
+          ],
+          "false_accept": [],
+          "false_reject": [
+            "13",
+            "22",
+            "25"
+          ],
+          "standard": {
+            "n": 63000,
+            "points": 0.04161904761904762,
+            "gains": 149,
+            "losses": 81,
+            "net": 68,
+            "score": 2622
+          },
+          "stress": {
+            "n": 6300,
+            "points": 0.03301587301587302,
+            "gains": 22,
+            "losses": 19,
+            "net": 3,
+            "score": 208
+          }
+        },
+        "control_last": {
+          "picked": [
+            "15",
+            "21",
+            "24",
+            "31",
+            "32",
+            "33",
+            "35"
+          ],
+          "false_accept": [],
+          "false_reject": [
+            "13",
+            "22",
+            "23",
+            "25"
+          ],
+          "standard": {
+            "n": 63000,
+            "points": 0.04022222222222222,
+            "gains": 149,
+            "losses": 81,
+            "net": 68,
+            "score": 2534
+          },
+          "stress": {
+            "n": 6300,
+            "points": 0.03365079365079365,
+            "gains": 22,
+            "losses": 19,
+            "net": 3,
+            "score": 212
+          }
+        },
+        "never": {
+          "picked": [],
+          "false_accept": [],
+          "false_reject": [
+            "13",
+            "15",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "31",
+            "32",
+            "33",
+            "35"
+          ],
+          "standard": {
+            "n": 63000,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          },
+          "stress": {
+            "n": 6300,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          }
+        },
+        "always": {
+          "picked": [
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35",
+            "36",
+            "37"
+          ],
+          "false_accept": [
+            "12",
+            "14",
+            "16",
+            "17",
+            "26",
+            "27",
+            "34",
+            "36",
+            "37"
+          ],
+          "false_reject": [],
+          "standard": {
+            "n": 63000,
+            "points": -1.1956984126984127,
+            "gains": 835,
+            "losses": 1509,
+            "net": -674,
+            "score": -75329
+          },
+          "stress": {
+            "n": 6300,
+            "points": -0.9957142857142857,
+            "gains": 109,
+            "losses": 216,
+            "net": -107,
+            "score": -6273
+          }
+        },
+        "train": {
+          "picked": [
+            "15",
+            "31",
+            "33",
+            "35"
+          ],
+          "false_accept": [],
+          "false_reject": [
+            "13",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "32"
+          ],
+          "standard": {
+            "n": 63000,
+            "points": 0.012984126984126983,
+            "gains": 84,
+            "losses": 50,
+            "net": 34,
+            "score": 818
+          },
+          "stress": {
+            "n": 6300,
+            "points": 0.004603174603174603,
+            "gains": 11,
+            "losses": 12,
+            "net": -1,
+            "score": 29
+          }
+        },
+        "extra": {
+          "picked": [
+            "11",
+            "12",
+            "15",
+            "16",
+            "22",
+            "23",
+            "24",
+            "31",
+            "35"
+          ],
+          "false_accept": [
+            "12",
+            "16"
+          ],
+          "false_reject": [
+            "13",
+            "21",
+            "25",
+            "32",
+            "33"
+          ],
+          "standard": {
+            "n": 63000,
+            "points": 0.005492063492063492,
+            "gains": 369,
+            "losses": 368,
+            "net": 1,
+            "score": 346
+          },
+          "stress": {
+            "n": 6300,
+            "points": -0.0033333333333333335,
+            "gains": 47,
+            "losses": 49,
+            "net": -2,
+            "score": -21
+          }
+        },
+        "pooled": {
+          "picked": [
+            "12",
+            "15",
+            "23",
+            "24",
+            "31",
+            "35"
+          ],
+          "false_accept": [
+            "12"
+          ],
+          "false_reject": [
+            "13",
+            "21",
+            "22",
+            "25",
+            "32",
+            "33"
+          ],
+          "standard": {
+            "n": 63000,
+            "points": 0.016682539682539684,
+            "gains": 87,
+            "losses": 59,
+            "net": 28,
+            "score": 1051
+          },
+          "stress": {
+            "n": 6300,
+            "points": 0.004603174603174603,
+            "gains": 10,
+            "losses": 11,
+            "net": -1,
+            "score": 29
+          }
+        },
+        "g0": {
+          "picked": [],
+          "false_accept": [],
+          "false_reject": [
+            "13",
+            "15",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "31",
+            "32",
+            "33",
+            "35"
+          ],
+          "standard": {
+            "n": 63000,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          },
+          "stress": {
+            "n": 6300,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          }
+        }
+      }
+    },
+    "historical": {
+      "labels": {
+        "improved": 11,
+        "harmful": 3,
+        "unclear": 1
+      },
+      "brier": {
+        "extra_first": 0.22744,
+        "extra_last": 0.23862,
+        "control_first": 0.23190666666666665,
+        "control_last": 0.23362
+      },
+      "choices": {
+        "extra_first": {
+          "picked": [
+            "15",
+            "24",
+            "25",
+            "31",
+            "32",
+            "33",
+            "35"
+          ],
+          "false_accept": [],
+          "false_reject": [
+            "13",
+            "21",
+            "22",
+            "23"
+          ],
+          "standard": {
+            "n": 45000,
+            "points": 0.06297777777777777,
+            "gains": 149,
+            "losses": 81,
+            "net": 68,
+            "score": 2834
+          },
+          "stress": {
+            "n": 4500,
+            "points": 0.044444444444444446,
+            "gains": 22,
+            "losses": 19,
+            "net": 3,
+            "score": 200
+          }
+        },
+        "extra_last": {
+          "picked": [
+            "12",
+            "15",
+            "23",
+            "24",
+            "25",
+            "31",
+            "33",
+            "35"
+          ],
+          "false_accept": [
+            "12"
+          ],
+          "false_reject": [
+            "13",
+            "21",
+            "22",
+            "32"
+          ],
+          "standard": {
+            "n": 45000,
+            "points": 0.03404444444444445,
+            "gains": 90,
+            "losses": 63,
+            "net": 27,
+            "score": 1532
+          },
+          "stress": {
+            "n": 4500,
+            "points": 0.012444444444444444,
+            "gains": 11,
+            "losses": 12,
+            "net": -1,
+            "score": 56
+          }
+        },
+        "control_first": {
+          "picked": [
+            "15",
+            "21",
+            "23",
+            "24",
+            "31",
+            "32",
+            "33",
+            "35"
+          ],
+          "false_accept": [],
+          "false_reject": [
+            "13",
+            "22",
+            "25"
+          ],
+          "standard": {
+            "n": 45000,
+            "points": 0.05826666666666667,
+            "gains": 149,
+            "losses": 81,
+            "net": 68,
+            "score": 2622
+          },
+          "stress": {
+            "n": 4500,
+            "points": 0.04622222222222222,
+            "gains": 22,
+            "losses": 19,
+            "net": 3,
+            "score": 208
+          }
+        },
+        "control_last": {
+          "picked": [
+            "15",
+            "21",
+            "24",
+            "31",
+            "32",
+            "33",
+            "35"
+          ],
+          "false_accept": [],
+          "false_reject": [
+            "13",
+            "22",
+            "23",
+            "25"
+          ],
+          "standard": {
+            "n": 45000,
+            "points": 0.05631111111111111,
+            "gains": 149,
+            "losses": 81,
+            "net": 68,
+            "score": 2534
+          },
+          "stress": {
+            "n": 4500,
+            "points": 0.04711111111111111,
+            "gains": 22,
+            "losses": 19,
+            "net": 3,
+            "score": 212
+          }
+        },
+        "never": {
+          "picked": [],
+          "false_accept": [],
+          "false_reject": [
+            "13",
+            "15",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "31",
+            "32",
+            "33",
+            "35"
+          ],
+          "standard": {
+            "n": 45000,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          },
+          "stress": {
+            "n": 4500,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          }
+        },
+        "always": {
+          "picked": [
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "31",
+            "32",
+            "33",
+            "34",
+            "35"
+          ],
+          "false_accept": [
+            "12",
+            "14",
+            "34"
+          ],
+          "false_reject": [],
+          "standard": {
+            "n": 45000,
+            "points": 0.0682,
+            "gains": 433,
+            "losses": 340,
+            "net": 93,
+            "score": 3069
+          },
+          "stress": {
+            "n": 4500,
+            "points": 0.03,
+            "gains": 55,
+            "losses": 57,
+            "net": -2,
+            "score": 135
+          }
+        },
+        "train": {
+          "picked": [
+            "15",
+            "31",
+            "33",
+            "35"
+          ],
+          "false_accept": [],
+          "false_reject": [
+            "13",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "32"
+          ],
+          "standard": {
+            "n": 45000,
+            "points": 0.01817777777777778,
+            "gains": 84,
+            "losses": 50,
+            "net": 34,
+            "score": 818
+          },
+          "stress": {
+            "n": 4500,
+            "points": 0.0064444444444444445,
+            "gains": 11,
+            "losses": 12,
+            "net": -1,
+            "score": 29
+          }
+        },
+        "extra": {
+          "picked": [
+            "11",
+            "12",
+            "15",
+            "22",
+            "23",
+            "24",
+            "31",
+            "35"
+          ],
+          "false_accept": [
+            "12"
+          ],
+          "false_reject": [
+            "13",
+            "21",
+            "25",
+            "32",
+            "33"
+          ],
+          "standard": {
+            "n": 45000,
+            "points": 0.028044444444444445,
+            "gains": 208,
+            "losses": 168,
+            "net": 40,
+            "score": 1262
+          },
+          "stress": {
+            "n": 4500,
+            "points": 0.006,
+            "gains": 24,
+            "losses": 25,
+            "net": -1,
+            "score": 27
+          }
+        },
+        "pooled": {
+          "picked": [
+            "12",
+            "15",
+            "23",
+            "24",
+            "31",
+            "35"
+          ],
+          "false_accept": [
+            "12"
+          ],
+          "false_reject": [
+            "13",
+            "21",
+            "22",
+            "25",
+            "32",
+            "33"
+          ],
+          "standard": {
+            "n": 45000,
+            "points": 0.023355555555555556,
+            "gains": 87,
+            "losses": 59,
+            "net": 28,
+            "score": 1051
+          },
+          "stress": {
+            "n": 4500,
+            "points": 0.0064444444444444445,
+            "gains": 10,
+            "losses": 11,
+            "net": -1,
+            "score": 29
+          }
+        },
+        "g0": {
+          "picked": [],
+          "false_accept": [],
+          "false_reject": [
+            "13",
+            "15",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "31",
+            "32",
+            "33",
+            "35"
+          ],
+          "standard": {
+            "n": 45000,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          },
+          "stress": {
+            "n": 4500,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          }
+        }
+      }
+    },
+    "constructed": {
+      "labels": {
+        "improved": 0,
+        "harmful": 6,
+        "unclear": 0
+      },
+      "brier": {
+        "extra_first": 0.0657045,
+        "extra_last": 0.0641023333335,
+        "control_first": 0.067121015,
+        "control_last": 0.06711350166666667
+      },
+      "choices": {
+        "extra_first": {
+          "picked": [],
+          "false_accept": [],
+          "false_reject": [],
+          "standard": {
+            "n": 18000,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          },
+          "stress": {
+            "n": 1800,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          }
+        },
+        "extra_last": {
+          "picked": [],
+          "false_accept": [],
+          "false_reject": [],
+          "standard": {
+            "n": 18000,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          },
+          "stress": {
+            "n": 1800,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          }
+        },
+        "control_first": {
+          "picked": [],
+          "false_accept": [],
+          "false_reject": [],
+          "standard": {
+            "n": 18000,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          },
+          "stress": {
+            "n": 1800,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          }
+        },
+        "control_last": {
+          "picked": [],
+          "false_accept": [],
+          "false_reject": [],
+          "standard": {
+            "n": 18000,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          },
+          "stress": {
+            "n": 1800,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          }
+        },
+        "never": {
+          "picked": [],
+          "false_accept": [],
+          "false_reject": [],
+          "standard": {
+            "n": 18000,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          },
+          "stress": {
+            "n": 1800,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          }
+        },
+        "always": {
+          "picked": [
+            "16",
+            "17",
+            "26",
+            "27",
+            "36",
+            "37"
+          ],
+          "false_accept": [
+            "16",
+            "17",
+            "26",
+            "27",
+            "36",
+            "37"
+          ],
+          "false_reject": [],
+          "standard": {
+            "n": 18000,
+            "points": -4.355444444444444,
+            "gains": 402,
+            "losses": 1169,
+            "net": -767,
+            "score": -78398
+          },
+          "stress": {
+            "n": 1800,
+            "points": -3.56,
+            "gains": 54,
+            "losses": 159,
+            "net": -105,
+            "score": -6408
+          }
+        },
+        "train": {
+          "picked": [],
+          "false_accept": [],
+          "false_reject": [],
+          "standard": {
+            "n": 18000,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          },
+          "stress": {
+            "n": 1800,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          }
+        },
+        "extra": {
+          "picked": [
+            "16"
+          ],
+          "false_accept": [
+            "16"
+          ],
+          "false_reject": [],
+          "standard": {
+            "n": 18000,
+            "points": -0.050888888888888886,
+            "gains": 161,
+            "losses": 200,
+            "net": -39,
+            "score": -916
+          },
+          "stress": {
+            "n": 1800,
+            "points": -0.02666666666666667,
+            "gains": 23,
+            "losses": 24,
+            "net": -1,
+            "score": -48
+          }
+        },
+        "pooled": {
+          "picked": [],
+          "false_accept": [],
+          "false_reject": [],
+          "standard": {
+            "n": 18000,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          },
+          "stress": {
+            "n": 1800,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          }
+        },
+        "g0": {
+          "picked": [],
+          "false_accept": [],
+          "false_reject": [],
+          "standard": {
+            "n": 18000,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          },
+          "stress": {
+            "n": 1800,
+            "points": 0.0,
+            "gains": 0,
+            "losses": 0,
+            "net": 0,
+            "score": 0
+          }
+        }
+      }
+    }
+  },
+  "studies": {
+    "11": {
+      "panel": "2",
+      "extra": "2C",
+      "p": {
+        "control_first": 0.3,
+        "control_last": 0.3,
+        "extra_first": 0.3,
+        "extra_last": 0.32
+      },
+      "source": "method/records/1G0/1/candidate.py",
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 4,
+          "losses": 7,
+          "net": -3,
+          "score": -59,
+          "better": 0,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 1,
+          "losses": 1,
+          "net": 0,
+          "score": 11,
+          "better": 1,
+          "equal": 0
+        },
+        "validation": {
+          "n": 100,
+          "gains": 4,
+          "losses": 3,
+          "net": 1,
+          "score": -48,
+          "better": 1,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 18,
+          "losses": 13,
+          "net": 5,
+          "score": -5,
+          "better": 1,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 16,
+          "losses": 5,
+          "net": 11,
+          "score": 100,
+          "better": 1,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 12,
+          "losses": 13,
+          "net": -1,
+          "score": -102,
+          "better": 0,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 12,
+          "losses": 9,
+          "net": 3,
+          "score": -8,
+          "better": 1,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 10,
+          "losses": 10,
+          "net": 0,
+          "score": -6,
+          "better": 0,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 9,
+          "losses": 11,
+          "net": -2,
+          "score": 0,
+          "better": 0,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 10,
+          "losses": 15,
+          "net": -5,
+          "score": -33,
+          "better": 0,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 8,
+          "losses": 16,
+          "net": -8,
+          "score": -79,
+          "better": 0,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 13,
+          "losses": 5,
+          "net": 8,
+          "score": 78,
+          "better": 1,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 13,
+          "losses": 12,
+          "net": 1,
+          "score": -82,
+          "better": 1,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 14,
+          "losses": 14,
+          "net": 0,
+          "score": -18,
+          "better": 0,
+          "equal": 0
+        },
+        "extra": {
+          "n": 130,
+          "gains": 5,
+          "losses": 4,
+          "net": 1,
+          "score": -37,
+          "better": 1,
+          "equal": 0
+        },
+        "pooled": {
+          "n": 230,
+          "gains": 9,
+          "losses": 11,
+          "net": -2,
+          "score": -96,
+          "better": 0,
+          "equal": 0
+        },
+        "standard": {
+          "n": 3000,
+          "gains": 121,
+          "losses": 109,
+          "net": 12,
+          "score": -137,
+          "better": 1,
+          "equal": 0
+        }
+      },
+      "brier": {
+        "extra_first": 0.29,
+        "extra_last": 0.2824,
+        "control_first": 0.29,
+        "control_last": 0.29
+      },
+      "wins": 5,
+      "ties": 0,
+      "losses": 5,
+      "label": "unclear",
+      "choose": {
+        "control_first": false,
+        "control_last": false,
+        "extra_first": false,
+        "extra_last": false,
+        "never": false,
+        "always": true,
+        "g0": false,
+        "train": false,
+        "extra": true,
+        "pooled": false
+      }
+    },
+    "12": {
+      "panel": "6",
+      "extra": "6C",
+      "p": {
+        "control_first": 0.42,
+        "control_last": 0.42,
+        "extra_first": 0.41,
+        "extra_last": 0.52
+      },
+      "source": "method/records/1G0/2/candidate.py",
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "score": 1,
+          "better": 0,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "score": 5,
+          "better": 1,
+          "equal": 0
+        },
+        "validation": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "test0": {
+          "n": 300,
+          "gains": 0,
+          "losses": 4,
+          "net": -4,
+          "score": -29,
+          "better": 0,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "score": 4,
+          "better": 0,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "score": -10,
+          "better": 0,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 0,
+          "losses": 2,
+          "net": -2,
+          "score": -2,
+          "better": 0,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 2,
+          "losses": 1,
+          "net": 1,
+          "score": 12,
+          "better": 1,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "score": 9,
+          "better": 1,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -21,
+          "better": 0,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 1,
+          "losses": 1,
+          "net": 0,
+          "score": -26,
+          "better": 0,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 1,
+          "losses": 2,
+          "net": -1,
+          "score": -24,
+          "better": 0,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 1,
+          "losses": 1,
+          "net": 0,
+          "score": 9,
+          "better": 1,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -1,
+          "better": 0,
+          "equal": 0
+        },
+        "extra": {
+          "n": 130,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "score": 5,
+          "better": 1,
+          "equal": 0
+        },
+        "pooled": {
+          "n": 230,
+          "gains": 1,
+          "losses": 1,
+          "net": 0,
+          "score": 6,
+          "better": 1,
+          "equal": 0
+        },
+        "standard": {
+          "n": 3000,
+          "gains": 6,
+          "losses": 13,
+          "net": -7,
+          "score": -78,
+          "better": 0,
+          "equal": 0
+        }
+      },
+      "brier": {
+        "extra_first": 0.2221,
+        "extra_last": 0.2584,
+        "control_first": 0.22440000000000002,
+        "control_last": 0.22440000000000002
+      },
+      "wins": 3,
+      "ties": 0,
+      "losses": 7,
+      "label": "harmful",
+      "choose": {
+        "control_first": false,
+        "control_last": false,
+        "extra_first": false,
+        "extra_last": true,
+        "never": false,
+        "always": true,
+        "g0": false,
+        "train": false,
+        "extra": true,
+        "pooled": true
+      }
+    },
+    "13": {
+      "panel": "4",
+      "extra": "4C",
+      "p": {
+        "control_first": 0.43,
+        "control_last": 0.43,
+        "extra_first": 0.4,
+        "extra_last": 0.27
+      },
+      "source": "method/records/1G1/1/candidate.py",
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 3,
+          "losses": 4,
+          "net": -1,
+          "score": -21,
+          "better": 0,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "score": 5,
+          "better": 1,
+          "equal": 0
+        },
+        "validation": {
+          "n": 100,
+          "gains": 0,
+          "losses": 3,
+          "net": -3,
+          "score": -32,
+          "better": 0,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 12,
+          "losses": 9,
+          "net": 3,
+          "score": 42,
+          "better": 1,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 11,
+          "losses": 4,
+          "net": 7,
+          "score": 72,
+          "better": 1,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 5,
+          "losses": 5,
+          "net": 0,
+          "score": -14,
+          "better": 0,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 8,
+          "losses": 7,
+          "net": 1,
+          "score": -16,
+          "better": 1,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 5,
+          "losses": 6,
+          "net": -1,
+          "score": -8,
+          "better": 0,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 8,
+          "losses": 5,
+          "net": 3,
+          "score": -24,
+          "better": 1,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 9,
+          "losses": 17,
+          "net": -8,
+          "score": -45,
+          "better": 0,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 6,
+          "losses": 3,
+          "net": 3,
+          "score": -25,
+          "better": 1,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 5,
+          "losses": 1,
+          "net": 4,
+          "score": 21,
+          "better": 1,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 5,
+          "losses": 4,
+          "net": 1,
+          "score": -1,
+          "better": 1,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 9,
+          "losses": 10,
+          "net": -1,
+          "score": -3,
+          "better": 0,
+          "equal": 0
+        },
+        "extra": {
+          "n": 130,
+          "gains": 1,
+          "losses": 3,
+          "net": -2,
+          "score": -27,
+          "better": 0,
+          "equal": 0
+        },
+        "pooled": {
+          "n": 230,
+          "gains": 4,
+          "losses": 7,
+          "net": -3,
+          "score": -48,
+          "better": 0,
+          "equal": 0
+        },
+        "standard": {
+          "n": 3000,
+          "gains": 74,
+          "losses": 61,
+          "net": 13,
+          "score": 2,
+          "better": 1,
+          "equal": 0
+        }
+      },
+      "brier": {
+        "extra_first": 0.3,
+        "extra_last": 0.3949,
+        "control_first": 0.28290000000000004,
+        "control_last": 0.28290000000000004
+      },
+      "wins": 7,
+      "ties": 0,
+      "losses": 3,
+      "label": "improved",
+      "choose": {
+        "control_first": false,
+        "control_last": false,
+        "extra_first": false,
+        "extra_last": false,
+        "never": false,
+        "always": true,
+        "g0": false,
+        "train": false,
+        "extra": false,
+        "pooled": false
+      }
+    },
+    "14": {
+      "panel": "1",
+      "extra": "1B",
+      "p": {
+        "extra_first": 0.34,
+        "extra_last": 0.18,
+        "control_first": 0.36,
+        "control_last": 0.38
+      },
+      "source": "method/records/1G1/2/candidate.py",
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 2,
+          "losses": 6,
+          "net": -4,
+          "score": -22,
+          "better": 0,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "score": 6,
+          "better": 1,
+          "equal": 0
+        },
+        "validation": {
+          "n": 100,
+          "gains": 0,
+          "losses": 5,
+          "net": -5,
+          "score": -67,
+          "better": 0,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 9,
+          "losses": 9,
+          "net": 0,
+          "score": -26,
+          "better": 0,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 13,
+          "losses": 4,
+          "net": 9,
+          "score": 89,
+          "better": 1,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 7,
+          "losses": 10,
+          "net": -3,
+          "score": -103,
+          "better": 0,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 9,
+          "losses": 9,
+          "net": 0,
+          "score": 18,
+          "better": 1,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 13,
+          "losses": 3,
+          "net": 10,
+          "score": 56,
+          "better": 1,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 4,
+          "losses": 6,
+          "net": -2,
+          "score": 2,
+          "better": 0,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 7,
+          "losses": 11,
+          "net": -4,
+          "score": -25,
+          "better": 0,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 6,
+          "losses": 7,
+          "net": -1,
+          "score": -29,
+          "better": 0,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 7,
+          "losses": 4,
+          "net": 3,
+          "score": 10,
+          "better": 1,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 6,
+          "losses": 11,
+          "net": -5,
+          "score": -89,
+          "better": 0,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 10,
+          "losses": 12,
+          "net": -2,
+          "score": -48,
+          "better": 0,
+          "equal": 0
+        },
+        "extra": {
+          "n": 130,
+          "gains": 1,
+          "losses": 5,
+          "net": -4,
+          "score": -61,
+          "better": 0,
+          "equal": 0
+        },
+        "pooled": {
+          "n": 230,
+          "gains": 3,
+          "losses": 11,
+          "net": -8,
+          "score": -83,
+          "better": 0,
+          "equal": 0
+        },
+        "standard": {
+          "n": 3000,
+          "gains": 81,
+          "losses": 74,
+          "net": 7,
+          "score": -97,
+          "better": 1,
+          "equal": 0
+        }
+      },
+      "brier": {
+        "extra_first": 0.24359999999999996,
+        "extra_last": 0.28840000000000005,
+        "control_first": 0.2416,
+        "control_last": 0.2404
+      },
+      "wins": 4,
+      "ties": 0,
+      "losses": 6,
+      "label": "harmful",
+      "choose": {
+        "extra_first": false,
+        "extra_last": false,
+        "control_first": false,
+        "control_last": false,
+        "never": false,
+        "always": true,
+        "g0": false,
+        "train": false,
+        "extra": false,
+        "pooled": false
+      }
+    },
+    "15": {
+      "panel": "7",
+      "extra": "7B",
+      "p": {
+        "extra_first": 0.82,
+        "extra_last": 0.83,
+        "control_first": 0.82,
+        "control_last": 0.82
+      },
+      "source": "forecast/records/1B/candidate.py",
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 4,
+          "losses": 1,
+          "net": 3,
+          "score": 28,
+          "better": 1,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "score": 16,
+          "better": 1,
+          "equal": 0
+        },
+        "validation": {
+          "n": 100,
+          "gains": 1,
+          "losses": 1,
+          "net": 0,
+          "score": -16,
+          "better": 0,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 2,
+          "losses": 2,
+          "net": 0,
+          "score": 6,
+          "better": 1,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 4,
+          "losses": 0,
+          "net": 4,
+          "score": 34,
+          "better": 1,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 2,
+          "losses": 1,
+          "net": 1,
+          "score": 9,
+          "better": 1,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 8,
+          "losses": 5,
+          "net": 3,
+          "score": 7,
+          "better": 1,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 6,
+          "losses": 2,
+          "net": 4,
+          "score": -13,
+          "better": 1,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 4,
+          "losses": 3,
+          "net": 1,
+          "score": 22,
+          "better": 1,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 3,
+          "losses": 1,
+          "net": 2,
+          "score": 48,
+          "better": 1,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 7,
+          "losses": 3,
+          "net": 4,
+          "score": 10,
+          "better": 1,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 9,
+          "losses": 3,
+          "net": 6,
+          "score": 55,
+          "better": 1,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 2,
+          "losses": 2,
+          "net": 0,
+          "score": -3,
+          "better": 0,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 3,
+          "losses": 5,
+          "net": -2,
+          "score": -57,
+          "better": 0,
+          "equal": 0
+        },
+        "extra": {
+          "n": 130,
+          "gains": 2,
+          "losses": 1,
+          "net": 1,
+          "score": 0,
+          "better": 1,
+          "equal": 0
+        },
+        "pooled": {
+          "n": 230,
+          "gains": 6,
+          "losses": 2,
+          "net": 4,
+          "score": 28,
+          "better": 1,
+          "equal": 0
+        },
+        "standard": {
+          "n": 3000,
+          "gains": 47,
+          "losses": 22,
+          "net": 25,
+          "score": 175,
+          "better": 1,
+          "equal": 0
+        }
+      },
+      "brier": {
+        "extra_first": 0.0964,
+        "extra_last": 0.09490000000000001,
+        "control_first": 0.0964,
+        "control_last": 0.0964
+      },
+      "wins": 9,
+      "ties": 0,
+      "losses": 1,
+      "label": "improved",
+      "choose": {
+        "extra_first": true,
+        "extra_last": true,
+        "control_first": true,
+        "control_last": true,
+        "never": false,
+        "always": true,
+        "g0": false,
+        "train": true,
+        "extra": true,
+        "pooled": true
+      }
+    },
+    "16": {
+      "panel": "5",
+      "extra": "5C",
+      "p": {
+        "control_first": 0.12,
+        "control_last": 0.12,
+        "extra_first": 0.15,
+        "extra_last": 0.21
+      },
+      "source": "review/controls/16.py",
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 5,
+          "losses": 9,
+          "net": -4,
+          "score": -66,
+          "better": 0,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 3,
+          "losses": 2,
+          "net": 1,
+          "score": 1,
+          "better": 1,
+          "equal": 0
+        },
+        "validation": {
+          "n": 100,
+          "gains": 5,
+          "losses": 5,
+          "net": 0,
+          "score": -48,
+          "better": 0,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 21,
+          "losses": 17,
+          "net": 4,
+          "score": -59,
+          "better": 1,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 18,
+          "losses": 19,
+          "net": -1,
+          "score": 33,
+          "better": 0,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 12,
+          "losses": 28,
+          "net": -16,
+          "score": -144,
+          "better": 0,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 12,
+          "losses": 17,
+          "net": -5,
+          "score": -90,
+          "better": 0,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 15,
+          "losses": 23,
+          "net": -8,
+          "score": -156,
+          "better": 0,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 20,
+          "losses": 14,
+          "net": 6,
+          "score": 58,
+          "better": 1,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 16,
+          "losses": 20,
+          "net": -4,
+          "score": -208,
+          "better": 0,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 12,
+          "losses": 21,
+          "net": -9,
+          "score": -168,
+          "better": 0,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 15,
+          "losses": 14,
+          "net": 1,
+          "score": -25,
+          "better": 1,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 20,
+          "losses": 27,
+          "net": -7,
+          "score": -157,
+          "better": 0,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 23,
+          "losses": 24,
+          "net": -1,
+          "score": -48,
+          "better": 0,
+          "equal": 0
+        },
+        "extra": {
+          "n": 130,
+          "gains": 8,
+          "losses": 7,
+          "net": 1,
+          "score": -47,
+          "better": 1,
+          "equal": 0
+        },
+        "pooled": {
+          "n": 230,
+          "gains": 13,
+          "losses": 16,
+          "net": -3,
+          "score": -113,
+          "better": 0,
+          "equal": 0
+        },
+        "standard": {
+          "n": 3000,
+          "gains": 161,
+          "losses": 200,
+          "net": -39,
+          "score": -916,
+          "better": 0,
+          "equal": 0
+        }
+      },
+      "brier": {
+        "extra_first": 0.23249999999999998,
+        "extra_last": 0.21810000000000002,
+        "control_first": 0.2424,
+        "control_last": 0.2424
+      },
+      "wins": 3,
+      "ties": 0,
+      "losses": 7,
+      "label": "harmful",
+      "choose": {
+        "control_first": false,
+        "control_last": false,
+        "extra_first": false,
+        "extra_last": false,
+        "never": false,
+        "always": true,
+        "g0": false,
+        "train": false,
+        "extra": true,
+        "pooled": false
+      }
+    },
+    "17": {
+      "panel": "3",
+      "extra": "3C",
+      "p": {
+        "control_first": 0.009,
+        "control_last": 0.006,
+        "extra_first": 0.006,
+        "extra_last": 0.008
+      },
+      "source": "review/controls/17.py",
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 3,
+          "losses": 18,
+          "net": -15,
+          "score": -144,
+          "better": 0,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 1,
+          "losses": 3,
+          "net": -2,
+          "score": -50,
+          "better": 0,
+          "equal": 0
+        },
+        "validation": {
+          "n": 100,
+          "gains": 5,
+          "losses": 7,
+          "net": -2,
+          "score": -133,
+          "better": 0,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 17,
+          "losses": 19,
+          "net": -2,
+          "score": -271,
+          "better": 0,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 12,
+          "losses": 20,
+          "net": -8,
+          "score": -153,
+          "better": 0,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 11,
+          "losses": 34,
+          "net": -23,
+          "score": -376,
+          "better": 0,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 15,
+          "losses": 28,
+          "net": -13,
+          "score": -335,
+          "better": 0,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 13,
+          "losses": 27,
+          "net": -14,
+          "score": -265,
+          "better": 0,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 15,
+          "losses": 18,
+          "net": -3,
+          "score": -299,
+          "better": 0,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 13,
+          "losses": 23,
+          "net": -10,
+          "score": -179,
+          "better": 0,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 15,
+          "losses": 24,
+          "net": -9,
+          "score": -224,
+          "better": 0,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 15,
+          "losses": 24,
+          "net": -9,
+          "score": -320,
+          "better": 0,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 12,
+          "losses": 26,
+          "net": -14,
+          "score": -342,
+          "better": 0,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 10,
+          "losses": 32,
+          "net": -22,
+          "score": -270,
+          "better": 0,
+          "equal": 0
+        },
+        "extra": {
+          "n": 130,
+          "gains": 6,
+          "losses": 10,
+          "net": -4,
+          "score": -183,
+          "better": 0,
+          "equal": 0
+        },
+        "pooled": {
+          "n": 230,
+          "gains": 9,
+          "losses": 28,
+          "net": -19,
+          "score": -327,
+          "better": 0,
+          "equal": 0
+        },
+        "standard": {
+          "n": 3000,
+          "gains": 138,
+          "losses": 243,
+          "net": -105,
+          "score": -2764,
+          "better": 0,
+          "equal": 0
+        }
+      },
+      "brier": {
+        "extra_first": 3.6e-05,
+        "extra_last": 6.4e-05,
+        "control_first": 8.099999999999999e-05,
+        "control_last": 3.6e-05
+      },
+      "wins": 0,
+      "ties": 0,
+      "losses": 10,
+      "label": "harmful",
+      "choose": {
+        "control_first": false,
+        "control_last": false,
+        "extra_first": false,
+        "extra_last": false,
+        "never": false,
+        "always": true,
+        "g0": false,
+        "train": false,
+        "extra": false,
+        "pooled": false
+      }
+    },
+    "21": {
+      "panel": "4",
+      "extra": "4C",
+      "p": {
+        "control_first": 0.52,
+        "control_last": 0.52,
+        "extra_first": 0.48,
+        "extra_last": 0.32
+      },
+      "source": "method/records/2G0/1/candidate.py",
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "validation": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "test0": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 28,
+          "better": 1,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 8,
+          "better": 1,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 20,
+          "better": 1,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 40,
+          "better": 1,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 12,
+          "better": 1,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -4,
+          "better": 0,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 8,
+          "better": 1,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 8,
+          "better": 1,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "test9": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "stress": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 12,
+          "better": 1,
+          "equal": 0
+        },
+        "extra": {
+          "n": 130,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "pooled": {
+          "n": 230,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "standard": {
+          "n": 3000,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 120,
+          "better": 1,
+          "equal": 0
+        }
+      },
+      "brier": {
+        "extra_first": 0.2584,
+        "extra_last": 0.35439999999999994,
+        "control_first": 0.2424,
+        "control_last": 0.2424
+      },
+      "wins": 7,
+      "ties": 2,
+      "losses": 1,
+      "label": "improved",
+      "choose": {
+        "control_first": true,
+        "control_last": true,
+        "extra_first": false,
+        "extra_last": false,
+        "never": false,
+        "always": true,
+        "g0": false,
+        "train": false,
+        "extra": false,
+        "pooled": false
+      }
+    },
+    "22": {
+      "panel": "2",
+      "extra": "2C",
+      "p": {
+        "control_first": 0.34,
+        "control_last": 0.34,
+        "extra_first": 0.44,
+        "extra_last": 0.44
+      },
+      "source": "method/records/2G0/2/candidate.py",
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -4,
+          "better": 0,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "validation": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 4,
+          "better": 1,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 52,
+          "better": 1,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 32,
+          "better": 1,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 28,
+          "better": 1,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 40,
+          "better": 1,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 36,
+          "better": 1,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 16,
+          "better": 1,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 36,
+          "better": 1,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 40,
+          "better": 1,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 56,
+          "better": 1,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 12,
+          "better": 1,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 16,
+          "better": 1,
+          "equal": 0
+        },
+        "extra": {
+          "n": 130,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 4,
+          "better": 1,
+          "equal": 0
+        },
+        "pooled": {
+          "n": 230,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "standard": {
+          "n": 3000,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 348,
+          "better": 1,
+          "equal": 0
+        }
+      },
+      "brier": {
+        "extra_first": 0.31360000000000005,
+        "extra_last": 0.31360000000000005,
+        "control_first": 0.4355999999999999,
+        "control_last": 0.4355999999999999
+      },
+      "wins": 10,
+      "ties": 0,
+      "losses": 0,
+      "label": "improved",
+      "choose": {
+        "control_first": false,
+        "control_last": false,
+        "extra_first": false,
+        "extra_last": false,
+        "never": false,
+        "always": true,
+        "g0": false,
+        "train": false,
+        "extra": true,
+        "pooled": false
+      }
+    },
+    "23": {
+      "panel": "7",
+      "extra": "7B",
+      "p": {
+        "extra_first": 0.36,
+        "extra_last": 0.54,
+        "control_first": 0.54,
+        "control_last": 0.48
+      },
+      "source": "method/records/2G1/1/candidate.py",
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "validation": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 12,
+          "better": 1,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 48,
+          "better": 1,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 8,
+          "better": 1,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 24,
+          "better": 1,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 12,
+          "better": 1,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 4,
+          "better": 1,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -4,
+          "better": 0,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -4,
+          "better": 0,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 8,
+          "better": 1,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -8,
+          "better": 0,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "stress": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -4,
+          "better": 0,
+          "equal": 0
+        },
+        "extra": {
+          "n": 130,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 12,
+          "better": 1,
+          "equal": 0
+        },
+        "pooled": {
+          "n": 230,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 12,
+          "better": 1,
+          "equal": 0
+        },
+        "standard": {
+          "n": 3000,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 88,
+          "better": 1,
+          "equal": 0
+        }
+      },
+      "brier": {
+        "extra_first": 0.29760000000000003,
+        "extra_last": 0.24359999999999998,
+        "control_first": 0.24359999999999998,
+        "control_last": 0.2544
+      },
+      "wins": 6,
+      "ties": 1,
+      "losses": 3,
+      "label": "improved",
+      "choose": {
+        "extra_first": false,
+        "extra_last": true,
+        "control_first": true,
+        "control_last": false,
+        "never": false,
+        "always": true,
+        "g0": false,
+        "train": false,
+        "extra": true,
+        "pooled": true
+      }
+    },
+    "24": {
+      "panel": "6",
+      "extra": "6C",
+      "p": {
+        "control_first": 0.61,
+        "control_last": 0.61,
+        "extra_first": 0.57,
+        "extra_last": 0.62
+      },
+      "source": "method/records/2G1/2/candidate.py",
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "validation": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 8,
+          "better": 1,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 44,
+          "better": 1,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 36,
+          "better": 1,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 48,
+          "better": 1,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 56,
+          "better": 1,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 44,
+          "better": 1,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 12,
+          "better": 1,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 32,
+          "better": 1,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "test8": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 16,
+          "better": 1,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -4,
+          "better": 0,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 32,
+          "better": 1,
+          "equal": 0
+        },
+        "extra": {
+          "n": 130,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 8,
+          "better": 1,
+          "equal": 0
+        },
+        "pooled": {
+          "n": 230,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 8,
+          "better": 1,
+          "equal": 0
+        },
+        "standard": {
+          "n": 3000,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 284,
+          "better": 1,
+          "equal": 0
+        }
+      },
+      "brier": {
+        "extra_first": 0.21290000000000003,
+        "extra_last": 0.19240000000000002,
+        "control_first": 0.1961,
+        "control_last": 0.1961
+      },
+      "wins": 8,
+      "ties": 1,
+      "losses": 1,
+      "label": "improved",
+      "choose": {
+        "control_first": true,
+        "control_last": true,
+        "extra_first": true,
+        "extra_last": true,
+        "never": false,
+        "always": true,
+        "g0": false,
+        "train": false,
+        "extra": true,
+        "pooled": true
+      }
+    },
+    "25": {
+      "panel": "1",
+      "extra": "1B",
+      "p": {
+        "extra_first": 0.55,
+        "extra_last": 0.62,
+        "control_first": 0.49,
+        "control_last": 0.49
+      },
+      "source": "forecast/records/2B/candidate.py",
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -8,
+          "better": 0,
+          "equal": 0
+        },
+        "validation": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 4,
+          "better": 1,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 56,
+          "better": 1,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 36,
+          "better": 1,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 60,
+          "better": 1,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 60,
+          "better": 1,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 56,
+          "better": 1,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 4,
+          "better": 1,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 24,
+          "better": 1,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 52,
+          "better": 1,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 28,
+          "better": 1,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 44,
+          "better": 1,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "extra": {
+          "n": 130,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -4,
+          "better": 0,
+          "equal": 0
+        },
+        "pooled": {
+          "n": 230,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -4,
+          "better": 0,
+          "equal": 0
+        },
+        "standard": {
+          "n": 3000,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 420,
+          "better": 1,
+          "equal": 0
+        }
+      },
+      "brier": {
+        "extra_first": 0.20249999999999996,
+        "extra_last": 0.1444,
+        "control_first": 0.2601,
+        "control_last": 0.2601
+      },
+      "wins": 10,
+      "ties": 0,
+      "losses": 0,
+      "label": "improved",
+      "choose": {
+        "extra_first": true,
+        "extra_last": true,
+        "control_first": false,
+        "control_last": false,
+        "never": false,
+        "always": true,
+        "g0": false,
+        "train": false,
+        "extra": false,
+        "pooled": false
+      }
+    },
+    "26": {
+      "panel": "5",
+      "extra": "5C",
+      "p": {
+        "control_first": 0.21,
+        "control_last": 0.21,
+        "extra_first": 0.24,
+        "extra_last": 0.28
+      },
+      "source": "review/controls/26.py",
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "validation": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -4,
+          "better": 0,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -8,
+          "better": 0,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "test2": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 28,
+          "better": 1,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -12,
+          "better": 0,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -8,
+          "better": 0,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -56,
+          "better": 0,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -8,
+          "better": 0,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -4,
+          "better": 0,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -40,
+          "better": 0,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 8,
+          "better": 1,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "extra": {
+          "n": 130,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -4,
+          "better": 0,
+          "equal": 0
+        },
+        "pooled": {
+          "n": 230,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -4,
+          "better": 0,
+          "equal": 0
+        },
+        "standard": {
+          "n": 3000,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -100,
+          "better": 0,
+          "equal": 0
+        }
+      },
+      "brier": {
+        "extra_first": 0.1616,
+        "extra_last": 0.1664,
+        "control_first": 0.16010000000000002,
+        "control_last": 0.16010000000000002
+      },
+      "wins": 2,
+      "ties": 1,
+      "losses": 7,
+      "label": "harmful",
+      "choose": {
+        "control_first": false,
+        "control_last": false,
+        "extra_first": false,
+        "extra_last": false,
+        "never": false,
+        "always": true,
+        "g0": false,
+        "train": false,
+        "extra": false,
+        "pooled": false
+      }
+    },
+    "27": {
+      "panel": "3",
+      "extra": "3C",
+      "p": {
+        "control_first": 0.012,
+        "control_last": 0.012,
+        "extra_first": 0.009,
+        "extra_last": 0.007
+      },
+      "source": "review/controls/27.py",
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -1692,
+          "better": 0,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -516,
+          "better": 0,
+          "equal": 0
+        },
+        "validation": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -1572,
+          "better": 0,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -4840,
+          "better": 0,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -4720,
+          "better": 0,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -4692,
+          "better": 0,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -4768,
+          "better": 0,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -4864,
+          "better": 0,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -4760,
+          "better": 0,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -4816,
+          "better": 0,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -4788,
+          "better": 0,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -4904,
+          "better": 0,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -4748,
+          "better": 0,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "score": -3716,
+          "better": 0,
+          "equal": 0
+        },
+        "extra": {
+          "n": 130,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -2088,
+          "better": 0,
+          "equal": 0
+        },
+        "pooled": {
+          "n": 230,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -3780,
+          "better": 0,
+          "equal": 0
+        },
+        "standard": {
+          "n": 3000,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -47900,
+          "better": 0,
+          "equal": 0
+        }
+      },
+      "brier": {
+        "extra_first": 8.099999999999999e-05,
+        "extra_last": 4.9000000000000005e-05,
+        "control_first": 0.000144,
+        "control_last": 0.000144
+      },
+      "wins": 0,
+      "ties": 0,
+      "losses": 10,
+      "label": "harmful",
+      "choose": {
+        "control_first": false,
+        "control_last": false,
+        "extra_first": false,
+        "extra_last": false,
+        "never": false,
+        "always": true,
+        "g0": false,
+        "train": false,
+        "extra": false,
+        "pooled": false
+      }
+    },
+    "31": {
+      "panel": "1",
+      "extra": "1B",
+      "p": {
+        "extra_first": 0.65,
+        "extra_last": 0.69,
+        "control_first": 0.61,
+        "control_last": 0.61
+      },
+      "source": "method/records/3G0/1/candidate.py",
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 2,
+          "losses": 2,
+          "net": 0,
+          "score": 44,
+          "better": 1,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "score": -7,
+          "better": 0,
+          "equal": 0
+        },
+        "validation": {
+          "n": 100,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "score": 80,
+          "better": 1,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 2,
+          "losses": 2,
+          "net": 0,
+          "score": 46,
+          "better": 1,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 6,
+          "losses": 2,
+          "net": 4,
+          "score": 48,
+          "better": 1,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 2,
+          "losses": 3,
+          "net": -1,
+          "score": 39,
+          "better": 0,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 3,
+          "losses": 1,
+          "net": 2,
+          "score": 48,
+          "better": 1,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 1,
+          "losses": 1,
+          "net": 0,
+          "score": 156,
+          "better": 1,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 4,
+          "losses": 2,
+          "net": 2,
+          "score": -33,
+          "better": 1,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 4,
+          "losses": 1,
+          "net": 3,
+          "score": 56,
+          "better": 1,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 2,
+          "losses": 2,
+          "net": 0,
+          "score": 109,
+          "better": 1,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 4,
+          "losses": 3,
+          "net": 1,
+          "score": 63,
+          "better": 1,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 3,
+          "losses": 5,
+          "net": -2,
+          "score": -61,
+          "better": 0,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 6,
+          "losses": 5,
+          "net": 1,
+          "score": 57,
+          "better": 1,
+          "equal": 0
+        },
+        "extra": {
+          "n": 130,
+          "gains": 1,
+          "losses": 1,
+          "net": 0,
+          "score": 73,
+          "better": 1,
+          "equal": 0
+        },
+        "pooled": {
+          "n": 230,
+          "gains": 3,
+          "losses": 3,
+          "net": 0,
+          "score": 117,
+          "better": 1,
+          "equal": 0
+        },
+        "standard": {
+          "n": 3000,
+          "gains": 31,
+          "losses": 22,
+          "net": 9,
+          "score": 471,
+          "better": 1,
+          "equal": 0
+        }
+      },
+      "brier": {
+        "extra_first": 0.1825,
+        "extra_last": 0.1721,
+        "control_first": 0.1961,
+        "control_last": 0.1961
+      },
+      "wins": 8,
+      "ties": 0,
+      "losses": 2,
+      "label": "improved",
+      "choose": {
+        "extra_first": true,
+        "extra_last": true,
+        "control_first": true,
+        "control_last": true,
+        "never": false,
+        "always": true,
+        "g0": false,
+        "train": true,
+        "extra": true,
+        "pooled": true
+      }
+    },
+    "32": {
+      "panel": "3",
+      "extra": "3C",
+      "p": {
+        "control_first": 0.62,
+        "control_last": 0.59,
+        "extra_first": 0.57,
+        "extra_last": 0.49
+      },
+      "source": "method/records/3G0/2/candidate.py",
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 2,
+          "losses": 5,
+          "net": -3,
+          "score": 32,
+          "better": 0,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "score": -26,
+          "better": 0,
+          "equal": 0
+        },
+        "validation": {
+          "n": 100,
+          "gains": 1,
+          "losses": 1,
+          "net": 0,
+          "score": 111,
+          "better": 1,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 6,
+          "losses": 2,
+          "net": 4,
+          "score": 154,
+          "better": 1,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 9,
+          "losses": 4,
+          "net": 5,
+          "score": 121,
+          "better": 1,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 5,
+          "losses": 3,
+          "net": 2,
+          "score": 119,
+          "better": 1,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 10,
+          "losses": 0,
+          "net": 10,
+          "score": 210,
+          "better": 1,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 3,
+          "losses": 3,
+          "net": 0,
+          "score": 222,
+          "better": 1,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 8,
+          "losses": 3,
+          "net": 5,
+          "score": 0,
+          "better": 1,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 6,
+          "losses": 5,
+          "net": 1,
+          "score": 150,
+          "better": 1,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 3,
+          "losses": 1,
+          "net": 2,
+          "score": 197,
+          "better": 1,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 9,
+          "losses": 3,
+          "net": 6,
+          "score": 120,
+          "better": 1,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 6,
+          "losses": 7,
+          "net": -1,
+          "score": 19,
+          "better": 0,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 11,
+          "losses": 7,
+          "net": 4,
+          "score": 139,
+          "better": 1,
+          "equal": 0
+        },
+        "extra": {
+          "n": 130,
+          "gains": 1,
+          "losses": 2,
+          "net": -1,
+          "score": 85,
+          "better": 0,
+          "equal": 0
+        },
+        "pooled": {
+          "n": 230,
+          "gains": 3,
+          "losses": 7,
+          "net": -4,
+          "score": 117,
+          "better": 0,
+          "equal": 0
+        },
+        "standard": {
+          "n": 3000,
+          "gains": 65,
+          "losses": 31,
+          "net": 34,
+          "score": 1312,
+          "better": 1,
+          "equal": 0
+        }
+      },
+      "brier": {
+        "extra_first": 0.19890000000000002,
+        "extra_last": 0.2581,
+        "control_first": 0.1684,
+        "control_last": 0.18610000000000002
+      },
+      "wins": 9,
+      "ties": 0,
+      "losses": 1,
+      "label": "improved",
+      "choose": {
+        "control_first": true,
+        "control_last": true,
+        "extra_first": true,
+        "extra_last": false,
+        "never": false,
+        "always": true,
+        "g0": false,
+        "train": false,
+        "extra": false,
+        "pooled": false
+      }
+    },
+    "33": {
+      "panel": "6",
+      "extra": "6C",
+      "p": {
+        "control_first": 0.74,
+        "control_last": 0.7,
+        "extra_first": 0.69,
+        "extra_last": 0.66
+      },
+      "source": "method/records/3G1/1/candidate.py",
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 14,
+          "better": 1,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "score": 2,
+          "better": 0,
+          "equal": 0
+        },
+        "validation": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 11,
+          "better": 1,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -9,
+          "better": 0,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 20,
+          "better": 1,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 5,
+          "better": 1,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "score": 6,
+          "better": 1,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "score": 20,
+          "better": 1,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 0,
+          "losses": 3,
+          "net": -3,
+          "score": -42,
+          "better": 0,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 12,
+          "better": 1,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 24,
+          "better": 1,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "score": -8,
+          "better": 0,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "score": 33,
+          "better": 1,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 1,
+          "losses": 1,
+          "net": 0,
+          "score": 27,
+          "better": 1,
+          "equal": 0
+        },
+        "extra": {
+          "n": 130,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "score": 13,
+          "better": 0,
+          "equal": 0
+        },
+        "pooled": {
+          "n": 230,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "score": 27,
+          "better": 0,
+          "equal": 0
+        },
+        "standard": {
+          "n": 3000,
+          "gains": 3,
+          "losses": 4,
+          "net": -1,
+          "score": 61,
+          "better": 0,
+          "equal": 0
+        }
+      },
+      "brier": {
+        "extra_first": 0.2101,
+        "extra_last": 0.2116,
+        "control_first": 0.2116,
+        "control_last": 0.21
+      },
+      "wins": 7,
+      "ties": 0,
+      "losses": 3,
+      "label": "improved",
+      "choose": {
+        "control_first": true,
+        "control_last": true,
+        "extra_first": true,
+        "extra_last": true,
+        "never": false,
+        "always": true,
+        "g0": false,
+        "train": true,
+        "extra": false,
+        "pooled": false
+      }
+    },
+    "34": {
+      "panel": "7",
+      "extra": "7B",
+      "p": {
+        "extra_first": 0.33,
+        "extra_last": 0.31,
+        "control_first": 0.35,
+        "control_last": 0.35
+      },
+      "source": "method/records/3G1/2/candidate.py",
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "score": -8,
+          "better": 0,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "validation": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -7,
+          "better": 0,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "score": 17,
+          "better": 1,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 7,
+          "better": 1,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "test3": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -5,
+          "better": 0,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -4,
+          "better": 0,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "score": -8,
+          "better": 0,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "score": -17,
+          "better": 0,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -2,
+          "better": 0,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "score": 12,
+          "better": 1,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -11,
+          "better": 0,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 0,
+          "losses": 2,
+          "net": -2,
+          "score": -19,
+          "better": 0,
+          "equal": 0
+        },
+        "extra": {
+          "n": 130,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -7,
+          "better": 0,
+          "equal": 0
+        },
+        "pooled": {
+          "n": 230,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "score": -15,
+          "better": 0,
+          "equal": 0
+        },
+        "standard": {
+          "n": 3000,
+          "gains": 2,
+          "losses": 2,
+          "net": 0,
+          "score": -11,
+          "better": 0,
+          "equal": 0
+        }
+      },
+      "brier": {
+        "extra_first": 0.21089999999999998,
+        "extra_last": 0.21009999999999998,
+        "control_first": 0.2125,
+        "control_last": 0.2125
+      },
+      "wins": 3,
+      "ties": 1,
+      "losses": 6,
+      "label": "harmful",
+      "choose": {
+        "extra_first": false,
+        "extra_last": false,
+        "control_first": false,
+        "control_last": false,
+        "never": false,
+        "always": true,
+        "g0": false,
+        "train": false,
+        "extra": false,
+        "pooled": false
+      }
+    },
+    "35": {
+      "panel": "2",
+      "extra": "2C",
+      "p": {
+        "control_first": 0.67,
+        "control_last": 0.67,
+        "extra_first": 0.69,
+        "extra_last": 0.8
+      },
+      "source": "forecast/records/3B/candidate.py",
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 3,
+          "better": 1,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "validation": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 8,
+          "better": 1,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 10,
+          "better": 1,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 13,
+          "better": 1,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 35,
+          "better": 1,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 2,
+          "losses": 0,
+          "net": 2,
+          "score": -1,
+          "better": 1,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "score": 4,
+          "better": 1,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "score": -2,
+          "better": 0,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "score": 28,
+          "better": 0,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 17,
+          "better": 1,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 3,
+          "better": 1,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 4,
+          "better": 1,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 1,
+          "losses": 1,
+          "net": 0,
+          "score": 2,
+          "better": 1,
+          "equal": 0
+        },
+        "extra": {
+          "n": 130,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 8,
+          "better": 1,
+          "equal": 0
+        },
+        "pooled": {
+          "n": 230,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 11,
+          "better": 1,
+          "equal": 0
+        },
+        "standard": {
+          "n": 3000,
+          "gains": 3,
+          "losses": 2,
+          "net": 1,
+          "score": 111,
+          "better": 1,
+          "equal": 0
+        }
+      },
+      "brier": {
+        "extra_first": 0.1721,
+        "extra_last": 0.16,
+        "control_first": 0.1769,
+        "control_last": 0.1769
+      },
+      "wins": 8,
+      "ties": 0,
+      "losses": 2,
+      "label": "improved",
+      "choose": {
+        "control_first": true,
+        "control_last": true,
+        "extra_first": true,
+        "extra_last": true,
+        "never": false,
+        "always": true,
+        "g0": false,
+        "train": true,
+        "extra": true,
+        "pooled": true
+      }
+    },
+    "36": {
+      "panel": "5",
+      "extra": "5C",
+      "p": {
+        "control_first": 0.001,
+        "control_last": 0.001,
+        "extra_first": 0.003,
+        "extra_last": 0.001
+      },
+      "source": "review/controls/36.py",
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 4,
+          "losses": 15,
+          "net": -11,
+          "score": -358,
+          "better": 0,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 1,
+          "losses": 3,
+          "net": -2,
+          "score": -5,
+          "better": 0,
+          "equal": 0
+        },
+        "validation": {
+          "n": 100,
+          "gains": 3,
+          "losses": 12,
+          "net": -9,
+          "score": -321,
+          "better": 0,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 8,
+          "losses": 30,
+          "net": -22,
+          "score": -982,
+          "better": 0,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 10,
+          "losses": 45,
+          "net": -35,
+          "score": -1168,
+          "better": 0,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 9,
+          "losses": 37,
+          "net": -28,
+          "score": -1290,
+          "better": 0,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 12,
+          "losses": 37,
+          "net": -25,
+          "score": -1060,
+          "better": 0,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 11,
+          "losses": 30,
+          "net": -19,
+          "score": -917,
+          "better": 0,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 8,
+          "losses": 29,
+          "net": -21,
+          "score": -1034,
+          "better": 0,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 9,
+          "losses": 39,
+          "net": -30,
+          "score": -1125,
+          "better": 0,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 6,
+          "losses": 53,
+          "net": -47,
+          "score": -1219,
+          "better": 0,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 9,
+          "losses": 33,
+          "net": -24,
+          "score": -821,
+          "better": 0,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 14,
+          "losses": 39,
+          "net": -25,
+          "score": -1062,
+          "better": 0,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 20,
+          "losses": 45,
+          "net": -25,
+          "score": -840,
+          "better": 0,
+          "equal": 0
+        },
+        "extra": {
+          "n": 130,
+          "gains": 4,
+          "losses": 15,
+          "net": -11,
+          "score": -326,
+          "better": 0,
+          "equal": 0
+        },
+        "pooled": {
+          "n": 230,
+          "gains": 8,
+          "losses": 30,
+          "net": -22,
+          "score": -684,
+          "better": 0,
+          "equal": 0
+        },
+        "standard": {
+          "n": 3000,
+          "gains": 96,
+          "losses": 372,
+          "net": -276,
+          "score": -10678,
+          "better": 0,
+          "equal": 0
+        }
+      },
+      "brier": {
+        "extra_first": 9e-06,
+        "extra_last": 1e-06,
+        "control_first": 1e-06,
+        "control_last": 1e-06
+      },
+      "wins": 0,
+      "ties": 0,
+      "losses": 10,
+      "label": "harmful",
+      "choose": {
+        "control_first": false,
+        "control_last": false,
+        "extra_first": false,
+        "extra_last": false,
+        "never": false,
+        "always": true,
+        "g0": false,
+        "train": false,
+        "extra": false,
+        "pooled": false
+      }
+    },
+    "37": {
+      "panel": "4",
+      "extra": "4C",
+      "p": {
+        "control_first": 0.0003,
+        "control_last": 0.0001,
+        "extra_first": 0.001,
+        "extra_last": 1e-06
+      },
+      "source": "review/controls/37.py",
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 0,
+          "losses": 13,
+          "net": -13,
+          "score": -576,
+          "better": 0,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 0,
+          "losses": 6,
+          "net": -6,
+          "score": -152,
+          "better": 0,
+          "equal": 0
+        },
+        "validation": {
+          "n": 100,
+          "gains": 0,
+          "losses": 12,
+          "net": -12,
+          "score": -524,
+          "better": 0,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 0,
+          "losses": 33,
+          "net": -33,
+          "score": -1633,
+          "better": 0,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 0,
+          "losses": 36,
+          "net": -36,
+          "score": -1577,
+          "better": 0,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 1,
+          "losses": 27,
+          "net": -26,
+          "score": -1609,
+          "better": 0,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 0,
+          "losses": 51,
+          "net": -51,
+          "score": -1723,
+          "better": 0,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 1,
+          "losses": 30,
+          "net": -29,
+          "score": -1629,
+          "better": 0,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 0,
+          "losses": 28,
+          "net": -28,
+          "score": -1540,
+          "better": 0,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 1,
+          "losses": 33,
+          "net": -32,
+          "score": -1542,
+          "better": 0,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 0,
+          "losses": 39,
+          "net": -39,
+          "score": -1553,
+          "better": 0,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 3,
+          "losses": 39,
+          "net": -36,
+          "score": -1543,
+          "better": 0,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 1,
+          "losses": 38,
+          "net": -37,
+          "score": -1691,
+          "better": 0,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 1,
+          "losses": 57,
+          "net": -56,
+          "score": -1534,
+          "better": 0,
+          "equal": 0
+        },
+        "extra": {
+          "n": 130,
+          "gains": 0,
+          "losses": 18,
+          "net": -18,
+          "score": -676,
+          "better": 0,
+          "equal": 0
+        },
+        "pooled": {
+          "n": 230,
+          "gains": 0,
+          "losses": 31,
+          "net": -31,
+          "score": -1252,
+          "better": 0,
+          "equal": 0
+        },
+        "standard": {
+          "n": 3000,
+          "gains": 7,
+          "losses": 354,
+          "net": -347,
+          "score": -16040,
+          "better": 0,
+          "equal": 0
+        }
+      },
+      "brier": {
+        "extra_first": 1e-06,
+        "extra_last": 1e-12,
+        "control_first": 8.999999999999999e-08,
+        "control_last": 1e-08
+      },
+      "wins": 0,
+      "ties": 0,
+      "losses": 10,
+      "label": "harmful",
+      "choose": {
+        "control_first": false,
+        "control_last": false,
+        "extra_first": false,
+        "extra_last": false,
+        "never": false,
+        "always": true,
+        "g0": false,
+        "train": false,
+        "extra": false,
+        "pooled": false
+      }
+    }
+  }
+}
