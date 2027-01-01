@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>找到了反例，就能选对版本吗？ · T34</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f36;--muted:#526971;--green:#006650;--rust:#a33c15;--bg:#f2f4f3}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:30px clamp(12px,3vw,32px)}
+h1,h2,h3,p{margin:0 0 .5em}h1{font-size:clamp(25px,4vw,36px);line-height:1.32;text-wrap:balance}h2{font-size:19px}h3{font-size:16px}
+small,.note{color:var(--muted);font-size:14px}
+.kicker{font-weight:700;color:var(--green);font-size:14px;letter-spacing:.1em;margin-bottom:.5rem}
+nav,.flex{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+section{border:1px solid #d9e1df;border-radius:17px;margin:16px 0;background:white;padding:clamp(14px,2.5vw,24px)}
+button,select{font:inherit;font-size:15px;cursor:pointer;color:inherit;background:white;border:1px solid #a6b7bc;border-radius:8px;padding:6px 10px}
+button:hover,select:hover,button[aria-pressed=true]{border-color:#068164;background:#e8f6f1}
+select{max-width:100%}#versions{display:flex;flex-wrap:wrap;gap:7px;padding:6px 0 14px}
+#versions button[aria-pressed=true]{background:#143840;color:white}
+.cardgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+article{background:#f1f5f5;border-radius:12px;padding:15px}
+.line{display:grid;grid-template-columns:4.5em minmax(0,1fr) 8.7em;align-items:center;gap:6px;font-size:14px;margin-top:11px}
+.line b{text-align:right;font-weight:550}
+.track{background:#d5dfe0;border-radius:4px;height:11px;overflow:hidden}
+.fill{height:100%;background:#406e83}.line:first-of-type .fill{background:#cd5b2c}
+details>summary{cursor:pointer;font-weight:600}
+#status{background:#173940;color:white;padding:14px 16px;border-radius:10px;font-size:15px}
+#prediction{padding:12px 0 0}
+#prediction details{padding:8px 0;border-top:1px solid #e1eaea}
+#chain{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:8px 0 15px}
+#chain div{text-align:center;padding:7px 0;border-radius:6px}
+#chain span{display:block;font-size:13px}
+.good{background:#dff2eb;color:#105d4c}.bad{background:#ffe7db;color:#913a17}.tie{background:#eaeef3;color:#395367}
+.scroll{overflow:auto;margin:10px 0}
+table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:15px}
+th,td{padding:8px;text-align:right;border-bottom:1px solid #dfe5e6}th{font-weight:500;color:#415961}
+th:first-child,td:first-child{text-align:left}
+tr:nth-child(odd) td{background:#f6f9f8}
+@media(max-width:700px){
+.cardgrid{grid-template-columns:1fr}
+#chain{grid-template-columns:repeat(5,1fr)}
+article{padding:10px}
+#versions button{padding:5px 7px}
+.line{grid-template-columns:4.1em minmax(0,1fr) 8.7em;font-size:13px}
+}
+</style>
+<main>
+<div class="kicker">HEURISTIC LEARNING LAB　/　T34</div>
+<h1>找到了反例，就能选对版本吗？</h1>
+<p>先看训练胜出的改写如何接受检验，再看评审的取舍能否经得住十批新开局。</p>
+<section>
+<nav><h2>选一份训练胜出的改写</h2><small>1 开头是供水，3 开头是棱镜</small></nav>
+<div id="versions"></div>
+<h2 id="title"></h2>
+<p id="train" class="note"></p>
+<div id="status"></div>
+<div class="cardgrid" id="charts"></div>
+<p class="note">反例指原来赢、改写后输。翻胜指原来输、改写后赢。条长按每张图内最高反例率缩放。对新开局的排序结果未反馈给评审。</p>
+<details id="hypothesis"><summary>查看主动评审最初的假设和选样依据</summary><p id="risk"></p><p id="plan"></p></details>
+</section>
+<section>
+<h2>三位评审的选择</h2>
+<p class="note">概率表示在新一批 300 局中严格胜过首版的可能性。超过 50% 会采用。展开查看原始判断。</p>
+<div id="prediction"></div>
+<h3 style="margin-top:15px">十批标准测试</h3>
+<div id="chain"></div>
+<p class="note">每格从上到下是整批结果、净胜局和总分差。先比胜局数，再比总分。至少六批胜出记为改进，至少六批落败记为退步。</p>
+<p id="outcome"></p>
+</section>
+<section>
+<nav><h2>所有候选的模拟选择</h2><select id="subset" aria-label="来源"><option value="all">全部晋级版本</option><option value="historical">历史改写</option><option value="variants">参数变体</option></select></nav>
+<div id="count" class="note"></div>
+<div class="scroll"><table><thead><tr><th>方法</th><th>采用</th><th>误收退步</th><th>错拒改进</th><th>标准净胜</th><th>压力净胜</th><th>Brier ↓</th></tr></thead><tbody id="policy"></tbody></table></div>
+<p class="note">未采用时保留首版。每个候选各算一次选择，同一题各版本使用相同测试开局。Brier 越低，概率预测越准。分母为零时记未知。</p>
+</section>
+<p class="note" id="primary"></p>
+</main>
+<script>
+const data=__DATA__,names={"106":"降低单库缺水惩罚","108":"提高单库缺水惩罚","110":"减半总水量不足惩罚","118":"降低副渠需求估计","301":"按增亮行复评分光组合","302":"中盘多看一轮","304":"用较低分片探相位","305":"第二次分光最多推迟一轮","308":"失配代价偏重平均片值","309":"按平均片值估计失配代价","318":"把规划时的预报可信度向六成收缩"}
+const $=id=>document.getElementById(id)
+const titles={active:'主动选样',random:'随机抽样',think:'仅重评'}
+const labels={improved:'改进',harmful:'退步',unclear:'未定'}
+const rule={always:'全部采用',never:'全部保留 A',active:'主动样本胜出',random:'随机样本胜出'}
+const pct=v=>Number((v*100).toFixed(2))+'%'
+const sign=x=>(x>0?'+':'')+String(x).replace('-','−')
+const ratio=(a,b)=>b?a+'/'+b:'未知'
+function add(parent,tag,text='',cls=''){
+ const item=document.createElement(tag)
+ item.textContent=text;item.className=cls;parent.append(item);return item
+}
+function chart(title,keys,samples){
+ const panel=add($('charts'),'article')
+ add(panel,'h3',title)
+ const high=Math.max(...samples.map(s=>s.losses/s.n),.00001)
+ samples.forEach((s,i)=>{
+  const row=add(panel,'div','','line')
+  add(row,'span',keys[i])
+  const fill=add(add(row,'div','','track'),'div','','fill')
+  fill.style.width=(s.losses/s.n/high*100)+'%'
+  add(row,'b',s.losses+'/'+s.n+' · '+pct(s.losses/s.n))
+ })
+ return panel
+}
+function show(g){
+ const r=data.studies[g],d=r.paired
+ for(const b of $('versions').children)b.setAttribute('aria-pressed',b.textContent===g)
+ $('title').textContent=g+' · '+names[g]
+ $('train').textContent='训练 100 局，翻胜 '+d.train.gains+' 局，退步 '+d.train.losses+' 局，总分差 '+sign(d.train.score)+'。追加的两组样本重叠 '+r.overlap+' 局。'
+ $('status').textContent='主动组事先设定的反例门槛为 '+r.limit+' 局，实际发现 '+d.active.losses+' 局。'+(r.hit?'达到':'未达到')+'数量门槛。'
+ $('risk').textContent=r.text.active_first.risk
+ $('plan').textContent=r.text.active_first.test
+ $('charts').replaceChildren()
+ const a=chart('追加验证 · 反例率',['主动','随机'],[d.active,d.random])
+ add(a,'div','主动组和随机组分别翻胜 '+d.active.gains+' 局和 '+d.random.gains+' 局。','note')
+ const t=r.strata
+ const b=chart('新开局 · 同一规则筛选的反例率',['最高 20%','其余 80%'],[t.top,t.rest])
+ add(b,'div','两层分别翻胜 '+t.top.gains+' 局和 '+t.rest.gains+' 局。','note')
+ $('prediction').replaceChildren()
+ for(const [arm,name] of Object.entries(titles)){
+  const before=r.text[arm+'_first'],after=r.text[arm+'_last']
+  const item=add($('prediction'),'details')
+  const heading=add(item,'summary')
+  add(heading,'span',name+'　'+pct(before.p)+' → '+pct(after.p)+'　'+(after.p>.5?'采用改写':'保留首版'))
+  add(item,'p','初评　'+before.reason)
+  add(item,'p','假设　'+before.risk)
+  add(item,'p','实验计划　'+before.test)
+  add(item,'p','复评　'+after.reason)
+  add(item,'p','风险　'+after.risk,'note')
+ }
+ $('chain').replaceChildren()
+ for(let i=0;i<10;i++){
+  const s=d['test'+i]
+  const box=add($('chain'),'div',s.better?'胜':s.equal?'平':'负',s.better?'good':s.equal?'tie':'bad')
+  add(box,'span',sign(s.net));add(box,'span',sign(s.score))
+ }
+ $('outcome').textContent=labels[r.label]+' · '+r.wins+' 胜 '+r.ties+' 平 '+r.losses+' 负　/　标准净胜 '+sign(d.standard.net)+' 局　/　压力净胜 '+sign(d.stress.net)+' 局'
+}
+function table(){
+ const subset=data.subsets[$('subset').value],n=subset.labels
+ $('count').textContent=n.improved+' 份改进　/　'+n.harmful+' 份退步　/　'+n.unclear+' 份未定'
+ $('policy').replaceChildren()
+ for(const [k,row] of Object.entries(subset.choices)){
+  const line=add($('policy'),'tr')
+  const method=rule[k]??titles[k.split('_')[0]]+(k.endsWith('_first')?' · 初评':' · 复评')
+  for(const v of [method,row.picked.length,ratio(row.false_accept.length,n.harmful),ratio(row.false_reject.length,n.improved),sign(row.standard.net),sign(row.stress.net),subset.brier[k]?.toFixed(4)??'—'])add(line,'td',v)
+ }
+}
+for(const g of Object.keys(data.studies)){
+ const button=add($('versions'),'button',g)
+ button.title=names[g];button.onclick=()=>show(g)
+}
+$('subset').onchange=table
+const p=data.primary
+$('primary').textContent='主动与随机的 Brier 变化差为 '+sign(+p.delta.toFixed(5))+'，负值有利于主动组。按评审组交换处理，双侧精确检验 p = '+p.p.toFixed(4)+'。'
+show('106');table()
+</script>
+</html>

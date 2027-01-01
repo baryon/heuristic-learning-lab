@@ -1,0 +1,2 @@
+# Preserve the exact submitted bytes of rankers sealed before assignment.
+records/*/rank.py -text whitespace=-blank-at-eof
