@@ -1,0 +1,280 @@
+--- parent
++++ A2
+@@ -1 +1,2 @@
+-"""三拍预告和第四拍的条件规划。只缓存公开规则的递推值。"""
++import itertools
++"""三拍预告、两次条件积分与剩余得分分布。只缓存公开规则的递推值。"""
+@@ -56,0 +58,104 @@
++# 每个分数的计数占一段二进制位。最多有十五个未知尾拍。
++# 多项式相乘等同于将两段独立得分按和归并。
++_BITS = _UNIT[15].bit_length()
++_RADIX = 1 << _BITS
++_MASK = _RADIX - 1
++
++
++@lru_cache(None)
++def _second(stress, available):
++    # 两拍中的后一拍只需最高和次高机。恰好占用最高机时取次高。
++    weights = {}
++    for sample in itertools.product(range(1,6), repeat=len(available)):
++        order = sorted(zip(sample,available), key=lambda item: (-item[0],item[1]))
++        hi = order[0] if order else (0,0)
++        lo = order[1] if len(order)>1 else (0,0)
++        weight = (3 if stress else 4)*5**(4-len(available))
++        if stress and len(set(sample)) <= 1:
++            weight += 625 if not sample else 125
++        key = hi,lo
++        weights[key] = weights.get(key,0)+weight
++    return weights
++
++
++@lru_cache(None)
++def _blocks(stress, first, second):
++    # 先合并后一拍同类分值，再按前一拍各相机的得分事件递增积分。
++    weights = {}
++    for (hi,lo),mass in _second(stress,second).items():
++        events = []
++        common = [(-1,)]*5
++        counts = [0,5,5,5,5]
++        for a in (0,)+first:
++            val,b = lo if a==hi[1] and a else hi
++            counts[a] = 0
++            for x in (range(1,6) if a else (0,)):
++                # 同分时优先两拍后剩余冷却之和较小，再优先短冷却的后一拍。
++                event = x+val,-max(0,a-1)-b,-b,-a
++                events.append(event)
++                if not a:
++                    common = [event]*5
++                elif event>common[x-1]:
++                    common[x-1] = event
++        events.sort()
++        prev = 0
++        for score,_,neg_b,neg_a in events:
++            counts[-neg_a] += 1
++            total = counts[0]*counts[1]*counts[2]*counts[3]*counts[4]
++            if total>prev:
++                key = score,-neg_a,-neg_b
++                weights[key] = weights.get(key,0)+mass*(3 if stress else 4)*(total-prev)
++                prev=total
++        if stress:
++            for score,_,neg_b,neg_a in common:
++                key = score,-neg_a,-neg_b
++                weights[key] = weights.get(key,0)+mass*125
++    return weights
++
++
++@lru_cache(None)
++def _kernel(stress, state):
++    m1=dict(_moves(state))
++    first=tuple(a for a in m1 if a)
++    second=tuple(b for b,_ in _moves(m1[0]) if b)
++    rows={}
++    for (score,a,b),mass in _blocks(stress,first,second).items():
++        after=dict(_moves(m1[a]))[b]
++        if after not in rows:
++            rows[after]=[0,0,0]
++        row=rows[after]
++        row[0]+=mass<<(_BITS*score)
++        row[1]+=mass
++        row[2]+=mass*score
++    return tuple((after,*row) for after,row in rows.items())
++
++
++@lru_cache(None)
++def _distribution(stress, state, n):
++    if n==0:
++        return 1,0
++    poly=mean=0
++    if n==1:
++        m=state.count(0)
++        if not m:
++            return 2500,0
++        for x in range(1,6):
++            mass=(x**m-(x-1)**m)*5**(4-m)*(3 if stress else 4)
++            if stress:
++                mass+=125
++            poly+=mass<<(_BITS*x)
++            mean+=x*mass
++    else:
++        for after,block,mass,points in _kernel(stress,state):
++            future,expected=_distribution(stress,after,n-2)
++            poly+=block*future
++            mean+=expected*mass+points*_UNIT[n-2]
++    return poly,mean
++
++
++@lru_cache(None)
++def _suffix(stress, state, n):
++    poly,_=_distribution(stress,state,n)
++    return poly*((1 << (_BITS*(5*n+1)))-1)//_MASK
++
++
+@@ -59,18 +164,8 @@
+-    """窗外近似为只能看当拍的最优决策。need=None 表示按期望分规划。"""
+-    if n == 0:
+-        return int(need is not None and need <= 0), 0
+-    if need is not None and (need <= 0 or need > 5 * n):
+-        return (_UNIT[n] if need <= 0 else 0), _tail(stress, state, n, None)[1]
+-    rows = [None] * 5
+-    for action, after in _moves(state):
+-        row = []
+-        if need is None:
+-            _, value = _tail(stress, after, n - 1, None)
+-            for r in (range(1, 6) if action else (0,)):
+-                row.append((0, value + r * _UNIT[n-1]))
+-        else:
+-            for r in (range(1, 6) if action else (0,)):
+-                p, value = _tail(stress, after, n - 1, need - r)
+-                row.append((p, value + r * _UNIT[n-1]))
+-        rows[action] = row
+-    return _expect(stress, rows)
++    _,mean=_distribution(stress,state,n)
++    if need is None or need>5*n:
++        return 0,mean
++    if need<=0:
++        return _UNIT[n],mean
++    cumulative = _suffix(stress,state,n)
++    misses = (cumulative >> (_BITS*(need-1))) & _MASK
++    return _UNIT[n]-misses,mean
+@@ -115,0 +211,110 @@
++# 第四拍的四机值向量按 5 进制顺序排列。
++# 第四、第五拍各自都有共用分与独立分两种情况。
++def _lift(stress, row):
++    # row 是每个第五拍动作、分值对应的最好路径价值
++    wait = row[0]
++    events = []
++    counts = [5] * 5
++    common = [wait]*5
++    for i in (1,2,3,4):
++        vals = row[5*i-4:5*i+1]
++        if vals[-1] <= wait:
++            continue
++        counts[i] = 0
++        for j,val in enumerate(vals):
++            if val < wait:
++                val = wait
++            events.append((val,i))
++            if stress and val > common[j]:
++                common[j] = val
++    if not events:
++        return wait*2500
++    events.sort()
++    previous = value = 0
++    for val,i in events:
++        counts[i] += 1
++        total = counts[1]*counts[2]*counts[3]*counts[4]
++        value += (total-previous)*val
++        previous = total
++    return value*3+sum(common)*125 if stress else value*4
++
++
++def _plan(stress, state, values, n, need):
++    first, second, third = values
++    # 胜算计数的最小差是 1，乘足够大的整数即可优先于所有得分差。
++    unit = _UNIT[n]
++    factor = 128*_UNIT[n+2]
++    @lru_cache(None)
++    def integrate(row):
++        if need is None:
++            row = (row[0],) + tuple(x+r*unit for x in row[1:] for r in range(1,6))
++        return _lift(stress, row)
++
++    @lru_cache(None)
++    def plan_after_two(after_b, given):
++        # 表的一个格子为固定第四拍动作 d 与得分 r、第五拍动作 e
++        # 与得分 v 时，最好的第三拍选择。只求期望时 v 可最后补加。
++        size = 21 if need is not None else 5
++        empty = -16*unit
++        table = [[[empty]*size for r in range(5)] for d in range(5)]
++        for c,sc in _moves(after_b):
++            subtotal = given + third[c]
++            for d,sd in _moves(sc):
++                for e,se in _moves(sd):
++                    if need is None:
++                        base = subtotal*unit + _tail(stress,se,n,None)[1]
++                        for r in (range(1,6) if d else (0,)):
++                            row = table[d][r-1]
++                            value = base+r*unit
++                            if value > row[e]:
++                                row[e] = value
++                    else:
++                        for r in (range(1,6) if d else (0,)):
++                            row = table[d][r-1]
++                            for v in (range(1,6) if e else (0,)):
++                                j = 5*e-5+v if e else 0
++                                score = subtotal+r+v
++                                p,y = _tail(stress,se,n,need-score)
++                                value = p*factor + score*unit + y
++                                if value > row[j]:
++                                    row[j] = value
++        # 按第四拍分值依次更新各第五拍候选的价值。相同向量归并。
++        wait = tuple(table[0][-1])
++        keys = [0]
++        rows = [wait]
++        for alternatives in table[1:]:
++            if alternatives[-1][0] == empty:
++                keys = [k for k in keys for _ in range(5)]
++                continue
++            merged = {}
++            index = []
++            for base in rows:
++                for alt in alternatives:
++                    row = tuple(a if a>b else b for a,b in zip(base,alt))
++                    index.append(merged.setdefault(row,len(merged)))
++            keys = [index[j] for k in keys for j in range(5*k,5*k+5)]
++            rows = merged
++        scores = [integrate(row) for row in rows]
++        return [scores[k] for k in keys]
++
++    best = None
++    for a,sa in _moves(state):
++        possible = [(sb,first[a]+second[b]) for b,sb in _moves(sa)]
++        candidates = []
++        for sb,given in possible:
++            if any(g >= given and other != sb and all(x<=y for x,y in zip(other,sb))
++                   for other,g in possible):
++                continue
++            candidates.append(plan_after_two(sb,given))
++        # 第二拍知道第四拍，还不能看第五拍。
++        row = list(map(max,zip(*candidates))) if len(candidates)>1 else candidates[0]
++        total = 3*sum(row)+125*sum(row[::156]) if stress else 4*sum(row)
++        key = (total,first[a],-a)
++        if best is None or key > best:
++            best = key
++            action = a
++    integrate.cache_clear()
++    plan_after_two.cache_clear()
++    return action
++
++
+@@ -128,14 +333,16 @@
+-    # 看不见的拍数不多于最长冷却加一时做过线概率递推，
+-    # 更远期用期望分，避免把长期缺少预告的低胜算误当真实胜算。
+-    threshold = need if 0 < need <= 5 * left and left <= 8 else None
+-    best = None
+-    for a, after_a in _moves(state):
+-        first = values[0][a]
+-        if left <= 3:
+-            result = (0, first + _known(after_a, values[1:]))
+-        else:
+-            result = _forecast(stress, after_a, values, first, left - 4, threshold)
+-        key = (result, first, -a)
+-        if best is None or key > best:
+-            best = key
+-            action = a
++    # 余下的分布由两拍分块积分得到。
++    threshold = need if 0 < need <= 5 * left else None
++    if left >= 5:
++        action = _plan(stress, state, values, left-5, threshold)
++    else:
++        best = None
++        for a, after_a in _moves(state):
++            first = values[0][a]
++            if left <= 3:
++                result = (0, first + _known(after_a, values[1:]))
++            else:
++                result = _forecast(stress, after_a, values, first, left - 4, threshold)
++            key = (result, first, -a)
++            if best is None or key > best:
++                best = key
++                action = a

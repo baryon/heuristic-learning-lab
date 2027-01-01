@@ -1,0 +1,215 @@
+--- parent
++++ R2
+@@ -1 +1 @@
+-"""三拍预告和第四拍的条件规划。只缓存公开规则的递推值。"""
++"""三拍预告和后续条件规划。只缓存公开规则的递推值。"""
+@@ -115,0 +116,195 @@
++# 第四拍四元组的顺序按相机 1 到 4 作字典序排列。
++def _options(stress, state, third, prefix, n, need, unit):
++    # d 为第四拍动作，x 为所得分；列表中每列分别表示某个
++    # 第五拍动作、分值。按该列择优选取第三拍动作 c。
++    groups = [[] for _ in range(5)]
++    for c, after_c in _moves(state):
++        k = prefix + third[c]
++        for d, after_d in _moves(after_c):
++            for e, after_e in _moves(after_d):
++                groups[d].append((k, e, after_e))
++    width = 5 if need is None else 21
++    current = [(-1,) * width]
++    for d, paths in enumerate(groups):
++        if not paths:
++            current = [a for a in current for _ in range(5)]
++            continue
++        if need is None:
++            base = [-1] * width
++            for k, e, state in paths:
++                score = k * unit + _tail(stress, state, n, None)[1]
++                if score > base[e]:
++                    base[e] = score
++            rows = [tuple(v + x*unit if v >= 0 else v for v in base)
++                    for x in (range(1,6) if d else (0,))]
++        else:
++            rows = []
++            for x in (range(1,6) if d else (0,)):
++                base = [-1] * width
++                for k, e, state in paths:
++                    for y in (range(1,6) if e else (0,)):
++                        q = k + x + y
++                        p, v = _tail(stress, state, n, need-q)
++                        value = p * (128 * _UNIT[n+2]) + v + q * unit
++                        j = (e-1)*5+y if e else 0
++                        if value > base[j]:
++                            base[j] = value
++                rows.append(tuple(base))
++        if d == 0:
++            current = rows
++        else:
++            current = [tuple(map(max, a, b)) for a in current for b in rows]
++    return current
++
++
++def _fifth(stress, vals, need, unit):
++    # 等待可行；第五拍四机各有五档，期望分分支只需存每机的截距。
++    wait = vals[0]
++    events = []
++    common = [wait]*5
++    counts = [0]*4
++    for i in range(4):
++        if need is None:
++            gain = vals[i+1]
++            if gain < 0 or gain + 5*unit <= wait:
++                counts[i] = 5
++                continue
++            row = (gain+y*unit for y in range(1,6))
++        else:
++            row = vals[i*5+1:i*5+6]
++        for j, v in enumerate(row):
++            if v <= wait:
++                counts[i] += 1
++                continue
++            events.append((v,i))
++            if stress and v > common[j]:
++                common[j] = v
++    events.sort()
++    # 从最低值向上积分尾概率
++    last = wait
++    result = wait * 625
++    for v,i in events:
++        if v > last:
++            result += (v-last)*(625-counts[0]*counts[1]*counts[2]*counts[3])
++            last = v
++        counts[i] += 1
++    return 3*result+125*sum(common) if stress else 4*result
++
++
++def _two_draws(stress, after_a, values, first, n, need, cache, mem):
++    unit = _UNIT[n]
++    best = []
++    for b, after_b in _moves(after_a):
++        prefix = first + values[1][b]
++        key = (after_b, prefix if need is not None else None)
++        if key not in mem:
++            opts = _options(stress,after_b,values[2],prefix if need is not None else 0,n,need,unit)
++            combined = []
++            for v in opts:
++                score = cache.get(v)
++                if score is None:
++                    score = cache[v] = _fifth(stress,v,need,unit)
++                combined.append(score)
++            mem[key] = combined
++        candidates = mem[key]
++        if need is None:
++            offset = prefix*2500*unit
++            candidates = [v+offset for v in candidates]
++        best = list(map(max,best,candidates)) if best else candidates
++    result = sum(best)
++    if stress:
++        result = 3*result+125*sum(best[::156])
++    else:
++        result *= 4
++    return result
++
++
++# 两两独立的 25 个四元组和 5 个共用分四元组。通过不同的
++# 平移量（按列固定）避免每个正交表都重复恰好同一组同分项。
++def _quadrature(q):
++    return [(0,i+1,j+1,1+(i+j+q)%5,1+(i+2*j+2*q+1)%5)
++            for i in range(5) for j in range(5)] + [(0,t,t,t,t) for t in range(1,6)]
++
++
++# 以 Z、Y、X 为外到内的顺序拼接各情景。高位为比较保护位。
++@lru_cache(None)
++def _pack():
++    x,y,z = [],[],[]
++    for axis, target in enumerate((x,y,z)):
++        rows = _quadrature(axis)
++        for a in range(5):
++            vals = [r[a]*32 for r in rows]
++            block = 30 if axis==2 else 1
++            times = 900 if axis==0 else 30 if axis==1 else 1
++            target.append(int.from_bytes(b''.join(v.to_bytes(4,'little')*block
++                                              for v in vals)*times,'little'))
++    one = int.from_bytes(b'\1\0\0\0'*900,'little')
++    return x,y,z,one,int.from_bytes(b'\0\0\0\x80'*27000,'little')
++
++
++def _vmax(a,b,guard):
++    m = (a+guard-b)&guard
++    return b ^ ((a^b)&(m-(m>>31)))
++
++
++def _sum_axis(v, width, stress):
++    # 求和各独立情景和共用情景，公分母 100。
++    mask = (1<<width)-1
++    indep = v & ((1<<(25*width))-1)
++    common = v >> (25*width)
++    def fold(a, n):
++        while n>1:
++            n = (n+1)//2
++            a = (a >> (n*width)) + (a & ((1<<(n*width))-1))
++        return a & mask
++    if stress:
++        return 3*fold(indep,25) + 5*fold(common,5)
++    return 4*fold(indep,25)
++
++
++def _six(stress, state, values, n):
++    x,y,z,short,guard = _pack()
++    @lru_cache(None)
++    def end(s):
++        best=0
++        for f,t in _moves(s):
++            ev = _tail(stress,t,n,None)[1]
++            offset = (32*ev+_UNIT[n]//2)//_UNIT[n]
++            best = _vmax(best,z[f]+short*offset,short<<31)
++        return best
++
++    @lru_cache(None)
++    def penultimate(s):
++        best=0
++        for e,t in _moves(s):
++            best = _vmax(best,y[e]+end(t),short<<31)
++        raw = best.to_bytes(3600,'little')
++        return int.from_bytes(b''.join(raw[i:i+4]*30 for i in range(0,3600,4)),'little')
++
++    @lru_cache(None)
++    def fourth(s):
++        best=0
++        for d,t in _moves(s):
++            best = _vmax(best,x[d]+penultimate(t),guard)
++        return _sum_axis(best,900*32,stress)
++
++    @lru_cache(None)
++    def third(s):
++        best=0
++        for c,t in _moves(s):
++            best = _vmax(best,short*values[2][c]*3200+fourth(t),short<<31)
++        return _sum_axis(best,30*32,stress)
++    scores={}
++    small=short&((1<<960)-1)
++    for a,s in _moves(state):
++        best=0
++        for b,t in _moves(s):
++            best = _vmax(best,small*values[1][b]*320000+third(t),small<<31)
++        scores[a]=values[0][a]*32000000+_sum_axis(best,32,stress)
++    end.cache_clear()
++    penultimate.cache_clear()
++    fourth.cache_clear()
++    third.cache_clear()
++    return scores
++
++
+@@ -128 +323 @@
+-    # 看不见的拍数不多于最长冷却加一时做过线概率递推，
++    # 剩六拍内直接算过线概率，最多把窗外最后一拍当作只见当拍，
+@@ -130 +325,2 @@
+-    threshold = need if 0 < need <= 5 * left and left <= 8 else None
++    threshold = need if 0 < need <= 5 * left and left <= 6 else None
++    six = _six(stress,state,values,left-6) if left > 6 else None
+@@ -131,0 +328 @@
++    cache, mem = {}, {}
+@@ -135,0 +333,4 @@
++        elif six:
++            result = six[a]
++        elif left > 4:
++            result = _two_draws(stress,after_a,values,first,left-5,threshold,cache,mem)
