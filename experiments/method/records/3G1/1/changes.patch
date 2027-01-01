@@ -1,0 +1,52 @@
+--- parent.py
++++ candidate.py
+@@ -144,7 +144,17 @@
+             val = plan(known, rem, 8, 70, None)[0]
+             if val > best:
+                 best, pair = val, (a,b)
+-    return pair
++    # The first split should make several different hot rows usable
++    # before the second, without betting on a beam that we will split.
++    def coverage(a):
++        usable = [0]*4
++        for v,r,c,b in free:
++            if b & a[3] and (b & ~a[3]):
++                j = (b & ~a[3]).bit_length()-1
++                if v >= 9 and k[j] >= 3 and not bits[j] & (pair[0][3]|pair[1][3]):
++                    usable[r] = max(usable[r], (v+2)*k[j])
++        return sum(usable)
++    return pair[::-1] if coverage(pair[1]) > coverage(pair[0]) else pair
+ 
+ def options(known, free, last=False):
+     for i,e in enumerate(free):
+@@ -208,9 +218,6 @@
+     global memo, second
+     green = rgb[1::3]
+     turns = green[750:760].count(255)
+-    if turns == 1:
+-        _,r,c,_ = second
+-        return [0,r,c-4], 'Complete the selected four-beam opening.'
+     memo = {}
+     if turns == 0:
+         setup(green)
+@@ -237,6 +244,20 @@
+                 phase[r] = (t-phase[c])%3
+     known = sum(bits[i] for i in range(9) if phase[i] is not None)
+     score = green[768:778].count(255)*10 + green[828:838].count(255)
++    if green[762] == 255:
++        # Reserve the second split and its four points. Postpone it only
++        # if the preferred shot could be played at the same odds right now.
++        _,sr,sc,sb = second
++        rem = [e for e in free if e != second]
++        if turns < 9 and any(r == hot and v >= 9 and b & known and not b & sb
++                             for v,r,c,b in rem):
++            v,r,c,b = choose(known|sb,rem,74-score,hot,9-turns)
++            extra = b & ~known
++            ready = not extra or (extra.bit_count()==1 and k[extra.bit_length()-1]>=3)
++            if r == hot and v >= 9 and not b & sb and ready:
++                guess = sum(pred[i] if phase[i] is None else phase[i] for i in (r,c))%3
++                return [1,r,c-4,guess], 'Use the lit row and save the second split.'
++        return [0,sr,sc-4], 'Complete the selected four-beam opening.'
+     v,r,c,b = choose(known,free,78-score,hot,10-turns)
+     guess = sum(pred[i] if phase[i] is None else phase[i] for i in (r,c))%3
+     text = 'Lock in a known sum.' if b&known==b else 'Use forecast to reveal a new phase.'

@@ -1,0 +1,12 @@
+{
+  "version": "codex-cli 0.180.0",
+  "name": "play-canyon-wing",
+  "scope": "repo",
+  "enabled": true,
+  "path": ".agents/skills/play-canyon-wing/SKILL.md",
+  "methods": [
+    "initialize",
+    "initialized",
+    "skills/list"
+  ]
+}

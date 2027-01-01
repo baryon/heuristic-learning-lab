@@ -1,0 +1,25 @@
+{
+  "time": 1798772619399985999,
+  "files": {
+    "studies/1G0/freeze.json": "24605c10f070ce024573d5c01f7e4562e814854e26c14313e988258b749c83e1",
+    "exports/1G0/play-delta-water-pacts/manifest.json": "07b65fddebcf8f6e8c9dec17a11b16269c2305cda97564e0d4916d49563f1996",
+    "studies/1G1/freeze.json": "6640888755176dd6fbee0bdb1070f197cb826fe357be8e99ef19c23aba37572d",
+    "exports/1G1/play-delta-water-pacts/manifest.json": "22eded19c769d02a7657ed81b613bdf4b91f409abf14d06c250fd131c5d19394",
+    "studies/2G0/freeze.json": "1e4acd6260f17c4e726f5da874ff85090769e139382012e34b2e466843b98068",
+    "exports/2G0/play-canyon-wing/manifest.json": "27b08869070945a08083cbd643668aade098fd34db9bd05e32c407048fa6af67",
+    "studies/2G1/freeze.json": "3cee58a74392062ff2a64c60394fe8ab50ec574135c589d6829caada5edbfd49",
+    "exports/2G1/play-canyon-wing/manifest.json": "2f70d4c8f601f37ed3ed73f4d39597c46218598f3a6628067305e12c1d05eb4a",
+    "studies/3G0/freeze.json": "22f7df619e6d49bb598e6952c0ef22ce9bb621c80a439a1428d2ab045a24f489",
+    "exports/3G0/play-prism-crosslight/manifest.json": "4ad81798a619c6ce4a1c70d9f8bcd01934b82ebb1e309bf7b07a6e49cbcc8b46",
+    "studies/3G1/freeze.json": "cb6931be9bba06560354d5cd309b523e7af9f762850d192602e2d6f236ff5ba3",
+    "exports/3G1/play-prism-crosslight/manifest.json": "e6d1d00f12c3a7cb96909be4f3ab0b802105001ae83ddb22d47d885145f42726"
+  },
+  "choices": {
+    "1G0": "v0",
+    "1G1": "v1",
+    "2G0": "v2",
+    "2G1": "v2",
+    "3G0": "v2",
+    "3G1": "v0"
+  }
+}

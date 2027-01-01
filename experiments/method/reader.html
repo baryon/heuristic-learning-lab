@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>改写带来了哪些胜局？ · T31</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#162e43;font:16px/1.6 system-ui,sans-serif}
+main{max-width:1030px;margin:3vh auto;padding:0 clamp(12px,4vw,40px)}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(24px,4vw,34px);letter-spacing:.02em;margin:6px 0 15px}
+.eyebrow,small{color:#486379;font-size:14px;letter-spacing:.04em}
+.eyebrow{color:#08685a;font-weight:700}
+section,details{background:white;border:1px solid #dce3e9;border-radius:15px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button,select{font:inherit;font-size:15px;background:white;border:1px solid #a5b6c2;border-radius:9px;padding:7px 13px;color:inherit;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}button:hover,select:hover{border-color:#066359}
+select{max-width:100%}
+#play{background:#186957;color:white;border-color:transparent;padding-inline:28px}
+#pairs{display:flex;gap:4px;flex-wrap:wrap;margin-top:12px}
+#pairs span{padding:5px 10px;border-radius:7px;font-size:15px}
+.gain{background:#dbf4e9;color:#145046}.loss{background:#ffebe2;color:#91381c}.same{background:#eff2f6}
+#bands{display:flex;border-radius:5px;overflow:hidden;height:10px;margin:14px 0 5px}
+h2{font-size:18px;margin:0}p{margin:.4em 0}.caption{font-size:14px;color:#4c6576}
+article{border-radius:12px;background:#172d42;padding:16px;color:white;min-width:0}
+article:last-child{background:#103f42}
+article small,article p{color:#dbe8ef;font-size:14px;overflow-wrap:anywhere}
+canvas{display:block;max-width:100%;height:auto;margin:12px auto 10px;image-rendering:pixelated;border-radius:4px}
+#seek{width:100%;accent-color:#176d5e;margin:18px 0 12px;cursor:pointer}
+#step{font-variant-numeric:tabular-nums}
+strong{color:#98f2d2;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:bold}details p{white-space:pre-line;overflow-wrap:anywhere}
+table{width:100%;text-align:right;font-size:15px;border-collapse:collapse;line-height:1.6;font-variant-numeric:tabular-nums}
+td,th{padding:4px;border-bottom:1px solid #e6ecf1}td:first-child,th:first-child{text-align:left}tr:last-child td{border:0}
+#diff{font-size:15px;color:#235d61;font-weight:600}
+#rowtitle{margin-bottom:13px}
+@media(max-width:610px){section,details{padding:12px}article{padding:9px}article strong,article p,article small,.caption,table,#pairs span{font-size:13px}.grid{gap:7px}h2{font-size:16px}#play{padding-inline:14px}button,select{padding:6px 9px;font-size:14px}nav{gap:6px}#step{font-size:13px}th,td{padding:4px 1px}}
+</style>
+<main>
+<div class="eyebrow">T31　/　独立新题 · 同局对照</div>
+<header><h1>改写带来了哪些胜局？</h1><nav>
+<select id="task" aria-label="任务"></select>
+<select id="split" aria-label="难度"><option value="test">标准组</option><option value="stress">压力组</option></select>
+</nav></header>
+<section>
+<div class="row"><h2 id="title"></h2><small id="gap"></small></div>
+<div id="bands"></div><div id="pairs"></div>
+<p class="caption">G0 按原流程改写，G1 另做反例分析和定量预测。新增和退步均以 G0 成品为参照。</p>
+<table><thead><tr><th>版本</th><th>胜局</th><th>均分</th><th>相对首版新增 / 退步</th></tr></thead><tbody id="stats"></tbody></table>
+</section>
+<div class="row" id="rowtitle"><select id="example" aria-label="开局"></select><span id="diff"></span></div>
+<div class="grid" id="views"></div>
+<input type="range" id="seek" aria-label="行动步号" min="0" value="0">
+<nav><button id="prev">上一步</button><span id="step"></span><button id="play">播放</button><button id="next">下一步</button></nav>
+<p class="caption">画面显示行动前的 RGB，标注本步动作和整局得分。按归档顺序取每类首例，开局序号从 0 计。若没有分歧，展示首局。</p>
+<details><summary>题面与像素图例</summary><p id="rules"></p></details>
+<details><summary>两次改写与实际晋级</summary><p id="rounds"></p></details>
+</main>
+<script>
+const data=__PAIRED__;
+const $=id=>document.getElementById(id);
+let timer,game,group,example;
+function text(parent,tag,value,cls=''){
+ const child=document.createElement(tag);child.textContent=value;child.className=cls;parent.append(child);
+ return child;
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='播放'}
+function render(){
+ const t=+$('seek').value;
+ $('step').textContent='第 '+(t+1)+' / '+(+ $('seek').max+1)+' 步';
+ $('prev').disabled=t===0;$('next').disabled=t===+$('seek').max;
+ if($('next').disabled)stop();
+ $('views').replaceChildren();
+ example.runs.forEach((run,i)=>{
+  const panel=text($('views'),'article','');
+  const top=text(panel,'div','','row');
+  text(top,'h2','G'+i+' · '+game.versions[i]);
+  text(top,'small',({won:'胜',lost:'负'})[run.status]+' · '+run.score+' 分');
+  if(!run.frames[t]){text(panel,'p','已结束');return}
+  const [frame,action,reason]=run.frames[t];
+  if(frame===null){text(panel,'p',reason);return}
+  const canvas=text(panel,'canvas','');
+  canvas.width=game.info.width;canvas.height=game.info.height;
+  canvas.style.width=canvas.width*9+'px';
+  const ctx=canvas.getContext('2d'),bytes=atob(frame),image=ctx.createImageData(canvas.width,canvas.height);
+  for(let n=0;n<bytes.length;n+=3){
+   const offset=n*4/3;
+   for(let c=0;c<3;c++)image.data[offset+c]=bytes.charCodeAt(n+c);
+   image.data[offset+3]=255;
+  }
+  ctx.putImageData(image,0,0);
+  text(panel,'strong','动作 '+JSON.stringify(action));text(panel,'p',reason);
+ });
+}
+
+function reset(){
+ stop();example=group.examples[+$('example').value];
+ $('seek').max=Math.max(1,...example.runs.map(r=>r.frames.length))-1;
+ $('seek').value=example.first??0;
+ $('diff').textContent=example.first===null?'两版动作一致':'首次动作分歧在第 '+(example.first+1)+' 步';
+ render();
+}
+function update(){
+ game=data[+$('task').value];group=game[$('split').value];
+ const p=group.pairs['G1-G0'],n=group.results.v0.n;
+ $('title').textContent=game.info.title+' · '+n+' 局';
+ const difference=100*(p.gain-p.regression)/n;
+ $('gap').textContent='G1 胜率差 '+(difference>0?'+':'')+difference.toFixed(2)+' 个百分点';
+ $('rules').textContent=game.info.rules+'\n\n'+game.info.legend;
+ $('rounds').textContent=game.training.map((runs,i)=>'G'+i+'\n'+runs.map((r,j)=>
+  '第 '+(j+1)+' 轮，从 '+r.parent+' 出发。训练净增 '+r.train.net+' 胜，确认净增 '+r.confirm.net+' 胜，保留 '+r.selected+'。'+
+  (r.diagnosis?'案例命中 '+r.diagnosis.cases_hit+'/2，确认预测'+(r.diagnosis.met?'达标。':'未达标。'):'')).join('\n')).join('\n\n');
+ $('pairs').replaceChildren();$('bands').replaceChildren();
+ for(const [key,label,color,cls] of [['gain','新增','#118576','gain'],['regression','退步','#de713f','loss'],['both_won','同胜','#68849c','same'],['both_lost','同负','#c9d4e0','same']]){
+  text($('pairs'),'span',label+' '+p[key],cls);
+  const b=text($('bands'),'div','');b.style.background=color;b.style.width=100*p[key]/n+'%';
+ }
+ $('stats').replaceChildren();
+ for(const [k,label] of [['v0','共同首版'],['G0','G0 · '+game.versions[0]],['G1','G1 · '+game.versions[1]]]){
+  const r=group.results[k],pair=group.pairs[k+'-A'],tr=text($('stats'),'tr','');
+  for(const value of [label,r.wins,r.mean_score.toFixed(2),pair?pair.gain+' / '+pair.regression:'—'])text(tr,'td',value);
+ }
+ $('example').replaceChildren();
+ group.examples.forEach((g,i)=>$('example').add(new Option(g.label+' · #'+g.index,i)));
+ reset();
+}
+data.forEach((d,i)=>$('task').add(new Option(d.info.title,i)));
+$('example').onchange=reset;
+$('task').onchange=$('split').onchange=update;
+$('seek').oninput=()=>{stop();render()};
+function move(d){$('seek').value=+$('seek').value+d;render()}
+$('next').onclick=()=>{stop();move(1)};
+$('prev').onclick=()=>{stop();move(-1)};
+$('play').onclick=()=>{
+ if(timer)return stop();
+ if($('next').disabled){$('seek').value=0;render()}
+ $('play').textContent='暂停';timer=setInterval(()=>move(1),1200);
+};
+update();
+</script>
+</html>

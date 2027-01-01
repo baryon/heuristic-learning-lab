@@ -1,0 +1,27 @@
+--- parent.py
++++ candidate.py
+@@ -39,9 +39,13 @@
+     prim=[0]*4
+     sec=[0]*4
+     villages=[]
++    coverage=[]
+     for v,(a,b) in enumerate(lines):
+         hot=season.count(v)
+         calls=(n+2*hot)/7
++        if hot:
++            # 只在双渠合计不足时补计旺季风险，合计斜率至多 0.4。
++            coverage.append((a,b,2.4*calls+.5,.4*hot/n))
+         prim[a]+=calls
+         sec[b]+=calls
+         p=0.21
+@@ -60,6 +64,10 @@
+         t=s+6.58*n-gross[sum(w)]
+         for i,k in enumerate(w):
+             t-=costs[i][k]
++        for a,b,need,price in coverage:
++            usable=w[a]+max(0,w[b]-1)
++            if need>usable:
++                t-=price*(need-usable)
+         for i,(a,b,p1,p2) in enumerate(villages):
+             if c[i]>=2:
+                 continue

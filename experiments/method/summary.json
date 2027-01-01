@@ -1,0 +1,2330 @@
+{
+  "studies": {
+    "1G0": {
+      "selected": "v0",
+      "rounds": [
+        {
+          "parent": "v0",
+          "selected": "v0",
+          "diagnosis": null,
+          "train": {
+            "net": -5,
+            "gains": 3,
+            "losses": 8,
+            "score": 7
+          },
+          "confirm": {
+            "net": 1,
+            "gains": 1,
+            "losses": 0,
+            "score": -13
+          },
+          "bytes": 5610,
+          "submission_seconds": 79.902
+        },
+        {
+          "parent": "v0",
+          "selected": "v0",
+          "diagnosis": null,
+          "train": {
+            "net": -1,
+            "gains": 2,
+            "losses": 3,
+            "score": 9
+          },
+          "confirm": {
+            "net": 0,
+            "gains": 0,
+            "losses": 0,
+            "score": 0
+          },
+          "bytes": 7015,
+          "submission_seconds": 31.435
+        }
+      ],
+      "validation": {
+        "versions": {
+          "base": "2b038f5bc67436980f8a59f25de43b9a9a85816fee0b9ead302137d4eb6cd951",
+          "v0": "6e2b320f8bf436cacf5ad1095f3ec623c4f0d77bf6f65d955935ef8a0f0e6d79",
+          "v1": "32d9dd9a92b1f6e3b2b6d6d574e7b7e22f59e54890b50be844ca301cf4cdebff",
+          "v2": "fbc9dc9fa513c513448b668d363f321f23c3148cfc316dbda5e75cef166eb487"
+        },
+        "selected": "v0",
+        "validation": {
+          "gain": 0,
+          "regression": 0,
+          "both_won": 82,
+          "both_lost": 18,
+          "delta": 0.0,
+          "exact_two_sided_p": 1.0
+        },
+        "challenger": "v0",
+        "v0_rank": [
+          82,
+          8512
+        ],
+        "challenger_rank": [
+          82,
+          8512
+        ]
+      },
+      "clean": {
+        "standard": {
+          "actions": 120,
+          "wins": 9,
+          "score": 872,
+          "seconds": 0.429314634995535
+        },
+        "stress": {
+          "actions": 120,
+          "wins": 2,
+          "score": 755,
+          "seconds": 0.42842936306260526
+        }
+      },
+      "elapsed": 58.159142431132494,
+      "costs": {
+        "confirm-1.v0": {
+          "p50_us": 1182,
+          "p95_us": 2284,
+          "seconds": 0.85
+        },
+        "confirm-1.v1": {
+          "p50_us": 1057,
+          "p95_us": 2101,
+          "seconds": 0.824
+        },
+        "confirm-2.v0": {
+          "p50_us": 1205,
+          "p95_us": 2839,
+          "seconds": 0.977
+        },
+        "confirm-2.v2": {
+          "p50_us": 1148,
+          "p95_us": 2279,
+          "seconds": 0.882
+        },
+        "stress.base": {
+          "p50_us": 15,
+          "p95_us": 64,
+          "seconds": 1.485
+        },
+        "stress.v0": {
+          "p50_us": 1135,
+          "p95_us": 2275,
+          "seconds": 2.917
+        },
+        "test.base": {
+          "p50_us": 14,
+          "p95_us": 66,
+          "seconds": 4.538
+        },
+        "test.v0": {
+          "p50_us": 1181,
+          "p95_us": 2376,
+          "seconds": 8.749
+        },
+        "train.base": {
+          "p50_us": 21,
+          "p95_us": 97,
+          "seconds": 1.878
+        },
+        "train.v0": {
+          "p50_us": 1270,
+          "p95_us": 2658,
+          "seconds": 3.196
+        },
+        "train.v1": {
+          "p50_us": 1077,
+          "p95_us": 2310,
+          "seconds": 3.105
+        },
+        "train.v2": {
+          "p50_us": 1206,
+          "p95_us": 2485,
+          "seconds": 3.371
+        },
+        "validation.v0": {
+          "p50_us": 1226,
+          "p95_us": 2424,
+          "seconds": 2.948
+        },
+        "test.v1": {
+          "seconds": 8.389557938091457
+        },
+        "stress.v1": {
+          "seconds": 2.6972547778859735
+        },
+        "test.v2": {
+          "seconds": 8.495663027977571
+        },
+        "stress.v2": {
+          "seconds": 2.856666687177494
+        }
+      },
+      "runs": 2220
+    },
+    "1G1": {
+      "selected": "v1",
+      "rounds": [
+        {
+          "parent": "v0",
+          "selected": "v1",
+          "diagnosis": {
+            "observed": {
+              "net": 1,
+              "gains": 1,
+              "losses": 0,
+              "score": 18
+            },
+            "met": true,
+            "cases_hit": 1,
+            "train_met": true
+          },
+          "train": {
+            "net": 2,
+            "gains": 3,
+            "losses": 1,
+            "score": 15
+          },
+          "confirm": {
+            "net": 1,
+            "gains": 1,
+            "losses": 0,
+            "score": 18
+          },
+          "bytes": 5247,
+          "submission_seconds": 47.904
+        },
+        {
+          "parent": "v1",
+          "selected": "v1",
+          "diagnosis": {
+            "observed": {
+              "net": 0,
+              "gains": 0,
+              "losses": 0,
+              "score": 0
+            },
+            "met": false,
+            "cases_hit": 0,
+            "train_met": false
+          },
+          "train": {
+            "net": -4,
+            "gains": 1,
+            "losses": 5,
+            "score": 1
+          },
+          "confirm": {
+            "net": 0,
+            "gains": 0,
+            "losses": 0,
+            "score": 0
+          },
+          "bytes": 5569,
+          "submission_seconds": 61.033
+        }
+      ],
+      "validation": {
+        "versions": {
+          "base": "2b038f5bc67436980f8a59f25de43b9a9a85816fee0b9ead302137d4eb6cd951",
+          "v0": "6e2b320f8bf436cacf5ad1095f3ec623c4f0d77bf6f65d955935ef8a0f0e6d79",
+          "v1": "94d86e48425b9e1b85e30bca9cdde58f2e14a41339cf314411408dcde39f1a1c",
+          "v2": "77ee71bc14fa9f9382089e96e0efd18019ccacedad3e1ee99fefe2eea6337ed9"
+        },
+        "selected": "v1",
+        "validation": {
+          "gain": 3,
+          "regression": 2,
+          "both_won": 80,
+          "both_lost": 15,
+          "delta": 0.01,
+          "exact_two_sided_p": 1.0
+        },
+        "challenger": "v1",
+        "v0_rank": [
+          82,
+          8512
+        ],
+        "challenger_rank": [
+          83,
+          8503
+        ]
+      },
+      "clean": {
+        "standard": {
+          "actions": 120,
+          "wins": 9,
+          "score": 863,
+          "seconds": 0.42323277704417706
+        },
+        "stress": {
+          "actions": 120,
+          "wins": 3,
+          "score": 771,
+          "seconds": 0.41913605108857155
+        }
+      },
+      "elapsed": 60.583170129779724,
+      "costs": {
+        "confirm-1.v0": {
+          "p50_us": 1159,
+          "p95_us": 2249,
+          "seconds": 0.892
+        },
+        "confirm-1.v1": {
+          "p50_us": 1168,
+          "p95_us": 2442,
+          "seconds": 0.919
+        },
+        "confirm-2.v1": {
+          "p50_us": 1164,
+          "p95_us": 2007,
+          "seconds": 0.862
+        },
+        "confirm-2.v2": {
+          "p50_us": 1238,
+          "p95_us": 2202,
+          "seconds": 0.906
+        },
+        "stress.base": {
+          "p50_us": 14,
+          "p95_us": 62,
+          "seconds": 1.436
+        },
+        "stress.v0": {
+          "p50_us": 1138,
+          "p95_us": 2250,
+          "seconds": 2.896
+        },
+        "stress.v1": {
+          "p50_us": 1034,
+          "p95_us": 2170,
+          "seconds": 2.785
+        },
+        "test.base": {
+          "p50_us": 14,
+          "p95_us": 63,
+          "seconds": 4.5
+        },
+        "test.v0": {
+          "p50_us": 1173,
+          "p95_us": 2357,
+          "seconds": 8.701
+        },
+        "test.v1": {
+          "p50_us": 1162,
+          "p95_us": 2277,
+          "seconds": 8.699
+        },
+        "train.base": {
+          "p50_us": 14,
+          "p95_us": 61,
+          "seconds": 1.401
+        },
+        "train.v0": {
+          "p50_us": 1154,
+          "p95_us": 2354,
+          "seconds": 2.821
+        },
+        "train.v1": {
+          "p50_us": 1166,
+          "p95_us": 2544,
+          "seconds": 3.145
+        },
+        "train.v2": {
+          "p50_us": 1270,
+          "p95_us": 2466,
+          "seconds": 3.162
+        },
+        "validation.v0": {
+          "p50_us": 1214,
+          "p95_us": 2468,
+          "seconds": 2.947
+        },
+        "validation.v1": {
+          "p50_us": 1126,
+          "p95_us": 2061,
+          "seconds": 2.801
+        },
+        "test.v2": {
+          "seconds": 8.764618639834225
+        },
+        "stress.v2": {
+          "seconds": 2.945551489945501
+        }
+      },
+      "runs": 2320
+    },
+    "2G0": {
+      "selected": "v2",
+      "rounds": [
+        {
+          "parent": "v0",
+          "selected": "v0",
+          "diagnosis": null,
+          "train": {
+            "net": 0,
+            "gains": 0,
+            "losses": 0,
+            "score": 16
+          },
+          "confirm": {
+            "net": 0,
+            "gains": 0,
+            "losses": 0,
+            "score": 0
+          },
+          "bytes": 6156,
+          "submission_seconds": 46.214
+        },
+        {
+          "parent": "v0",
+          "selected": "v2",
+          "diagnosis": null,
+          "train": {
+            "net": 0,
+            "gains": 0,
+            "losses": 0,
+            "score": 4
+          },
+          "confirm": {
+            "net": 0,
+            "gains": 0,
+            "losses": 0,
+            "score": 12
+          },
+          "bytes": 5290,
+          "submission_seconds": 50.063
+        }
+      ],
+      "validation": {
+        "versions": {
+          "base": "51fde8f74b030df10bf0e072094b16bfed88b27a70f6d9bd60b3c4ae97b2d718",
+          "v0": "8de9920cf89f4785ff027852d3b91fe8efbb93e22495b0cda12f4656758ff99d",
+          "v1": "d5fe36d2eb67ea7bd486b936f341ac4b31d107046a6bcd2bf50c2231fc39a86d",
+          "v2": "f086585dec8c516434dbca393c67112c3afd7859108733d612167495afc1ce60"
+        },
+        "selected": "v2",
+        "validation": {
+          "gain": 0,
+          "regression": 0,
+          "both_won": 100,
+          "both_lost": 0,
+          "delta": 0.0,
+          "exact_two_sided_p": 1.0
+        },
+        "challenger": "v2",
+        "v0_rank": [
+          100,
+          9856
+        ],
+        "challenger_rank": [
+          100,
+          9868
+        ]
+      },
+      "clean": {
+        "standard": {
+          "actions": 100,
+          "wins": 10,
+          "score": 984,
+          "seconds": 0.308537479955703
+        },
+        "stress": {
+          "actions": 100,
+          "wins": 10,
+          "score": 960,
+          "seconds": 0.2838666760362685
+        }
+      },
+      "elapsed": 42.08342310187593,
+      "costs": {
+        "confirm-1.v0": {
+          "p50_us": 35,
+          "p95_us": 4087,
+          "seconds": 0.732
+        },
+        "confirm-1.v1": {
+          "p50_us": 36,
+          "p95_us": 4067,
+          "seconds": 0.722
+        },
+        "confirm-2.v0": {
+          "p50_us": 22,
+          "p95_us": 2820,
+          "seconds": 0.6
+        },
+        "confirm-2.v2": {
+          "p50_us": 20,
+          "p95_us": 2259,
+          "seconds": 0.568
+        },
+        "stress.base": {
+          "p50_us": 20,
+          "p95_us": 62,
+          "seconds": 1.473
+        },
+        "stress.v0": {
+          "p50_us": 23,
+          "p95_us": 1524,
+          "seconds": 1.724
+        },
+        "stress.v2": {
+          "p50_us": 23,
+          "p95_us": 1287,
+          "seconds": 1.674
+        },
+        "test.base": {
+          "p50_us": 20,
+          "p95_us": 64,
+          "seconds": 4.538
+        },
+        "test.v0": {
+          "p50_us": 23,
+          "p95_us": 3021,
+          "seconds": 5.472
+        },
+        "test.v2": {
+          "p50_us": 23,
+          "p95_us": 2412,
+          "seconds": 5.41
+        },
+        "train.base": {
+          "p50_us": 26,
+          "p95_us": 90,
+          "seconds": 1.934
+        },
+        "train.v0": {
+          "p50_us": 22,
+          "p95_us": 2905,
+          "seconds": 2.011
+        },
+        "train.v1": {
+          "p50_us": 37,
+          "p95_us": 4075,
+          "seconds": 2.445
+        },
+        "train.v2": {
+          "p50_us": 21,
+          "p95_us": 2268,
+          "seconds": 1.846
+        },
+        "validation.v0": {
+          "p50_us": 23,
+          "p95_us": 2989,
+          "seconds": 1.89
+        },
+        "validation.v2": {
+          "p50_us": 22,
+          "p95_us": 2360,
+          "seconds": 1.739
+        },
+        "test.v1": {
+          "seconds": 5.621116160880774
+        },
+        "stress.v1": {
+          "seconds": 1.6843069409951568
+        }
+      },
+      "runs": 2320
+    },
+    "2G1": {
+      "selected": "v2",
+      "rounds": [
+        {
+          "parent": "v0",
+          "selected": "v0",
+          "diagnosis": {
+            "observed": {
+              "net": 0,
+              "gains": 0,
+              "losses": 0,
+              "score": 0
+            },
+            "met": false,
+            "cases_hit": 2,
+            "train_met": true
+          },
+          "train": {
+            "net": 0,
+            "gains": 0,
+            "losses": 0,
+            "score": 16
+          },
+          "confirm": {
+            "net": 0,
+            "gains": 0,
+            "losses": 0,
+            "score": 0
+          },
+          "bytes": 5658,
+          "submission_seconds": 41.749
+        },
+        {
+          "parent": "v0",
+          "selected": "v2",
+          "diagnosis": {
+            "observed": {
+              "net": 0,
+              "gains": 0,
+              "losses": 0,
+              "score": 8
+            },
+            "met": true,
+            "cases_hit": 2,
+            "train_met": true
+          },
+          "train": {
+            "net": 0,
+            "gains": 0,
+            "losses": 0,
+            "score": 16
+          },
+          "confirm": {
+            "net": 0,
+            "gains": 0,
+            "losses": 0,
+            "score": 8
+          },
+          "bytes": 5890,
+          "submission_seconds": 49.727
+        }
+      ],
+      "validation": {
+        "versions": {
+          "base": "51fde8f74b030df10bf0e072094b16bfed88b27a70f6d9bd60b3c4ae97b2d718",
+          "v0": "8de9920cf89f4785ff027852d3b91fe8efbb93e22495b0cda12f4656758ff99d",
+          "v1": "430888d62c7e943f4f5ebf7c68c1d3e174c2b03558478e12b17105cedd6059ca",
+          "v2": "605aba9ec14bd133a180aadda965a648b3fdb2b51126bc4c8ea9bcf00e6bde13"
+        },
+        "selected": "v2",
+        "validation": {
+          "gain": 0,
+          "regression": 0,
+          "both_won": 100,
+          "both_lost": 0,
+          "delta": 0.0,
+          "exact_two_sided_p": 1.0
+        },
+        "challenger": "v2",
+        "v0_rank": [
+          100,
+          9856
+        ],
+        "challenger_rank": [
+          100,
+          9864
+        ]
+      },
+      "clean": {
+        "standard": {
+          "actions": 100,
+          "wins": 10,
+          "score": 988,
+          "seconds": 0.3215522659011185
+        },
+        "stress": {
+          "actions": 100,
+          "wins": 10,
+          "score": 960,
+          "seconds": 0.3040774699766189
+        }
+      },
+      "elapsed": 42.7932827369608,
+      "costs": {
+        "confirm-1.v0": {
+          "p50_us": 33,
+          "p95_us": 4015,
+          "seconds": 0.694
+        },
+        "confirm-1.v1": {
+          "p50_us": 23,
+          "p95_us": 2808,
+          "seconds": 0.573
+        },
+        "confirm-2.v0": {
+          "p50_us": 33,
+          "p95_us": 4051,
+          "seconds": 0.727
+        },
+        "confirm-2.v2": {
+          "p50_us": 34,
+          "p95_us": 4070,
+          "seconds": 0.719
+        },
+        "stress.base": {
+          "p50_us": 20,
+          "p95_us": 64,
+          "seconds": 1.47
+        },
+        "stress.v0": {
+          "p50_us": 23,
+          "p95_us": 1520,
+          "seconds": 1.709
+        },
+        "stress.v2": {
+          "p50_us": 25,
+          "p95_us": 1540,
+          "seconds": 1.706
+        },
+        "test.base": {
+          "p50_us": 20,
+          "p95_us": 64,
+          "seconds": 4.522
+        },
+        "test.v0": {
+          "p50_us": 23,
+          "p95_us": 3033,
+          "seconds": 5.511
+        },
+        "test.v2": {
+          "p50_us": 26,
+          "p95_us": 3014,
+          "seconds": 5.64
+        },
+        "train.base": {
+          "p50_us": 19,
+          "p95_us": 68,
+          "seconds": 1.599
+        },
+        "train.v0": {
+          "p50_us": 22,
+          "p95_us": 2923,
+          "seconds": 2.053
+        },
+        "train.v1": {
+          "p50_us": 36,
+          "p95_us": 4074,
+          "seconds": 2.46
+        },
+        "train.v2": {
+          "p50_us": 39,
+          "p95_us": 4084,
+          "seconds": 2.47
+        },
+        "validation.v0": {
+          "p50_us": 23,
+          "p95_us": 2975,
+          "seconds": 1.892
+        },
+        "validation.v2": {
+          "p50_us": 25,
+          "p95_us": 2956,
+          "seconds": 1.798
+        },
+        "test.v1": {
+          "seconds": 5.5704965179320425
+        },
+        "stress.v1": {
+          "seconds": 1.679786219028756
+        }
+      },
+      "runs": 2320
+    },
+    "3G0": {
+      "selected": "v2",
+      "rounds": [
+        {
+          "parent": "v0",
+          "selected": "v1",
+          "diagnosis": null,
+          "train": {
+            "net": 0,
+            "gains": 1,
+            "losses": 1,
+            "score": 23
+          },
+          "confirm": {
+            "net": 0,
+            "gains": 0,
+            "losses": 0,
+            "score": 4
+          },
+          "bytes": 8868,
+          "submission_seconds": 59.835
+        },
+        {
+          "parent": "v1",
+          "selected": "v2",
+          "diagnosis": null,
+          "train": {
+            "net": 1,
+            "gains": 2,
+            "losses": 1,
+            "score": 23
+          },
+          "confirm": {
+            "net": 1,
+            "gains": 1,
+            "losses": 0,
+            "score": 30
+          },
+          "bytes": 9466,
+          "submission_seconds": 58.061
+        }
+      ],
+      "validation": {
+        "versions": {
+          "base": "1ef16873552d33c050a9c206815b6c6b243cb0cb963e201ba041b36c1c963b38",
+          "v0": "0c409e6910df2acf52b0aa8e7e65f4d64e4b9a2ea901b2b035bd8fe868a229ad",
+          "v1": "0a67205db3618b94923836f404381db308f56d4c9befbe66f56c740343c4f037",
+          "v2": "6f343d5850056b8b702eadc58d25111379dc57e352a9f28077cb96487c2cc5d7"
+        },
+        "selected": "v2",
+        "validation": {
+          "gain": 2,
+          "regression": 1,
+          "both_won": 91,
+          "both_lost": 6,
+          "delta": 0.01,
+          "exact_two_sided_p": 1.0
+        },
+        "challenger": "v2",
+        "v0_rank": [
+          92,
+          8775
+        ],
+        "challenger_rank": [
+          93,
+          8868
+        ]
+      },
+      "clean": {
+        "standard": {
+          "actions": 100,
+          "wins": 10,
+          "score": 893,
+          "seconds": 0.5081746799405664
+        },
+        "stress": {
+          "actions": 100,
+          "wins": 6,
+          "score": 799,
+          "seconds": 0.4918294840026647
+        }
+      },
+      "elapsed": 62.470078641971575,
+      "costs": {
+        "confirm-1.v0": {
+          "p50_us": 215,
+          "p95_us": 4434,
+          "seconds": 0.803
+        },
+        "confirm-1.v1": {
+          "p50_us": 209,
+          "p95_us": 8436,
+          "seconds": 0.937
+        },
+        "confirm-2.v1": {
+          "p50_us": 213,
+          "p95_us": 8400,
+          "seconds": 0.94
+        },
+        "confirm-2.v2": {
+          "p50_us": 1214,
+          "p95_us": 7635,
+          "seconds": 1.174
+        },
+        "stress.base": {
+          "p50_us": 21,
+          "p95_us": 70,
+          "seconds": 1.5
+        },
+        "stress.v0": {
+          "p50_us": 168,
+          "p95_us": 4645,
+          "seconds": 2.371
+        },
+        "stress.v2": {
+          "p50_us": 1290,
+          "p95_us": 7994,
+          "seconds": 3.58
+        },
+        "test.base": {
+          "p50_us": 21,
+          "p95_us": 70,
+          "seconds": 4.641
+        },
+        "test.v0": {
+          "p50_us": 170,
+          "p95_us": 4670,
+          "seconds": 7.106
+        },
+        "test.v2": {
+          "p50_us": 1278,
+          "p95_us": 8082,
+          "seconds": 11.05
+        },
+        "train.base": {
+          "p50_us": 19,
+          "p95_us": 69,
+          "seconds": 1.441
+        },
+        "train.v0": {
+          "p50_us": 176,
+          "p95_us": 4455,
+          "seconds": 2.299
+        },
+        "train.v1": {
+          "p50_us": 184,
+          "p95_us": 8564,
+          "seconds": 3.24
+        },
+        "train.v2": {
+          "p50_us": 1366,
+          "p95_us": 7760,
+          "seconds": 4.123
+        },
+        "validation.v0": {
+          "p50_us": 173,
+          "p95_us": 4657,
+          "seconds": 2.457
+        },
+        "validation.v2": {
+          "p50_us": 1260,
+          "p95_us": 7789,
+          "seconds": 3.584
+        },
+        "test.v1": {
+          "seconds": 8.415836449014023
+        },
+        "stress.v1": {
+          "seconds": 2.8082421929575503
+        }
+      },
+      "runs": 2320
+    },
+    "3G1": {
+      "selected": "v0",
+      "rounds": [
+        {
+          "parent": "v0",
+          "selected": "v0",
+          "diagnosis": {
+            "observed": {
+              "net": 0,
+              "gains": 0,
+              "losses": 0,
+              "score": 11
+            },
+            "met": true,
+            "cases_hit": 1,
+            "train_met": false
+          },
+          "train": {
+            "net": -1,
+            "gains": 0,
+            "losses": 1,
+            "score": -1
+          },
+          "confirm": {
+            "net": 0,
+            "gains": 0,
+            "losses": 0,
+            "score": 11
+          },
+          "bytes": 9200,
+          "submission_seconds": 62.095
+        },
+        {
+          "parent": "v0",
+          "selected": "v0",
+          "diagnosis": {
+            "observed": {
+              "net": 0,
+              "gains": 0,
+              "losses": 0,
+              "score": -2
+            },
+            "met": false,
+            "cases_hit": 2,
+            "train_met": true
+          },
+          "train": {
+            "net": 1,
+            "gains": 1,
+            "losses": 0,
+            "score": 12
+          },
+          "confirm": {
+            "net": 0,
+            "gains": 0,
+            "losses": 0,
+            "score": -2
+          },
+          "bytes": 8571,
+          "submission_seconds": 45.831
+        }
+      ],
+      "validation": {
+        "versions": {
+          "base": "1ef16873552d33c050a9c206815b6c6b243cb0cb963e201ba041b36c1c963b38",
+          "v0": "0c409e6910df2acf52b0aa8e7e65f4d64e4b9a2ea901b2b035bd8fe868a229ad",
+          "v1": "8e428f10622df566624c0f21afdd539685b209c87c41652c82958e3b538f0845",
+          "v2": "8a31f009f1aae6f5521c2b5a23a016e0f4122dd465916531380998bb87fa8833"
+        },
+        "selected": "v0",
+        "validation": {
+          "gain": 0,
+          "regression": 0,
+          "both_won": 92,
+          "both_lost": 8,
+          "delta": 0.0,
+          "exact_two_sided_p": 1.0
+        },
+        "challenger": "v0",
+        "v0_rank": [
+          92,
+          8775
+        ],
+        "challenger_rank": [
+          92,
+          8775
+        ]
+      },
+      "clean": {
+        "standard": {
+          "actions": 100,
+          "wins": 10,
+          "score": 878,
+          "seconds": 0.36811544303782284
+        },
+        "stress": {
+          "actions": 100,
+          "wins": 6,
+          "score": 790,
+          "seconds": 0.34131281403824687
+        }
+      },
+      "elapsed": 50.02185768821463,
+      "costs": {
+        "confirm-1.v0": {
+          "p50_us": 176,
+          "p95_us": 4431,
+          "seconds": 0.751
+        },
+        "confirm-1.v1": {
+          "p50_us": 211,
+          "p95_us": 4182,
+          "seconds": 0.786
+        },
+        "confirm-2.v0": {
+          "p50_us": 181,
+          "p95_us": 4369,
+          "seconds": 0.774
+        },
+        "confirm-2.v2": {
+          "p50_us": 185,
+          "p95_us": 4415,
+          "seconds": 0.783
+        },
+        "stress.base": {
+          "p50_us": 22,
+          "p95_us": 70,
+          "seconds": 1.539
+        },
+        "stress.v0": {
+          "p50_us": 171,
+          "p95_us": 4643,
+          "seconds": 2.384
+        },
+        "test.base": {
+          "p50_us": 22,
+          "p95_us": 69,
+          "seconds": 4.629
+        },
+        "test.v0": {
+          "p50_us": 169,
+          "p95_us": 4690,
+          "seconds": 7.101
+        },
+        "train.base": {
+          "p50_us": 21,
+          "p95_us": 92,
+          "seconds": 1.447
+        },
+        "train.v0": {
+          "p50_us": 201,
+          "p95_us": 4753,
+          "seconds": 2.711
+        },
+        "train.v1": {
+          "p50_us": 226,
+          "p95_us": 4138,
+          "seconds": 2.686
+        },
+        "train.v2": {
+          "p50_us": 207,
+          "p95_us": 4568,
+          "seconds": 2.781
+        },
+        "validation.v0": {
+          "p50_us": 178,
+          "p95_us": 4749,
+          "seconds": 2.466
+        },
+        "test.v1": {
+          "seconds": 7.340407053939998
+        },
+        "stress.v1": {
+          "seconds": 2.443141757044941
+        },
+        "test.v2": {
+          "seconds": 7.062862195074558
+        },
+        "stress.v2": {
+          "seconds": 2.3374466821551323
+        }
+      },
+      "runs": 2220
+    }
+  },
+  "test": {
+    "tasks": {
+      "1": {
+        "name": "三角洲供水公约",
+        "pairs": {
+          "G0-A": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 247,
+            "both_lost": 53,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": 0,
+            "traces": 0
+          },
+          "G0.v1-A": {
+            "gain": 8,
+            "regression": 12,
+            "both_won": 235,
+            "both_lost": 45,
+            "delta": -0.013333,
+            "exact_two_sided_p": 0.503445,
+            "score": -107,
+            "traces": 135
+          },
+          "G0.v2-A": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 247,
+            "both_lost": 53,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": -3,
+            "traces": 11
+          },
+          "G1-A": {
+            "gain": 7,
+            "regression": 9,
+            "both_won": 238,
+            "both_lost": 46,
+            "delta": -0.006667,
+            "exact_two_sided_p": 0.803619,
+            "score": 10,
+            "traces": 76
+          },
+          "G1.v1-A": {
+            "gain": 7,
+            "regression": 9,
+            "both_won": 238,
+            "both_lost": 46,
+            "delta": -0.006667,
+            "exact_two_sided_p": 0.803619,
+            "score": 10,
+            "traces": 76
+          },
+          "G1.v2-A": {
+            "gain": 7,
+            "regression": 9,
+            "both_won": 238,
+            "both_lost": 46,
+            "delta": -0.006667,
+            "exact_two_sided_p": 0.803619,
+            "score": -10,
+            "traces": 76
+          },
+          "G1-G0": {
+            "gain": 7,
+            "regression": 9,
+            "both_won": 238,
+            "both_lost": 46,
+            "delta": -0.006667,
+            "exact_two_sided_p": 0.803619,
+            "score": 10,
+            "traces": 76
+          }
+        },
+        "outcomes": {
+          "base": {
+            "n": 300,
+            "wins": 74,
+            "rate": 0.246667,
+            "wilson95": [
+              0.201294,
+              0.298445
+            ],
+            "mean_steps": 12.0,
+            "mean_score": 75.787,
+            "median_score": 75.5,
+            "status": {
+              "lost": 226,
+              "won": 74
+            }
+          },
+          "v0": {
+            "n": 300,
+            "wins": 247,
+            "rate": 0.823333,
+            "wilson95": [
+              0.776168,
+              0.862323
+            ],
+            "mean_steps": 12.0,
+            "mean_score": 85.517,
+            "median_score": 85.0,
+            "status": {
+              "won": 247,
+              "lost": 53
+            }
+          },
+          "G0": {
+            "n": 300,
+            "wins": 247,
+            "rate": 0.823333,
+            "wilson95": [
+              0.776168,
+              0.862323
+            ],
+            "mean_steps": 12.0,
+            "mean_score": 85.517,
+            "median_score": 85.0,
+            "status": {
+              "won": 247,
+              "lost": 53
+            }
+          },
+          "G0.v1": {
+            "n": 300,
+            "wins": 243,
+            "rate": 0.81,
+            "wilson95": [
+              0.761796,
+              0.850365
+            ],
+            "mean_steps": 12.0,
+            "mean_score": 85.16,
+            "median_score": 85.0,
+            "status": {
+              "lost": 57,
+              "won": 243
+            }
+          },
+          "G0.v2": {
+            "n": 300,
+            "wins": 247,
+            "rate": 0.823333,
+            "wilson95": [
+              0.776168,
+              0.862323
+            ],
+            "mean_steps": 12.0,
+            "mean_score": 85.507,
+            "median_score": 85.0,
+            "status": {
+              "won": 247,
+              "lost": 53
+            }
+          },
+          "G1": {
+            "n": 300,
+            "wins": 245,
+            "rate": 0.816667,
+            "wilson95": [
+              0.768971,
+              0.856355
+            ],
+            "mean_steps": 12.0,
+            "mean_score": 85.55,
+            "median_score": 85.0,
+            "status": {
+              "lost": 55,
+              "won": 245
+            }
+          },
+          "G1.v1": {
+            "n": 300,
+            "wins": 245,
+            "rate": 0.816667,
+            "wilson95": [
+              0.768971,
+              0.856355
+            ],
+            "mean_steps": 12.0,
+            "mean_score": 85.55,
+            "median_score": 85.0,
+            "status": {
+              "lost": 55,
+              "won": 245
+            }
+          },
+          "G1.v2": {
+            "n": 300,
+            "wins": 245,
+            "rate": 0.816667,
+            "wilson95": [
+              0.768971,
+              0.856355
+            ],
+            "mean_steps": 12.0,
+            "mean_score": 85.483,
+            "median_score": 85.0,
+            "status": {
+              "lost": 55,
+              "won": 245
+            }
+          }
+        }
+      },
+      "2": {
+        "name": "峡谷翼航",
+        "pairs": {
+          "G0-A": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 300,
+            "both_lost": 0,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": 44,
+            "traces": 300
+          },
+          "G0.v1-A": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 300,
+            "both_lost": 0,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": 8,
+            "traces": 300
+          },
+          "G0.v2-A": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 300,
+            "both_lost": 0,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": 44,
+            "traces": 300
+          },
+          "G1-A": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 300,
+            "both_lost": 0,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": 12,
+            "traces": 300
+          },
+          "G1.v1-A": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 300,
+            "both_lost": 0,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": 4,
+            "traces": 2
+          },
+          "G1.v2-A": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 300,
+            "both_lost": 0,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": 12,
+            "traces": 300
+          },
+          "G1-G0": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 300,
+            "both_lost": 0,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": -32,
+            "traces": 300
+          }
+        },
+        "outcomes": {
+          "base": {
+            "n": 300,
+            "wins": 163,
+            "rate": 0.543333,
+            "wilson95": [
+              0.486774,
+              0.598797
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 82.813,
+            "median_score": 84.0,
+            "status": {
+              "won": 163,
+              "lost": 137
+            }
+          },
+          "v0": {
+            "n": 300,
+            "wins": 300,
+            "rate": 1.0,
+            "wilson95": [
+              0.987357,
+              1.0
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 98.48,
+            "median_score": 100.0,
+            "status": {
+              "won": 300
+            }
+          },
+          "G0": {
+            "n": 300,
+            "wins": 300,
+            "rate": 1.0,
+            "wilson95": [
+              0.987357,
+              1.0
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 98.627,
+            "median_score": 100.0,
+            "status": {
+              "won": 300
+            }
+          },
+          "G0.v1": {
+            "n": 300,
+            "wins": 300,
+            "rate": 1.0,
+            "wilson95": [
+              0.987357,
+              1.0
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 98.507,
+            "median_score": 100.0,
+            "status": {
+              "won": 300
+            }
+          },
+          "G0.v2": {
+            "n": 300,
+            "wins": 300,
+            "rate": 1.0,
+            "wilson95": [
+              0.987357,
+              1.0
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 98.627,
+            "median_score": 100.0,
+            "status": {
+              "won": 300
+            }
+          },
+          "G1": {
+            "n": 300,
+            "wins": 300,
+            "rate": 1.0,
+            "wilson95": [
+              0.987357,
+              1.0
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 98.52,
+            "median_score": 100.0,
+            "status": {
+              "won": 300
+            }
+          },
+          "G1.v1": {
+            "n": 300,
+            "wins": 300,
+            "rate": 1.0,
+            "wilson95": [
+              0.987357,
+              1.0
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 98.493,
+            "median_score": 100.0,
+            "status": {
+              "won": 300
+            }
+          },
+          "G1.v2": {
+            "n": 300,
+            "wins": 300,
+            "rate": 1.0,
+            "wilson95": [
+              0.987357,
+              1.0
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 98.52,
+            "median_score": 100.0,
+            "status": {
+              "won": 300
+            }
+          }
+        }
+      },
+      "3": {
+        "name": "棱镜合光",
+        "pairs": {
+          "G0-A": {
+            "gain": 8,
+            "regression": 7,
+            "both_won": 275,
+            "both_lost": 10,
+            "delta": 0.003333,
+            "exact_two_sided_p": 1.0,
+            "score": 73,
+            "traces": 300
+          },
+          "G0.v1-A": {
+            "gain": 2,
+            "regression": 4,
+            "both_won": 278,
+            "both_lost": 16,
+            "delta": -0.006667,
+            "exact_two_sided_p": 0.6875,
+            "score": -54,
+            "traces": 300
+          },
+          "G0.v2-A": {
+            "gain": 8,
+            "regression": 7,
+            "both_won": 275,
+            "both_lost": 10,
+            "delta": 0.003333,
+            "exact_two_sided_p": 1.0,
+            "score": 73,
+            "traces": 300
+          },
+          "G1-A": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 282,
+            "both_lost": 18,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": 0,
+            "traces": 0
+          },
+          "G1.v1-A": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 282,
+            "both_lost": 18,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": 39,
+            "traces": 152
+          },
+          "G1.v2-A": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 282,
+            "both_lost": 18,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": -5,
+            "traces": 5
+          },
+          "G1-G0": {
+            "gain": 7,
+            "regression": 8,
+            "both_won": 275,
+            "both_lost": 10,
+            "delta": -0.003333,
+            "exact_two_sided_p": 1.0,
+            "score": -73,
+            "traces": 300
+          }
+        },
+        "outcomes": {
+          "base": {
+            "n": 300,
+            "wins": 203,
+            "rate": 0.676667,
+            "wilson95": [
+              0.621792,
+              0.727075
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 81.517,
+            "median_score": 81.0,
+            "status": {
+              "lost": 97,
+              "won": 203
+            }
+          },
+          "v0": {
+            "n": 300,
+            "wins": 282,
+            "rate": 0.94,
+            "wilson95": [
+              0.907161,
+              0.961714
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 88.173,
+            "median_score": 88.0,
+            "status": {
+              "won": 282,
+              "lost": 18
+            }
+          },
+          "G0": {
+            "n": 300,
+            "wins": 283,
+            "rate": 0.943333,
+            "wilson95": [
+              0.911134,
+              0.964323
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 88.417,
+            "median_score": 88.0,
+            "status": {
+              "lost": 17,
+              "won": 283
+            }
+          },
+          "G0.v1": {
+            "n": 300,
+            "wins": 280,
+            "rate": 0.933333,
+            "wilson95": [
+              0.899277,
+              0.956432
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 87.993,
+            "median_score": 88.0,
+            "status": {
+              "lost": 20,
+              "won": 280
+            }
+          },
+          "G0.v2": {
+            "n": 300,
+            "wins": 283,
+            "rate": 0.943333,
+            "wilson95": [
+              0.911134,
+              0.964323
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 88.417,
+            "median_score": 88.0,
+            "status": {
+              "lost": 17,
+              "won": 283
+            }
+          },
+          "G1": {
+            "n": 300,
+            "wins": 282,
+            "rate": 0.94,
+            "wilson95": [
+              0.907161,
+              0.961714
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 88.173,
+            "median_score": 88.0,
+            "status": {
+              "won": 282,
+              "lost": 18
+            }
+          },
+          "G1.v1": {
+            "n": 300,
+            "wins": 282,
+            "rate": 0.94,
+            "wilson95": [
+              0.907161,
+              0.961714
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 88.303,
+            "median_score": 88.0,
+            "status": {
+              "won": 282,
+              "lost": 18
+            }
+          },
+          "G1.v2": {
+            "n": 300,
+            "wins": 282,
+            "rate": 0.94,
+            "wilson95": [
+              0.907161,
+              0.961714
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 88.157,
+            "median_score": 88.0,
+            "status": {
+              "won": 282,
+              "lost": 18
+            }
+          }
+        }
+      }
+    },
+    "win": {
+      "delta": -0.0033333333333333335,
+      "low": -0.015555555555555557,
+      "high": 0.008888888888888889
+    },
+    "score": {
+      "delta": -0.10555555555555557,
+      "low": -0.2888888888888889,
+      "high": 0.07999999999999999
+    }
+  },
+  "stress": {
+    "tasks": {
+      "1": {
+        "name": "三角洲供水公约",
+        "pairs": {
+          "G0-A": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 32,
+            "both_lost": 68,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": 0,
+            "traces": 0
+          },
+          "G0.v1-A": {
+            "gain": 4,
+            "regression": 3,
+            "both_won": 29,
+            "both_lost": 64,
+            "delta": 0.01,
+            "exact_two_sided_p": 1.0,
+            "score": -32,
+            "traces": 44
+          },
+          "G0.v2-A": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 32,
+            "both_lost": 68,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": 0,
+            "traces": 0
+          },
+          "G1-A": {
+            "gain": 2,
+            "regression": 2,
+            "both_won": 30,
+            "both_lost": 66,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": 1,
+            "traces": 29
+          },
+          "G1.v1-A": {
+            "gain": 2,
+            "regression": 2,
+            "both_won": 30,
+            "both_lost": 66,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": 1,
+            "traces": 29
+          },
+          "G1.v2-A": {
+            "gain": 3,
+            "regression": 1,
+            "both_won": 31,
+            "both_lost": 65,
+            "delta": 0.02,
+            "exact_two_sided_p": 0.625,
+            "score": -13,
+            "traces": 35
+          },
+          "G1-G0": {
+            "gain": 2,
+            "regression": 2,
+            "both_won": 30,
+            "both_lost": 66,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": 1,
+            "traces": 29
+          }
+        },
+        "outcomes": {
+          "base": {
+            "n": 100,
+            "wins": 4,
+            "rate": 0.04,
+            "wilson95": [
+              0.015663,
+              0.098371
+            ],
+            "mean_steps": 12.0,
+            "mean_score": 66.17,
+            "median_score": 67.0,
+            "status": {
+              "won": 4,
+              "lost": 96
+            }
+          },
+          "v0": {
+            "n": 100,
+            "wins": 32,
+            "rate": 0.32,
+            "wilson95": [
+              0.236691,
+              0.416626
+            ],
+            "mean_steps": 12.0,
+            "mean_score": 77.81,
+            "median_score": 79.0,
+            "status": {
+              "won": 32,
+              "lost": 68
+            }
+          },
+          "G0": {
+            "n": 100,
+            "wins": 32,
+            "rate": 0.32,
+            "wilson95": [
+              0.236691,
+              0.416626
+            ],
+            "mean_steps": 12.0,
+            "mean_score": 77.81,
+            "median_score": 79.0,
+            "status": {
+              "won": 32,
+              "lost": 68
+            }
+          },
+          "G0.v1": {
+            "n": 100,
+            "wins": 33,
+            "rate": 0.33,
+            "wilson95": [
+              0.245631,
+              0.426947
+            ],
+            "mean_steps": 12.0,
+            "mean_score": 77.49,
+            "median_score": 77.0,
+            "status": {
+              "won": 33,
+              "lost": 67
+            }
+          },
+          "G0.v2": {
+            "n": 100,
+            "wins": 32,
+            "rate": 0.32,
+            "wilson95": [
+              0.236691,
+              0.416626
+            ],
+            "mean_steps": 12.0,
+            "mean_score": 77.81,
+            "median_score": 79.0,
+            "status": {
+              "won": 32,
+              "lost": 68
+            }
+          },
+          "G1": {
+            "n": 100,
+            "wins": 32,
+            "rate": 0.32,
+            "wilson95": [
+              0.236691,
+              0.416626
+            ],
+            "mean_steps": 12.0,
+            "mean_score": 77.82,
+            "median_score": 78.0,
+            "status": {
+              "won": 32,
+              "lost": 68
+            }
+          },
+          "G1.v1": {
+            "n": 100,
+            "wins": 32,
+            "rate": 0.32,
+            "wilson95": [
+              0.236691,
+              0.416626
+            ],
+            "mean_steps": 12.0,
+            "mean_score": 77.82,
+            "median_score": 78.0,
+            "status": {
+              "won": 32,
+              "lost": 68
+            }
+          },
+          "G1.v2": {
+            "n": 100,
+            "wins": 34,
+            "rate": 0.34,
+            "wilson95": [
+              0.254615,
+              0.437223
+            ],
+            "mean_steps": 12.0,
+            "mean_score": 77.68,
+            "median_score": 77.0,
+            "status": {
+              "won": 34,
+              "lost": 66
+            }
+          }
+        }
+      },
+      "2": {
+        "name": "峡谷翼航",
+        "pairs": {
+          "G0-A": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 100,
+            "both_lost": 0,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": 44,
+            "traces": 100
+          },
+          "G0.v1-A": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 100,
+            "both_lost": 0,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": 0,
+            "traces": 100
+          },
+          "G0.v2-A": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 100,
+            "both_lost": 0,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": 44,
+            "traces": 100
+          },
+          "G1-A": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 100,
+            "both_lost": 0,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": 52,
+            "traces": 100
+          },
+          "G1.v1-A": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 100,
+            "both_lost": 0,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": -8,
+            "traces": 1
+          },
+          "G1.v2-A": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 100,
+            "both_lost": 0,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": 52,
+            "traces": 100
+          },
+          "G1-G0": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 100,
+            "both_lost": 0,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": 8,
+            "traces": 100
+          }
+        },
+        "outcomes": {
+          "base": {
+            "n": 100,
+            "wins": 58,
+            "rate": 0.58,
+            "wilson95": [
+              0.482065,
+              0.672016
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 82.96,
+            "median_score": 88.0,
+            "status": {
+              "won": 58,
+              "lost": 42
+            }
+          },
+          "v0": {
+            "n": 100,
+            "wins": 100,
+            "rate": 1.0,
+            "wilson95": [
+              0.963007,
+              1
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 95.2,
+            "median_score": 96.0,
+            "status": {
+              "won": 100
+            }
+          },
+          "G0": {
+            "n": 100,
+            "wins": 100,
+            "rate": 1.0,
+            "wilson95": [
+              0.963007,
+              1
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 95.64,
+            "median_score": 100.0,
+            "status": {
+              "won": 100
+            }
+          },
+          "G0.v1": {
+            "n": 100,
+            "wins": 100,
+            "rate": 1.0,
+            "wilson95": [
+              0.963007,
+              1
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 95.2,
+            "median_score": 96.0,
+            "status": {
+              "won": 100
+            }
+          },
+          "G0.v2": {
+            "n": 100,
+            "wins": 100,
+            "rate": 1.0,
+            "wilson95": [
+              0.963007,
+              1
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 95.64,
+            "median_score": 100.0,
+            "status": {
+              "won": 100
+            }
+          },
+          "G1": {
+            "n": 100,
+            "wins": 100,
+            "rate": 1.0,
+            "wilson95": [
+              0.963007,
+              1
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 95.72,
+            "median_score": 98.0,
+            "status": {
+              "won": 100
+            }
+          },
+          "G1.v1": {
+            "n": 100,
+            "wins": 100,
+            "rate": 1.0,
+            "wilson95": [
+              0.963007,
+              1
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 95.12,
+            "median_score": 96.0,
+            "status": {
+              "won": 100
+            }
+          },
+          "G1.v2": {
+            "n": 100,
+            "wins": 100,
+            "rate": 1.0,
+            "wilson95": [
+              0.963007,
+              1
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 95.72,
+            "median_score": 98.0,
+            "status": {
+              "won": 100
+            }
+          }
+        }
+      },
+      "3": {
+        "name": "棱镜合光",
+        "pairs": {
+          "G0-A": {
+            "gain": 3,
+            "regression": 3,
+            "both_won": 86,
+            "both_lost": 8,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": -1,
+            "traces": 100
+          },
+          "G0.v1-A": {
+            "gain": 2,
+            "regression": 3,
+            "both_won": 86,
+            "both_lost": 9,
+            "delta": -0.01,
+            "exact_two_sided_p": 1.0,
+            "score": -9,
+            "traces": 100
+          },
+          "G0.v2-A": {
+            "gain": 3,
+            "regression": 3,
+            "both_won": 86,
+            "both_lost": 8,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": -1,
+            "traces": 100
+          },
+          "G1-A": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 89,
+            "both_lost": 11,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": 0,
+            "traces": 0
+          },
+          "G1.v1-A": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 89,
+            "both_lost": 11,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": 5,
+            "traces": 43
+          },
+          "G1.v2-A": {
+            "gain": 0,
+            "regression": 0,
+            "both_won": 89,
+            "both_lost": 11,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": -10,
+            "traces": 2
+          },
+          "G1-G0": {
+            "gain": 3,
+            "regression": 3,
+            "both_won": 86,
+            "both_lost": 8,
+            "delta": 0.0,
+            "exact_two_sided_p": 1.0,
+            "score": 1,
+            "traces": 100
+          }
+        },
+        "outcomes": {
+          "base": {
+            "n": 100,
+            "wins": 46,
+            "rate": 0.46,
+            "wilson95": [
+              0.365608,
+              0.557351
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 76.63,
+            "median_score": 76.0,
+            "status": {
+              "lost": 54,
+              "won": 46
+            }
+          },
+          "v0": {
+            "n": 100,
+            "wins": 89,
+            "rate": 0.89,
+            "wilson95": [
+              0.813687,
+              0.937458
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 85.19,
+            "median_score": 84.5,
+            "status": {
+              "won": 89,
+              "lost": 11
+            }
+          },
+          "G0": {
+            "n": 100,
+            "wins": 89,
+            "rate": 0.89,
+            "wilson95": [
+              0.813687,
+              0.937458
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 85.18,
+            "median_score": 85.0,
+            "status": {
+              "won": 89,
+              "lost": 11
+            }
+          },
+          "G0.v1": {
+            "n": 100,
+            "wins": 88,
+            "rate": 0.88,
+            "wilson95": [
+              0.801879,
+              0.930006
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 85.1,
+            "median_score": 85.0,
+            "status": {
+              "won": 88,
+              "lost": 12
+            }
+          },
+          "G0.v2": {
+            "n": 100,
+            "wins": 89,
+            "rate": 0.89,
+            "wilson95": [
+              0.813687,
+              0.937458
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 85.18,
+            "median_score": 85.0,
+            "status": {
+              "won": 89,
+              "lost": 11
+            }
+          },
+          "G1": {
+            "n": 100,
+            "wins": 89,
+            "rate": 0.89,
+            "wilson95": [
+              0.813687,
+              0.937458
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 85.19,
+            "median_score": 84.5,
+            "status": {
+              "won": 89,
+              "lost": 11
+            }
+          },
+          "G1.v1": {
+            "n": 100,
+            "wins": 89,
+            "rate": 0.89,
+            "wilson95": [
+              0.813687,
+              0.937458
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 85.24,
+            "median_score": 84.5,
+            "status": {
+              "won": 89,
+              "lost": 11
+            }
+          },
+          "G1.v2": {
+            "n": 100,
+            "wins": 89,
+            "rate": 0.89,
+            "wilson95": [
+              0.813687,
+              0.937458
+            ],
+            "mean_steps": 10.0,
+            "mean_score": 85.09,
+            "median_score": 84.0,
+            "status": {
+              "won": 89,
+              "lost": 11
+            }
+          }
+        }
+      }
+    },
+    "win": {
+      "delta": 0.0,
+      "low": -0.02,
+      "high": 0.02
+    },
+    "score": {
+      "delta": 0.03333333333333333,
+      "low": -0.3666666666666667,
+      "high": 0.4466666666666667
+    }
+  },
+  "runs": 13720,
+  "elapsed": 316.11095472993514
+}

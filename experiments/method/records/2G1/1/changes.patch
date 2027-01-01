@@ -1,0 +1,29 @@
+--- parent.py
++++ candidate.py
+@@ -124,15 +124,22 @@
+     offset = width*s
+     if standard and r < 9:
+         offset += (1 + WIND[pixel(30, 3*r+6)]) * block
+-    best = -1
++    choices = []
+     for j in range(1 + int(b > 0)):
+         for a in (0, -1, 1):
+             u = a if j else min(1, max(-1, v+a))
+             d = c + (2*a if j else u+w)
+             dest = index(d, b-j, u)
+             value = (table[r+1][dest] >> offset) & ((1 << width)-1)
+-            if value > best:
+-                best, move, col = value, [a, j], dest // 12
++            win, points = divmod(value, bonus)
++            choices.append((win, points, [a, j], dest // 12))
+     denom = 4**max(0, 8-r) if standard else 5**(9-r)
+-    chance, score = divmod(best, bonus)
++    # Keep the continuation policy exact. At takeoff, spend at most
++    # 1/1024 win probability once to maximize expected score.
++    floor = max(x[0] for x in choices)
++    if r == 0:
++        floor -= denom // 1024
++    chance, score, move, col = max(
++        (x for x in choices if x[0] >= floor), key=lambda x: (x[1], x[0])
++    )
+     return move, f'进入第{r+1}排，目标列{col}，预计胜率{chance/denom:.1%}，均分{4*score/denom:.2f}'

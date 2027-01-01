@@ -1,0 +1,63 @@
+--- parent.py
++++ candidate.py
+@@ -39,35 +39,43 @@
+     prim=[0]*4
+     sec=[0]*4
+     villages=[]
++    def soft(x,var):
++        return (x+(x*x+var)**.5)*.5
+     for v,(a,b) in enumerate(lines):
+         hot=season.count(v)
+         calls=(n+2*hot)/7
+         prim[a]+=calls
+         sec[b]+=calls
+-        p=0.21
+-        r=0.50
++        p=.21
++        r=.50
+         miss=(1-p)**(n-hot)*(1-r)**hot
+         one=miss*((n-hot)*p/(1-p)+hot*r/(1-r))
+-        villages.append((a,b,5.95*(1-miss),5.95*(1-miss-one)))
+-    def soft(x,var):
+-        return (x+(x*x+var)**.5)*.5
++        single=5.95*(1-miss)
++        double=5.95*(1-miss-one)
++        # Joint shortage only if the other canal cannot cover expected demand.
++        gap=[.70*soft(2.25*calls-i,1.55*calls) for i in range(15)]
++        table=[]
++        for x in range(8):
++            row=[]
++            for k in range(8):
++                y=max(0,k-1)
++                cost=gap[x+y]
++                row.append((double*(1-.138*max(0,5-x-y))-cost,
++                            single*(1-.155*max(0,3-max(x,y)))-cost,
++                            -cost))
++            table.append(row)
++        villages.append((a,b,table))
+     costs=[]
+     for x,y in zip(prim,sec):
+-        d=2.2*x+.96*y
+-        costs.append([1.22*soft(d-i+(.58 if x==0 and i else 0),1.34*d) for i in range(8)])
+-    gross=[.56*soft(2.50*n-i,1.2*n) for i in range(29)]
++        d=2.10*x+.84*y
++        costs.append([.97*soft(d-i+(.80 if x==0 and i else 0),1.34*d) for i in range(8)])
++    gross=[.37*soft(2.43*n-i,1.2*n) for i in range(29)]
+     def future(w,c,s):
+-        t=s+6.58*n-gross[sum(w)]
++        t=s-gross[sum(w)]
+         for i,k in enumerate(w):
+             t-=costs[i][k]
+-        for i,(a,b,p1,p2) in enumerate(villages):
+-            if c[i]>=2:
+-                continue
+-            x,y=w[a],max(0,w[b]-1)
+-            if c[i]:
+-                t+=p1*(1-.155*max(0,3-max(x,y)))
+-            else:
+-                t+=p2*(1-.138*max(0,5-x-y))
++        for i,(a,b,table) in enumerate(villages):
++            t+=table[w[a]][w[b]][c[i] if c[i]<2 else 2]
+         return t
+     return future
+ 

@@ -1,0 +1,12 @@
+{
+  "version": "codex-cli 0.180.0",
+  "name": "play-prism-crosslight",
+  "scope": "repo",
+  "enabled": true,
+  "path": ".agents/skills/play-prism-crosslight/SKILL.md",
+  "methods": [
+    "initialize",
+    "initialized",
+    "skills/list"
+  ]
+}

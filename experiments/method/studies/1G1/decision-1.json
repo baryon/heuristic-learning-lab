@@ -1,0 +1,41 @@
+{
+  "comparison": {
+    "train": {
+      "parent": [
+        79,
+        8414
+      ],
+      "candidate": [
+        81,
+        8429
+      ],
+      "paired": {
+        "gain": 3,
+        "regression": 1,
+        "both_won": 78,
+        "both_lost": 18,
+        "delta": 0.02,
+        "exact_two_sided_p": 0.625
+      }
+    },
+    "confirm-1": {
+      "parent": [
+        25,
+        2603
+      ],
+      "candidate": [
+        26,
+        2621
+      ],
+      "paired": {
+        "gain": 1,
+        "regression": 0,
+        "both_won": 25,
+        "both_lost": 4,
+        "delta": 0.033333,
+        "exact_two_sided_p": 1.0
+      }
+    }
+  },
+  "selected": "v1"
+}

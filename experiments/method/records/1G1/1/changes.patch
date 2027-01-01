@@ -1,0 +1,13 @@
+--- parent.py
++++ candidate.py
+@@ -54,8 +54,8 @@
+     costs=[]
+     for x,y in zip(prim,sec):
+         d=2.2*x+.96*y
+-        costs.append([1.22*soft(d-i+(.58 if x==0 and i else 0),1.34*d) for i in range(8)])
+-    gross=[.56*soft(2.50*n-i,1.2*n) for i in range(29)]
++        costs.append([1.10*soft(d-i+(.58 if x==0 and i else 0),1.34*d) for i in range(8)])
++    gross=[.50*soft(2.50*n-i,1.2*n) for i in range(29)]
+     def future(w,c,s):
+         t=s+6.58*n-gross[sum(w)]
+         for i,k in enumerate(w):

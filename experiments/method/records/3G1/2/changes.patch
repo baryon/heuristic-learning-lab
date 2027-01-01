@@ -1,0 +1,32 @@
+--- parent.py
++++ candidate.py
+@@ -187,6 +187,7 @@
+ 
+ def choose(known,free,need,hot,steps):
+     best = -1.
++    probes = []
+     for i,e,p,m in options(known,free,steps==1):
+         v,r,c,b = e
+         payoff = v + 2*(hot==r)
+@@ -200,8 +201,21 @@
+         else:
+             hit,fail = plan(m,rem,steps-1,need-payoff,need if p<1 else None)
+         val = p*(hit+.0015*payoff) + (1.-p)*fail
++        if steps > 3 and p < 1:
++            probes.append((val,e,m,1.-p,fail))
+         if val > best:
+             best, pick = val,e
++            picked_fail = fail
++    if steps > 3 and pick[3] & ~known:
++        # Small insurance premium for retaining a valuable cell. Compare
++        # only alternatives that reveal exactly the same unknown beam.
++        ceiling, target, high = best, known | pick[3], pick[0]
++        for val,e,m,q,fail in probes:
++            if m != target or e[0] >= high or val < ceiling - .01:
++                continue
++            saved = q*(fail - picked_fail)
++            if saved >= .015 and val + .25*saved > best:
++                best, pick = val + .25*saved,e
+     return pick
+ 
+ def decide(rgb):

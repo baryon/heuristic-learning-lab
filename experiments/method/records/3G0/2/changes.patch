@@ -1,0 +1,88 @@
+--- parent.py
++++ candidate.py
+@@ -50,10 +50,10 @@
+     curves[rows,lost] = mu, [sum(dist[i:]) for i in range(len(dist)+1)]
+     return curves[rows,lost]
+ 
+-def plan(known, free, steps, need1, need2):
++def plan(known, free, steps, need1, need2, need3=None):
+     # Compare submatrices. A new beam costs exactly one forecast if
+     # it is first exposed together with an identified beam.
+-    best1 = best2 = -1
++    best1 = best2 = best3 = -1
+     for ext in extensions[known]:
+         mask = known | ext
+         rows = [0,0,0,0]
+@@ -84,7 +84,7 @@
+                     base = exp = 0
+                 pair.append((p,base,tail,exp))
+             memo[key] = pair
+-        u = w = 0.
++        u = w = z = 0.
+         for p,base,tail,exp in pair:
+             # Interpolate the survival function across adjacent thresholds.
+             x = .5*(need1-base)
+@@ -104,11 +104,22 @@
+                 else:
+                     j = int(x)
+                     w += p*(tail[j] + (x-j)*(tail[j+1]-tail[j])+exp)
++            if need3 is not None:
++                x = .5*(need3-base)
++                if x <= 0:
++                    z += p*(1+exp)
++                elif x >= len(tail)-1:
++                    z += p*exp
++                else:
++                    j = int(x)
++                    z += p*(tail[j] + (x-j)*(tail[j+1]-tail[j])+exp)
+         if u > best1:
+             best1 = u
+         if w > best2:
+             best2 = w
+-    return best1, best2
++        if z > best3:
++            best3 = z
++    return best1, best2, best3
+ 
+ def setup(green):
+     global pred, k, misses, extensions
+@@ -133,15 +144,15 @@
+             e = (e-1) & ~m
+         extensions[m] = out
+ 
+-def first_exposure(known, free):
++def next_turn(known, free, steps, need):
+     # Score each affordable shot twice. A miss has the same value
+     # whether or not that row is lit.
+     lit = [0.] * 4
+     plain = 0.
+     for i,(v,r,c,b),p,m in options(known,free):
+         rem = free[:i]+free[i+1:]
+-        hit,bright = plan(m,rem,7,70-v,68-v)
+-        miss = (1-p)*plan(m,rem,7,70,None)[0] if p<1 else 0.
++        hit,bright,fail = plan(m,rem,steps-1,need-v,need-v-2,need if p<1 else None)
++        miss = (1-p)*fail
+         q = p*(hit+.0015*v)+miss
+         h = p*(bright+.0015*(v+2))+miss
+         if q > plain:
+@@ -165,7 +176,7 @@
+             shortlist.append((val+keep,keep,a,b,known,rem))
+     best = -1.
+     for _,keep,a,b,known,rem in sorted(shortlist,reverse=True)[:12]:
+-        val = first_exposure(known, rem)+keep
++        val = next_turn(known, rem, 8, 70)+keep
+         if val > best:
+             best, pair = val, (a,b)
+     return pair
+@@ -222,7 +233,10 @@
+             hit = fn(m,rem,need-payoff)
+             fail = fn(m,rem,need) if p < 1 else 0.
+         else:
+-            hit,fail = plan(m,rem,steps-1,need-payoff,need if p<1 else None)
++            # Revealed beams are the same after a hit or miss. Choose
++            # the next shot anew after learning the score and lit row.
++            hit = next_turn(m,rem,steps-1,need-payoff)
++            fail = next_turn(m,rem,steps-1,need) if p < 1 else 0.
+         val = p*(hit+.0015*payoff) + (1.-p)*fail
+         if val > best:
+             best, pick = val,e

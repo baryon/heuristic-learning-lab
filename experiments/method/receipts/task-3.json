@@ -1,0 +1,10 @@
+{
+  "time": 1798771723430903455,
+  "files": {
+    "tasks/3/task.json": "5916cf4678d19dd29d3b9abd8794e4cceab9792a65deabaf27b557e36b1d2448",
+    "tasks/3/judge.py": "08acaaaebdd7b3e0291abb397043fab54240aa1d25e00d166494fa589ac7b636",
+    "tasks/3/design.md": "300c79c48b60f92bf2dc15fee29b563f55a5d535616b0b0a57696d194150fe76",
+    "records/3/initial.rgb": "99634740dd5aa4601c95acd332bf840fcc3a8f01b7ddf63a3a84821aeda7083b"
+  },
+  "example": "[\"standard\",[9,11,11,10,5,11,9,5,5,7,7,7,7,11,7,10,7,5,9,9],[4,4,4,3,3,2,3,2,3],[1,1,1,2,2,0,2,1,1],[0,1,2,2,0,2,2,1,1],[0,1,1,1,1,3,0,0,2,3]]"
+}

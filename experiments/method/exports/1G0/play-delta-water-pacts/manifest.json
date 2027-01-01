@@ -1,0 +1,14 @@
+{
+  "version": "v0",
+  "task": {
+    "task.json": "2c757ee0221e4ce15c944d6d48e46bc35dcd7c6f8431d56ce0f04b2ff74ed4d9",
+    "judge.py": "8f2446035fc35405d6f3bbad9fbb1b6dea2256b828978fe900d3fcee9316d0a9"
+  },
+  "files": {
+    "scripts/run.py": "f05c8fe950fc040a9781a0c5d8db2fcb7774788a93b80eafd4a1304cab994302",
+    "scripts/viewer.html": "52e60e1b8bf27feb90cb4a6650eac942558fd153b81c80b2d490b8bb139435a3",
+    "scripts/worker.py": "ea2d311b2c85525c767adac593839735b2238c4acf814673cab6e413d2bba8ae",
+    "scripts/policy.py": "6e2b320f8bf436cacf5ad1095f3ec623c4f0d77bf6f65d955935ef8a0f0e6d79",
+    "SKILL.md": "6224ee9b90a2b0d85c05156e2255a272589dcbef644aca0605295bab2259999e"
+  }
+}

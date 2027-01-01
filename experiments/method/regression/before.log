@@ -1,0 +1,53 @@
+camera delta, assumed delta (mm), jepa cube marker buds push total out of 250
+0 0 50 50 50 50 50 250 (100%)
+ Error flags (multiple possible): Counter()
+ Median final-window worst position error, mm: [0.568, 0.083, 0.475, 0.736, 0.699]
+2 0 50 50 18 25 50 193 (77.2%)
+ Error flags (multiple possible): Counter({'position': 32, 'orientation': 31, 'moving': 18})
+ Median final-window worst position error, mm: [3.565, 1.857, 1.411, 1.835, 3.56]
+5 0 0 35 0 1 0 36 (14.4%)
+ Error flags (multiple possible): Counter({'position': 198, 'orientation': 162, 'no lift': 63, 'hinge': 15, 'moving': 2, 'one hand': 1})
+ Median final-window worst position error, mm: [166.213, 4.609, 102.796, 32.426, 201.385]
+-5 0 0 35 0 0 0 35 (14%)
+ Error flags (multiple possible): Counter({'position': 200, 'orientation': 162, 'no lift': 57, 'hinge': 15, 'one hand': 1})
+ Median final-window worst position error, mm: [173.226, 4.418, 64.437, 84.586, 152.816]
+5 5 50 50 50 50 50 250 (100%)
+ Error flags (multiple possible): Counter()
+ Median final-window worst position error, mm: [0.566, 0.082, 0.488, 0.723, 0.711]
+random: local, full, guessed = (865, 952, 113)
+denser: local, full, guessed = (535, 819, 422)
+propagation: local, full, guessed = (1000, 1000, 0)
+Drift: 277/300 -> 292/300, 21 gains and 6 regressions
+{"verified_actions": 135, "episodes": 10}
+{"verified_actions": 800, "episodes": 10}
+test_reject_tampering_and_duplicates (__main__.GeneratorTest.test_reject_tampering_and_duplicates) ... ok
+test_resume_select_export_verify (__main__.GeneratorTest.test_resume_select_export_verify) ... ok
+test_worker_errors (__main__.GeneratorTest.test_worker_errors) ... ok
+test_observational_equivalence (__main__.ObservationTest.test_observational_equivalence) ... ok
+test_pixels_matter (__main__.ObservationTest.test_pixels_matter) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.749s
+
+OK
+beacons test 270 -> 300 / 300 gains 30 regressions 0
+beacons stress 81 -> 100 / 100 gains 19 regressions 0
+  clean export: 10 episodes matched source, 220 actions matched from RGB frames
+racks test 28 -> 167 / 300 gains 148 regressions 9
+racks stress 11 -> 42 / 100 gains 33 regressions 2
+  clean export: 10 episodes matched source, 149 actions matched from RGB frames
+standard v0 61
+standard v1 226
+standard v2 283
+stress v0 63
+stress v1 137
+stress v2 179
+standard V1 to V2: lost 19 original V0 wins and 54 wins rescued by V1
+stress V1 to V2: lost 7 original V0 wins and 11 wins rescued by V1
+T1 archive and exported policies match.
+Selected 1B {'1': {'failures': 0, 'episodes': 0, 'transitions': 0, 'random_losses': 0, 'overlap': 0}, '2': {'failures': 0, 'episodes': 0, 'transitions': 0, 'random_losses': 0, 'overlap': 0}, '3': {'failures': 0, 'episodes': 0, 'transitions': 0, 'random_losses': 0, 'overlap': 0}}
+test {'starts': 3, 'openings': 300, 'delta': 0.0, 'lo': 0.0, 'hi': 0.0, 'gain': 0, 'loss': 0, 'score': 0}
+stress {'starts': 3, 'openings': 100, 'delta': 0.0, 'lo': 0.0, 'hi': 0.0, 'gain': 0, 'loss': 0, 'score': 0}
+standard 10 /10 120 actions 6 different first actions
+stress 10 /10 120 actions 5 different first actions
+{'version': 'codex-cli 0.180.0', 'name': 'play-silk-crossing', 'scope': 'repo', 'enabled': True, 'path': '.agents/skills/play-silk-crossing/SKILL.md', 'methods': ['initialize', 'initialized', 'skills/list']}

@@ -241,3 +241,9 @@ T18 程序保持不变，选择 48 批初始观测在四种设定下完全相同
 独立出题，冻结 G0。三份首版各分出 B、C、D，九份改写在训练和确认上均与首版打平。训练没有败局，C、D 同收空列表，无法估计反馈增益。正式包在 400 个新开局上满分。14,940 条评测记录重跑一致，另在干净安装中核对 20 局共 240 步。
 
 [研究报告](32-blind.zh-CN.md) · [事前方案](../experiments/blind/protocol.md) · [复核档案](../experiments/blind/README.md) · [离线回放](silk-crossing.html) · [改写对照](silk-comparison.html)
+
+## 39　预先写下预测，能让下一份 Skill 更好吗？
+
+在供水、峡谷、棱镜三道独立新题上，每题共用一份首版。G1 的 12 条训练案例预测命中 8 条，6 轮中 3 轮达到独立确认门槛。标准测试 G1 比 G0 新增 14 胜、退步 17 局，压力组新增和退步各 5 局。六个包的 1,280 步离线决策均复现。
+
+[研究报告](33-method.zh-CN.md) · [事前方案](../experiments/method/protocol.md) · [调度纠正](../experiments/method/incident/README.md) · [复核档案](../experiments/method/README.md) · [同局回放](method.html)

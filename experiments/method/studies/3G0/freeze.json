@@ -1,0 +1,26 @@
+{
+  "versions": {
+    "base": "1ef16873552d33c050a9c206815b6c6b243cb0cb963e201ba041b36c1c963b38",
+    "v0": "0c409e6910df2acf52b0aa8e7e65f4d64e4b9a2ea901b2b035bd8fe868a229ad",
+    "v1": "0a67205db3618b94923836f404381db308f56d4c9befbe66f56c740343c4f037",
+    "v2": "6f343d5850056b8b702eadc58d25111379dc57e352a9f28077cb96487c2cc5d7"
+  },
+  "selected": "v2",
+  "validation": {
+    "gain": 2,
+    "regression": 1,
+    "both_won": 91,
+    "both_lost": 6,
+    "delta": 0.01,
+    "exact_two_sided_p": 1.0
+  },
+  "challenger": "v2",
+  "v0_rank": [
+    92,
+    8775
+  ],
+  "challenger_rank": [
+    93,
+    8868
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "selected": "v1",
+  "test": {
+    "base": {
+      "n": 300,
+      "wins": 74,
+      "rate": 0.246667,
+      "wilson95": [
+        0.201294,
+        0.298445
+      ],
+      "mean_steps": 12.0,
+      "mean_score": 75.787,
+      "median_score": 75.5,
+      "status": {
+        "lost": 226,
+        "won": 74
+      }
+    },
+    "v0": {
+      "n": 300,
+      "wins": 247,
+      "rate": 0.823333,
+      "wilson95": [
+        0.776168,
+        0.862323
+      ],
+      "mean_steps": 12.0,
+      "mean_score": 85.517,
+      "median_score": 85.0,
+      "status": {
+        "won": 247,
+        "lost": 53
+      }
+    },
+    "final": {
+      "n": 300,
+      "wins": 245,
+      "rate": 0.816667,
+      "wilson95": [
+        0.768971,
+        0.856355
+      ],
+      "mean_steps": 12.0,
+      "mean_score": 85.55,
+      "median_score": 85.0,
+      "status": {
+        "lost": 55,
+        "won": 245
+      }
+    },
+    "paired": {
+      "gain": 7,
+      "regression": 9,
+      "both_won": 238,
+      "both_lost": 46,
+      "delta": -0.006667,
+      "exact_two_sided_p": 0.803619
+    }
+  },
+  "stress": {
+    "base": {
+      "n": 100,
+      "wins": 4,
+      "rate": 0.04,
+      "wilson95": [
+        0.015663,
+        0.098371
+      ],
+      "mean_steps": 12.0,
+      "mean_score": 66.17,
+      "median_score": 67.0,
+      "status": {
+        "won": 4,
+        "lost": 96
+      }
+    },
+    "v0": {
+      "n": 100,
+      "wins": 32,
+      "rate": 0.32,
+      "wilson95": [
+        0.236691,
+        0.416626
+      ],
+      "mean_steps": 12.0,
+      "mean_score": 77.81,
+      "median_score": 79.0,
+      "status": {
+        "won": 32,
+        "lost": 68
+      }
+    },
+    "final": {
+      "n": 100,
+      "wins": 32,
+      "rate": 0.32,
+      "wilson95": [
+        0.236691,
+        0.416626
+      ],
+      "mean_steps": 12.0,
+      "mean_score": 77.82,
+      "median_score": 78.0,
+      "status": {
+        "won": 32,
+        "lost": 68
+      }
+    },
+    "paired": {
+      "gain": 2,
+      "regression": 2,
+      "both_won": 30,
+      "both_lost": 66,
+      "delta": 0.0,
+      "exact_two_sided_p": 1.0
+    }
+  }
+}

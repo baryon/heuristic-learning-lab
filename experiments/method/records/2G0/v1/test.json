@@ -1,0 +1,2706 @@
+{
+  "seconds": 5.621116160880774,
+  "policy": "d5fe36d2eb67ea7bd486b936f341ac4b31d107046a6bcd2bf50c2231fc39a86d",
+  "rows": [
+    {
+      "seed": 1776966806225641013,
+      "case": "[\"standard\",[\".sg.s..b.\",\"..ss.b.g.\",\"bs.sg....\",\"b...gs..s\",\".ssb..g..\",\"s.gb...s.\",\"g..ss..b.\",\"s.g.s..b.\",\"..s..bg.s\",\"....p...p\"],[1,-1,0,0,-1,1,0,1,-1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "e168415a0520089f9377e4047f6cf6e542063c69ef91ed94fe40a3ecac7ff573",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2501556703906354060,
+      "case": "[\"standard\",[\"s...sgb..\",\".bs..sg..\",\".s..sgb..\",\"..s.bs..g\",\"..gb.ss..\",\"s.g.b.s..\",\"....s.sgb\",\"s.....sbg\",\"ssb...g..\",\"....pp...\"],[0,1,0,0,0,-1,-1,1,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "69d8416383c87c62253591375a8e6e978652f3a61fa6849ddd1fb00d0e3be46f",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5218914445613389596,
+      "case": "[\"standard\",[\"...sbsg..\",\".g....sbs\",\".ss.bg...\",\"s.....gsb\",\"b..sgs...\",\"s...s.b.g\",\"sbg...s..\",\"sb...s.g.\",\"..bs.g..s\",\".....p.p.\"],[0,-1,-1,0,-1,1,1,1,1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "6d9005205c4437068a714b0a481fd56cc40b541822bb073cc446545121a1aa4a",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 9067696682251264752,
+      "case": "[\"standard\",[\"b.s...s.g\",\".b.s.s..g\",\"gs....sb.\",\"bg.ss....\",\"s..g.s.b.\",\".gbs....s\",\"sb.s...g.\",\".....sbsg\",\"s..g.b..s\",\"......p.p\"],[0,1,0,1,0,-1,0,0,1,1]]",
+      "status": "won",
+      "score": 92,
+      "steps": 10,
+      "trace": "a810b09309073391f46b8b535c32abb5daa52441d5fa49c0127e6a9b5420fffd",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5496231986724525808,
+      "case": "[\"standard\",[\".ssb..g..\",\"b...gss..\",\".g....ssb\",\"b.g...ss.\",\".g..s.bs.\",\"g..sb..s.\",\".s.g.s..b\",\"s..g..s.b\",\"..bgs...s\",\".p....p..\"],[-1,-1,-1,0,1,0,0,-1,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "e46fc1f25478286cf7bc6ecbdbff789df7f7a5319f7f4c1c171dce52078dd477",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7697829934711189512,
+      "case": "[\"standard\",[\"s....gsb.\",\"b..s...gs\",\".s.bsg...\",\"..s..bsg.\",\"s.sb..g..\",\".g..ss.b.\",\"gsb.s....\",\"sbs.g....\",\"g.s..s.b.\",\"......pp.\"],[-1,1,0,-1,-1,0,0,1,1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "f270a82d94ca9a8093f2c2e5a882f3daab57ae72c489c789a17a61078a848ff4",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1535530356348407139,
+      "case": "[\"standard\",[\".bs.g..s.\",\"s.sg.b...\",\"..gs...bs\",\"gb.s...s.\",\"..sbgs...\",\"sb....s.g\",\".gb..s..s\",\".s.b.g.s.\",\".bs...s.g\",\".....p.p.\"],[-1,0,0,0,0,0,0,1,1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "79f0dac66a1b1600d353edf96edb19f21f3d9050def0d1ae93ad241af2f94013",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8837466811911098568,
+      "case": "[\"standard\",[\".b.ss..g.\",\"ssb.....g\",\"b...g..ss\",\".gb..s.s.\",\"....sgsb.\",\".b.sg..s.\",\".s..bgs..\",\"..g.s.b.s\",\"g....ssb.\",\"p.....p..\"],[1,1,-1,0,0,-1,-1,0,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "72a4d35258bdd315262f53d318660fa91c501453d7010091324305d4c0ce5ce1",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3856691337758295789,
+      "case": "[\"standard\",[\".sgs..b..\",\".gs.s...b\",\".bg.s.s..\",\"..sbs.g..\",\"..s...bsg\",\"sg.b.s...\",\"....b.gss\",\".s..gb..s\",\"bg..s..s.\",\"......p.p\"],[1,-1,0,-1,0,0,-1,-1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "cd1e0816b233704864f6f3f779842aa7bc35f562b9af2ab94bd9bcbbf8292297",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6050861181807423463,
+      "case": "[\"standard\",[\"..bs.s..g\",\"....s.bsg\",\"g.s.s.b..\",\"s...bg.s.\",\"sb...s.g.\",\"..sb.gs..\",\"g...b.s.s\",\"bs....gs.\",\"bg.ss....\",\"...p...p.\"],[-1,1,0,0,0,0,-1,1,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "591d02c8125e55928629a61989c5774fa4036e382b493d25bf5ff01d596fa56c",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7541113507689364705,
+      "case": "[\"standard\",[\"....s.gbs\",\"....b.sgs\",\"s..bs..g.\",\"s...sgb..\",\"....bgss.\",\".gs.s..b.\",\"s...g.s.b\",\"...s.sgb.\",\".s.sg...b\",\"...p..p..\"],[0,0,-1,-1,0,1,0,0,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "a3095bbc959b358aa0166fb57d6795c4d167d232a13b27af29fd78db2ac59519",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6402287802476176140,
+      "case": "[\"standard\",[\"..gs...sb\",\".g.sbs...\",\"...g..bss\",\".ss.b...g\",\"b..ssg...\",\".gss...b.\",\".s..sbg..\",\"...s..bsg\",\"g..b..s.s\",\".p......p\"],[1,0,0,0,-1,1,-1,1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "61d51877773366c590652c7ced5a2528db6303f27d5c1bc66e147e73b7c465e8",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3089899487547500418,
+      "case": "[\"standard\",[\"b....sgs.\",\"bss.g....\",\"g...s.b.s\",\"sb.s..g..\",\"..ss.bg..\",\".g.sbs...\",\".sb....sg\",\"..g...bss\",\"..b.s.s.g\",\"p......p.\"],[0,0,-1,0,-1,-1,1,0,-1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "e99da8f2391982dab5b81fead4ca4571f41bc871e29650fb9aaa783188276efd",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5184810137281342917,
+      "case": "[\"standard\",[\"..g..sb.s\",\"bsg....s.\",\"b.g..s.s.\",\".sbs..g..\",\"g.bs....s\",\"..gssb...\",\"..b..s.sg\",\"s....sbg.\",\"s.s...g.b\",\"..p.....p\"],[0,-1,0,0,0,0,0,-1,-1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "827b18b13eeaa5b87c60b3a71b25e23116f8678d65693a16b453bbf5d7496c72",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1861885665251789326,
+      "case": "[\"standard\",[\"..gss.b..\",\"gb.s....s\",\"g.s.s.b..\",\".s...sbg.\",\"ss..bg...\",\".sgb.s...\",\"..bsg.s..\",\"s...gbs..\",\"g.ssb....\",\"......pp.\"],[-1,0,-1,-1,0,-1,0,0,1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "d2e87ca2752ce3db46ea2163e8e6b8f8b8d348ef0ec60b47b48aa0c19f68f65a",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 9141107861909823277,
+      "case": "[\"standard\",[\"...s.bsg.\",\"...s.g.bs\",\"b.s...sg.\",\"gbs..s...\",\"b...gs..s\",\"...g..bss\",\"..s.g.bs.\",\"...ssgb..\",\".ss.b.g..\",\"p..p.....\"],[-1,1,-1,0,-1,1,0,-1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "dbb793b090b5caefe0018a65fa4613446155b3bb90d2e3d24da5b5ab26290119",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2062025546383364222,
+      "case": "[\"standard\",[\"gb...ss..\",\".gsb.s...\",\"s...sgb..\",\"..ssb..g.\",\"ssg.....b\",\"sbs...g..\",\"...sgbs..\",\"b.s.sg...\",\"s...s..gb\",\"....p.p..\"],[1,0,1,1,0,0,0,-1,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "6718fa38e744a069372e988cca5c5c08303915153e2498741f3f7dc1e1b62dd9",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7760710419685017998,
+      "case": "[\"standard\",[\".g..s.b.s\",\".s.bs.g..\",\".s..b.gs.\",\"..s...sgb\",\"..sg.sb..\",\"s..g.s.b.\",\"..g.s.bs.\",\".ss..gb..\",\"g.b....ss\",\"p......p.\"],[0,0,-1,0,0,0,0,-1,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "6c09b313f39bf8ba0a79804846405888666eae08d17181ffae1adf3769a1df22",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8803664477774492761,
+      "case": "[\"standard\",[\".s.g.b..s\",\".s.g.b.s.\",\".b..sgs..\",\"g..b.s..s\",\"..s...sbg\",\"gss.b....\",\".s.s...bg\",\"s...bsg..\",\".s..gsb..\",\".p......p\"],[1,0,0,0,-1,1,-1,-1,-1,0]]",
+      "status": "won",
+      "score": 84,
+      "steps": 10,
+      "trace": "b786afc81ea04a73f7948abe22da54d9767248a1e2c388c71be780c84441968a",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4320496306075743658,
+      "case": "[\"standard\",[\"..ssb..g.\",\"b...g.ss.\",\"..g..b.ss\",\"..s.bg.s.\",\"b..s.g.s.\",\".sb.sg...\",\".s..sg..b\",\"sb...gs..\",\".s.g.b..s\",\"......pp.\"],[-1,0,0,0,1,-1,1,1,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "3f81d877b3a10bef6ba4147b4f81927caaa3cd6a17550930cb8636db11f3b2df",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7043624550503396393,
+      "case": "[\"standard\",[\"..ssg..b.\",\"sg.s.b...\",\"s..g.s..b\",\"..sg..b.s\",\".b.s.gs..\",\"gs.b..s..\",\"bg.s.s...\",\"s..bs...g\",\"sb..g..s.\",\"..p..p...\"],[-1,1,-1,0,0,0,-1,1,1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "2a88c97b9dfe48610f0f963d6c0923aa570a721045480f5cc68598ab44838788",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7010576493864292877,
+      "case": "[\"standard\",[\".b.s.s.g.\",\"ss..g...b\",\".g..sbs..\",\"g.b..ss..\",\".b..ss..g\",\"s..g.s.b.\",\"ss.g.b...\",\"..bgss...\",\"...g.s.bs\",\".p....p..\"],[0,-1,-1,-1,0,0,-1,0,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "4e64ddec577407d1940adeb3ffd6b0eb0f3ba6cf29bac5fe91ab322d877fc4c0",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4395880470378266505,
+      "case": "[\"standard\",[\"..sgbs...\",\"....gbss.\",\"g..s..bs.\",\"ss....b.g\",\"sgb.s....\",\"sg.s.b...\",\"bg.s.s...\",\"b.s.g...s\",\"g...s.sb.\",\"..p....p.\"],[-1,0,-1,0,0,0,-1,1,-1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "9c0ad439d3ca7a28b19294defc65d2d8624dc612f420b7f2cdaa0ce869d5e50a",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3555944383948672643,
+      "case": "[\"standard\",[\"..sgs.b..\",\"b...sg.s.\",\".bg...s.s\",\"s....sbg.\",\"sgs....b.\",\".s..sg.b.\",\"s...sg.b.\",\"gsb.s....\",\"s.bg...s.\",\"...p.p...\"],[0,1,-1,0,1,1,1,1,1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "dbe98d78f8406b6983adc6b8ff0dba1295b08b60e890e992ee2b803d2ec2f0e9",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 616442171911800673,
+      "case": "[\"standard\",[\".gss....b\",\".s...sbg.\",\"bg...ss..\",\"gs..bs...\",\"s..gs...b\",\"..s..gs.b\",\"s.bs....g\",\"..sgb..s.\",\"..sg..sb.\",\".p..p....\"],[0,-1,1,0,-1,0,0,0,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "968940904d06ebb9deceeed0b95a7408172e8c7c2363b014b97dcdb19787e994",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2839061670909646465,
+      "case": "[\"standard\",[\"s.s.gb...\",\"...gb..ss\",\"gsb...s..\",\"gs....sb.\",\"s.s..b.g.\",\"s....gbs.\",\"g...bs..s\",\".sb...s.g\",\".ss...gb.\",\"....p...p\"],[-1,-1,0,0,0,-1,0,-1,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "c7ef94d26e3dcc371d174fc2fe75a15033ccf0a883e31c3ba31b2916288e9cdd",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4074868479727276712,
+      "case": "[\"standard\",[\".s...b.sg\",\".s..s..gb\",\"....s.sgb\",\"bs.s.g...\",\".g..sb..s\",\".s.b..sg.\",\"sgb....s.\",\"s.bgs....\",\".ssbg....\",\".p.p.....\"],[-1,1,1,1,1,0,1,-1,1,0]]",
+      "status": "won",
+      "score": 92,
+      "steps": 10,
+      "trace": "6c7a0a46cd455df054c3e44d7b34689b42c058cd203a00888b747c5afa760ae0",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1744683795064359370,
+      "case": "[\"standard\",[\".b.ssg...\",\"..gb.s..s\",\".g...b.ss\",\".s.sb...g\",\"..s...sgb\",\"b.s...gs.\",\".b..g.s.s\",\"gs.....sb\",\".gb.s.s..\",\".p...p...\"],[0,1,0,1,0,0,0,0,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "8e2090ee319ad9476dba11fa04dc791b4fe270348e9f03defa86e29a0a13624b",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8984323087805538983,
+      "case": "[\"standard\",[\".s.sbg...\",\"...gbss..\",\"s.s...b.g\",\"g..b..ss.\",\"..s...gsb\",\"...b..sgs\",\".s.s..b.g\",\"..s.sb.g.\",\"...ss.gb.\",\"...pp....\"],[1,0,1,1,1,0,0,1,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "047acb47dee2f29df492735f6967f16600274785f286b8cfdb3a01038fe8264b",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3978050732901026248,
+      "case": "[\"standard\",[\"s.s....gb\",\".bss....g\",\"gs..b.s..\",\"...gsb..s\",\"..bss..g.\",\".gs...sb.\",\"..s...bsg\",\"gs...s.b.\",\"ss.b.g...\",\"p.......p\"],[-1,0,0,0,0,0,-1,1,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "1c495e81dfe46436a822304ede93e11823469815b93c9e3ba59982b7bc6d9b05",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5353861651555543362,
+      "case": "[\"standard\",[\".bg.s.s..\",\"g...ss..b\",\"..gsb..s.\",\".s.g.s..b\",\".bs...gs.\",\"bs.....gs\",\".ss.b.g..\",\"g.ssb....\",\".s.gb...s\",\"..p...p..\"],[-1,0,-1,0,0,-1,-1,-1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "6a55c4cb1128193cc75c084faf819785180977981cf783dc74401daab6294f97",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 222690873596138551,
+      "case": "[\"standard\",[\"ss.b...g.\",\"...g.sb.s\",\"b.s..s.g.\",\"....sg.sb\",\"b..s..gs.\",\".b.s.s..g\",\"b..s..g.s\",\"gsb.s....\",\".g..ss..b\",\"p.......p\"],[0,-1,-1,0,-1,0,0,-1,-1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "e3cc850035e9280b54007d2575274fd68d3feab21c5c999931ad41962bc366fc",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 9060152471039789630,
+      "case": "[\"standard\",[\"s.gs...b.\",\"ssg....b.\",\".sb..g.s.\",\"...sbg.s.\",\"sgs...b..\",\".gs.s...b\",\"...g.s.sb\",\"g...s.bs.\",\"g.s..bs..\",\"..p....p.\"],[-1,0,-1,-1,0,0,0,1,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "c2ae762c3c1a8586e270685d1e3c8981e774b28001e550e411bd12c9c7521bcd",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5872844610860066560,
+      "case": "[\"standard\",[\"....s.gbs\",\"..sb.s..g\",\".s.g.s..b\",\"..b.g.ss.\",\"sg..s..b.\",\".s..s..bg\",\"s.b.s...g\",\".....gbss\",\"bs.g.s...\",\"......p.p\"],[0,1,0,0,0,0,1,0,1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "52b4a7735e6df5421ac3773f8b74aec83b9e08a66085146f1d35b66d8164fe1d",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6823361010778777688,
+      "case": "[\"standard\",[\"sg.b.s...\",\".g.s.b..s\",\"g.s..b..s\",\"sb.g....s\",\"s.gb.s...\",\"b...sg.s.\",\".sbg..s..\",\"b.g...s.s\",\"..sg..b.s\",\"...p...p.\"],[0,0,-1,-1,0,0,0,0,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "9b36e9686b983fe04aa0379184645665e2edfefcbfa77ba335b94f9fef6ea9e8",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4420882712156953146,
+      "case": "[\"standard\",[\"...sgs.b.\",\".....gssb\",\".g.ss.b..\",\"g.b..s..s\",\"bs..g...s\",\"gbss.....\",\"ss....gb.\",\"..s.sbg..\",\".s.s..gb.\",\"p.......p\"],[1,-1,1,-1,-1,0,0,-1,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "24788569e5eaa442a7e38036a7eb7953f689e168eafa56aaa806746d926aec37",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2215793214915782368,
+      "case": "[\"standard\",[\"..gbss...\",\".ssb...g.\",\"b...s..gs\",\"b.s...gs.\",\"s..bs..g.\",\"....s.bsg\",\"s.bs.g...\",\".b..g..ss\",\"s.gs.b...\",\".....pp..\"],[0,-1,-1,0,1,0,0,-1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "7e55c1f62ecef557f3fc89a8eb6a717cc87df9fbb80d0df29e54d7f6cbb3fac8",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6601824909689226834,
+      "case": "[\"standard\",[\"bssg.....\",\"g..b..ss.\",\"...g.s.bs\",\".ss.bg...\",\"g.b.ss...\",\"...s..bgs\",\"..gs.b..s\",\"s.s..gb..\",\"g..bss...\",\"...p.p...\"],[1,0,0,0,0,-1,0,1,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "788c25cec398ad048c8ab8d18624577db5ed0737bf5c1e368af54201b89b4c42",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3729956415749524009,
+      "case": "[\"standard\",[\"...gsbs..\",\"gs..b..s.\",\"ssb.....g\",\"b....gs.s\",\".b...s.sg\",\"sg.s..b..\",\"gssb.....\",\"gs.....sb\",\"sg..b.s..\",\"..p...p..\"],[1,0,0,1,-1,0,1,-1,-1,-1]]",
+      "status": "won",
+      "score": 88,
+      "steps": 10,
+      "trace": "ca37f07ff5df5d70febfe9ecbe723d42268fce679a77bd85acbd06728ff421ff",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2208626215500216548,
+      "case": "[\"standard\",[\"gb...ss..\",\"..g.sb.s.\",\"...bsg.s.\",\".sgb.s...\",\"sg.sb....\",\"ssg...b..\",\".b.sg...s\",\"....b.sgs\",\".bg.s.s..\",\"pp.......\"],[0,-1,-1,-1,1,1,0,0,1,0]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "549acbe37769c6ab5c53d7f1dc06b2290e0fe4569b730cd036f5a17c55017834",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3375051311132075065,
+      "case": "[\"standard\",[\"..s..b.sg\",\".s.s.g.b.\",\"s.g.s.b..\",\"s..g..b.s\",\"...bs.g.s\",\"bg...s.s.\",\"s.bg.s...\",\"g....ssb.\",\".sb...gs.\",\"...p.p...\"],[-1,1,1,1,0,0,-1,-1,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "267b3af878fc2eee711c5dccc0786f942002f8f9cc3893d98aed326449e80af7",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6288177045344210245,
+      "case": "[\"standard\",[\"sg.s....b\",\"s..bg...s\",\".s.gb.s..\",\"g....ss.b\",\"..gs.sb..\",\"..s.sb.g.\",\"...b.gss.\",\"s.b.s...g\",\".s.b...gs\",\"...p..p..\"],[-1,1,-1,0,1,0,0,0,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "c76f26db3e1f36d0ef4d718f1359116319661e3d8ad571ad086e51947e6c2aa3",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5438216929157882374,
+      "case": "[\"standard\",[\"sg....sb.\",\"..b.g.ss.\",\"s.b..s.g.\",\"s...b..sg\",\".....sbgs\",\"gsb.....s\",\"b...gs.s.\",\"b..g...ss\",\"bsg....s.\",\"p.p......\"],[-1,-1,-1,-1,0,0,0,0,-1,0]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "6066d8a0a98526d5df6adb88eb66ee28ce98bd3fb5928d844ee6eb275f76e90d",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8943158294126975146,
+      "case": "[\"standard\",[\".sg.s...b\",\"..b..s.sg\",\"..bs..g.s\",\".g..b..ss\",\"....gbss.\",\".b..ssg..\",\"..sg...bs\",\"...b.sgs.\",\"ss.g....b\",\"p.....p..\"],[1,0,0,-1,-1,-1,1,-1,1,-1]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "f60b9ed4dd3d2076ee508d96d2fac6a2c749111943685211fa533cc9ea02ad95",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8757835894377452589,
+      "case": "[\"standard\",[\".sbg..s..\",\"....gss.b\",\"s...s..gb\",\"gs...bs..\",\"..bss...g\",\"g..s..b.s\",\"..s.gsb..\",\".....gbss\",\"....g.bss\",\"p.p......\"],[-1,0,0,1,0,0,0,0,1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "b076628a1f98d83590e775ae7680fc0bfa82db8c95de8b8d52a350f2d0ffe61a",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8569582356405624259,
+      "case": "[\"standard\",[\"s...g..sb\",\"s.g..b..s\",\"b....ssg.\",\"....s.sgb\",\".g..s..bs\",\"g...ss..b\",\".s.s..bg.\",\".bs....gs\",\"sgb...s..\",\".....p..p\"],[-1,0,0,0,0,0,-1,1,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "17f302cf1baae872044585e243c056e376a2c4edfd137e19fe9119afe959eb2c",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1377293063441430957,
+      "case": "[\"standard\",[\"s....b.sg\",\".b..g.s.s\",\"...s.sbg.\",\"gss....b.\",\"s...b..sg\",\"..s.s.b.g\",\"s.s...gb.\",\".g..s..sb\",\"b..ss..g.\",\"p.......p\"],[1,-1,0,0,0,1,1,0,-1,0]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "134f015d5ec1a0d9385050d1640e39477b2edc360ed972a19042faacd4235448",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6716814407480567388,
+      "case": "[\"standard\",[\"...gb.ss.\",\"..ssbg...\",\".bg.ss...\",\"sg..b..s.\",\".ss.g.b..\",\"..b.ss..g\",\"....sgbs.\",\"..sb..gs.\",\".s.s..gb.\",\"pp.......\"],[0,0,0,-1,0,-1,1,0,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "d0fa60297543725ea7ae594a2a06e8a668311182d099f0a679517e6fc1a506b4",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5309724556182791239,
+      "case": "[\"standard\",[\"bs..s...g\",\"bsg.....s\",\"....g.sbs\",\"...sg..bs\",\".ssg..b..\",\".gb.s.s..\",\".b..s.g.s\",\".g..bs.s.\",\"..b.g..ss\",\"p..p.....\"],[0,0,-1,0,0,0,0,0,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "6c8409eb24c817d7adad98ed6825e9f7f0e12be4e7bbc6a5e49107c23644feb2",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 316556317713498231,
+      "case": "[\"standard\",[\"b...sg.s.\",\".g..bs.s.\",\"...gs..bs\",\"...bsg..s\",\".gs....bs\",\"s..s.b..g\",\"s..g..sb.\",\"...sbsg..\",\"..b.ss..g\",\"....p...p\"],[1,0,0,-1,-1,0,0,0,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "032a6c9ab0b8a7430344e25f3a03200bc303d11ac8645c4fa0e56054aaf59fc2",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7365937321548229419,
+      "case": "[\"standard\",[\".....bsgs\",\"s....sbg.\",\".....bssg\",\"b...s.gs.\",\"s..bg...s\",\".bs.s.g..\",\".sgb.s...\",\".gsb....s\",\"s..sg...b\",\".p....p..\"],[0,-1,0,0,1,0,1,0,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "a6d97ca2168f887a31a90f96cc4ad0d2369bd2bac6f2928f3574142d773a903b",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1897852055436344006,
+      "case": "[\"standard\",[\"...g..sbs\",\"ssbg.....\",\"b.s..sg..\",\"..g.ssb..\",\".ssg..b..\",\"bss....g.\",\"s.s.g..b.\",\"sb.g...s.\",\"g....bss.\",\".p....p..\"],[0,1,0,-1,0,-1,1,1,1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "1374c20f4adaae0e30b7e525fb1d65366dc234d7f4b23ddfbcc0aecf1d2529c8",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6841347701637619763,
+      "case": "[\"standard\",[\"g.sb...s.\",\"bg.s....s\",\"s.g.b..s.\",\".g.b.s.s.\",\"...s..bgs\",\"..sgs.b..\",\"b.gs...s.\",\"sb....g.s\",\"..sbg.s..\",\".p...p...\"],[1,0,0,-1,0,0,1,-1,0,0]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "6fc4865a1ad5b49db1c42e5e4da2caee3f56f916e0afe555021548419fb71c4a",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1440338379440795345,
+      "case": "[\"standard\",[\"g....sbs.\",\"g.s.s.b..\",\".bss.g...\",\"...g.sbs.\",\".b.s.gs..\",\"sb..g.s..\",\"..s..b.gs\",\".s.sg...b\",\"...s.sbg.\",\"......pp.\"],[0,0,0,1,-1,0,-1,0,1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "01428fa84c90d665989ffe9a4d6255b80231d92f7f9f99ebc83814157f76382c",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6113505663305446887,
+      "case": "[\"standard\",[\"sgb...s..\",\"s..gs.b..\",\".gbs....s\",\".s.s..g.b\",\"sb..s.g..\",\"g..ss.b..\",\"....s.sgb\",\".s.b.g..s\",\".g.sb...s\",\".p.....p.\"],[0,-1,-1,-1,-1,1,-1,0,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "ff5b28ae85280868fbd7dba9ced8b4da5d2f0548e73a34168e41676d1947fe46",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1427566770261321262,
+      "case": "[\"standard\",[\"g.ss....b\",\".b...ss.g\",\"sb..g.s..\",\"..s..gb.s\",\"....s.bgs\",\"bgs.....s\",\"b..g.s.s.\",\"sg..bs...\",\"....sg.bs\",\"p.p......\"],[0,1,-1,-1,-1,0,0,0,1,1]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "a0f9cdda414b9cf2295c80fda8b7e27d726ed6c7d48373b12c42ea4bc40e00d6",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6970997305627768203,
+      "case": "[\"standard\",[\"b.s..sg..\",\".g..s..sb\",\"..sgs..b.\",\"sb.s...g.\",\"b.gs....s\",\".s..s.bg.\",\"g.bss....\",\"g..s...sb\",\"gb..s..s.\",\"p.....p..\"],[-1,0,0,1,1,1,0,0,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "a9e55e630094e28213a5ab651726d525a47a28c75acae1621d39f74fced6e2e0",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1840022255607542515,
+      "case": "[\"standard\",[\".ss.b..g.\",\"bg..ss...\",\".gs.s..b.\",\"sg...sb..\",\"..sg...sb\",\".bsg...s.\",\"..gs..b.s\",\"...ssg.b.\",\".s...bs.g\",\"......p.p\"],[0,-1,0,0,1,1,0,0,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "49576a039ed653d2ee1771d904ff774eff253302ceb6e72aed4c0cad7f22cf9d",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1388123442835085126,
+      "case": "[\"standard\",[\".sg.s..b.\",\".gb..s.s.\",\"..g..s.bs\",\"..b..ss.g\",\"gs....sb.\",\".ss...g.b\",\".gbss....\",\"...gs.bs.\",\"ss..b..g.\",\"....p.p..\"],[0,1,0,-1,1,0,0,0,1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "20f1ce4156e07e821f12eed42e9344786a1be64444e1743babd446c82099e9bb",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5749377734498796342,
+      "case": "[\"standard\",[\".s.gs..b.\",\".sbsg....\",\"....s.gsb\",\".b.ss.g..\",\"..s..sbg.\",\"...b.gs.s\",\".b..s.g.s\",\"bs...s.g.\",\"b..s...sg\",\".....p..p\"],[0,1,1,0,-1,0,0,-1,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "1411014611f892b789bf264a6b55a81ca77dcb4246206bf569efdcdf3c224d9b",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1429979445316944621,
+      "case": "[\"standard\",[\"sbg..s...\",\"bsg.....s\",\".....gbss\",\"...gss..b\",\"....gbss.\",\"..g.ss..b\",\"..s.gbs..\",\"s.....bsg\",\".sgs.b...\",\"..pp.....\"],[0,0,0,0,1,-1,-1,0,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "0d55016c7bf99fda1ec6d6aaafa5a82622d9c867d0562b8123602fc46db2d908",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6731631204930481172,
+      "case": "[\"standard\",[\".s..g.b.s\",\"..gs.bs..\",\"ssg...b..\",\"s.bg..s..\",\"s..s.b.g.\",\"bg..s...s\",\"s...sg.b.\",\"b..s.s..g\",\"b.sgs....\",\"......pp.\"],[0,0,1,0,0,0,0,-1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "9d8244fe001da301b6484e60c168538c85bc04ba062c18f4a81a3a20e407cb24",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4490921130168711003,
+      "case": "[\"standard\",[\"ss..g..b.\",\"s....bgs.\",\"...sbgs..\",\"bs.s...g.\",\".s..b.gs.\",\"....bsg.s\",\"ssb.g....\",\"sbs..g...\",\"s....b.gs\",\"...pp....\"],[0,1,0,-1,0,0,-1,1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "68c4c06496b864c448f7a0356f7b6e4061079f912dedb8c379ef09fa45027213",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 673634176014632936,
+      "case": "[\"standard\",[\"..s.gb.s.\",\"..gb...ss\",\"..bsg...s\",\".b...ss.g\",\"sgs...b..\",\".b..g.ss.\",\"ss...b..g\",\".ssg..b..\",\"...gbs.s.\",\".......pp\"],[1,1,0,0,0,1,0,0,1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "ad99f848d429aee0c0179591c49dc621cc33feacde8621a16188939ba0c33304",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7074033947905504877,
+      "case": "[\"standard\",[\"s..g..b.s\",\"..sg.b.s.\",\"...sb.s.g\",\"..ss.bg..\",\".s..g.sb.\",\"ss....bg.\",\"sbg...s..\",\"sg....sb.\",\"bss.g....\",\".....pp..\"],[-1,0,0,0,1,1,0,0,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "eafd840c0b7fcd5143a69fbc3e89f83b11a80c98bb5591f2b2e946b29bde0a0a",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3106182063155763517,
+      "case": "[\"standard\",[\"b...s.gs.\",\".ss..bg..\",\"s...bsg..\",\"...sb..gs\",\".g..bs.s.\",\".g..ssb..\",\".s..sg.b.\",\"....gsbs.\",\"s...g..bs\",\"...pp....\"],[-1,0,1,-1,0,0,1,0,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "6deac4974802a6f94c45df09cf0f7078f21c93e5a1f497f9741b01d7a56cce5b",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5977914529456380375,
+      "case": "[\"standard\",[\"..sg..sb.\",\"s...b.gs.\",\"...sgsb..\",\"..b.sgs..\",\"..s...sgb\",\"bs.g...s.\",\"s.bs..g..\",\"gsb.....s\",\".ss..g..b\",\"....p.p..\"],[0,1,0,0,0,-1,1,-1,-1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "27176d313cbad312965d30e6c944ae2bbb12598b74ebf2512838380a123cb62e",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7253689161909342582,
+      "case": "[\"standard\",[\"s.g...b.s\",\"s...sgb..\",\"gb....s.s\",\"b..g..s.s\",\"..sbg..s.\",\"s...gsb..\",\"s.....sbg\",\"b..g.s.s.\",\".s.s...bg\",\"....p...p\"],[0,-1,0,0,0,-1,0,1,0,0]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "f2e0a30c642ae4831ad121b7512ac3e99d9b3fc82c545e7dd7592fae356f19c2",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1060352307162595242,
+      "case": "[\"standard\",[\"...s.b.sg\",\"s.bg.s...\",\".sg.sb...\",\"..bss.g..\",\"..g..ssb.\",\".g...b.ss\",\"..sg.sb..\",\"..s..sg.b\",\"gb.ss....\",\"p....p...\"],[0,-1,0,-1,1,0,1,1,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "3d191f66255c6c8ebd2ff7dea01209c874bf0d9286b36e7d34e18fce9b1686c0",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5339001474712722685,
+      "case": "[\"standard\",[\"sg.....bs\",\".sgs.b...\",\".ssg....b\",\".s...sbg.\",\".b.ss...g\",\".s..g.b.s\",\".s.sb.g..\",\"..s...sgb\",\"..b..g.ss\",\".pp......\"],[0,1,-1,0,-1,1,1,-1,0,-1]]",
+      "status": "won",
+      "score": 84,
+      "steps": 10,
+      "trace": "d5a7df80be41d7c72687f423bac14af99e90c096357d92811361c81ddcbfaca9",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2755736211106913017,
+      "case": "[\"standard\",[\"...s.g.bs\",\"gss..b...\",\"s...b..gs\",\"gb.s....s\",\"g.b.s..s.\",\".b..gs..s\",\"bs...gs..\",\"s..b...gs\",\"....bg.ss\",\"...p..p..\"],[-1,0,0,0,-1,1,0,-1,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "d766ff330172d600875ed41fdc2fe5f04841e810c4ada6b3b5e514c07bda01d1",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4949308122817459238,
+      "case": "[\"standard\",[\"g...ssb..\",\".s.bs...g\",\"ss...b..g\",\"b.s..s..g\",\".g.sb...s\",\"..s.bg..s\",\"sb...g.s.\",\"...b..sgs\",\"....gs.sb\",\"...p....p\"],[-1,0,-1,0,0,0,-1,0,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "e9a40435dfea0489767ccc3cb85bb5f9dd2dd885c1c1520c95666228eb49f4c8",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 9122909158788366529,
+      "case": "[\"standard\",[\".bs..g..s\",\"gsbs.....\",\"bs.sg....\",\"s.sgb....\",\"bs...gs..\",\"s.g...s.b\",\".gb.s...s\",\"..ssb...g\",\"..g.sb.s.\",\"p.p......\"],[1,1,0,0,1,-1,0,0,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "be082ea3c90c12ca1d61e44bf7d4c634f3d268e3219acc284d9834a6929ca3e9",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1046585919813375154,
+      "case": "[\"standard\",[\".b..s.gs.\",\"..bgs.s..\",\"s..bs.g..\",\"s.bs...g.\",\"..b.s.g.s\",\"s.bg....s\",\"..s..b.sg\",\".gssb....\",\"s..gb.s..\",\"..pp.....\"],[-1,1,1,1,0,1,0,-1,1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "36165d1da64aff9d759049676730f130528d8f9645617eedcef1c1f25ee88e7c",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6774122781329736828,
+      "case": "[\"standard\",[\"s....sb.g\",\".bs....sg\",\".ss..b..g\",\"b..s.sg..\",\"sbg.....s\",\"..s..s.gb\",\".ss..b..g\",\"....b.ssg\",\"...s.gsb.\",\"..p.p....\"],[0,-1,1,0,0,0,1,-1,0,-1]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "cb654adebb34694326ffe6a2c4a4fc3304fe96f44ff1385c53f061077e8cee27",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6841735266156941745,
+      "case": "[\"standard\",[\".b..ssg..\",\".sg.sb...\",\".ss..b.g.\",\"ssg...b..\",\"bs....gs.\",\"..gs..b.s\",\".g.s.b..s\",\"...bss.g.\",\"..ss..g.b\",\"p...p....\"],[1,0,0,1,0,0,1,1,-1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "bf513522593778dda32804077fc174eb3f34842534b6d2e188364e49c0289a18",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7300083304592593450,
+      "case": "[\"standard\",[\".b.s..gs.\",\"s..g..s.b\",\"...sbg.s.\",\"..g.b..ss\",\"b.gss....\",\"s...b.sg.\",\"....gs.bs\",\".g.bs...s\",\"..ss..gb.\",\".p....p..\"],[1,0,0,1,-1,0,0,0,1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "5d93f087eec74d63de1015d45c858975e49b35df9cc89555bed47acc6be36bbc",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3504922824108629043,
+      "case": "[\"standard\",[\".ss..bg..\",\".b.sgs...\",\"...s..gbs\",\".b..sg.s.\",\".s..s..gb\",\"sg.b...s.\",\"..bg...ss\",\"..bs..sg.\",\"..g...bss\",\"p.......p\"],[0,-1,0,1,1,-1,0,0,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "776c8739a50cfde6eacdec51b685b10e28a2c2caf260096a5d53e3bb33294f29",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5838907976630380147,
+      "case": "[\"standard\",[\"sg...b..s\",\"g..s...bs\",\".g..s..bs\",\"s.g...sb.\",\".sb.s...g\",\".gs.b.s..\",\".s..b..sg\",\"s..sg..b.\",\"sg..b.s..\",\"...p...p.\"],[0,-1,1,-1,1,0,0,0,0,0]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "80137398e97cf5a8a1e58612f74a39b091442c4a7b6e15b3aa4e7d254e2633f7",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4593273481348230864,
+      "case": "[\"standard\",[\"..ss.b.g.\",\"s...gb..s\",\"s..gb.s..\",\"g..s.s.b.\",\"ssb...g..\",\"..sbs..g.\",\".g..s.bs.\",\".g.s..sb.\",\".b..ssg..\",\"..p..p...\"],[0,0,0,0,0,1,0,1,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "3974f2eaf9d1f72ab64920bca53fca642f8636d8aac69887920e5369158fa260",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8062991466517540962,
+      "case": "[\"standard\",[\"..g.s.s.b\",\"..sbs..g.\",\".b..gs.s.\",\"g..b.s..s\",\"g.s.s..b.\",\"..bg...ss\",\"sbg.....s\",\"gbs.....s\",\"..ss.g.b.\",\"p.....p..\"],[0,-1,0,-1,0,0,0,-1,1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "47caa8562e91b567bbe216f2cdb4e137a5439c22ce274b98da75f37cc5df2739",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5575790759464877077,
+      "case": "[\"standard\",[\".g..bss..\",\".b.s.s.g.\",\"s...sg.b.\",\"ss...b.g.\",\"sb..s.g..\",\".sg.b.s..\",\"gs..s...b\",\"bs..s..g.\",\".....bssg\",\"....p...p\"],[0,0,-1,1,0,-1,-1,-1,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "a558e5d42f349cb91a00c75ee88bc1ad84cc113b2d7a2fe2294955e98b93bae8",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2150407030174176081,
+      "case": "[\"standard\",[\"s....g.bs\",\".bs.gs...\",\".gs..sb..\",\".bs....sg\",\"sg....sb.\",\"g.s...b.s\",\"g.bs..s..\",\"..sb...gs\",\"ss..g...b\",\"....p.p..\"],[0,-1,-1,0,0,0,0,0,1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "96a554f00d4dcd08bcbb6e21284772a4e5c60540cd15735f4d9fa152f11f7b2b",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1036841320857805895,
+      "case": "[\"standard\",[\"..g.sb..s\",\"..g..ssb.\",\"....bss.g\",\".sbs.g...\",\".sg..s..b\",\"....gss.b\",\"b...s.gs.\",\"..sg.b..s\",\"s..b.g.s.\",\".......pp\"],[0,1,0,1,1,1,0,-1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "a73bf52448c7578b7110d59663fd154fd7f945518a5b825077bcbeaa7c35f714",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6618074910844226803,
+      "case": "[\"standard\",[\"....sgsb.\",\"s..b.g..s\",\"..gbs...s\",\"..bs...gs\",\"..b.s..sg\",\"gss.b....\",\".bss...g.\",\"..sg.sb..\",\"...gsb.s.\",\"......p.p\"],[1,-1,1,0,0,-1,1,1,1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "cc5b84a0fdc40bb745cb3cbd09eab80cbc09590be07fc9edd44235187642a71f",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7617219023643925619,
+      "case": "[\"standard\",[\"s..s.g..b\",\".g...bss.\",\"..g..b.ss\",\".ss....bg\",\"sg..s..b.\",\"bsgs.....\",\".s..sbg..\",\"ss....g.b\",\"s.gb....s\",\"..p.....p\"],[0,1,0,-1,0,1,-1,0,1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "e792ce7ec8f66fdae5c846df4839afdc2807c32e054f9192e9839d7e83f312bb",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1888222926051038190,
+      "case": "[\"standard\",[\"..ssg..b.\",\".g..sb.s.\",\".b..ss..g\",\"...gs.sb.\",\"..ssgb...\",\"s.b.sg...\",\"..g..s.sb\",\"b..s..s.g\",\"s.sb..g..\",\"....p...p\"],[-1,-1,0,0,1,-1,0,0,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "612b14189204d1cad5c98528d75ca3ae47aedfdfa5bfb704b332cb0e83b42bd1",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7884405734601028855,
+      "case": "[\"standard\",[\"s...sbg..\",\"s..s.bg..\",\"sg.s..b..\",\"....sbg.s\",\".ssg..b..\",\"...gb.s.s\",\"g..bss...\",\"bs..g...s\",\"g.ss.b...\",\"....p...p\"],[0,-1,0,1,1,1,-1,-1,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "b376a86f59e29d7b757ede609ff7abac828b70d0b8f42bc55c9ecd9dc0c28000",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8493497833711382797,
+      "case": "[\"standard\",[\"b.s....sg\",\"..s.g.b.s\",\"..s.gb.s.\",\"gs..b.s..\",\"b....ss.g\",\".g...sb.s\",\"sb...g..s\",\".b...ss.g\",\".g.b..ss.\",\"......p.p\"],[0,0,0,0,0,-1,0,1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "d0fc21c4be32cb764bf616d9c03a6749fefdadd3f03ee7c91c55c02f53f4bec1",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3307668029365018730,
+      "case": "[\"standard\",[\"..g.s.b.s\",\"...ss.bg.\",\"..b..gss.\",\"sgb..s...\",\"b...s..sg\",\"b.gss....\",\".s..g..sb\",\"..sb.s.g.\",\"..b.s.sg.\",\"....p..p.\"],[1,0,-1,-1,1,1,1,1,1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "df8fcbf9d069f6559691f3331e1e3169cfd519af0024057500b647a7ecf64dc3",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6217068041221438233,
+      "case": "[\"standard\",[\"...sg.b.s\",\"s.g.sb...\",\"gss.....b\",\"s.sb..g..\",\"sbs....g.\",\"g..ss...b\",\"s.bs...g.\",\"s..sb..g.\",\".bss....g\",\".....p.p.\"],[-1,0,1,0,0,0,0,0,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "6112a4a559d77cffda15a3aa8f8a9df3315c4fb8ca03e788cccdac4aa4ce8f3f",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2003416574958068149,
+      "case": "[\"standard\",[\"....gsbs.\",\".s...gbs.\",\"s..s.bg..\",\"bg.....ss\",\".s.gsb...\",\".s.g.sb..\",\"..bsgs...\",\"g.ssb....\",\"..b...sgs\",\"p.......p\"],[0,0,1,0,1,0,0,1,1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "b7e298d6f41f4678c236698dfa8c8e93ee562bb694cc8e42359d4375bb89592a",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8608714443857041241,
+      "case": "[\"standard\",[\"..b..ssg.\",\"sgs.b....\",\"..sb..s.g\",\".gss...b.\",\"b...s.sg.\",\"s..gb..s.\",\"s..g.b.s.\",\".....bgss\",\"..g..sb.s\",\"......p.p\"],[0,0,0,0,0,0,-1,0,1,0]]",
+      "status": "won",
+      "score": 92,
+      "steps": 10,
+      "trace": "f0266a56ff5472ef7d5eafaa5e1b6584bdf175d5d1b353f227939501369266b7",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5188574278190785395,
+      "case": "[\"standard\",[\".ss..gb..\",\"g..s...sb\",\"g.....sbs\",\"b..s.g..s\",\".b..s..sg\",\"gssb.....\",\"....sb.gs\",\".b.s...gs\",\"..sgbs...\",\"p....p...\"],[0,1,0,-1,0,1,0,0,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "2e630fb12df80393c8190c69b72ff1cc85003d3017446f13227c375a6323328d",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4304767855947576885,
+      "case": "[\"standard\",[\"g.b.ss...\",\"s..gs.b..\",\"..gs..b.s\",\"b.s...g.s\",\"..s.b..gs\",\"bs.g.s...\",\"..sb.s.g.\",\"..ssbg...\",\".s..s.gb.\",\"pp.......\"],[0,0,0,-1,0,0,1,-1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "e3752e9131be727dd6f91e6dca33ef7848a8b743c325b10976fcd7eb534df81e",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7526021895736462856,
+      "case": "[\"standard\",[\"s...g..bs\",\"gsb....s.\",\".g.s.s.b.\",\".gb.ss...\",\"g..sbs...\",\".g.sb...s\",\"sb..s.g..\",\"....bgss.\",\"s.b....gs\",\"p....p...\"],[0,0,-1,0,0,0,0,-1,1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "017a3584b12d94763585990c37a8364678848e32ec15318f55737aaafc93d634",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2153254690524116764,
+      "case": "[\"standard\",[\".b..s.gs.\",\"..gsb.s..\",\"...b..gss\",\"g.s.b..s.\",\"b.s..s.g.\",\"s.sgb....\",\".s.sg...b\",\"s...b.sg.\",\"..s.b.sg.\",\".p..p....\"],[1,0,0,0,0,0,0,1,-1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "607ab8b4a2373ca3235d6eb1e54273450e47e800fd03a86eb254f9a0af454fdd",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7081490733838500743,
+      "case": "[\"standard\",[\"s..gbs...\",\"s.b...s.g\",\"g....s.bs\",\"s.s...b.g\",\"..s.gb.s.\",\".sb...s.g\",\"g..bs..s.\",\".bs...gs.\",\"b..gs..s.\",\"p.......p\"],[0,-1,1,-1,-1,0,-1,-1,0,1]]",
+      "status": "won",
+      "score": 88,
+      "steps": 10,
+      "trace": "18a8a958e639abbd008da9bcd083fabadbb8d580caf102f25008230782f2199e",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1587198486424702698,
+      "case": "[\"standard\",[\"sb.gs....\",\"s.bs...g.\",\"..b.s.gs.\",\"bs.....gs\",\"g.s..bs..\",\"...sb..gs\",\"..s..sb.g\",\".sbs.g...\",\"...sbg.s.\",\"..p...p..\"],[1,0,1,-1,1,0,0,1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "467524748efd497a4b39069b64ee0575e6fdcb4e52a164f1f767727a147c36ef",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1116019253460885999,
+      "case": "[\"standard\",[\"..s.bg..s\",\"s...b..gs\",\"sb.....sg\",\"s..g.bs..\",\"s..s..g.b\",\".gs..sb..\",\"b..s..gs.\",\"b.s.g...s\",\".gb....ss\",\"....p.p..\"],[0,0,0,0,0,-1,0,0,1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "3cd5ec454783ea4554600d66e0033696947bddc92898570502c80ea5325d0500",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3158439314989716178,
+      "case": "[\"standard\",[\"..b.s.sg.\",\"..s.gs.b.\",\".s.sbg...\",\".b.s.g.s.\",\"sg..b...s\",\"...g.s.bs\",\"..sb.sg..\",\".g..s..sb\",\".sgb.s...\",\".......pp\"],[-1,1,1,-1,0,-1,-1,-1,-1,0]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "73baf797e40f785d291d8cd2446805c83bfa161a2af5aaabd76b81e2c1228ad5",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 183662940349566200,
+      "case": "[\"standard\",[\"..sgb.s..\",\"gs.s...b.\",\"g..ss..b.\",\"..s.sgb..\",\"..b..g.ss\",\"b..g..s.s\",\"bs..s.g..\",\"s..g..s.b\",\"s....bs.g\",\".p.p.....\"],[1,0,-1,-1,0,1,0,0,0,0]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "37f84b7e0a364cd217e3da20b8ca2812beda73714f58d4734b7f20615d4ecd4e",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 102798844517750903,
+      "case": "[\"standard\",[\".b.ssg...\",\"b..gs.s..\",\".gs...bs.\",\"g.b..s.s.\",\".sg.s...b\",\"gs....s.b\",\"sg...s.b.\",\"sb..g...s\",\".g.ssb...\",\"p...p....\"],[0,-1,-1,0,-1,1,-1,-1,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "269c7a70827bb4f11bfa88d20f0c3576fbc0d830e5be4016dd49a39b50ca01a5",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7803218782024476587,
+      "case": "[\"standard\",[\"b..s.g..s\",\"..bsg.s..\",\".s.bs.g..\",\"..bs..gs.\",\".gs..s.b.\",\"sb..s.g..\",\"b...g.s.s\",\"s....b.gs\",\"gb.s.s...\",\"p..p.....\"],[0,0,0,-1,-1,1,1,-1,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "89436b072df513dd1aa2315880c9cc976da43a2c42e9e4c4a730a5339f0b55b0",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4513847651295835515,
+      "case": "[\"standard\",[\"ssb.g....\",\"b.s..sg..\",\"..s.b.s.g\",\".s.sg..b.\",\"g.sb..s..\",\"....ssg.b\",\"...g.ss.b\",\"sg.....sb\",\"b.s.s..g.\",\"p...p....\"],[-1,-1,0,1,0,1,1,-1,0,0]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "3e74d723a124d56b29066333207a0d78899e1a25192369a7d7f814d1569c51a5",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7551105720187365242,
+      "case": "[\"standard\",[\"bgs....s.\",\".s..s..bg\",\"....sg.bs\",\"g.sb..s..\",\"s....sb.g\",\"..bss...g\",\"gs....s.b\",\".bg..s..s\",\"gb....ss.\",\"p....p...\"],[0,1,0,0,0,0,0,1,1,1]]",
+      "status": "won",
+      "score": 88,
+      "steps": 10,
+      "trace": "b94eab540dd822534bec116245b7e8094f34120a098d4eebd4a55d0035c56592",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 535490112181707049,
+      "case": "[\"standard\",[\".b..s.s.g\",\".sb...s.g\",\"g..s.b..s\",\"...gs.sb.\",\"gs..b..s.\",\"..b.ss..g\",\".sb.sg...\",\"g...sb.s.\",\"...s..gsb\",\"......p.p\"],[1,1,-1,-1,0,0,1,1,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "5fab554dcfa61f4cae6224212933665d47af503cc68b310f632d3cda42adbf44",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3006876811810105241,
+      "case": "[\"standard\",[\"s...gbs..\",\"s...s.bg.\",\".gbs..s..\",\".bg.s..s.\",\"s.g.b...s\",\"..bsg.s..\",\".bss....g\",\"..bsgs...\",\".s.g..b.s\",\".p...p...\"],[0,1,0,1,-1,-1,-1,-1,1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "e055d69724a7d4d2ce70774e902b423ccdf8ce9a9159ef94c8ae0e72a559cb42",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 856074836549032871,
+      "case": "[\"standard\",[\"..s.gb..s\",\"..bss..g.\",\"..bg..s.s\",\"bs...g..s\",\"..g.b.ss.\",\"....bss.g\",\".b..sg..s\",\"g...sb.s.\",\"b.gs..s..\",\".p..p....\"],[0,0,0,0,0,1,0,1,-1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "87aaab6e1c5de91e9e4349b1fba1821f9d3e5f9055047e644bd4ce5a9a739e2b",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 662598858329291393,
+      "case": "[\"standard\",[\"...bg..ss\",\".s..s.gb.\",\".sb.g..s.\",\"bs..g...s\",\"...gss..b\",\".s.sb...g\",\"bg....s.s\",\"..s...bgs\",\".gs..s..b\",\"....p.p..\"],[1,-1,0,1,0,1,0,1,1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "7c4d1c84ae76e1a3f275ec691be9f5723c278ec7a77122158350012beb7c3b77",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1529209504625673710,
+      "case": "[\"standard\",[\"bs.s..g..\",\"ss..g...b\",\"...sb.sg.\",\"..sg..bs.\",\"ssbg.....\",\".s.bg..s.\",\"gsbs.....\",\"s...bs.g.\",\"s.b.gs...\",\"....pp...\"],[0,0,1,0,-1,0,0,-1,-1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "e58273a350027b92fac0c6725a0947ea72e21c896150778ac3107efdcd8f6c11",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1677629981220110765,
+      "case": "[\"standard\",[\"b..gs..s.\",\".g.sb.s..\",\"....ss.bg\",\"..bss..g.\",\"..bss..g.\",\"bsg..s...\",\".s.b..sg.\",\".gs.s..b.\",\".s..bsg..\",\".p......p\"],[0,1,-1,0,-1,-1,1,0,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "ef0513d937f258bde00bb363cd9ae900efdc9e9682d5344e732247470dbfa8df",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8324996526291589188,
+      "case": "[\"standard\",[\"s.g.s..b.\",\".g...s.bs\",\"..b..gss.\",\"sgbs.....\",\"..ss..g.b\",\"...bssg..\",\"...bss..g\",\".g.s.b..s\",\"sg...sb..\",\"..p...p..\"],[1,-1,0,1,1,0,-1,-1,-1,-1]]",
+      "status": "won",
+      "score": 92,
+      "steps": 10,
+      "trace": "df66cf370d2f3eb0373e6b3d48d87af9894a8ef207e4719d7c41c5fc5adc64d3",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5906555921629323139,
+      "case": "[\"standard\",[\"g..b.s.s.\",\"gb..ss...\",\".sgb..s..\",\"b..ss...g\",\".sb....gs\",\"bs...g..s\",\".sbs....g\",\"sg..s...b\",\".g..s.b.s\",\"...p....p\"],[-1,1,1,-1,1,0,-1,-1,0,0]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "b819cc62e4570911c318322c3cc9efe8169d5551c6df94a9155ebeddeca07213",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1330433838073898050,
+      "case": "[\"standard\",[\".gs..bs..\",\".s..g.s.b\",\".s.sg...b\",\".bs....sg\",\"..s.gs..b\",\"....bg.ss\",\".b.g.s.s.\",\"....sgsb.\",\"..ssb..g.\",\".....p..p\"],[0,-1,0,0,1,-1,0,-1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "3861e52d3c0c6cdd742a5c2c2875511c41822293f365c34a91864e04c439e40c",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4935767240726341122,
+      "case": "[\"standard\",[\"b..s.s..g\",\".ss....bg\",\"...g.sbs.\",\"b...s..gs\",\"sg...sb..\",\".s..g.bs.\",\"....sbgs.\",\".b.s...sg\",\"..ss.bg..\",\".....p.p.\"],[-1,-1,0,0,0,0,1,-1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "9c1bbd51d255c3bb9e71fc75b30aa60734f3221aa9646faa46ae872c09337a05",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8973143569526619207,
+      "case": "[\"standard\",[\".bs.s..g.\",\"g...ss.b.\",\"...sgsb..\",\"b.s.g...s\",\".g..s.bs.\",\"gs...bs..\",\"..sbs..g.\",\"ssg..b...\",\"b.g..s..s\",\"...pp....\"],[1,0,0,0,0,1,0,1,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "8069290849ca49691ef7c30c4c4c6fa765bab5e9e7044e742e2ad088d30ac72c",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6743240142103834250,
+      "case": "[\"standard\",[\"sb..g.s..\",\"..s.gs.b.\",\"..g..bs.s\",\".s..sb.g.\",\"bs....sg.\",\"..s.g..sb\",\".ssg..b..\",\"..bs..sg.\",\"..sgbs...\",\"....p.p..\"],[-1,1,0,-1,0,0,0,-1,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "05537095b1a4e35c5bd25d56287896dbd91b769064635ed323aa1564f095e53a",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7937750443601328738,
+      "case": "[\"standard\",[\"bg.....ss\",\"..bg...ss\",\"...g.bs.s\",\".bs.g...s\",\"...bs.g.s\",\"....gsbs.\",\".sbs....g\",\"..gss..b.\",\"...b..sgs\",\"pp.......\"],[0,-1,-1,1,-1,-1,0,1,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "c4b336035fd855d2d4bf0ef6a17601f946d0efce3eaa059cff434c43e47e3d1e",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5833836979963916525,
+      "case": "[\"standard\",[\".gs..sb..\",\"..sb.s..g\",\"....b.ssg\",\"..sbg..s.\",\".s.bs..g.\",\"b.s..sg..\",\".s.g.s..b\",\"s..g...bs\",\"sgs..b...\",\".....p.p.\"],[-1,-1,-1,1,0,0,1,0,1,-1]]",
+      "status": "won",
+      "score": 88,
+      "steps": 10,
+      "trace": "da2ccfa905d5d93e4b066d40dd11c75cf003eecfe6417f7798d702ec7ce408dd",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7432689655984364862,
+      "case": "[\"standard\",[\"...ss..gb\",\"..sbgs...\",\"b...sg.s.\",\".bs..g.s.\",\"...sb.gs.\",\"....s.gbs\",\"...s.bgs.\",\".sg.bs...\",\"s.g...b.s\",\".p......p\"],[0,0,1,0,0,0,0,-1,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "c04daa506ac6b422f947472235fb74cfdb704e746f4149efb4c7105ad917ee85",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6975819922834814956,
+      "case": "[\"standard\",[\"s...b.sg.\",\"s..s.b.g.\",\".b..s.g.s\",\"....sbgs.\",\".sb.s...g\",\"..sg.b..s\",\"....sgsb.\",\".gs...bs.\",\"g.....ssb\",\".p.....p.\"],[-1,1,1,-1,-1,1,0,1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "ec3569d588e7ebb22bf82d6cfe022fd9916ddec2896460dd14de1cf8d89b3922",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3796111878860724108,
+      "case": "[\"standard\",[\"s.sb..g..\",\"....bss.g\",\"b..sgs...\",\"s.b.gs...\",\"s...b.s.g\",\"...gbs.s.\",\"..ss.bg..\",\".gs...sb.\",\"gbs...s..\",\"...p...p.\"],[1,0,-1,0,1,1,-1,0,1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "210bde92dc49919a8d0cd6b2b2813eb620f9a4697378359a13950c2fa4c4641e",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6909196334469251822,
+      "case": "[\"standard\",[\"....b.sgs\",\".g..b.s.s\",\"b...gss..\",\".sg...bs.\",\"...s.sbg.\",\"s.g..b.s.\",\".bss....g\",\".b.s...gs\",\".b.s.s..g\",\"p.......p\"],[0,0,-1,0,0,0,1,0,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "442ae21c64e99ed806adaf27a2db192af7ad1794dcd867c8e3a3c9a0d1f34426",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4707266870698917317,
+      "case": "[\"standard\",[\".sb....sg\",\"b...g..ss\",\"bs.s..g..\",\".s.s.g..b\",\".s..bs.g.\",\"b.....ssg\",\"b.s...sg.\",\".s.gs.b..\",\"s...b..gs\",\"..p.p....\"],[-1,-1,0,-1,-1,1,1,0,-1,1]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "5640544d4575b506e4631b280a31e826b512518a4680390dd63f3216fa575aa8",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2101164962768961972,
+      "case": "[\"standard\",[\"s.b...sg.\",\"s.gs....b\",\"...g.s.sb\",\"...b.sg.s\",\"...gsbs..\",\"bs....s.g\",\"..g.s.bs.\",\".sb.g.s..\",\"...b.ssg.\",\".p..p....\"],[0,1,0,-1,-1,0,0,1,-1,1]]",
+      "status": "won",
+      "score": 92,
+      "steps": 10,
+      "trace": "dc19173e5ed9fe4c59cbfd3fba20898b12ec81861ca86e8b4e42c35776ed7a40",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 355234622545031671,
+      "case": "[\"standard\",[\".s..b..gs\",\"b..s.s..g\",\"gss.b....\",\".ss....bg\",\"ssb.....g\",\"...ssg..b\",\".b.sg.s..\",\"s...b.g.s\",\"bss.....g\",\"....p..p.\"],[0,0,-1,1,0,0,0,1,-1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "8305966cc14155d11da51e51538504ed9ad47da387045f4afcdacde9773e47fa",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1982017503439313787,
+      "case": "[\"standard\",[\"bs..g..s.\",\"b.s..sg..\",\".s..g.b.s\",\"..gsb..s.\",\".g...sb.s\",\"g..ss.b..\",\".b.gs...s\",\"g..b..s.s\",\"gs.s...b.\",\"....p..p.\"],[0,-1,0,0,0,0,0,-1,-1,-1]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "0473634270f6dc966440fa348c3da95b9767d575d68f6b8e7fccc78368992f4d",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 9041608349195162253,
+      "case": "[\"standard\",[\".ssg..b..\",\"gb...s.s.\",\"...sgsb..\",\"bs....s.g\",\"..g..sbs.\",\"....gsbs.\",\"ss.b..g..\",\"s....s.gb\",\"b.g.ss...\",\"....p.p..\"],[1,-1,-1,-1,1,-1,0,1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "2028950399657b995b795f983b37295309266a6f11fa7c0a007dc8006f841897",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8638799462397343028,
+      "case": "[\"standard\",[\".b..s..gs\",\".g.s.bs..\",\"....sgsb.\",\"gb...s..s\",\".g.bs..s.\",\"s...g.sb.\",\".g..s..bs\",\"..g..s.bs\",\"s....gbs.\",\"p...p....\"],[0,-1,-1,0,0,0,-1,0,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "c89da5f332f45d51ac699ea7938e9d6ac9bc1144b38968085714f5f0bc050e64",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7092268899902898471,
+      "case": "[\"standard\",[\"g.bs...s.\",\"b.s..g.s.\",\"..s.s.bg.\",\"s....bs.g\",\"...bgs.s.\",\"bs.s....g\",\".s..g.b.s\",\".ss.b..g.\",\"...gb..ss\",\"....p...p\"],[-1,-1,0,0,0,0,0,0,-1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "ec258c98fedd89cbf638850c54b2cf3f96dd26c098399381aa06327ca63b205d",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2650880944641959730,
+      "case": "[\"standard\",[\".s..s.gb.\",\"s.b..s.g.\",\"g.b..s..s\",\"..gb..s.s\",\".s.gs..b.\",\"g..b..ss.\",\"gssb.....\",\"...bss..g\",\"g.b..s.s.\",\"....p..p.\"],[1,1,1,0,-1,0,-1,0,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "178793892064e99e717d4653ca8219b781072ef804e97be1f43a2bb6f18b6c46",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1062676734366448880,
+      "case": "[\"standard\",[\"s....bs.g\",\".g.b..s.s\",\"s..bg...s\",\".s.s.b..g\",\"..s.g.s.b\",\"ss.bg....\",\".gssb....\",\"...s.bsg.\",\".g.b.ss..\",\"p....p...\"],[0,1,1,0,-1,-1,0,1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "45c0308be212640aefe00b813dc2952a8fe95464906e2120b17482b007899b4d",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8251561397337825962,
+      "case": "[\"standard\",[\".bs.sg...\",\".s..g.b.s\",\"b..sg.s..\",\"s.b.g..s.\",\".g.sbs...\",\"...sb.sg.\",\"..g..sb.s\",\".gs...s.b\",\"s.g..b..s\",\".....p.p.\"],[0,-1,0,0,0,-1,0,0,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "d9d2f6bac4d708b10f502f36903332a6dfb0988495ce41ec4fc6afe4e2d0b619",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2741569673566200461,
+      "case": "[\"standard\",[\"..g.s.bs.\",\".s...bs.g\",\"bs....g.s\",\"s..g.sb..\",\"..sb...gs\",\"...s.b.gs\",\".bg.s.s..\",\"s....sgb.\",\"s..gb..s.\",\"..p.....p\"],[0,0,0,1,-1,0,-1,0,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "1a08b4f6506525a3898b96181979658841a7ff3e955bcb00e72d66ab10ef186b",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5521941362554926321,
+      "case": "[\"standard\",[\"...sgsb..\",\"bs..gs...\",\"....bss.g\",\"sb...s..g\",\"s.b..s..g\",\".s..gs..b\",\"..gs..sb.\",\"s.....gbs\",\"..b.ssg..\",\".p.....p.\"],[-1,0,-1,0,1,0,-1,-1,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "7634d3726aaf5dc4fb3f461cb17144c8ae76b3d1e44b8daeae44233a67908a24",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 9042182763849829485,
+      "case": "[\"standard\",[\".g.ssb...\",\"..sbs..g.\",\"s.sg...b.\",\"..ss..b.g\",\"..s.b..sg\",\".sbg..s..\",\"s.gs..b..\",\"...sgb..s\",\"...bs.sg.\",\"...pp....\"],[-1,-1,0,1,-1,0,0,1,1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "fe7f8af6d115d1fb99c015262215a6b02d9d3d65140f4178fc703ae74a4788c3",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6637968573162686722,
+      "case": "[\"standard\",[\".bss....g\",\"....gss.b\",\"b..sg...s\",\"b...g.s.s\",\"sb...gs..\",\"....sg.bs\",\".sbg.s...\",\"..s.sb.g.\",\"bs.gs....\",\"..p.....p\"],[0,-1,0,0,1,0,-1,1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "c34b938f5629b18e62f6067da0de676fd7f9979cce5f85872990c227e9cb6143",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6006520420332822713,
+      "case": "[\"standard\",[\".g.b.ss..\",\".s..g.bs.\",\"g...bs..s\",\".b.s..s.g\",\"g.b.ss...\",\"...gs..bs\",\"s...s.g.b\",\".g.sb...s\",\"..b.gs..s\",\"p...p....\"],[1,1,0,1,0,0,0,-1,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "f71fd0fa0259cf7b1ab3d2e6ea1ff22d765c826020dd606647994a0316af9de5",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2241506331035345754,
+      "case": "[\"standard\",[\"..s..g.sb\",\"s....b.gs\",\"...gs.sb.\",\"b..s.sg..\",\"...bsgs..\",\".gs...b.s\",\"g.sbs....\",\"...sb..gs\",\"sb..s..g.\",\"....pp...\"],[-1,0,0,0,0,0,1,-1,0,-1]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "ba497a938caa7a3d9f0473fff0cc5404e15d18e0f1de34ce42e7904f82c4a155",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1153006785878935131,
+      "case": "[\"standard\",[\"s..bs...g\",\".bgss....\",\".g.ss...b\",\".b...ss.g\",\".bg..s.s.\",\".s.s.bg..\",\".bg..s..s\",\"...gs.s.b\",\"s..s...bg\",\"...p..p..\"],[0,1,1,1,1,-1,1,0,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "1eba7767534e0720ab52ca4ca51be3b5ec2a3b3294e038e70be597cba2a891c7",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3668152112596458179,
+      "case": "[\"standard\",[\".s....gsb\",\"g.s..s.b.\",\"bs.s...g.\",\".s..gbs..\",\"..s.sbg..\",\"s...b..sg\",\"s....bg.s\",\"b.s...gs.\",\"..sgsb...\",\"...p.p...\"],[-1,0,0,0,0,-1,0,-1,-1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "8e466d3e24a2feda43aec2cd5608160860c29a4322c7c78ac5bf0233536bc75f",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3129885222971230645,
+      "case": "[\"standard\",[\".gs.s...b\",\".gb..s..s\",\"..sgb...s\",\"bg....ss.\",\"b.s.g..s.\",\".sgb..s..\",\"s.g..s..b\",\".s..g.bs.\",\"s.b.gs...\",\"..p...p..\"],[0,0,0,1,-1,1,-1,0,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "f2ea396eca67e978cadb9229a72c942d871e1e5134cab917e3aeca4c698e0f2c",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3862621543498665621,
+      "case": "[\"standard\",[\".b..ss..g\",\".s..g.b.s\",\"....bg.ss\",\"...ssg.b.\",\"..bs.g.s.\",\"s..s.b.g.\",\"g.....ssb\",\"..bsg.s..\",\".s..gs..b\",\"..p....p.\"],[-1,0,0,0,1,0,1,-1,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "d57d927703b1ebd41546ba8c6c6719eb6987f5ccc6643048a95097c90738f4fb",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4054049202758156266,
+      "case": "[\"standard\",[\"..s.gs.b.\",\"...sb..sg\",\"ss.bg....\",\"s.s..g..b\",\".gs.sb...\",\".gbs...s.\",\"s...g..sb\",\"sb...g..s\",\".s...g.bs\",\".p.....p.\"],[0,1,1,-1,0,1,-1,0,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "ca8429b7d67474132d93bc6b708e95f571f92ab62068146877ededee49c54c66",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1612035332445326706,
+      "case": "[\"standard\",[\"s.s...bg.\",\"sb.g....s\",\"s.sbg....\",\".g.s.b..s\",\".sg.b.s..\",\".b..gss..\",\"b...ssg..\",\".gs...sb.\",\"..bgs.s..\",\".p......p\"],[0,1,0,0,1,0,1,0,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "2580ac807a07e89da77c6299d4774f093224922a6fc46a027f798e8d5c665fdc",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4628247997725888602,
+      "case": "[\"standard\",[\".s..bg..s\",\".bs..s.g.\",\".b.g.s.s.\",\"g.sb..s..\",\"..gs...sb\",\"s.b....gs\",\".sgs...b.\",\"..b...sgs\",\"..s.bgs..\",\"...p..p..\"],[-1,0,0,0,0,0,0,0,0,-1]]",
+      "status": "won",
+      "score": 88,
+      "steps": 10,
+      "trace": "af98102a54bd888164d823e1dbccbba84a6030b41c22a039a191e5996ecb120e",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3011365694298501707,
+      "case": "[\"standard\",[\".gs...s.b\",\"...ss..gb\",\".ss.b..g.\",\".g.b.s..s\",\"bs..s...g\",\"..bs.sg..\",\".gs...b.s\",\"sg.s.b...\",\"s.....bgs\",\"p....p...\"],[1,-1,0,0,0,-1,0,0,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "3a6bf8a2c914b0e819f881e08ad12f801812efe80bce1c9c0a1d6944d396c35a",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 626299391909856048,
+      "case": "[\"standard\",[\".s..s.g.b\",\"..ss..b.g\",\".s.g..s.b\",\".gss..b..\",\"b.s.g.s..\",\"ssb...g..\",\"....gbss.\",\"s....s.gb\",\"g...s..sb\",\"p....p...\"],[0,1,-1,-1,0,0,0,-1,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "0b1059381fafef96160ec469a2ff5481c159b08f726c421023a2bc1b6ade6c52",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2272169692699363729,
+      "case": "[\"standard\",[\".g..s.sb.\",\"ss....b.g\",\"s...g.sb.\",\"s...bg..s\",\"sb.s....g\",\"..gs.sb..\",\"...gbs..s\",\"sb....sg.\",\".sg..s..b\",\"...p....p\"],[1,0,0,0,0,0,0,0,0,1]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "ab8b36af951b2bb92f3f7a5a10316bb6c8071db5971361feeecb3c21f89d3aab",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6736597977864747430,
+      "case": "[\"standard\",[\"b.s.sg...\",\"..gs...bs\",\"..s.sg.b.\",\"..s.bgs..\",\".g..bss..\",\".sbs..g..\",\".sg..s..b\",\".gbs..s..\",\"s...b.s.g\",\".p......p\"],[-1,1,-1,1,0,1,0,-1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "63d9b50598ebc76c28f90e1913d4757e2e6470934676e5833a2827b0e3719185",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5309448015423382704,
+      "case": "[\"standard\",[\".sbg....s\",\".b..sg..s\",\"b.gss....\",\"g..ss...b\",\"s...gb..s\",\"s..s..bg.\",\"...g.bss.\",\"bss....g.\",\"...bg.ss.\",\"..p.....p\"],[0,0,1,0,1,1,0,0,-1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "19b52650264d8fd9685f0f8fc8bb29fd9b3c43556d11f735224375843c62c7bc",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3916532906366016940,
+      "case": "[\"standard\",[\"s.g..s.b.\",\"gssb.....\",\"g.s..bs..\",\"...s.bsg.\",\"b....sgs.\",\".gs..s.b.\",\"s.s..b.g.\",\"s....s.bg\",\"bgss.....\",\"pp.......\"],[0,1,0,0,-1,-1,0,1,0,0]]",
+      "status": "won",
+      "score": 88,
+      "steps": 10,
+      "trace": "c843e8f2ab6b9939cdbc6d3bc45e5186dac5c3acfed474fd475935d5884656f0",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3564751574252126337,
+      "case": "[\"standard\",[\".gsb..s..\",\".b.g.s.s.\",\".b.s..sg.\",\".bg..s.s.\",\"gs...b..s\",\"...gb..ss\",\"s.s.gb...\",\"gssb.....\",\".s.s..b.g\",\"....p..p.\"],[1,0,0,1,0,0,-1,-1,-1,0]]",
+      "status": "won",
+      "score": 92,
+      "steps": 10,
+      "trace": "3c74719f8fbbd6a49ac188df7156af67158b37363b86995ec6ebdba5b079da14",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2697066126449545969,
+      "case": "[\"standard\",[\"s..sg...b\",\".g.bss...\",\"b..s...sg\",\"s.b...sg.\",\".b..s.g.s\",\".gs..s.b.\",\"s.bg....s\",\".gs...sb.\",\"g...bs..s\",\".....pp..\"],[1,1,0,1,0,0,-1,0,1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "bdd58a8b55377ed1e73d2aaaf017dffb7e8a25e0104a3b25f00e377ee95d30ed",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 135691404104467762,
+      "case": "[\"standard\",[\"gs.b.s...\",\".s.sbg...\",\".s.s.g..b\",\".gb.s..s.\",\"..ss.g..b\",\"gs.s....b\",\".sg...bs.\",\"....gs.bs\",\".b.gss...\",\"p..p.....\"],[0,0,1,-1,0,1,0,1,1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "db35c61e34884ce2e53c6f1a44f7c83c6e35febcca74c4b36b864c2f066c0c4f",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8532942773942994512,
+      "case": "[\"standard\",[\"s..s.b..g\",\"g.bs....s\",\"g..sbs...\",\"b...s..gs\",\"..ss..g.b\",\"gb...s.s.\",\"..b.gs..s\",\"s.b...gs.\",\".gs.bs...\",\".......pp\"],[1,1,-1,0,1,0,0,1,-1,-1]]",
+      "status": "won",
+      "score": 92,
+      "steps": 10,
+      "trace": "5e38ce35510477b599306e54110aa8c2bf1eb112242ed7d830e66bd8d86eb22b",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 264753247809065984,
+      "case": "[\"standard\",[\"s...g.s.b\",\".s..s..gb\",\".g..s..sb\",\"s...g.b.s\",\"s..b...gs\",\".sb.s.g..\",\"g.s...bs.\",\"ss.b...g.\",\".g.ss.b..\",\".p.....p.\"],[-1,1,1,0,0,0,0,1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "051cd46181fd5161f5d17a099ca70b124187d00d9efe527b59c030a313e51d56",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 148548478871390212,
+      "case": "[\"standard\",[\"g...bs.s.\",\"bg..s.s..\",\"gs..s.b..\",\"bss.g....\",\"gs.s...b.\",\"g.s..b..s\",\"...bs.g.s\",\"...gs.s.b\",\"b.ss....g\",\".p.p.....\"],[0,1,0,0,1,0,0,-1,-1,0]]",
+      "status": "won",
+      "score": 84,
+      "steps": 10,
+      "trace": "492c26ec588d7696f15fdecb8e1ed7707e1fce9c73a337080c1a6aaf70478545",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3349436586081190168,
+      "case": "[\"standard\",[\"s.....bsg\",\"b....ss.g\",\"g....sb.s\",\".gb..s..s\",\"bs...sg..\",\"..gsb.s..\",\"s.gb.s...\",\".bs.s..g.\",\"s..g..s.b\",\"..p...p..\"],[0,1,-1,1,0,0,-1,0,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "296e6fbda759aa8032c70a70aee06a102c5a170cf08f39afa47a250f2f9211e2",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6436393404641195104,
+      "case": "[\"standard\",[\"..sgs..b.\",\"g..sb..s.\",\".s.s.b..g\",\"g.ss....b\",\"s..sgb...\",\"s..s...bg\",\".g.s.sb..\",\".s...g.sb\",\"g...bs..s\",\"....pp...\"],[1,0,0,0,1,0,0,0,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "3bbdc804bc507a871e72b40d4bfadf6bd2f71c12fa954f604537bbdb9a902afd",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5773444215503373005,
+      "case": "[\"standard\",[\".ss..g..b\",\"sgb..s...\",\"...bs.g.s\",\".g.s.s.b.\",\".s..g.s.b\",\"..gs..b.s\",\"s..bs.g..\",\"..s.sb.g.\",\"...g.sbs.\",\"...p....p\"],[1,1,0,-1,0,1,0,0,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "2067536fd5d68d391aa248c9915e478fc3c818a4c29c2532c3afb594e8468dc4",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3093297032997355205,
+      "case": "[\"standard\",[\"ssgb.....\",\"..sg.s.b.\",\"...sbs..g\",\".s.s..bg.\",\".b..ssg..\",\".....bgss\",\"s..bgs...\",\"..g..s.sb\",\"..b.gss..\",\"p.......p\"],[0,-1,0,-1,-1,-1,0,-1,-1,1]]",
+      "status": "won",
+      "score": 88,
+      "steps": 10,
+      "trace": "dc432b5aa04b0da6b74845f39a1ed24c7a2276cee7dec3f4f253b5a059a323cf",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3184147687770703688,
+      "case": "[\"standard\",[\"....ss.gb\",\".s.bg..s.\",\"s..s...bg\",\".s.g.s.b.\",\"b.s...sg.\",\"s..bs...g\",\"b...gs.s.\",\".g...ssb.\",\"s...bs.g.\",\".....p..p\"],[0,1,1,0,0,0,0,0,1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "0783d89b0f49767039119dc5db9797f5a2f3e3db34312ae3ed40e2cb0684a780",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2716935594761947815,
+      "case": "[\"standard\",[\"g..s.s.b.\",\"..sbg...s\",\".sbg.s...\",\"s..b.gs..\",\"s.g...s.b\",\"...g..bss\",\"b.ss.g...\",\"g..b.s.s.\",\"g....ssb.\",\"p...p....\"],[1,-1,-1,-1,0,0,0,0,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "6c6b45acf7d97e3a86b62a744bd9e131874da63af97f371b6df8ca242a844d8a",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1447718573282563690,
+      "case": "[\"standard\",[\".s..b.g.s\",\".s..gbs..\",\"b.gs.s...\",\"b..s..gs.\",\"..ss.g.b.\",\"s..s...gb\",\"s....gsb.\",\"...sgb..s\",\"...bssg..\",\"p....p...\"],[0,-1,1,-1,-1,0,-1,-1,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "961ddaac0066c9d0349b94819910dee93f5f7857220742de21ab7de7de2000f2",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4503324691860944942,
+      "case": "[\"standard\",[\"g.s.s...b\",\"bs.s....g\",\"g.b...ss.\",\".....bsgs\",\".g...sbs.\",\"...gs.bs.\",\"...b.sgs.\",\"s..bg...s\",\".b...gs.s\",\"....p...p\"],[1,1,-1,1,-1,0,0,0,-1,-1]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "5899e9551d867fd9b6f7d81d26293d24f1f621be0e1f1715c3af2c1f86e47c66",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5165367162653667277,
+      "case": "[\"standard\",[\"..s.g..bs\",\"g.s...sb.\",\"gs.....sb\",\"s.b....sg\",\"s..s...bg\",\"...bs.sg.\",\"s..s..bg.\",\"...sb.sg.\",\"b.g..ss..\",\"...pp....\"],[0,-1,0,0,1,1,0,-1,1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "4289f7fe628dacc395d445f6ae2918ac1ebc6a250495b74064aa682cb0e6add7",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2260297414518458140,
+      "case": "[\"standard\",[\"..ssg...b\",\"....gs.sb\",\"....s.sbg\",\"..s.g.b.s\",\"sgs.b....\",\"bg...s.s.\",\"gbs.s....\",\"..gs...bs\",\"ssb..g...\",\"...p.p...\"],[0,0,0,0,-1,1,0,0,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "c81f851a8d13e3ed5b2eb0163029aaadeff31010551437ad87050a76eba8a953",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6119556287587656944,
+      "case": "[\"standard\",[\"..ss.gb..\",\"s..s..bg.\",\".s.gs.b..\",\"g..bs.s..\",\"..ss...bg\",\".s.bs.g..\",\"..b..s.gs\",\"s.s....bg\",\"ss....b.g\",\"...p.p...\"],[0,0,1,-1,-1,-1,0,0,1,0]]",
+      "status": "won",
+      "score": 92,
+      "steps": 10,
+      "trace": "410a93a3f621cba47197ebf143e658d284de5497d8d0a74ed31fbde15e64eea3",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2412057251325240936,
+      "case": "[\"standard\",[\"s.b..g..s\",\"..ss.gb..\",\"b.s..g.s.\",\".s.b..gs.\",\"..sbg...s\",\"s...b.sg.\",\".s..sgb..\",\"sbs...g..\",\".ss....bg\",\"......p.p\"],[1,1,1,-1,-1,-1,0,0,-1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "4755205d5355010b621bbbd8150e35dc5a4986443e8d90b2b9456565fe12cd14",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7792468036576115751,
+      "case": "[\"standard\",[\".gb..ss..\",\"bs.s...g.\",\"g..s.sb..\",\"..s.sbg..\",\"..sb.s.g.\",\"..s.sb..g\",\"b....s.gs\",\".g.s..sb.\",\"b..g..s.s\",\"..pp.....\"],[0,0,1,0,0,0,-1,1,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "740442ce2cd3a13e8e8dd0f1e81740673ffc853dbe84fbbf015f341012720a7b",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 9067006799775137944,
+      "case": "[\"standard\",[\".sgb...s.\",\"..b.s.gs.\",\"..s..g.bs\",\"..gbs..s.\",\"...g.bss.\",\".s..b..sg\",\"bg....s.s\",\".s.b..gs.\",\".g.s..sb.\",\"p...p....\"],[0,0,0,0,-1,0,0,1,1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "6250298bfe7b9963c8d646f4d108ee36d7d5f8502d878e2682966be770e03dc2",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7579365766587333275,
+      "case": "[\"standard\",[\"gs.b...s.\",\"bss...g..\",\".s.g...bs\",\"g.bs....s\",\"s.s.g..b.\",\"..gss.b..\",\".bg.s.s..\",\"b..s..gs.\",\"s....sb.g\",\"p.p......\"],[0,0,0,1,0,-1,-1,0,1,0]]",
+      "status": "won",
+      "score": 88,
+      "steps": 10,
+      "trace": "3d689725b14c9396deab9b2d6a160ec3f64f47db6da3153d5aa28f80e8894da2",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3166495212121066968,
+      "case": "[\"standard\",[\".b..ssg..\",\"..b...gss\",\".b.s..s.g\",\".bsg...s.\",\".bg..s.s.\",\"sb.sg....\",\"g...ss.b.\",\"....gbss.\",\".s.g..sb.\",\"pp.......\"],[0,0,0,0,-1,1,1,-1,1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "a229601fbb3ed1fef08a70b8bf29dbc40f68025fd0b3ad193e579b8bbaaeaceb",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4730078979517583668,
+      "case": "[\"standard\",[\"s.s...b.g\",\"s..b.s.g.\",\".bgs....s\",\".gbss....\",\".b.ssg...\",\".bg..s.s.\",\"b..s..gs.\",\"...gss..b\",\"s..s.g..b\",\"..p..p...\"],[0,0,1,0,0,1,0,-1,-1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "df6066cffd1060ec90b36675d1cabdf11c7b745dc0b4f5cfd607af7826f6b8e8",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3477127540592271792,
+      "case": "[\"standard\",[\".bs....sg\",\"s.sb...g.\",\"gb...ss..\",\"..s.gb.s.\",\"bgs...s..\",\"....s.gsb\",\"..g.s.sb.\",\"..bg.s.s.\",\"...gsb.s.\",\".....p..p\"],[-1,0,-1,0,-1,0,-1,0,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "53f119e97e09113970d2c6fc9bd53576aeffdf17c58e0d8a24f0b000a0847751",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8454531129545156704,
+      "case": "[\"standard\",[\"..s.gsb..\",\"..sbs..g.\",\"...sgs..b\",\"s..bsg...\",\"...bsg..s\",\"...bsgs..\",\"..sbg...s\",\"..sb.g.s.\",\"s....sg.b\",\"....p..p.\"],[0,1,1,-1,0,0,0,0,-1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "cf683b342d555b9fd5f69ade12fe654a1b5b69093707a74fc8b69c93fdbff551",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3014778510655493884,
+      "case": "[\"standard\",[\".b...gs.s\",\"sgs.....b\",\".s.gs.b..\",\"b...s.s.g\",\"gbs..s...\",\".s..bsg..\",\"s.sb.g...\",\"gsbs.....\",\".sg..sb..\",\"...p.p...\"],[-1,-1,-1,-1,-1,-1,-1,-1,0,0]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "8869001a685e10c155b5a3f6664c92c30969d27ab8d3c06a5934e7398de49c0e",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7100773288717565941,
+      "case": "[\"standard\",[\"..b.sg.s.\",\"b..g.s.s.\",\"bg..s...s\",\"..b..s.sg\",\".sbg..s..\",\".bgs....s\",\"..s..sgb.\",\"g.bs....s\",\"...s..gsb\",\"p..p.....\"],[0,0,1,-1,1,1,0,-1,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "70745610108e6c10f9f466116efc8c1fcd599a2f8d2f4cc9ed4541a7ad705fe4",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4887714319155027506,
+      "case": "[\"standard\",[\"...ss..gb\",\".b.s.s..g\",\".g...ssb.\",\"s...gs.b.\",\"..sbs...g\",\"bg.s....s\",\"b...s..sg\",\"..sg..b.s\",\"..s.sg.b.\",\"...p.p...\"],[1,-1,1,1,0,1,0,-1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "26272cf6da26ee5183bbf6ea2a4ff6f8eab500a192caca34ee9f9676477104c4",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4279806543856102490,
+      "case": "[\"standard\",[\".sbg..s..\",\"...gs.s.b\",\"g..sb..s.\",\"s.g..b.s.\",\"s..s.g.b.\",\"g..bss...\",\"bs....gs.\",\"...ssb.g.\",\"g...b..ss\",\"..pp.....\"],[-1,1,1,0,0,0,-1,0,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "06d7941be3a59e835dfd1290b71493d048b99f6abc65c6fea9d35b344bef8b28",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2310332562919164363,
+      "case": "[\"standard\",[\"b.sg....s\",\"..s.g..sb\",\"ss.g..b..\",\"s..s..g.b\",\".s....gbs\",\"b.s...g.s\",\".ssg....b\",\".s...s.gb\",\"..s.s..gb\",\"p.....p..\"],[0,-1,1,-1,0,-1,0,1,0,1]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "75e8b34db9c56cc54f900bc2615953c5c5df5afa3b1f6124de8d8b49d62ff14d",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5938477242916320526,
+      "case": "[\"standard\",[\".sg..b..s\",\"....b.ssg\",\"s.sg...b.\",\".s.bgs...\",\"sb.s...g.\",\".b...ssg.\",\".g.ss...b\",\"g.s.b...s\",\".b..g..ss\",\".p.....p.\"],[1,1,0,0,0,0,-1,0,-1,0]]",
+      "status": "won",
+      "score": 88,
+      "steps": 10,
+      "trace": "39910503df6f9f83a832a1a33c082e96395b46caf92af7d3ed6157730b5ef355",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4597032659127518384,
+      "case": "[\"standard\",[\"b.s..sg..\",\"..gss...b\",\"ss...g.b.\",\"ss.b.g...\",\".s.b.sg..\",\"s..b.gs..\",\"..g..ss.b\",\"..b..g.ss\",\"s.s...bg.\",\"...p....p\"],[0,0,1,0,0,1,1,-1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "c356b41517e7c641b677ef939de52b4e1fe11a8fd47fb653ad7d2f98c0533950",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8340579444624538637,
+      "case": "[\"standard\",[\"..bgs...s\",\"b..g.s..s\",\"..s.bs..g\",\"..bg..ss.\",\"gb.ss....\",\"....ssb.g\",\"...sb.sg.\",\"g..sb..s.\",\".s..g..bs\",\"..p.p....\"],[1,0,0,0,0,0,0,0,-1,1]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "4db5e1c5ad8402632912ccf33177cbdd2b1a6f6b2f68862110eed0679ff61142",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1037995423407102166,
+      "case": "[\"standard\",[\".sb....gs\",\"...ssg..b\",\"....ssbg.\",\"...b..sgs\",\"...s..gsb\",\"gs.....bs\",\".g.s..bs.\",\"s.....gbs\",\"b.s..s.g.\",\"...p.p...\"],[0,0,0,0,-1,-1,1,0,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "c2b975e58c555f1fc971668c571edd9e371b80811aa83b660d7b29be45e250af",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7914579719677521724,
+      "case": "[\"standard\",[\".b.gss...\",\"b.s.sg...\",\"....bgs.s\",\"..g.sb..s\",\".sbg....s\",\".gs..sb..\",\".ss....bg\",\"...gbss..\",\"....sgb.s\",\"...p....p\"],[0,-1,0,0,-1,0,1,-1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "0de7dc0d9e9823d18986f706d1fe68bb8e619d8a425f37bc25d11629d0f2116a",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3632144169122670337,
+      "case": "[\"standard\",[\"bs.sg....\",\"gs..b..s.\",\"b.ss...g.\",\"b...g.s.s\",\"gb...s.s.\",\"ss.g..b..\",\"bss....g.\",\"..ss...bg\",\"bg..s...s\",\"p...p....\"],[-1,1,1,1,-1,-1,0,-1,-1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "ee772cc482b002d63ebe1094d5a7848587f3ef24da14e2823794b35c6576fb3d",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2688070141638951560,
+      "case": "[\"standard\",[\"b.s..gs..\",\"s....sg.b\",\"..sb..g.s\",\".bs...sg.\",\"g.s..sb..\",\"s.b.s.g..\",\".b..g..ss\",\"bg...s.s.\",\"sb....g.s\",\"....p..p.\"],[1,1,0,-1,0,0,-1,0,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "5a90beb5d28cbc0e0a42aeec8154eb17240aa9953c8427a9462c289885e0d5f5",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 382901492100890104,
+      "case": "[\"standard\",[\"bg..s..s.\",\"s..bs...g\",\"ssgb.....\",\".s....sbg\",\"bs..s..g.\",\"..gs..s.b\",\".....gbss\",\"s..b.sg..\",\".bs....sg\",\"..p....p.\"],[0,1,0,0,1,0,-1,0,-1,0]]",
+      "status": "won",
+      "score": 92,
+      "steps": 10,
+      "trace": "46f46ef71195d9484a8de92ab74b4cf65eb3e9e0d32a2c3caca9e64ab4346fbf",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1273084365499413729,
+      "case": "[\"standard\",[\"g...s.b.s\",\".bs....sg\",\"s.s.g..b.\",\"s.sb...g.\",\"s.gsb....\",\"s.sg...b.\",\".sg..sb..\",\".g..ss.b.\",\"b..g...ss\",\".pp......\"],[1,-1,0,1,0,0,1,0,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "e08d1b51eec6ff484f99938c33bdce3f935f80bb395ae534cc45c19c51896981",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5975579183287998603,
+      "case": "[\"standard\",[\"....gsb.s\",\".sbs.g...\",\"....gs.sb\",\"g.....bss\",\"..s.s.gb.\",\".ssgb....\",\"...bs.sg.\",\"s.gb..s..\",\"...bg.s.s\",\"p......p.\"],[0,-1,0,1,1,-1,-1,1,-1,1]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "81f78e02849341de8e042178a7bcc612cf86ee4f0aff286ddcb89a101a8a8811",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2849677413068943191,
+      "case": "[\"standard\",[\".sb.g.s..\",\"..gb.s..s\",\".s..b.g.s\",\"g..s.s.b.\",\"...ssg.b.\",\".....bgss\",\".b.s..sg.\",\".bsg...s.\",\"s..sg.b..\",\"pp.......\"],[-1,-1,0,0,-1,-1,0,0,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "bad88ef4506638bacce46675ea2f7b688741676291581fa4bce5d27924faf5ed",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 9074187448325355368,
+      "case": "[\"standard\",[\".s.g..b.s\",\"...b..ssg\",\"....bgss.\",\"..sb.s.g.\",\"sbg....s.\",\"....bg.ss\",\"....sbgs.\",\".b.s.s..g\",\"bss.....g\",\".....p.p.\"],[-1,1,0,1,0,1,0,0,1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "d0fcb1c437ab856dd4b97242a493296ea7ce1a45a1504dead17acd1acbebd5fa",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1525220571096780912,
+      "case": "[\"standard\",[\"gs.sb....\",\"s..s.b..g\",\"..sg.b.s.\",\"g..s..s.b\",\"g.b.s.s..\",\"gbs.....s\",\".s..b.gs.\",\"...bs.g.s\",\"s...gsb..\",\"...p..p..\"],[-1,1,0,-1,0,0,-1,0,-1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "f43e63c6a3eb0c0d3676a88623b27adc0a7b523d34d64bd4af0cc827cc0e809e",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8396156196511533433,
+      "case": "[\"standard\",[\".bgs...s.\",\".s.b..g.s\",\".bg..s..s\",\"bg...s..s\",\"...sbs..g\",\"b.s..s..g\",\"g...bss..\",\"bs..gs...\",\".g.b.s.s.\",\".p.....p.\"],[0,0,0,-1,-1,0,1,0,-1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "dbbc336d3a3e5a9bc85e498b4db88299332e86fe093e75c6e0f281e4708b97c6",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2571010334469103026,
+      "case": "[\"standard\",[\".b..gss..\",\"..ss.bg..\",\"..s.b..gs\",\"gs...sb..\",\"s....b.gs\",\".s.g.b.s.\",\"...g.s.bs\",\".s..gs..b\",\"..s..sb.g\",\"......pp.\"],[0,0,-1,0,0,-1,-1,0,-1,0]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "0ff68b2c1121b9c3156045c8987693c2c09784710883566e0d7c4458a8c90453",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6686539205333492680,
+      "case": "[\"standard\",[\"sgs...b..\",\"s..gb.s..\",\"sb....gs.\",\".sb.sg...\",\".s.bsg...\",\"s..bg..s.\",\"gbs..s...\",\"...s.g.sb\",\"s.s....gb\",\"p.......p\"],[-1,0,-1,1,0,-1,1,-1,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "a430129200b3dbefba361ba8b21da1e44a98d3418db6b0e73c2640dbb4d9d3e2",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8604607848713777993,
+      "case": "[\"standard\",[\".sg..s.b.\",\".s....bgs\",\"..g.s.b.s\",\".s.b..sg.\",\".s.bsg...\",\"....bg.ss\",\".s..b.s.g\",\"bg..s..s.\",\"..sb..gs.\",\".p....p..\"],[0,0,-1,0,-1,-1,-1,-1,1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "066f4e175bebe1773ca15d3162a2c2d534bc667d72e3bc4d7d18766b84a1ee8f",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8378175856863128441,
+      "case": "[\"standard\",[\"...ss.bg.\",\"bs...s..g\",\"ss.g.b...\",\"gsbs.....\",\"s.bg..s..\",\".g...bss.\",\"..bs...gs\",\".s.g...sb\",\".bg.s.s..\",\".....p.p.\"],[0,1,0,0,0,0,-1,1,0,1]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "75e426cc7cce5facc145bd59dc7a8b20d661f3a46ca6f9cd542058835f334f46",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1424312410308268769,
+      "case": "[\"standard\",[\"g....s.sb\",\"s.g...b.s\",\".sb...sg.\",\"s..b..sg.\",\"..s..bgs.\",\".b..gs.s.\",\"..bss.g..\",\"b..s..sg.\",\"..g.b.ss.\",\".p....p..\"],[0,1,-1,1,0,0,1,1,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "8b992da0493538f5161539ef9d165b69693737a7002f0e6a01b5a61076a6d4c4",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6905264992968996708,
+      "case": "[\"standard\",[\"b....s.sg\",\".bss....g\",\".sg.b...s\",\".s..gb.s.\",\"..sgsb...\",\"gs.b...s.\",\"s..g..b.s\",\".sbg....s\",\"ss...g..b\",\".p...p...\"],[0,0,-1,0,-1,1,0,-1,1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "b284fb93c9ad5ba65bd82e5cf195f9f138e12fab7c294c90f9cc0a2dcfa806ba",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2157682570102068371,
+      "case": "[\"standard\",[\"..s.s.bg.\",\"s.....sgb\",\".s.gs.b..\",\".g..ss.b.\",\"s.gs..b..\",\"s.g.s...b\",\".gss.b...\",\".....sbgs\",\"...bs.g.s\",\"p.......p\"],[1,0,1,1,1,0,1,0,-1,1]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "4282f928d37a665e9a324523d34137687b08b5191a7352857aa3c93ee30c4d19",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5170314098116700525,
+      "case": "[\"standard\",[\"g.s.s..b.\",\".....sbsg\",\"ss...b..g\",\"s.sg..b..\",\".bs..sg..\",\"..bss.g..\",\"..bs...sg\",\".g...b.ss\",\".s.g..sb.\",\"......p.p\"],[-1,1,0,0,1,0,1,0,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "ed8f9e49bf2a0c4851f0a7bdcd6f07dcec7cf2ac329b3db0bccf581b099ab608",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3812355143042639468,
+      "case": "[\"standard\",[\".s....bgs\",\"b.s.gs...\",\"..g..b.ss\",\"..sb.sg..\",\"bg..s.s..\",\".s..sg..b\",\"sg..s.b..\",\"g.s..bs..\",\"s.s.bg...\",\"..pp.....\"],[0,0,0,0,-1,1,1,0,1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "5bac42d759e856f95a6d52393264acef99ae946e8388470d9dabb790a3ef1d8c",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4612929114697513691,
+      "case": "[\"standard\",[\"s.g.b.s..\",\".s..sg.b.\",\"ssgb.....\",\".sg.s.b..\",\"...gsbs..\",\"b.ss....g\",\".g.b..ss.\",\"g.b.s.s..\",\"ssb...g..\",\".....p.p.\"],[0,0,0,0,0,1,1,0,-1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "27f79f3bcf7d46539d7462f012f0c5bdd62711252f6bf722c42651571f7735db",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5625393756984550559,
+      "case": "[\"standard\",[\"bg...s.s.\",\".sbs...g.\",\"s..s.b.g.\",\"ss...b.g.\",\"s.b.sg...\",\"bg.s...s.\",\"..gs..sb.\",\".g...s.sb\",\"...ss.g.b\",\".....p.p.\"],[1,0,0,0,1,1,0,0,1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "e972ddd8c4555704050f16129d30e83ad2eb7399a835b1bba2a8150cb5101c4b",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 258044326352430977,
+      "case": "[\"standard\",[\"g.b..s..s\",\"gb.s....s\",\".s..bs..g\",\".s..gb.s.\",\"s...sgb..\",\"s.s.g.b..\",\"bg..s...s\",\"g.s....sb\",\".g..b.s.s\",\".......pp\"],[-1,0,1,-1,1,1,0,0,0,0]]",
+      "status": "won",
+      "score": 92,
+      "steps": 10,
+      "trace": "511652aab89f786e369aedff0ea926912a817afc510f6884dbe603f62f109e6a",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 602763452767330079,
+      "case": "[\"standard\",[\"ss...b..g\",\"b..g..s.s\",\"..ss.g.b.\",\"..sg..bs.\",\"..s.bsg..\",\".sg.b..s.\",\"s.b.gs...\",\"bg.s...s.\",\"s.s....gb\",\"...p...p.\"],[0,0,0,1,-1,1,-1,0,1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "c9b4c65b6ea2af777494bf670acad4c972a1380b677ef5b4c02c193ebc2e22bb",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 735404078228717882,
+      "case": "[\"standard\",[\".s.g.b..s\",\"b.sg.s...\",\".s..gb..s\",\"..gs..bs.\",\"gs...b.s.\",\"..s.b..sg\",\"bgs....s.\",\"..s..gsb.\",\"s..s.b.g.\",\".p...p...\"],[0,0,0,0,0,1,-1,1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "7640867ba339158dde0fe4f2f5c275cc569830ea88f8d89c698e9c8a1c866838",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4845135076039856754,
+      "case": "[\"standard\",[\".sb....sg\",\".gb.s.s..\",\"sg...s..b\",\"..g..ssb.\",\"..g.sbs..\",\"g...ss..b\",\".s.gs.b..\",\".s..s.bg.\",\"..gsb..s.\",\".pp......\"],[0,0,0,0,0,1,0,0,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "3e8cbd0fde32ab2065017d841c2ec23366f4055393e01f8cb7b0300fee975069",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6906115149551383654,
+      "case": "[\"standard\",[\"g...s.bs.\",\"s..g.b..s\",\"g..b..ss.\",\".ssg.b...\",\".bssg....\",\"..sbg.s..\",\"..sgsb...\",\".s.g.s.b.\",\"..sgs.b..\",\"pp.......\"],[0,0,0,1,0,1,0,0,-1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "e96c1ec980562e1fcfe79de0c15171db16204f8f0d7dc508a5c3e9cbce908d32",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5030016810931442436,
+      "case": "[\"standard\",[\"...s.bsg.\",\"b...gss..\",\"bgss.....\",\".gs.s...b\",\"..b.g.ss.\",\"s.s..g.b.\",\"..bs.s..g\",\"g.s..s.b.\",\"..b.s..sg\",\"pp.......\"],[0,1,-1,1,1,-1,0,-1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "edca0ffdc179fc86b3cd9ab1a9a1feb3f2a3925426360b66be23356b61ce967f",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2315675081321377354,
+      "case": "[\"standard\",[\"ssb...g..\",\"gss..b...\",\"gs..b...s\",\"gb.s..s..\",\".ss..b.g.\",\"..sb.sg..\",\"...bs.g.s\",\"..s..gsb.\",\"s..gbs...\",\"..p....p.\"],[1,0,0,0,1,-1,0,1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "33d7a8d8ed242e422c8a8a00ca446c37c12bbfa03e349886cf21dc5a76fbea48",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3361471091602806953,
+      "case": "[\"standard\",[\"..ss..bg.\",\"g..s..s.b\",\".s.bg..s.\",\"...b.s.gs\",\".b.s.s.g.\",\"...g.bs.s\",\"sbg.s....\",\"b.s.g..s.\",\"s.g...s.b\",\"...p.p...\"],[0,0,0,1,-1,1,0,1,-1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "0337b2907cfe61dd9b166e00186b8afaf10298742b5d009c2e741522dfa081b1",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 950571169926746914,
+      "case": "[\"standard\",[\"...g.sbs.\",\".s.b...gs\",\".ssg...b.\",\"s...bs..g\",\".....gbss\",\".bsg....s\",\"sbg..s...\",\"sg..b..s.\",\"sb....g.s\",\"p..p.....\"],[0,1,1,1,0,1,0,-1,1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "0c91aec59220d228fde9b7e9e65c59f57959e370a32c06c5fd23feca8573bacc",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8837603022727381949,
+      "case": "[\"standard\",[\"...sg.b.s\",\"s.gs....b\",\"sgb.s....\",\"g...sb.s.\",\"b.s..sg..\",\"s..s.g..b\",\"s..gs...b\",\"...s.bsg.\",\"...g..sbs\",\".p.p.....\"],[0,0,0,0,0,-1,-1,1,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "d4bd4552023b93ba391539aaf462d46b59ba965073e9a04a376b6ad9796b4d22",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4990159364670742610,
+      "case": "[\"standard\",[\"s..gb.s..\",\".bs...sg.\",\".s.b.g..s\",\"..s..b.gs\",\".s..s..gb\",\".sg..sb..\",\".bg.ss...\",\"..gs..bs.\",\"...gs.sb.\",\"...p..p..\"],[0,-1,0,-1,1,0,1,1,-1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "13bba1b74fedb1bcc77e7f1fe38c5dacfd72ec09f77f23a98e892051ce5c9081",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8788144989299629451,
+      "case": "[\"standard\",[\"s....sb.g\",\"...s.sgb.\",\"...bg.ss.\",\"..gs.s.b.\",\"bs...s.g.\",\"..b.g.ss.\",\"s....b.gs\",\"s....sb.g\",\".sb.g.s..\",\"....pp...\"],[-1,0,0,1,-1,0,-1,0,1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "2bed7347dd9878dc57e6651d9317df552464af0b8abee417859e6f8cada1c826",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2298626914811336600,
+      "case": "[\"standard\",[\"...bsgs..\",\"..g..sb.s\",\"..b..ss.g\",\"s.s.g...b\",\".gs...sb.\",\"..b.gs.s.\",\".s....sgb\",\"s..b..s.g\",\"...sbg.s.\",\"p....p...\"],[0,-1,-1,0,0,0,0,0,1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "ef2daf192b2e678d8db8211e9fd8fa31dc40cebe98efe152d28241c5ce7c0f9f",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5416860099397738717,
+      "case": "[\"standard\",[\".ssg....b\",\".g.b..ss.\",\"b...s.gs.\",\".....gssb\",\".ssb.g...\",\".sg.sb...\",\"gs..b..s.\",\"..s.bsg..\",\"ss.g...b.\",\"...p....p\"],[-1,0,0,0,0,0,0,0,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "2160232119e40614fdc567d17bb8e4d7a776d9fb23d35ecc11b03cc402cf6c2f",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4303241591764676187,
+      "case": "[\"standard\",[\"...gs..sb\",\"g.s...bs.\",\"..s.bg.s.\",\"sg....sb.\",\"g.....bss\",\"..bs..g.s\",\".gs.sb...\",\"ss...g..b\",\"s.g....sb\",\".p...p...\"],[1,0,1,-1,1,-1,-1,0,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "c4dfa1b7b21adc82b7ac3c8782fd0ec44f83d7d5290a614f30d3d46800b8a0e7",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1889797947668326782,
+      "case": "[\"standard\",[\"s...sg.b.\",\"ss.gb....\",\".s..s.gb.\",\"..g..ssb.\",\"...ss.gb.\",\"..gs..sb.\",\"s....bg.s\",\"..sb.s.g.\",\".s..gbs..\",\".p....p..\"],[-1,0,0,0,1,0,0,1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "c1ddeb7992a8f51f635b5add50a7bf916f40a1bc74ee6a20e97d3a2ec46d0b88",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 251406998110085926,
+      "case": "[\"standard\",[\"b..s.sg..\",\".ssgb....\",\"b..s.s..g\",\"....sb.gs\",\"b..ssg...\",\"s.s..g.b.\",\"gssb.....\",\"b.g...ss.\",\".g.s..s.b\",\"p.....p..\"],[1,0,0,1,0,1,-1,-1,1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "c8965fd7b0b430612028d7f1b8eb215524749d6a1364432cdb64b25f9ef08a3e",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1411528267310145112,
+      "case": "[\"standard\",[\"..ss.g.b.\",\"gsb.s....\",\"gs....s.b\",\".sbs.g...\",\"sg..s.b..\",\".s.sgb...\",\".bss....g\",\"b.s..s.g.\",\".gbss....\",\"p......p.\"],[-1,1,0,-1,1,1,0,0,1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "7b1132f437869c0e57f42321ce2f7ec2b238c6e33151407bc5be1175c3bf677d",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2751351297668270343,
+      "case": "[\"standard\",[\"b..sg..s.\",\".s.b...gs\",\"bg...s.s.\",\"g...b..ss\",\"...sgbs..\",\"g..s..bs.\",\"..gs..bs.\",\"sb....s.g\",\"ss..gb...\",\"p.....p..\"],[0,-1,-1,1,-1,0,0,0,-1,0]]",
+      "status": "won",
+      "score": 88,
+      "steps": 10,
+      "trace": "82202e978cb38e800eb2f27f5fc4c4c0c5397dc52a45a4b61962a3958c14f104",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6487153032584358634,
+      "case": "[\"standard\",[\"s..gbs...\",\"s.sb...g.\",\".gb.s..s.\",\".b.s.s.g.\",\"b.s.g...s\",\"...s.bs.g\",\"..bs.g.s.\",\"s.gb....s\",\".s.sgb...\",\"...p.p...\"],[0,0,-1,0,1,-1,-1,1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "e2e9537bbaf6e550f858605e3535a96a2500e2185f98d6287fc1905a8d02ac84",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1445774617696819804,
+      "case": "[\"standard\",[\"s...bs.g.\",\"b....s.sg\",\"sb...s.g.\",\"bs...sg..\",\"...gbs..s\",\"...g.b.ss\",\"..s.g..bs\",\"bs.s...g.\",\"g.b...s.s\",\"..p..p...\"],[0,1,0,1,-1,0,1,-1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "fc36a07c8615b538ee3ae9eaa82edc91b16988a2c7ba901200ddcfd1c9de80d1",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1687645449725554255,
+      "case": "[\"standard\",[\".sb..s..g\",\"s..b..s.g\",\"gb.s.s...\",\"...sgs..b\",\".bg...s.s\",\"..ssb..g.\",\"..g.b.s.s\",\"..bsg.s..\",\"..gbs..s.\",\"...p....p\"],[1,1,-1,0,0,-1,1,0,-1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "caf0cb628a9c0f06e8a12b9fe97460f3b10eb6c458a84e82aad9c12eaebae7e9",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 665551524869959612,
+      "case": "[\"standard\",[\"..gs.bs..\",\"..ss..b.g\",\"..ssb.g..\",\"..bs.s..g\",\"..b.gs.s.\",\".sgsb....\",\"s.g..b..s\",\"b..sg...s\",\"gss...b..\",\"p.......p\"],[-1,1,0,0,0,0,0,1,1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "136ab508bde9b946e70e95a705073dd8d150a88aba66ee70819d3b0e3876c929",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8451778934272243191,
+      "case": "[\"standard\",[\".b...s.sg\",\"g....ss.b\",\"s.b..sg..\",\".bssg....\",\"...s.g.sb\",\"gb...s.s.\",\"...g.ssb.\",\"..gbs.s..\",\"sg....bs.\",\"p...p....\"],[0,1,0,-1,1,0,1,0,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "39bf5625b9f19d304006e48e23663932aa8028238f878c62ecb981eea21b259c",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7282744569769914005,
+      "case": "[\"standard\",[\".b....gss\",\"ss...gb..\",\"..ss..bg.\",\"b.ss...g.\",\".g...bss.\",\"..g.ss..b\",\"b.g..ss..\",\"b...ss.g.\",\"..b.g.s.s\",\"..p..p...\"],[0,0,0,-1,0,0,0,0,1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "03fcb44efb38cbdcd95ee3149ddf91a971404df744f2a6a6ca05601371866b53",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4754518412546104812,
+      "case": "[\"standard\",[\"..s...gsb\",\".s..gs.b.\",\"..s..b.gs\",\"..bgs.s..\",\"..gs.bs..\",\"..s.bs.g.\",\"b...gss..\",\".bs.g...s\",\"sg..sb...\",\"..pp.....\"],[-1,1,0,0,0,1,0,0,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "c313d48dde335281f676d04ad2579f1c16447a60f731e188a0f07f259c059d68",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5476212623850975762,
+      "case": "[\"standard\",[\".s.g.sb..\",\"...ss.bg.\",\"sgb....s.\",\".gs.b.s..\",\"b.g..s..s\",\"s..b..sg.\",\"..sg...sb\",\"...gb.s.s\",\"g..b.s..s\",\".p......p\"],[0,0,0,0,1,0,-1,0,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "b7c5c7f17af1e5bf5c80bd5dd9f7fdef386d5d341244b2c32245ca101cd424e4",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7721507666043069160,
+      "case": "[\"standard\",[\"ss..b.g..\",\"ss..b...g\",\"..b...ssg\",\"g...sb.s.\",\".sb.g...s\",\"s...sbg..\",\"s.gb.s...\",\"s...gsb..\",\"....s.bsg\",\".p..p....\"],[0,0,1,-1,0,0,0,0,-1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "f532ac3cc3c51b233d1dd956c230b89fa63370a89ef09acf3e6453a3bae7edd5",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3328026653757972874,
+      "case": "[\"standard\",[\"b..ssg...\",\"g..s.b..s\",\"..sg..bs.\",\".b.s.s.g.\",\".s..gs..b\",\"..s.sg.b.\",\".g..ssb..\",\"..s.s.g.b\",\"sb...sg..\",\"p..p.....\"],[-1,-1,0,0,0,1,1,-1,1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "f9998e0527f14b8a81d618b9280e6e9f61858abda2de8422bfc3bdae413f9906",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6581116741323723261,
+      "case": "[\"standard\",[\"g..bs.s..\",\"..b.gss..\",\"....sg.sb\",\"sg.b.s...\",\".s..bs.g.\",\".sgb.s...\",\"b.s.g...s\",\"s.b..s.g.\",\"..sg...bs\",\".p...p...\"],[-1,0,-1,1,0,0,1,-1,0,0]]",
+      "status": "won",
+      "score": 92,
+      "steps": 10,
+      "trace": "a693d592cde4f1b9a0e6229733213c4ed75405241b49b6b9683406331147581c",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8987394272046078031,
+      "case": "[\"standard\",[\"b.....ssg\",\"b.s....gs\",\"..g.s.b.s\",\".sb..gs..\",\"..b..gss.\",\"gssb.....\",\"..gsb.s..\",\"s..b..s.g\",\"ss..b.g..\",\"...p..p..\"],[0,-1,0,-1,1,-1,0,0,-1,0]]",
+      "status": "won",
+      "score": 92,
+      "steps": 10,
+      "trace": "541a89a9c931dfadd1d180d4b91ced920cb403a7df16d49354af8059e1c3c563",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6493406943804588508,
+      "case": "[\"standard\",[\"g.b.s.s..\",\"s.sg....b\",\".s..bg.s.\",\".gbs....s\",\".g..s.bs.\",\".b.ss..g.\",\"g.b.s...s\",\"ss.g...b.\",\"..s.g.sb.\",\"..p...p..\"],[0,0,0,0,0,-1,1,1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "df87a30c1d26b68e458add36a4808ec2a5b4922c5229af6dea954c28659a2f17",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8584321714051965716,
+      "case": "[\"standard\",[\".bs.sg...\",\".s.s...bg\",\"s..g..sb.\",\"..g.b.s.s\",\"g.s.s...b\",\"...gs.s.b\",\"sgsb.....\",\"s.s.b...g\",\"ss.b....g\",\"p.......p\"],[-1,0,0,0,-1,0,-1,0,-1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "7176cce4185a99a750c35fbebb02072d7bd30db52c8678e8e9dad5beafc9cf90",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8847469677013468893,
+      "case": "[\"standard\",[\".sbs.g...\",\"..bs...gs\",\"....s.sbg\",\"bs.s....g\",\"sbs.g....\",\"ss.gb....\",\"...g..sbs\",\"g...ssb..\",\"...ssb..g\",\"......p.p\"],[1,1,1,0,1,-1,-1,1,-1,0]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "6a02bc18cbf424e77bd42d14be744f08e5c5a99a1523845eea82fc33faa9a64d",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7506541537855993011,
+      "case": "[\"standard\",[\"s.sg.b...\",\"s.b.sg...\",\".g...ss.b\",\"s..gs...b\",\".b.s..g.s\",\".ss....gb\",\".bg.s..s.\",\"b.sg....s\",\"..s..bgs.\",\"p...p....\"],[0,0,1,1,-1,0,1,-1,0,0]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "6937070377bc9e113e5f2edf2c2191a637f05132ac2072044332129486b37b7a",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 342615014233822561,
+      "case": "[\"standard\",[\".b.ssg...\",\"...bgss..\",\".....gssb\",\".g....ssb\",\".b..sg..s\",\"....s.bgs\",\".s....gbs\",\"..bs.g.s.\",\"s....g.bs\",\"...p.p...\"],[0,-1,1,0,1,0,0,0,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "12d54cd919e19ec71f2dab94028befaf1f96980cf75cd8e2f194d2efa2eeae1d",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3878305317852335132,
+      "case": "[\"standard\",[\".gbs...s.\",\"..ss..g.b\",\".bss..g..\",\"ss.....bg\",\"..s.sb.g.\",\"s.s..b.g.\",\"....sbg.s\",\".gb...ss.\",\"...g..sbs\",\".......pp\"],[-1,-1,1,0,1,1,1,0,0,0]]",
+      "status": "won",
+      "score": 92,
+      "steps": 10,
+      "trace": "73656d0da6165a3e04b036b794338c57880206ea6ea4931e2a55460081bf9550",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5892641198325585638,
+      "case": "[\"standard\",[\"..s.bg.s.\",\".g.b..ss.\",\"s.bs.g...\",\"b.gs...s.\",\"g..s..sb.\",\"...s.sbg.\",\"bg...s..s\",\".gbs..s..\",\".bgs.s...\",\"...p.p...\"],[0,-1,0,0,0,0,1,0,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "00dceb6aaf518c27d1f166e2ba37854e36d94eef1c142235565e855ccec17dea",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4633290340219847461,
+      "case": "[\"standard\",[\".g..s.bs.\",\"g.bs..s..\",\"g.b.s..s.\",\"g..bss...\",\"...gsbs..\",\"sg.b...s.\",\"s..g...bs\",\".ssb....g\",\"...b..gss\",\".......pp\"],[0,0,-1,-1,-1,1,0,-1,0,0]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "5086bab037f2451a567a64f86249dc5fe8e7a940423773b48955f4d817f9f5a3",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8315695075416676370,
+      "case": "[\"standard\",[\"...s.bs.g\",\"..sg..bs.\",\"b...gss..\",\"..b.s..gs\",\"s..sb...g\",\"s..bsg...\",\".s..sb..g\",\"s..b.gs..\",\"s.....gsb\",\"..pp.....\"],[-1,0,-1,-1,-1,-1,0,1,1,0]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "93ca73db255a0a17a865280effd1d1c86ee1f7be5bddae1da82fc1a4a851e526",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8194515442333129055,
+      "case": "[\"standard\",[\"...s.g.bs\",\".b..s..gs\",\"..g...ssb\",\"b..sg..s.\",\"..b.sgs..\",\"...gsb.s.\",\"g.s.s...b\",\"s.sb....g\",\".ss.b...g\",\"....p..p.\"],[0,0,0,0,-1,1,-1,0,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "abdd50ed4b317b360b781396b21b2b7384451be237c55df3f3613057420af173",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1782108945220496606,
+      "case": "[\"standard\",[\".sg.sb...\",\".sgs....b\",\"s..bsg...\",\"...s..gsb\",\".g.bs...s\",\"...b.gss.\",\"bsg.s....\",\"..sb..s.g\",\"gbs.....s\",\"...p...p.\"],[-1,0,1,0,1,1,-1,0,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "da29f791877200f68e18e117478e6485dc239d3abb41b3771d06d7c62add0c0c",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4553815584809795498,
+      "case": "[\"standard\",[\"sg....s.b\",\"..sb.s..g\",\"....ssgb.\",\".s...s.bg\",\".s.b.sg..\",\"sg.b..s..\",\"g.ss....b\",\"...bg..ss\",\".b....gss\",\".......pp\"],[0,0,1,0,0,0,0,0,0,1]]",
+      "status": "won",
+      "score": 92,
+      "steps": 10,
+      "trace": "32698330d11e9760b3e725e61b4f39cf587f6788c28a78b6b36857007c40a41c",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2789876141157841259,
+      "case": "[\"standard\",[\"b.s..s.g.\",\"s.....gsb\",\"..ss.gb..\",\"s....sbg.\",\".b...ssg.\",\"sb....s.g\",\"sb.s..g..\",\"..b..s.sg\",\"ss.b...g.\",\"....pp...\"],[-1,0,0,0,1,0,0,-1,1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "a4f5f2b65d42571e334d125293d3edaac438eb403bb4d31e71863c02991cdb1b",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1525549346002807663,
+      "case": "[\"standard\",[\".s.g..bs.\",\"...gs..bs\",\".g...s.bs\",\"s..b.sg..\",\"ssbg.....\",\"g..ss...b\",\".gs.b...s\",\"..sg..bs.\",\".....gsbs\",\".p.....p.\"],[0,0,-1,1,0,-1,-1,1,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "5c7deb8205dd2342bd90e7a35a3bc61f532b85d247c82371e46b0cec41230aa0",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1048888056863519947,
+      "case": "[\"standard\",[\"s...b.s.g\",\"..ss...gb\",\"bs..s...g\",\".gss..b..\",\".g.b.ss..\",\"gsb.s....\",\"..ssgb...\",\".s..bg.s.\",\"..ssb...g\",\"...p....p\"],[0,1,1,0,0,-1,-1,0,-1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "bb527422941f47262129475a284df86c80460cfd3f732932e5858cde42758073",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 780010187922375028,
+      "case": "[\"standard\",[\"....g.ssb\",\"...gs.bs.\",\"s...sbg..\",\"s..g...bs\",\".sb..s..g\",\"..b.s.gs.\",\".s.bg.s..\",\".s.bg..s.\",\".ss.b..g.\",\".p.p.....\"],[-1,0,0,0,0,0,-1,-1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "1220bbb50ba6515072e106e1481c392fe06580c5b6970f741692ad1f2555f13f",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4596241507215286054,
+      "case": "[\"standard\",[\"...s.sgb.\",\"...s.b.sg\",\".gs.bs...\",\".bsg....s\",\"..s..b.gs\",\"..b...gss\",\"g..b.s.s.\",\".sbs.g...\",\".s...g.bs\",\".....p.p.\"],[-1,1,0,0,0,-1,-1,1,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "d29603e6d8bdc0e9698017e8eb7cc68c67ef1cc749bf23b89714447109f645cb",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3256055400142400335,
+      "case": "[\"standard\",[\"s.b....gs\",\"s.g.bs...\",\"s..s..gb.\",\"bsg.....s\",\"sg.bs....\",\"sb..sg...\",\"g....sbs.\",\".gss...b.\",\"ss.....bg\",\"..pp.....\"],[1,0,0,-1,0,-1,-1,1,1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "3fa511e6c4290d9787a7b886036b363fee6432e0bd397e29c8a7d496d224dd93",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2684668972059408225,
+      "case": "[\"standard\",[\".gbss....\",\".sbs.g...\",\"b.s.g.s..\",\"gb....s.s\",\"..sgbs...\",\".sg...s.b\",\".b.ssg...\",\"..b.s.gs.\",\"..s..g.bs\",\"p....p...\"],[1,1,-1,1,-1,1,-1,0,1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "22efbdb0834f87f68418ac80730a1355a02c2ffc31ee909155546cd2f3793ed3",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7160974462168966622,
+      "case": "[\"standard\",[\"b.ss....g\",\"g...bs.s.\",\".gsb....s\",\"..s.sgb..\",\"sg...s.b.\",\"s.g...bs.\",\"gs.b..s..\",\".gb...ss.\",\"sg..s.b..\",\"..p...p..\"],[1,0,-1,-1,0,0,1,0,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "c90de5ff5af67b36fd86de95a05d5460cf3330e026a2aa71f5ce59f27c4ba939",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1928791788552037471,
+      "case": "[\"standard\",[\".s.sb..g.\",\".b.sg..s.\",\"..bsg..s.\",\".g.sb...s\",\"ssg...b..\",\".sb.s..g.\",\"..bs.s.g.\",\"s..gbs...\",\".b..sg..s\",\"......pp.\"],[0,0,0,0,0,0,0,1,-1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "6d6e90cbd300c6d29d84748213920e9257293936ebc6f126c0c6eb9aa7349973",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3121899403647990319,
+      "case": "[\"standard\",[\"..s.g.b.s\",\".g.b..ss.\",\"..bss..g.\",\".bss....g\",\"s.gs.b...\",\".bg..s..s\",\"..ss.b..g\",\"sbsg.....\",\".gs.s...b\",\"p....p...\"],[0,1,0,1,1,-1,0,-1,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "b7828cda80d4592b6e417394189cd9ee7451977878bd0710fbfa0a599002b984",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8745783488231502196,
+      "case": "[\"standard\",[\".g.sb...s\",\"...sgb..s\",\"sb.g..s..\",\".sgs.b...\",\"gbss.....\",\"sb.....sg\",\".s..g..bs\",\"g..s...sb\",\"gs.....bs\",\"....p...p\"],[0,0,0,-1,1,-1,0,1,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "efa34f21079106c88f9483d2e5321facb628099b8b54e910628ff73ba46e47e9",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4664835661990882022,
+      "case": "[\"standard\",[\"....sg.sb\",\".b.g.ss..\",\"ss.b..g..\",\"s.g..s..b\",\"..s..bg.s\",\".g.s...sb\",\"...gsbs..\",\"g....b.ss\",\"...s..gsb\",\"p....p...\"],[-1,0,1,1,0,0,-1,1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "618d3c481ebb650a9cd45a320494023f8f7f7090340c514ada6f0ad6f5a287f7",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2079674409559168311,
+      "case": "[\"standard\",[\".b.s..sg.\",\"..g.s.b.s\",\".bs....sg\",\".s.sg..b.\",\".ss...bg.\",\"sb..g..s.\",\".s..s.b.g\",\"gbs...s..\",\"s.bs.g...\",\"..p.....p\"],[0,-1,0,0,0,0,0,0,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "d30f234f0beed907707694f6b7d03e409346536262b704dd229c881ba6781b8b",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1174779744617883499,
+      "case": "[\"standard\",[\"..s.bs.g.\",\"bgs..s...\",\".s.b.sg..\",\"..s...gbs\",\"...s.gb.s\",\"b..s...gs\",\"...s.gs.b\",\".gb.ss...\",\"..ss.bg..\",\"...p..p..\"],[1,0,0,-1,0,0,-1,-1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "9df14956edce53f5d7a05feda841bc56302f183f07979eb9dc952b96ba3e536f",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6882729504811668277,
+      "case": "[\"standard\",[\"...gss.b.\",\".s...b.sg\",\"..s.sb.g.\",\"g.s....sb\",\".sgbs....\",\".s..bs..g\",\"s...b..sg\",\".s.g.b..s\",\"s..s.g..b\",\"..p...p..\"],[0,0,0,1,0,0,1,1,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "a7ac0b162efa483eced2aaba682ce893e5f88426ab05f040e93dccc333c68259",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8512755364594086475,
+      "case": "[\"standard\",[\"gsb.....s\",\"..b...sgs\",\"sb...s.g.\",\"...g.bs.s\",\".sgbs....\",\".s.s.g.b.\",\"b...sg..s\",\"..s.s.g.b\",\"..sb.gs..\",\"p.......p\"],[-1,-1,1,0,-1,1,0,0,0,0]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "cdaf6d5b94ee9f1b6a6e45d75669797b7fa69c0b553934607935116cced850d2",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5317340130050474511,
+      "case": "[\"standard\",[\"sg..b...s\",\"..b.ss..g\",\"..sg.b.s.\",\".....sgsb\",\"..ssb.g..\",\"s...s.g.b\",\"ss..g..b.\",\".ss.g...b\",\"s.....sgb\",\"..p...p..\"],[0,1,0,0,0,-1,0,1,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "9ba900a3569c0538d30dd1e958ca056acf0369e8aa6ea1f06d680d2dba1a08ad",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2845973403024331069,
+      "case": "[\"standard\",[\".g.b.s.s.\",\"..bgs.s..\",\"g....s.sb\",\".sbs..g..\",\"s..bg.s..\",\"...b.gss.\",\"s...bs..g\",\".b..gs..s\",\"s..gb..s.\",\".p..p....\"],[0,-1,1,0,1,0,1,1,1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "bff9ab968752b0319f9f1bce690dd741b1293905325ff0bb4b71dd4ad8b24ef8",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5578612370360994238,
+      "case": "[\"standard\",[\"s..sg.b..\",\"s..gsb...\",\".g..ss..b\",\".gs.b..s.\",\"sb..s.g..\",\"gs....s.b\",\"...bss.g.\",\"....sbg.s\",\"gs....b.s\",\"......p.p\"],[0,-1,-1,0,0,0,1,-1,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "e4b9ec23ea0a8083866eb4ce6ed918bdc1a4ddaa0b22a6d691309d0e0f7f4641",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4908946765255499300,
+      "case": "[\"standard\",[\"s....bg.s\",\"...g.ssb.\",\"s.gs...b.\",\"b...gss..\",\"sbs...g..\",\"s...b.g.s\",\"sg.s....b\",\"g...s.bs.\",\"..sg..sb.\",\"...p....p\"],[1,-1,-1,1,1,0,1,1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "08f85b7ef01751f2e3d4989f8526292cf48fe4d10e1d6073d8e8b7e4ee84aa4e",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6502515561543276025,
+      "case": "[\"standard\",[\".ss.b..g.\",\"sb....gs.\",\"..s..g.sb\",\"s..s.b.g.\",\"...ss.g.b\",\"..s..g.sb\",\"g.ss...b.\",\"s.b..sg..\",\"...bg.s.s\",\"..p..p...\"],[1,-1,-1,0,0,1,-1,0,1,0]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "a8c82ade656a83d87699171dfce4e4d47d6e7dec71e99b064b61d514a5dc096c",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 370881711546466226,
+      "case": "[\"standard\",[\".s.s..g.b\",\".sb.g.s..\",\"..sb.gs..\",\"gs.....bs\",\".s..sb.g.\",\"bs..sg...\",\"..bg..ss.\",\"..gsbs...\",\"bs...s.g.\",\"....p..p.\"],[1,0,-1,0,0,1,0,0,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "802590a3e4dd3c9684310c28f3ebfdea369db19ded52eb765316bf4f15be864b",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 884103393992517701,
+      "case": "[\"standard\",[\"g.....bss\",\".sb.s..g.\",\".bs.g...s\",\".sb.s...g\",\"sb...g.s.\",\"sgb....s.\",\".s.gb..s.\",\"bg.s..s..\",\".s.sg.b..\",\".p..p....\"],[0,0,1,1,0,-1,1,0,-1,0]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "63f25e402413d64e2c32ea3c2406d11ef6958269a961ef347c9c842c8478c96a",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1352865447534503767,
+      "case": "[\"standard\",[\"g....s.sb\",\"s..s...gb\",\"...ssbg..\",\"g.bss....\",\"s.bs.g...\",\"..s.b.s.g\",\"b...s..gs\",\"..sg..s.b\",\"gs.s.b...\",\"....p...p\"],[-1,-1,1,0,0,0,1,1,-1,1]]",
+      "status": "won",
+      "score": 88,
+      "steps": 10,
+      "trace": "4a620fa6abe2f1ade931523d0f59dafb45b4a68704498dcc6aa21dd677b66caf",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3389754734070509352,
+      "case": "[\"standard\",[\"s...sgb..\",\"..bg.s..s\",\"b.....sgs\",\"...b.sg.s\",\"s..gbs...\",\"..b.sgs..\",\".s.gs.b..\",\"..gsbs...\",\"..ss.gb..\",\"..p.p....\"],[0,0,1,1,0,0,0,1,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "aa81b448bd579af9bf36746050a5fce41abe29f8057167e5ada2426589c2a682",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 13624841560894875,
+      "case": "[\"standard\",[\".ss...g.b\",\"..ssg...b\",\"....bssg.\",\"gb.s...s.\",\"..gss...b\",\"g....bss.\",\".bsg..s..\",\"...gbs.s.\",\"s..b.gs..\",\"p...p....\"],[0,1,0,1,0,-1,-1,0,1,-1]]",
+      "status": "won",
+      "score": 92,
+      "steps": 10,
+      "trace": "eac999150c1fdb5d2f536300ae8afaa64086165a2d747bf7c010fcdc06020710",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1462657001587493518,
+      "case": "[\"standard\",[\"ss..b..g.\",\".g...s.bs\",\".s...gs.b\",\"sb.....gs\",\"ssb....g.\",\"..ss.b.g.\",\"s.s....bg\",\"s.gs....b\",\"ss...b.g.\",\"..pp.....\"],[-1,1,-1,1,0,1,1,0,0,-1]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "887fb733d5b6c6a5037323f0c9d1ceb80e43802da748edd161ed282dbcd55750",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3364633352075769194,
+      "case": "[\"standard\",[\"...sbgs..\",\"....b.ssg\",\"s....gb.s\",\"sb...g..s\",\"s...b.sg.\",\".s...b.sg\",\".b..s.g.s\",\".b.ss.g..\",\"...b.g.ss\",\"..p.p....\"],[1,1,0,1,1,0,0,-1,0,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "016f0ba59ec68bd1011cc9e5b3e1c17b3c0fda5cdf145c87b44470a79e04df46",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5803713490484630912,
+      "case": "[\"standard\",[\"g.s...bs.\",\"..b.gss..\",\"gs.b.s...\",\"..s..sb.g\",\"...gss..b\",\"..ss.bg..\",\"..b..s.gs\",\"s.s.g...b\",\"ss...b..g\",\"..p....p.\"],[0,-1,-1,0,1,1,1,1,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "b3fd887f88ab03217b38aae550299bc382955a68e27d95f772a716f488543709",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1862943645859405564,
+      "case": "[\"standard\",[\"b...gss..\",\".s.sgb...\",\"b.s....sg\",\"b.s.s...g\",\".gsb...s.\",\"sg...s.b.\",\"..gs.b.s.\",\".b.s.g.s.\",\"g..sbs...\",\"..p.....p\"],[1,-1,0,-1,0,0,0,0,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "ee84bf7595912181f86e6c8ed0adc0c34837206dfb343f4dcf9f8d9b4d51392f",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 107470270134008454,
+      "case": "[\"standard\",[\"...g.b.ss\",\"s...gs..b\",\"...g..sbs\",\"...sbs..g\",\"....g.bss\",\".bg....ss\",\"...sg.s.b\",\"...s.g.bs\",\".gbs...s.\",\"..p....p.\"],[0,0,-1,-1,1,0,1,0,1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "4ac400cdacd3fab2f71b52b8de214333c5605e038909546f6853bef3b24567f5",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 9178143561930746160,
+      "case": "[\"standard\",[\"...bs.gs.\",\".bs..gs..\",\"..ss.g.b.\",\"..b..ss.g\",\".b.s.g..s\",\"..g...ssb\",\"...gss.b.\",\"..s.s.b.g\",\".s.s..gb.\",\"......pp.\"],[0,0,0,0,-1,0,1,0,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "8fd71bdbde5c492f414c0ebc4489e96b41f0f25babc289ae7750188db64bc598",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7095973831764497063,
+      "case": "[\"standard\",[\".b.s.g.s.\",\"..bss..g.\",\"s.s.bg...\",\".ss.b..g.\",\".ssg..b..\",\".s.g.b..s\",\".b..ss.g.\",\".ss....gb\",\".ss..g..b\",\"..p..p...\"],[1,-1,0,1,1,1,1,0,1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "e18dd1050ddfd4553f3868266690b431232055b652d5c3c474a3e4e18a9f076f",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5422002981021388110,
+      "case": "[\"standard\",[\"sb.s...g.\",\"gs...sb..\",\"..s.b.gs.\",\".sbg...s.\",\"...sb.g.s\",\"....s.sgb\",\"gb....ss.\",\".gb...s.s\",\".s...bg.s\",\"p.......p\"],[1,1,1,1,0,0,0,0,0,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "c787add5c9dfab3628b74fe6077911c066b8b6bcc4fcf754148d077e25d75049",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2645011345663554,
+      "case": "[\"standard\",[\"g.....bss\",\".s.g...bs\",\"...sbsg..\",\"....sbgs.\",\"g....ss.b\",\"b.g.s.s..\",\"bg.ss....\",\".....sbsg\",\"....sb.sg\",\"...p....p\"],[-1,1,-1,0,-1,0,0,-1,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "7088981dd77be218c127120a9248dca3111c17e6810fc6c7e5fd14b36691f6ac",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6667518555578383453,
+      "case": "[\"standard\",[\".s.s.g.b.\",\"s...b..gs\",\".s.bg.s..\",\".sb....gs\",\".s.b.gs..\",\"b..s.s..g\",\"bg..s.s..\",\".g...sb.s\",\"g.s.b.s..\",\"p...p....\"],[-1,0,0,0,1,-1,-1,0,1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "5372d38f083348504699eca24c4bb21af7123304fbb20c5e262d593e996be483",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8484666128875827963,
+      "case": "[\"standard\",[\".g.bs.s..\",\"s..b.g..s\",\"..bs...sg\",\".gs...sb.\",\"..s.b.s.g\",\"...gbs..s\",\"sbsg.....\",\"g...sb.s.\",\".g.b.ss..\",\"...p.p...\"],[-1,-1,1,0,0,1,0,1,1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "36ed3ef65f5c12e2872f571599012e8560de67056eb934b4cecb03e266fe174f",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3916875671021142101,
+      "case": "[\"standard\",[\".bgss....\",\"gs.b....s\",\"s...b.sg.\",\"s..g..b.s\",\".g...ss.b\",\"sb..g...s\",\"s..b..g.s\",\"..s.bsg..\",\"..bs..s.g\",\"..p..p...\"],[0,0,-1,1,0,0,0,0,1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "d6311aff7e628c0aaa6fd3b7e07a20120570753be9517d42fde835022110d25f",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6879472777337175310,
+      "case": "[\"standard\",[\"s...sg.b.\",\"...gss..b\",\"..gb..s.s\",\"s.s..gb..\",\"..b.ss..g\",\".sb.sg...\",\"..sb..g.s\",\".sb.g..s.\",\"ss..g..b.\",\"...p.p...\"],[0,1,-1,0,1,0,0,0,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "803ca4c3dc5983926ce572b86fbe7d75bb0b78509ac936492560e98c1fbf7f63",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4487958060875172339,
+      "case": "[\"standard\",[\"...b..sgs\",\"s.sg..b..\",\"gb..ss...\",\"s..sb...g\",\"...s.s.bg\",\"bgs.....s\",\"..s.b..gs\",\".sgb..s..\",\".sg..b.s.\",\"p....p...\"],[-1,1,-1,1,0,0,0,1,-1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "0ac1f9803458f13edd6c7b13dc38546982b225b25a4111f0f414ea8419715564",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1880212252088767360,
+      "case": "[\"standard\",[\"s..g.b.s.\",\"..sbg..s.\",\"gb....ss.\",\".bsg...s.\",\"sbg..s...\",\"b..s..sg.\",\"g.b..s.s.\",\".bs.g..s.\",\"gs....s.b\",\"..p..p...\"],[0,-1,-1,-1,0,0,0,1,1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "29797af51c08e5cc46b7dc7b191d36d4a960f6121e0c51173267f446785a3503",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7564578744367612869,
+      "case": "[\"standard\",[\".ss.b..g.\",\"g.sb..s..\",\"....sbg.s\",\".s...sgb.\",\".sgb..s..\",\"gs....b.s\",\"sg.s...b.\",\"s..b...gs\",\".sg..sb..\",\"..p....p.\"],[0,0,-1,-1,0,0,-1,1,-1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "a166709d9f4786cd558c2b9b935b6515ac71e50c4060ecec1d8364649a8d27e2",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5408662791402780891,
+      "case": "[\"standard\",[\"gssb.....\",\"b..s.g..s\",\"..sb.g.s.\",\"..s.b..gs\",\".s.sg.b..\",\"g.s.s..b.\",\"ss..bg...\",\"s.g...b.s\",\"b...sg.s.\",\"..p...p..\"],[-1,0,1,0,0,-1,1,-1,1,0]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "95f1aadd7bc2380109a89fba4ccff6bc493b5c09fbc5797ef31867afe4d66ad5",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5276507308973019269,
+      "case": "[\"standard\",[\"..b...sgs\",\"g..sb.s..\",\"...sbsg..\",\".s.sg..b.\",\"...sgsb..\",\"b....sgs.\",\"ssb.....g\",\"s.g...s.b\",\".bs...gs.\",\"p.p......\"],[-1,0,-1,-1,0,0,-1,-1,1,0]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "ca097d7a69a64670af795159eb34556bbbc5d5d2c18c58a88c28610bb82bedfe",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7656788304733875367,
+      "case": "[\"standard\",[\".s.bgs...\",\".b..s.gs.\",\"sg.s....b\",\"gbss.....\",\"s...s.b.g\",\".gss.b...\",\".g.ss..b.\",\"s.gs....b\",\"sg...s..b\",\"..p.p....\"],[0,-1,0,0,0,-1,-1,-1,-1,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "d8b0522aecd863dc6dfea2d6c0ea81963ed809c3b0f200753b94642f174ac935",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5607430725455921485,
+      "case": "[\"standard\",[\".s.g..b.s\",\"..gs.bs..\",\"....ssgb.\",\"s..bg...s\",\"sbg...s..\",\"ss....b.g\",\".s.b.s.g.\",\".ssb.g...\",\"s.sb...g.\",\"..p....p.\"],[1,0,1,0,0,1,1,1,-1,0]]",
+      "status": "won",
+      "score": 92,
+      "steps": 10,
+      "trace": "32f489f81acd7dcf4961bb29863b01230ceac602ff2ac0aae71502af3f3dd23e",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8832094262380668133,
+      "case": "[\"standard\",[\"...sb.g.s\",\".bs.s..g.\",\"b.g....ss\",\"ss..g..b.\",\"b..g.s..s\",\"ss..b.g..\",\"..bs.s..g\",\"g.s..s.b.\",\"..ssb...g\",\".....p.p.\"],[0,1,0,0,0,1,0,0,-1,-1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "f21090c130f97370afe81222aa3fa0e3780a1b30b04b0e158f26cc0c47f23285",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5835682340735374836,
+      "case": "[\"standard\",[\"b..s..s.g\",\".sgs.b...\",\"ssgb.....\",\"s.g..b.s.\",\"b...gss..\",\"g.s.sb...\",\".....bsgs\",\"s....sg.b\",\"b..s.g..s\",\"..p.....p\"],[1,1,0,0,-1,0,0,0,0,1]]",
+      "status": "won",
+      "score": 100,
+      "steps": 10,
+      "trace": "8c0e12819cf3f458306a1ccf6f4413c4b614a181da6dc0cbf36d2365e5e9e60b",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4920674389854814845,
+      "case": "[\"standard\",[\".s....sgb\",\"....sb.sg\",\"bg.ss....\",\".sg.s.b..\",\"s.b.sg...\",\"s...s.b.g\",\".bs...g.s\",\".bs.sg...\",\".g.b..s.s\",\".p...p...\"],[0,1,1,1,0,0,-1,0,0,1]]",
+      "status": "won",
+      "score": 96,
+      "steps": 10,
+      "trace": "8101b107440762791eb9a9330e27b4f3890982ddb7d015b577f5281c3d03cd28",
+      "mode": "seccomp"
+    }
+  ]
+}

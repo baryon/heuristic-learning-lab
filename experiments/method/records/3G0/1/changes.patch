@@ -1,0 +1,56 @@
+--- parent.py
++++ candidate.py
+@@ -133,8 +133,26 @@
+             e = (e-1) & ~m
+         extensions[m] = out
+ 
++def first_exposure(known, free):
++    # Score each affordable shot twice. A miss has the same value
++    # whether or not that row is lit.
++    lit = [0.] * 4
++    plain = 0.
++    for i,(v,r,c,b),p,m in options(known,free):
++        rem = free[:i]+free[i+1:]
++        hit,bright = plan(m,rem,7,70-v,68-v)
++        miss = (1-p)*plan(m,rem,7,70,None)[0] if p<1 else 0.
++        q = p*(hit+.0015*v)+miss
++        h = p*(bright+.0015*(v+2))+miss
++        if q > plain:
++            plain = q
++        if h > lit[r]:
++            lit[r] = h
++    # The brightest choice in a row always dominates its plain value.
++    return .25*sum(max(plain,x) for x in lit)
++
+ def opening(free):
+-    best = -1
++    shortlist = []
+     for i,a in enumerate(free):
+         for b in free[i+1:]:
+             if a[3] & b[3]:
+@@ -142,8 +160,14 @@
+             known = a[3] | b[3]
+             rem = [e for e in free if e != a and e != b]
+             val = plan(known, rem, 8, 70, None)[0]
+-            if val > best:
+-                best, pair = val, (a,b)
++            # Keep higher-value spare shots when plans are close.
++            keep = .0002*(22-a[0]-b[0])
++            shortlist.append((val+keep,keep,a,b,known,rem))
++    best = -1.
++    for _,keep,a,b,known,rem in sorted(shortlist,reverse=True)[:12]:
++        val = first_exposure(known, rem)+keep
++        if val > best:
++            best, pair = val, (a,b)
+     return pair
+ 
+ def options(known, free, last=False):
+@@ -228,7 +252,7 @@
+     if not turns:
+         first,second = opening(free)
+         _,r,c,_ = first
+-        return [0,r,c-4], 'Optimize both splits for reaching 78.'
++        return [0,r,c-4], 'Rate both splits across all four possible lit rows.'
+     for _ in edges:
+         for r,c,t in edges:
+             if phase[r] is not None:

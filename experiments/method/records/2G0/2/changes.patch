@@ -1,0 +1,57 @@
+--- parent.py
++++ candidate.py
+@@ -1,5 +1,5 @@
+-# Points are in units of four. A terminal win is worth more than the
+-# largest possible score difference over the entire tree of hidden winds.
++# Utility units are four points. Winning adds 512 points and a
++# perfect landing with a full star meter adds another four.
+ PINK = b'\xff\x68\xdb'
+ WHITE = b'\xff\xff\xff'
+ GREEN = b'\x80\xfd\x54'
+@@ -19,10 +19,10 @@
+     # One integer contains a vector indexed by the uncapped star tally.
+     # 0..27 covers all attainable totals. In standard mode concatenate
+     # three such vectors for the three possible values of the next wind.
+-    width = 38 if standard else 48
++    # Max utility 154 times 4**8 or 5**9, plus one sign bit.
++    width = 26 if standard else 31
+     block = width * 28
+     mask = (1 << block) - 1
+-    bonus = 25 * (4**8 if standard else 5**9) + 1
+     high = sum(1 << (i*width+width-1) for i in range(84 if standard else 28))
+ 
+     def larger(x, y):
+@@ -43,7 +43,7 @@
+ 
+     # After entering row 10 no further wind exists. Only the lowest
+     # vector is filled so average() passes this row through unchanged.
+-    terminal = [sum((min(s, 18) + land*(7 + bonus*(s >= 13))) << (s*width)
++    terminal = [sum((min(s, 18) + land*(7 + 128*(s >= 13) + (s >= 18))) << (s*width)
+                     for s in range(28)) for land in (0, 1)]
+     table = [None]*11
+     table[10] = [terminal[int(tile(c, 10) == GREEN)] for c in range(9) for _ in range(12)]
+@@ -98,7 +98,7 @@
+                 row = [x >> shift for x in row]
+             current.extend(row)
+         table[r] = current
+-    return table, width, block, bonus
++    return table, width, block
+ 
+ 
+ policy = None
+@@ -119,7 +119,7 @@
+     standard = pixel(0) == b'\x58\xfb\xb4'
+     if policy is None or r == 0:
+         policy = build(rgb, standard)
+-    table, width, block, bonus = policy
++    table, width, block = policy
+     w = WIND[pixel(30, 3*r+3)]
+     offset = width*s
+     if standard and r < 9:
+@@ -134,5 +134,4 @@
+             if value > best:
+                 best, move, col = value, [a, j], dest // 12
+     denom = 4**max(0, 8-r) if standard else 5**(9-r)
+-    chance, score = divmod(best, bonus)
+-    return move, f'进入第{r+1}排，目标列{col}，预计胜率{chance/denom:.1%}，均分{4*score/denom:.2f}'
++    return move, f'进入第{r+1}排，目标列{col}，含胜局及满分奖励的期望效用{4*best/denom:.2f}'

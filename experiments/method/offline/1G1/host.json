@@ -1,0 +1,12 @@
+{
+  "version": "codex-cli 0.180.0",
+  "name": "play-delta-water-pacts",
+  "scope": "repo",
+  "enabled": true,
+  "path": ".agents/skills/play-delta-water-pacts/SKILL.md",
+  "methods": [
+    "initialize",
+    "initialized",
+    "skills/list"
+  ]
+}

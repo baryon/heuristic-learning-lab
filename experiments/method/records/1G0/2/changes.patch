@@ -1,0 +1,70 @@
+--- parent.py
++++ candidate.py
+@@ -72,6 +72,52 @@
+     return future
+ 
+ 
++def flexible(lines,season):
++    n=len(season)
++    prim=[0]*4
++    sec=[0]*4
++    villages=[]
++    def soft(x,var):
++        return (x+(x*x+var)**.5)*.5
++    for v,(a,b) in enumerate(lines):
++        hot=season.count(v)
++        calls=(n+2*hot)/7
++        prim[a]+=calls
++        sec[b]+=calls
++        p=.21
++        r=.50
++        miss=(1-p)**(n-hot)*(1-r)**hot
++        one=miss*((n-hot)*p/(1-p)+hot*r/(1-r))
++        single=5.95*(1-miss)
++        double=5.95*(1-miss-one)
++        # Joint shortage only if the other canal cannot cover expected demand.
++        gap=[.70*soft(2.25*calls-i,1.55*calls) for i in range(15)]
++        table=[]
++        for x in range(8):
++            row=[]
++            for k in range(8):
++                y=max(0,k-1)
++                cost=gap[x+y]
++                row.append((double*(1-.138*max(0,5-x-y))-cost,
++                            single*(1-.155*max(0,3-max(x,y)))-cost,
++                            -cost))
++            table.append(row)
++        villages.append((a,b,table))
++    costs=[]
++    for x,y in zip(prim,sec):
++        d=2.10*x+.84*y
++        costs.append([.97*soft(d-i+(.80 if x==0 and i else 0),1.34*d) for i in range(8)])
++    gross=[.37*soft(2.43*n-i,1.2*n) for i in range(29)]
++    def future(w,c,s):
++        t=s-gross[sum(w)]
++        for i,k in enumerate(w):
++            t-=costs[i][k]
++        for i,(a,b,table) in enumerate(villages):
++            t+=table[w[a]][w[b]][c[i] if c[i]<2 else 2]
++        return t
++    return future
++
++
+ def endgame(lines,peak):
+     known={}
+     def distribution(w,c):
+@@ -140,7 +186,13 @@
+     if not tomorrow:
+         return max(choices(w,c,today,lines),key=lambda p:p[-1])[0],"末日取最高可得分"
+     n=len(season)
+-    if n>2:
++    # In the first season, relax scarcity costs only for a feasible
++    # top-paying order and stock on pace for two units per day.
++    if (n>=7 and sum(w)>=2*(n+2) and
++            any(g==7 and (w[lines[v][0]]>=q or w[lines[v][1]]>q)
++                for v,q,g in today)):
++        e=flexible(lines,season[1:])
++    elif n>2:
+         e=forecast(lines,season[1:])
+     elif n==2:
+         e=endgame(lines,season[1])

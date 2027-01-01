@@ -1,0 +1,38 @@
+{
+  "commit": "6799c628b8bbf9285cee0f46a931678fe484cef3",
+  "time": 1798771453306831769,
+  "files": {
+    "../../.agents/skills/learn-observable-task/SKILL.md": "8c3f520c2179793a6c3f55427c01d5da8d68b9036a8edbbbad970f75a84a7e99",
+    "../../.agents/skills/learn-observable-task/scripts/lab.py": "3b93f9a0393364805e3603200ea1c23cd8a760e49c5b5de62a9a2707181fa2d1",
+    "../../.agents/skills/learn-observable-task/scripts/metrics.py": "fb3c4bd679a7947e04fa2141b00efb7f676487b0dff8f68e592e72de281cdb7b",
+    "../../.agents/skills/learn-observable-task/scripts/run.py": "f05c8fe950fc040a9781a0c5d8db2fcb7774788a93b80eafd4a1304cab994302",
+    "../../.agents/skills/learn-observable-task/scripts/viewer.html": "52e60e1b8bf27feb90cb4a6650eac942558fd153b81c80b2d490b8bb139435a3",
+    "../../.agents/skills/learn-observable-task/scripts/worker.py": "ea2d311b2c85525c767adac593839735b2238c4acf814673cab6e413d2bba8ae",
+    "../../.agents/skills/test-rgb-hypotheses/SKILL.md": "c399b3e0509c99ba761979819f20800dceed5610bcc8a9b4e3b8f0c352c29fdf",
+    "../../.agents/skills/test-rgb-hypotheses/references/forecast.md": "7c1431d90bf4c0e90d4be7aa09a12754167dc490b79a8bc34acba80f5efe9568",
+    "../../.agents/skills/test-rgb-hypotheses/scripts/evidence.py": "94c6231ad8eeddb5b2fd1ca723c1aa321f68091f38afa0338b3ea72dc1afe93a",
+    "forms/G0.md": "c64dcbd1ee59733dcaf6e5b7c74b2409c757b908f69ac99d9f625f026fad31e3",
+    "forms/G1.md": "0bb8db2797fe1ba2f591b7036d00f0f08a5ed2c4cacf39032fa7099a2dc92894",
+    "forms/forecast.md": "7c1431d90bf4c0e90d4be7aa09a12754167dc490b79a8bc34acba80f5efe9568",
+    "forms/generator.md": "8c3f520c2179793a6c3f55427c01d5da8d68b9036a8edbbbad970f75a84a7e99",
+    "forms/initial.md": "6fc632216b0582bbce5edbb013eb97fff49478471a4f44576a2e2f09d0bc3051",
+    "forms/interface.md": "ac869bf97287d639b7e02493d91f568ff7acf3d513b9fcc99b61f8e023e4fb4a",
+    "forms/method.md": "c399b3e0509c99ba761979819f20800dceed5610bcc8a9b4e3b8f0c352c29fdf",
+    "forms/rewrite.md": "c60648741acfad55b26858d9297416f8ab5c7ddeedcde49507878af6849b1a17",
+    "forms/setter.md": "25793e1e9858c79c90ff5749e3a5d54a45eca6f7f4bbc0476cacd341862f2262",
+    "protocol.md": "c1dd1e5f59df54a4d8f2ff927ad47af73dc709979be55e5edb7954cf9967e167"
+  },
+  "sizes": {
+    "train": 100,
+    "confirm": 30,
+    "validation": 100,
+    "test": 300,
+    "stress": 100
+  },
+  "rounds": 2,
+  "tasks": {
+    "1": "在线资源分配",
+    "2": "空间导航",
+    "3": "主动观测下的决策"
+  }
+}
