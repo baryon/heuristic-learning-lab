@@ -1,0 +1,7 @@
+stress False history N 24 sums [24, 960, 24, 2400]
+stress False synth N 400 sums [400, 16000, 400, 40000]
+stress False off_path N 10 sums [6, 373, 9, 956]
+stress True history N 24 sums [24, 960, 24, 2400]
+stress True synth N 400 sums [400, 16000, 400, 40000]
+stress True off_path N 10 sums [7, 363, 9, 956]
+steps 6944 max_ms 11.879061 P95_ms 0.843622999999738 cpu_seconds 2.489888347
