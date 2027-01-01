@@ -1,0 +1,101 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T25 · 旧故障刚消失，新故障就来了</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5ef;color:#143044;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;padding:24px 3vw 48px;margin:auto}
+small{color:#076e60;letter-spacing:.13em;font-weight:720}
+h1{font-size:clamp(23px,3.4vw,33px);margin:6px 0}h2{font-size:18px;margin:0}
+p{margin:7px 0;color:#516578}
+section{background:white;border:1px solid #cfdfd8;border-radius:13px;padding:15px 18px;margin:0 0 14px;min-width:0}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+button,select{font:inherit;border:1px solid #b4c9c5;border-radius:7px;color:inherit;background:white;padding:5px 9px;cursor:pointer;max-width:100%}
+button:disabled{opacity:.53;cursor:default}button[aria-pressed=true]{background:#086958;color:white}
+table{width:100%;border-collapse:collapse;text-align:right;margin:8px 0}td,th{padding:6px 3px;border-bottom:1px solid #e4ebe7}
+th{font-size:14px;color:#526474}td:first-child,th:first-child{text-align:left}
+.caption{font-size:14px;color:#526474}
+.call{background:#dfefe9;padding:9px 12px;border-radius:8px;margin:11px 0}
+code{font-family:ui-monospace,monospace;letter-spacing:.03em}
+@media(max-width:600px){
+ main{padding:15px 2.6vw}body,select,button{font-size:14px}
+ section{padding:11px}td,th{font-size:12px;padding:5px 2px}.caption{font-size:13px}nav{gap:6px}code{font-size:12px}
+}
+
+#bars{display:flex;align-items:stretch;gap:6px;margin-top:16px}
+#bars button{flex:1;min-width:0;padding:5px 1px;border-color:transparent;background:#f2f5f5;font-size:14px;text-align:center;color:inherit}
+#bars button[aria-pressed=true]{background:#e3f3ed;border-color:#00745f}
+#bars b{display:block;border-radius:0 0 4px 4px;background:#d67d4b;width:60%;margin:0 auto}
+#bars span{display:block;height:88px;border-top:1px solid #798e9a;margin-top:5px}
+#bars em{font-style:normal;color:#99522a;font-weight:700}
+.lines{display:grid;grid-template-columns:5em 1fr 3.5em;gap:9px 6px;align-items:center;font-size:14px}
+.band{display:flex;gap:1px}
+.band i{flex:1;background:#e8edee;height:29px;position:relative}
+.band i.old{background:#e4a06e}.band i.good{background:#29937c}
+.band i.check:before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:#1c405d}
+#dates{display:flex;justify-content:space-between}strong{color:#076c59}
+@media(max-width:600px){#bars{gap:2px}#bars button{font-size:10px}#bars b{width:76%}.lines{grid-template-columns:4.5em 1fr 3em;font-size:12px}}
+</style><main>
+<small>自动工具柜　/　实验 25</small>
+<h1>旧故障刚消失，新故障就来了</h1>
+<p>选择两次变化之间的正常天数，看优先追查旧工具何时会耽误发现新工具。各方案都从新故障首日起计 36 天。</p>
+<nav><label>程序 <select id="role"><option>B</option><option>C</option></select></label></nav>
+<section><h2>追查相对原计划，平均少报对几天？</h2>
+<p class="caption">每列汇总同一批 256 条流。点击柱子切换正常间隔。橙柱越长，追查损失越大。</p>
+<div id="bars"></div>
+<div class="call" id="overview"></div>
+</section>
+<section>
+<h2>回放一次换件</h2>
+<nav><label>作业流 <select id="index"></select></label><button id="diff">下一次漏检</button></nav>
+<p id="explain"></p>
+<div class="lines" id="lines"></div>
+<p class="caption">绿色表示正确识别新件，橙色表示仍报旧件，灰色表示报正常。深蓝短线是检查日。右侧是 36 天内报对的天数。</p>
+<table><thead><tr><th>检查日</th><th>原计划目标</th><th>追查目标</th><th>自主目标</th></tr></thead><tbody id="list"></tbody></table>
+<p class="caption">每次复查最多检验一件工具。表中标出检查的工具编号，绿色加粗表示检查了新件。没有检查的日期显示横线。</p>
+</section>
+</main>
+<script>
+const data=__DATA__,$=id=>document.getElementById(id);
+let gap=0;
+const arms=["plan","focus","auto"],names=["原计划","追查","完全自主"];
+data.rows.forEach((v,i)=>$("index").add(new Option(i+1,i)));
+$("index").value=8;
+const get=(x,g)=>x[$("role").value][g];
+const days=(x,g,a)=>[...get(x,g)[a][0]].filter(c=>c===x.new).length;
+const lost=x=>days(x,gap,"plan")>0&&days(x,gap,"focus")===0;
+function detail(){
+ const x=data.rows[$("index").value],p=get(x,gap),start=x.end+gap;
+ $("explain").textContent="工具 "+x.old+" 从第 "+x.end+" 天起恢复。工具 "+x.new+" 从第 "+start+" 天起封顶。";
+ $("lines").innerHTML=arms.map((a,i)=>{
+   const [s,t]=p[a];
+   return "<span>"+names[i]+'</span><div class="band">'+[...s].map((c,j)=>'<i class="'+(c===x.new?"good":c===x.old?"old":"")+(t[start+j]?" check":"")+'"></i>').join("")+"</div><span>"+days(x,gap,a)+" 天</span>";
+ }).join("")+'<span></span><div id="dates"><span>第 '+start+" 天</span><span>第 "+(start+35)+" 天</span></div>";
+ const checks=[...new Set(arms.flatMap(a=>Object.keys(p[a][1]).map(Number)))].sort((a,b)=>a-b);
+ $("list").innerHTML=checks.map(d=>"<tr><td>"+d+"</td>"+arms.map(a=>{
+   const q=p[a][1][d];
+   return "<td>"+(q?(q[0]===x.new?"<strong>"+q[0]+"</strong>":q[0]):"—")+"</td>";
+ }).join("")+"</tr>").join("");
+}
+function update(){
+ $("bars").replaceChildren();
+ for(const g of data.gaps){
+  const delta=data.rows.reduce((s,x)=>s+days(x,g,"plan")-days(x,g,"focus"),0)/data.rows.length;
+  const el=document.createElement("button");
+  el.setAttribute("aria-pressed",gap===g);
+  el.innerHTML=g+' 天<span><b style="height:'+Math.max(0,delta*17)+'px"></b></span><em>'+delta.toFixed(2)+'</em>';
+  el.onclick=()=>{gap=g;update()};$("bars").appendChild(el);
+ }
+ const count=a=>data.rows.filter(x=>days(x,gap,a)>0).length;
+ $("overview").textContent="间隔 "+gap+" 天。原计划检出 "+count("plan")+" 次，追查检出 "+count("focus")+" 次，完全自主检出 "+count("auto")+" 次。";
+ $("diff").disabled=!data.rows.some(lost);detail()
+}
+$("index").onchange=detail;$("role").onchange=update;
+$("diff").onclick=()=>{
+ for(let i=1;i<=data.rows.length;i++){
+  const j=(+$("index").value+i)%data.rows.length;
+  if(lost(data.rows[j])){$("index").value=j;detail();return}
+ }
+};
+update();
+</script></html>

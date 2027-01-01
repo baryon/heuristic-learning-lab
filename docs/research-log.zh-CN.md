@@ -205,3 +205,9 @@ T18 程序保持不变，选择 48 批初始观测在四种设定下完全相同
 保留 T23 程序更新逻辑，用只得到正常读数的副本生成计划。在原定日追查昨天报告的工具，相对原计划每流多报对 6.63、6.74 天。完全自主相对追查分别少报对 1.15、1.33 天。旧数据复核一致。
 
 [研究报告](26-followup.zh-CN.md) · [事前方案](../experiments/followup/protocol.md) · [复核档案](../experiments/followup/README.md) · [交互回放](followup.html)
+
+## 33　旧故障刚消失，新故障就来了
+
+保持首段变化、两件工具、普通作业和检查预算。把正常空档从 24 天缩短至零。直接换件时，原计划检出 B 235/256、C 178/256，追查检出 197/256 和 141/256。间隔 20 天时，窗口内得分相同。13,824 条流重跑一致。
+
+[研究报告](27-handoff.zh-CN.md) · [事前方案](../experiments/handoff/protocol.md) · [复核档案](../experiments/handoff/README.md) · [交互回放](handoff.html)

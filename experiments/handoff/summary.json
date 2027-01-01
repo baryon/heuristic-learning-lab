@@ -1,0 +1,1040 @@
+{
+  "B": {
+    "gaps": {
+      "0": {
+        "plan": {
+          "n": 256,
+          "days": 4289,
+          "held": 2171,
+          "normal": 2756,
+          "other": 0,
+          "detected": 235,
+          "wait": 4171,
+          "probes": 1159,
+          "all_probes": 2560,
+          "full": 21708,
+          "gap_days": 0,
+          "miss": 0
+        },
+        "focus": {
+          "n": 256,
+          "days": 3076,
+          "held": 511,
+          "normal": 5629,
+          "other": 0,
+          "detected": 197,
+          "wait": 4016,
+          "probes": 1159,
+          "all_probes": 2560,
+          "full": 20212,
+          "gap_days": 0,
+          "miss": 0
+        },
+        "auto": {
+          "n": 256,
+          "days": 2260,
+          "held": 648,
+          "normal": 6308,
+          "other": 0,
+          "detected": 143,
+          "wait": 2888,
+          "probes": 988,
+          "all_probes": 2560,
+          "full": 17849,
+          "gap_days": 0,
+          "miss": 0
+        },
+        "pair": {
+          "prev": 140,
+          "wins": 0,
+          "losses": 1213,
+          "conditional": -1213,
+          "lost": 38,
+          "gained": 0,
+          "replaced": 38,
+          "flows": 38
+        },
+        "intervals": {
+          "focus": {
+            "mean": -4.73828125,
+            "lo": -6.15234375,
+            "hi": -3.37890625
+          },
+          "auto": {
+            "mean": -7.92578125,
+            "lo": -9.53125,
+            "hi": -6.36328125
+          }
+        }
+      },
+      "1": {
+        "plan": {
+          "n": 256,
+          "days": 4270,
+          "held": 2184,
+          "normal": 2762,
+          "other": 0,
+          "detected": 233,
+          "wait": 4118,
+          "probes": 1151,
+          "all_probes": 2560,
+          "full": 21549,
+          "gap_days": 116,
+          "miss": 0
+        },
+        "focus": {
+          "n": 256,
+          "days": 3241,
+          "held": 389,
+          "normal": 5586,
+          "other": 0,
+          "detected": 201,
+          "wait": 3995,
+          "probes": 1151,
+          "all_probes": 2560,
+          "full": 20307,
+          "gap_days": 134,
+          "miss": 0
+        },
+        "auto": {
+          "n": 256,
+          "days": 2374,
+          "held": 522,
+          "normal": 6320,
+          "other": 0,
+          "detected": 150,
+          "wait": 3026,
+          "probes": 983,
+          "all_probes": 2560,
+          "full": 17940,
+          "gap_days": 130,
+          "miss": 0
+        },
+        "pair": {
+          "prev": 140,
+          "wins": 0,
+          "losses": 1029,
+          "conditional": -1029,
+          "lost": 32,
+          "gained": 0,
+          "replaced": 32,
+          "flows": 32
+        }
+      },
+      "3": {
+        "plan": {
+          "n": 256,
+          "days": 4375,
+          "held": 1960,
+          "normal": 2881,
+          "other": 0,
+          "detected": 234,
+          "wait": 4049,
+          "probes": 1157,
+          "all_probes": 2560,
+          "full": 21387,
+          "gap_days": 348,
+          "miss": 0
+        },
+        "focus": {
+          "n": 256,
+          "days": 3357,
+          "held": 189,
+          "normal": 5670,
+          "other": 0,
+          "detected": 204,
+          "wait": 3987,
+          "probes": 1157,
+          "all_probes": 2560,
+          "full": 20303,
+          "gap_days": 446,
+          "miss": 0
+        },
+        "auto": {
+          "n": 256,
+          "days": 2389,
+          "held": 308,
+          "normal": 6519,
+          "other": 0,
+          "detected": 152,
+          "wait": 3083,
+          "probes": 977,
+          "all_probes": 2560,
+          "full": 17922,
+          "gap_days": 428,
+          "miss": 0
+        },
+        "pair": {
+          "prev": 140,
+          "wins": 0,
+          "losses": 1018,
+          "conditional": -1018,
+          "lost": 30,
+          "gained": 0,
+          "replaced": 30,
+          "flows": 30
+        }
+      },
+      "6": {
+        "plan": {
+          "n": 256,
+          "days": 4402,
+          "held": 1976,
+          "normal": 2838,
+          "other": 0,
+          "detected": 236,
+          "wait": 4094,
+          "probes": 1179,
+          "all_probes": 2560,
+          "full": 20984,
+          "gap_days": 696,
+          "miss": 0
+        },
+        "focus": {
+          "n": 256,
+          "days": 3902,
+          "held": 14,
+          "normal": 5300,
+          "other": 0,
+          "detected": 222,
+          "wait": 4090,
+          "probes": 1179,
+          "all_probes": 2560,
+          "full": 20777,
+          "gap_days": 1039,
+          "miss": 0
+        },
+        "auto": {
+          "n": 256,
+          "days": 2770,
+          "held": 78,
+          "normal": 6368,
+          "other": 0,
+          "detected": 170,
+          "wait": 3350,
+          "probes": 988,
+          "all_probes": 2560,
+          "full": 18341,
+          "gap_days": 966,
+          "miss": 0
+        },
+        "pair": {
+          "prev": 140,
+          "wins": 0,
+          "losses": 500,
+          "conditional": -500,
+          "lost": 14,
+          "gained": 0,
+          "replaced": 14,
+          "flows": 14
+        }
+      },
+      "9": {
+        "plan": {
+          "n": 256,
+          "days": 4185,
+          "held": 1959,
+          "normal": 3072,
+          "other": 0,
+          "detected": 229,
+          "wait": 4059,
+          "probes": 1149,
+          "all_probes": 2560,
+          "full": 20348,
+          "gap_days": 1044,
+          "miss": 0
+        },
+        "focus": {
+          "n": 256,
+          "days": 4185,
+          "held": 0,
+          "normal": 5031,
+          "other": 0,
+          "detected": 229,
+          "wait": 4059,
+          "probes": 1149,
+          "all_probes": 2560,
+          "full": 21097,
+          "gap_days": 1793,
+          "miss": 0
+        },
+        "auto": {
+          "n": 256,
+          "days": 3076,
+          "held": 0,
+          "normal": 6140,
+          "other": 0,
+          "detected": 175,
+          "wait": 3224,
+          "probes": 962,
+          "all_probes": 2560,
+          "full": 18795,
+          "gap_days": 1656,
+          "miss": 0
+        },
+        "pair": {
+          "prev": 140,
+          "wins": 0,
+          "losses": 0,
+          "conditional": 0,
+          "lost": 0,
+          "gained": 0,
+          "replaced": 0,
+          "flows": 0
+        }
+      },
+      "12": {
+        "plan": {
+          "n": 256,
+          "days": 4123,
+          "held": 1735,
+          "normal": 3358,
+          "other": 0,
+          "detected": 232,
+          "wait": 4229,
+          "probes": 1181,
+          "all_probes": 2560,
+          "full": 19799,
+          "gap_days": 1392,
+          "miss": 0
+        },
+        "focus": {
+          "n": 256,
+          "days": 4123,
+          "held": 0,
+          "normal": 5093,
+          "other": 0,
+          "detected": 232,
+          "wait": 4229,
+          "probes": 1181,
+          "all_probes": 2560,
+          "full": 20968,
+          "gap_days": 2561,
+          "miss": 0
+        },
+        "auto": {
+          "n": 256,
+          "days": 3126,
+          "held": 0,
+          "normal": 6090,
+          "other": 0,
+          "detected": 174,
+          "wait": 3138,
+          "probes": 959,
+          "all_probes": 2560,
+          "full": 18992,
+          "gap_days": 2424,
+          "miss": 0
+        },
+        "pair": {
+          "prev": 140,
+          "wins": 0,
+          "losses": 0,
+          "conditional": 0,
+          "lost": 0,
+          "gained": 0,
+          "replaced": 0,
+          "flows": 0
+        }
+      },
+      "16": {
+        "plan": {
+          "n": 256,
+          "days": 4152,
+          "held": 1418,
+          "normal": 3646,
+          "other": 0,
+          "detected": 228,
+          "wait": 4056,
+          "probes": 1164,
+          "all_probes": 2560,
+          "full": 19170,
+          "gap_days": 1859,
+          "miss": 0
+        },
+        "focus": {
+          "n": 256,
+          "days": 4152,
+          "held": 0,
+          "normal": 5064,
+          "other": 0,
+          "detected": 228,
+          "wait": 4056,
+          "probes": 1164,
+          "all_probes": 2560,
+          "full": 20896,
+          "gap_days": 3585,
+          "miss": 0
+        },
+        "auto": {
+          "n": 256,
+          "days": 3408,
+          "held": 0,
+          "normal": 5808,
+          "other": 0,
+          "detected": 179,
+          "wait": 3036,
+          "probes": 961,
+          "all_probes": 2560,
+          "full": 19441,
+          "gap_days": 3448,
+          "miss": 0
+        },
+        "pair": {
+          "prev": 140,
+          "wins": 0,
+          "losses": 0,
+          "conditional": 0,
+          "lost": 0,
+          "gained": 0,
+          "replaced": 0,
+          "flows": 0
+        }
+      },
+      "20": {
+        "plan": {
+          "n": 256,
+          "days": 4458,
+          "held": 1005,
+          "normal": 3753,
+          "other": 0,
+          "detected": 231,
+          "wait": 3858,
+          "probes": 1138,
+          "all_probes": 2560,
+          "full": 18898,
+          "gap_days": 2352,
+          "miss": 0
+        },
+        "focus": {
+          "n": 256,
+          "days": 4458,
+          "held": 0,
+          "normal": 4758,
+          "other": 0,
+          "detected": 231,
+          "wait": 3858,
+          "probes": 1138,
+          "all_probes": 2560,
+          "full": 21155,
+          "gap_days": 4609,
+          "miss": 0
+        },
+        "auto": {
+          "n": 256,
+          "days": 3744,
+          "held": 0,
+          "normal": 5472,
+          "other": 0,
+          "detected": 184,
+          "wait": 2880,
+          "probes": 931,
+          "all_probes": 2560,
+          "full": 19911,
+          "gap_days": 4472,
+          "miss": 0
+        },
+        "pair": {
+          "prev": 140,
+          "wins": 0,
+          "losses": 0,
+          "conditional": 0,
+          "lost": 0,
+          "gained": 0,
+          "replaced": 0,
+          "flows": 0
+        },
+        "intervals": {
+          "focus": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "auto": {
+            "mean": -2.7890625,
+            "lo": -3.84765625,
+            "hi": -1.7109375
+          }
+        }
+      },
+      "24": {
+        "plan": {
+          "n": 256,
+          "days": 4481,
+          "held": 607,
+          "normal": 4128,
+          "other": 0,
+          "detected": 216,
+          "wait": 3295,
+          "probes": 1056,
+          "all_probes": 2560,
+          "full": 18233,
+          "gap_days": 2906,
+          "miss": 0
+        },
+        "focus": {
+          "n": 256,
+          "days": 4481,
+          "held": 0,
+          "normal": 4735,
+          "other": 0,
+          "detected": 216,
+          "wait": 3295,
+          "probes": 1056,
+          "all_probes": 2560,
+          "full": 20960,
+          "gap_days": 5633,
+          "miss": 0
+        },
+        "auto": {
+          "n": 256,
+          "days": 3435,
+          "held": 0,
+          "normal": 5781,
+          "other": 0,
+          "detected": 171,
+          "wait": 2721,
+          "probes": 935,
+          "all_probes": 2560,
+          "full": 19438,
+          "gap_days": 5496,
+          "miss": 0
+        },
+        "pair": {
+          "prev": 140,
+          "wins": 0,
+          "losses": 0,
+          "conditional": 0,
+          "lost": 0,
+          "gained": 0,
+          "replaced": 0,
+          "flows": 0
+        }
+      }
+    },
+    "shift": {
+      "mean": 4.73828125,
+      "lo": 3.37890625,
+      "hi": 6.15234375
+    }
+  },
+  "C": {
+    "gaps": {
+      "0": {
+        "plan": {
+          "n": 256,
+          "days": 3201,
+          "held": 2939,
+          "normal": 3076,
+          "other": 0,
+          "detected": 178,
+          "wait": 3207,
+          "probes": 891,
+          "all_probes": 2560,
+          "full": 20262,
+          "gap_days": 0,
+          "miss": 0
+        },
+        "focus": {
+          "n": 256,
+          "days": 2068,
+          "held": 662,
+          "normal": 6486,
+          "other": 0,
+          "detected": 141,
+          "wait": 3008,
+          "probes": 891,
+          "all_probes": 2560,
+          "full": 18299,
+          "gap_days": 0,
+          "miss": 0
+        },
+        "auto": {
+          "n": 256,
+          "days": 1992,
+          "held": 731,
+          "normal": 6493,
+          "other": 0,
+          "detected": 118,
+          "wait": 2256,
+          "probes": 893,
+          "all_probes": 2560,
+          "full": 17440,
+          "gap_days": 0,
+          "miss": 0
+        },
+        "pair": {
+          "prev": 143,
+          "wins": 0,
+          "losses": 1133,
+          "conditional": -1133,
+          "lost": 37,
+          "gained": 0,
+          "replaced": 37,
+          "flows": 37
+        },
+        "intervals": {
+          "focus": {
+            "mean": -4.42578125,
+            "lo": -5.796875,
+            "hi": -3.1328125
+          },
+          "auto": {
+            "mean": -4.72265625,
+            "lo": -6.26171875,
+            "hi": -3.23046875
+          }
+        }
+      },
+      "1": {
+        "plan": {
+          "n": 256,
+          "days": 3124,
+          "held": 2989,
+          "normal": 3103,
+          "other": 0,
+          "detected": 175,
+          "wait": 3176,
+          "probes": 878,
+          "all_probes": 2560,
+          "full": 20012,
+          "gap_days": 113,
+          "miss": 0
+        },
+        "focus": {
+          "n": 256,
+          "days": 2176,
+          "held": 536,
+          "normal": 6504,
+          "other": 0,
+          "detected": 144,
+          "wait": 3008,
+          "probes": 878,
+          "all_probes": 2560,
+          "full": 18378,
+          "gap_days": 130,
+          "miss": 0
+        },
+        "auto": {
+          "n": 256,
+          "days": 2075,
+          "held": 596,
+          "normal": 6545,
+          "other": 0,
+          "detected": 119,
+          "wait": 2209,
+          "probes": 895,
+          "all_probes": 2560,
+          "full": 17510,
+          "gap_days": 121,
+          "miss": 0
+        },
+        "pair": {
+          "prev": 143,
+          "wins": 0,
+          "losses": 948,
+          "conditional": -948,
+          "lost": 31,
+          "gained": 0,
+          "replaced": 31,
+          "flows": 31
+        }
+      },
+      "3": {
+        "plan": {
+          "n": 256,
+          "days": 2997,
+          "held": 2879,
+          "normal": 3340,
+          "other": 0,
+          "detected": 170,
+          "wait": 3123,
+          "probes": 847,
+          "all_probes": 2560,
+          "full": 19563,
+          "gap_days": 339,
+          "miss": 0
+        },
+        "focus": {
+          "n": 256,
+          "days": 2176,
+          "held": 335,
+          "normal": 6705,
+          "other": 0,
+          "detected": 144,
+          "wait": 3008,
+          "probes": 847,
+          "all_probes": 2560,
+          "full": 18275,
+          "gap_days": 441,
+          "miss": 0
+        },
+        "auto": {
+          "n": 256,
+          "days": 2028,
+          "held": 362,
+          "normal": 6826,
+          "other": 0,
+          "detected": 122,
+          "wait": 2364,
+          "probes": 868,
+          "all_probes": 2560,
+          "full": 17374,
+          "gap_days": 399,
+          "miss": 0
+        },
+        "pair": {
+          "prev": 143,
+          "wins": 0,
+          "losses": 821,
+          "conditional": -821,
+          "lost": 26,
+          "gained": 0,
+          "replaced": 26,
+          "flows": 26
+        }
+      },
+      "6": {
+        "plan": {
+          "n": 256,
+          "days": 2934,
+          "held": 2762,
+          "normal": 3520,
+          "other": 0,
+          "detected": 171,
+          "wait": 3222,
+          "probes": 858,
+          "all_probes": 2560,
+          "full": 19059,
+          "gap_days": 678,
+          "miss": 0
+        },
+        "focus": {
+          "n": 256,
+          "days": 2377,
+          "held": 135,
+          "normal": 6704,
+          "other": 0,
+          "detected": 154,
+          "wait": 3167,
+          "probes": 858,
+          "all_probes": 2560,
+          "full": 18471,
+          "gap_days": 1009,
+          "miss": 0
+        },
+        "auto": {
+          "n": 256,
+          "days": 2167,
+          "held": 124,
+          "normal": 6925,
+          "other": 0,
+          "detected": 131,
+          "wait": 2549,
+          "probes": 859,
+          "all_probes": 2560,
+          "full": 17532,
+          "gap_days": 929,
+          "miss": 0
+        },
+        "pair": {
+          "prev": 143,
+          "wins": 0,
+          "losses": 557,
+          "conditional": -557,
+          "lost": 17,
+          "gained": 0,
+          "replaced": 17,
+          "flows": 17
+        }
+      },
+      "9": {
+        "plan": {
+          "n": 256,
+          "days": 2938,
+          "held": 2668,
+          "normal": 3610,
+          "other": 0,
+          "detected": 171,
+          "wait": 3218,
+          "probes": 887,
+          "all_probes": 2560,
+          "full": 18657,
+          "gap_days": 1017,
+          "miss": 0
+        },
+        "focus": {
+          "n": 256,
+          "days": 2675,
+          "held": 61,
+          "normal": 6480,
+          "other": 0,
+          "detected": 163,
+          "wait": 3193,
+          "probes": 887,
+          "all_probes": 2560,
+          "full": 18895,
+          "gap_days": 1703,
+          "miss": 0
+        },
+        "auto": {
+          "n": 256,
+          "days": 2292,
+          "held": 16,
+          "normal": 6908,
+          "other": 0,
+          "detected": 138,
+          "wait": 2676,
+          "probes": 859,
+          "all_probes": 2560,
+          "full": 17715,
+          "gap_days": 1589,
+          "miss": 0
+        },
+        "pair": {
+          "prev": 143,
+          "wins": 0,
+          "losses": 263,
+          "conditional": -263,
+          "lost": 8,
+          "gained": 0,
+          "replaced": 8,
+          "flows": 8
+        }
+      },
+      "12": {
+        "plan": {
+          "n": 256,
+          "days": 2846,
+          "held": 2556,
+          "normal": 3814,
+          "other": 0,
+          "detected": 170,
+          "wait": 3274,
+          "probes": 877,
+          "all_probes": 2560,
+          "full": 18070,
+          "gap_days": 1356,
+          "miss": 0
+        },
+        "focus": {
+          "n": 256,
+          "days": 2670,
+          "held": 12,
+          "normal": 6534,
+          "other": 0,
+          "detected": 165,
+          "wait": 3270,
+          "probes": 877,
+          "all_probes": 2560,
+          "full": 18856,
+          "gap_days": 2422,
+          "miss": 0
+        },
+        "auto": {
+          "n": 256,
+          "days": 2117,
+          "held": 0,
+          "normal": 7099,
+          "other": 0,
+          "detected": 146,
+          "wait": 3139,
+          "probes": 831,
+          "all_probes": 2560,
+          "full": 17411,
+          "gap_days": 2341,
+          "miss": 0
+        },
+        "pair": {
+          "prev": 143,
+          "wins": 0,
+          "losses": 176,
+          "conditional": -176,
+          "lost": 5,
+          "gained": 0,
+          "replaced": 5,
+          "flows": 5
+        }
+      },
+      "16": {
+        "plan": {
+          "n": 256,
+          "days": 3063,
+          "held": 2256,
+          "normal": 3897,
+          "other": 0,
+          "detected": 175,
+          "wait": 3237,
+          "probes": 911,
+          "all_probes": 2560,
+          "full": 17806,
+          "gap_days": 1808,
+          "miss": 0
+        },
+        "focus": {
+          "n": 256,
+          "days": 3063,
+          "held": 0,
+          "normal": 6153,
+          "other": 0,
+          "detected": 175,
+          "wait": 3237,
+          "probes": 911,
+          "all_probes": 2560,
+          "full": 19432,
+          "gap_days": 3434,
+          "miss": 0
+        },
+        "auto": {
+          "n": 256,
+          "days": 2362,
+          "held": 0,
+          "normal": 6854,
+          "other": 0,
+          "detected": 154,
+          "wait": 3182,
+          "probes": 830,
+          "all_probes": 2560,
+          "full": 17811,
+          "gap_days": 3365,
+          "miss": 0
+        },
+        "pair": {
+          "prev": 143,
+          "wins": 0,
+          "losses": 0,
+          "conditional": 0,
+          "lost": 0,
+          "gained": 0,
+          "replaced": 0,
+          "flows": 0
+        }
+      },
+      "20": {
+        "plan": {
+          "n": 256,
+          "days": 3597,
+          "held": 1749,
+          "normal": 3870,
+          "other": 0,
+          "detected": 194,
+          "wait": 3387,
+          "probes": 963,
+          "all_probes": 2560,
+          "full": 17922,
+          "gap_days": 2260,
+          "miss": 0
+        },
+        "focus": {
+          "n": 256,
+          "days": 3597,
+          "held": 0,
+          "normal": 5619,
+          "other": 0,
+          "detected": 194,
+          "wait": 3387,
+          "probes": 963,
+          "all_probes": 2560,
+          "full": 20120,
+          "gap_days": 4458,
+          "miss": 0
+        },
+        "auto": {
+          "n": 256,
+          "days": 2571,
+          "held": 0,
+          "normal": 6645,
+          "other": 0,
+          "detected": 163,
+          "wait": 3297,
+          "probes": 844,
+          "all_probes": 2560,
+          "full": 18137,
+          "gap_days": 4389,
+          "miss": 0
+        },
+        "pair": {
+          "prev": 143,
+          "wins": 0,
+          "losses": 0,
+          "conditional": 0,
+          "lost": 0,
+          "gained": 0,
+          "replaced": 0,
+          "flows": 0
+        },
+        "intervals": {
+          "focus": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "auto": {
+            "mean": -4.0078125,
+            "lo": -5.3359375,
+            "hi": -2.703125
+          }
+        }
+      },
+      "24": {
+        "plan": {
+          "n": 256,
+          "days": 3679,
+          "held": 1414,
+          "normal": 4123,
+          "other": 0,
+          "detected": 192,
+          "wait": 3233,
+          "probes": 939,
+          "all_probes": 2560,
+          "full": 17361,
+          "gap_days": 2718,
+          "miss": 0
+        },
+        "focus": {
+          "n": 256,
+          "days": 3679,
+          "held": 0,
+          "normal": 5537,
+          "other": 0,
+          "detected": 192,
+          "wait": 3233,
+          "probes": 939,
+          "all_probes": 2560,
+          "full": 20125,
+          "gap_days": 5482,
+          "miss": 0
+        },
+        "auto": {
+          "n": 256,
+          "days": 3051,
+          "held": 0,
+          "normal": 6165,
+          "other": 0,
+          "detected": 166,
+          "wait": 2925,
+          "probes": 856,
+          "all_probes": 2560,
+          "full": 18890,
+          "gap_days": 5413,
+          "miss": 0
+        },
+        "pair": {
+          "prev": 143,
+          "wins": 0,
+          "losses": 0,
+          "conditional": 0,
+          "lost": 0,
+          "gained": 0,
+          "replaced": 0,
+          "flows": 0
+        }
+      }
+    },
+    "shift": {
+      "mean": 4.42578125,
+      "lo": 3.12890625,
+      "hi": 5.79296875
+    }
+  }
+}
