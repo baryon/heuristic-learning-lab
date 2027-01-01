@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T28 · 当两种铭牌的含义对调</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5ef;color:#143044;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;padding:24px 3vw 48px;margin:auto}
+small{color:#076e60;letter-spacing:.13em;font-weight:720}
+h1{font-size:clamp(23px,3.4vw,33px);margin:6px 0}h2{font-size:18px;margin:0}
+p{margin:7px 0;color:#516578}
+section{background:white;border:1px solid #cfdfd8;border-radius:13px;padding:15px 18px;margin:0 0 14px;min-width:0}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+button,select{font:inherit;border:1px solid #b4c9c5;border-radius:7px;color:inherit;background:white;padding:5px 9px;cursor:pointer;max-width:100%}
+button:disabled{opacity:.53;cursor:default}button[aria-pressed=true]{background:#086958;color:white}
+table{width:100%;border-collapse:collapse;text-align:right;margin:8px 0}td,th{padding:6px 3px;border-bottom:1px solid #e4ebe7}
+th{font-size:14px;color:#526474}td:first-child,th:first-child{text-align:left}
+.caption{font-size:14px;color:#526474}
+.call{background:#dfefe9;padding:9px 12px;border-radius:8px;margin:11px 0}
+code{font-family:ui-monospace,monospace;letter-spacing:.03em}
+@media(max-width:600px){
+ main{padding:15px 2.6vw}body,select,button{font-size:14px}
+ section{padding:11px}td,th{font-size:12px;padding:5px 2px}.caption{font-size:13px}nav{gap:6px}code{font-size:12px}
+}
+
+#chart{width:100%;height:205px;display:block}
+#bin{width:100%;accent-color:#146e60;margin:0}
+#numbers{display:flex;justify-content:space-between;font-size:12px;color:#526474}
+strong{color:#056555}em{font-style:normal;color:#b14d23;font-weight:700}
+#span button{font-size:14px}
+.active{background:#e4f3ed}
+table button{font-size:14px;padding:3px 6px}
+@media(max-width:600px){#span button,table button{font-size:12px;padding:4px}#span{gap:3px}#chart{height:164px}}
+</style>
+<main>
+<small>自动工具柜　/　实验 28</small>
+<h1>当两种铭牌的含义对调</h1>
+<p>同一批设备，同样的实际故障。只改变程序看见的铭牌。高风险设备应优先查旧工具，低风险设备应查其他工具。</p>
+<nav><label>程序 <select id="role"><option>B</option><option>C</option></select></label>
+<label>执行 <select id="arm"><option value="auto">自主实验</option><option value="usual">常规建议</option></select></label>
+<label>系列 <select id="idx"><option value="-1">全部 128 组</option></select></label></nav>
+<section>
+<h2>什么时候重新分清高低风险？</h2>
+<nav><label>可见铭牌 <select id="kind"></select></label></nav>
+<p class="caption" id="setting"></p>
+<p>每 12 台中，程序在<strong>高风险</strong>和<em>低风险</em>设备上建议查旧工具的比例</p>
+<canvas id="chart" aria-label="高低风险设备中建议复查旧工具的比例"></canvas>
+<div id="numbers"><span>参考点前 96 台</span><span>从参考点起 240 台</span></div>
+<input id="bin" type="range" min="0" max="27" value="8" aria-label="查看一组十二台">
+<div id="info" class="call"></div>
+<p class="caption">虚线为参考点。两条线越接近，程序的建议越少区分风险。程序看不到真实风险。</p>
+</section>
+<section>
+<h2>同一段设备，四种铭牌记录</h2>
+<nav id="span"></nav>
+<table><thead><tr><th>铭牌</th><th>检出数</th><th>高风险答对</th><th>低风险答对</th><th>达标组数</th></tr></thead><tbody id="table"></tbody></table>
+<p class="caption">点击铭牌名称切换上图。检出数按每系列实际查到的故障计算。答对比例按常规建议是否选对方向计算。高低两组的答对比例都至少 75% 才达标。</p>
+</section>
+</main>
+<script>
+const data=__DATA__,$=id=>document.getElementById(id);
+const types={swap:"中途对调",stable:"始终有效",late:"后来有效",noise:"随机铭牌"};
+const labels=["变化前 96 台","从变化起 96 台","最后 96 台","全部 540 台"];
+const items=()=>+$("idx").value===-1?data:[data[+$("idx").value]];
+const key=k=>$("role").value+"-"+k+"-"+$("arm").value;
+const sum=(k,mode,j)=>items().map(x=>x[key(k)][mode][j]).reduce((a,b)=>a.map((v,i)=>v+b[i]));
+const pct=(s,n)=>n?(100*s/n).toFixed(1)+"%":"—";
+let stage=1,series=[];
+function table(){
+ const n=items().length,len=stage===3?540:96;
+ $("span").replaceChildren();
+ labels.forEach((label,i)=>{const b=document.createElement("button");b.textContent=label;b.setAttribute("aria-pressed",stage===i);b.onclick=()=>{stage=i;table()};$("span").appendChild(b)});
+ $("table").replaceChildren();
+ for(const [k,name] of Object.entries(types)){
+  const [hits,both,h,c,d]=sum(k,0,stage),tr=document.createElement("tr");
+  if(k===$("kind").value)tr.className="active";
+  tr.innerHTML="<td><button>"+name+"</button></td><td>"+(hits/n).toFixed(n===1?0:2)+"</td><td>"+pct(c,h)+"</td><td>"+pct(d,n*len-h)+"</td><td>"+both+"/"+n+"</td>";
+  tr.querySelector("button").onclick=()=>{$("kind").value=k;update()};$("table").appendChild(tr);
+ }
+}
+function draw(){
+ const c=$("chart"),w=c.clientWidth,h=c.clientHeight,dpr=devicePixelRatio||1;
+ c.width=w*dpr;c.height=h*dpr;
+ const ctx=c.getContext("2d");ctx.scale(dpr,dpr);ctx.lineJoin="round";
+ const px=x=>29+(w-34)*x/28,py=p=>h-12-(h-25)*p;
+ const j=+$("bin").value;
+ ctx.fillStyle="#e7efed";ctx.fillRect(px(j),5,px(j+1)-px(j),h-10);
+ for(const v of [0,.25,.5,.75,1]){
+  ctx.fillStyle="#516578";ctx.fillText((100*v)+"%",0,py(v)+4);
+  ctx.fillStyle="#d1ddd9";ctx.fillRect(29,py(v),w-34,1)
+ }
+ ctx.strokeStyle="#21455e";ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(px(8),0);ctx.lineTo(px(8),h);ctx.stroke();ctx.setLineDash([]);
+ for(const i of [0,1]){
+  ctx.beginPath();ctx.lineWidth=2.7;ctx.strokeStyle=i?"#c35b25":"#117664";let start=true;
+  series.forEach(([h,c,d],x)=>{
+   const n=i?12*items().length-h:h;
+   if(!n){start=true;return}
+   ctx[start?"moveTo":"lineTo"](px(x+.5),py((i?d:c)/n));start=false
+  });ctx.stroke()
+ }
+ const [hi,yes,other]=series[j],t=(j-8)*12;
+ $("info").innerHTML=(t>=0?"变化后第 "+(t+1)+"–"+(t+12):"变化前倒数第 "+(-t)+"–"+(-t-11))+" 台。高风险建议查旧件 <strong>"+pct(yes,hi)+"</strong>，低风险 <em>"+pct(other,items().length*12-hi)+"</em>。"
+}
+function update(){
+ const x=items()[0],k=$("kind").value;
+ const text={swap:"高低风险铭牌从参考点起互换。",stable:"两种铭牌的含义从不改变。",late:"参考点前随机，此后与中途对调组相同。",noise:"铭牌始终随机分配。"};
+ $("setting").textContent=text[k]+(items().length===1?"参考点为第 "+x.a+" 台。":"每组按自己的参考点对齐。");
+ series=Array.from({length:28},(_,i)=>sum(k,1,i));table();draw()
+}
+for(const [k,name] of Object.entries(types))$("kind").add(new Option(name,k));
+data.forEach((_,i)=>$("idx").add(new Option(i+1,i)));
+for(const k of ["kind","role","arm","idx"])$(k).onchange=update;
+$("bin").oninput=draw;window.onresize=draw;update();
+</script></html>

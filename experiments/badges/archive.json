@@ -1,0 +1,14 @@
+{
+  "README.md": "0904e05f58d220ef9d4f4664088480579aca6a13116e12bfbc8f89b812e791f4",
+  "protocol.md": "cc4890f9214d11295a2a2b8a0e98027850d9131156dff1151eebba5494eb09e5",
+  "record/lock.json": "dbc67f628705ebb7835067c5fda596b6519af828bfbb0f5eef11a880425bdd6e",
+  "record/receipt.json": "086f4c84bdcd536f752dd84d4a60d3df4e1509f85bbc22de4fc167b68115fcd2",
+  "record/seeds.json": "3c975cca1c64aa28144c6a1196e9befc869bc1d26d84f0e2954c4765a730a78b",
+  "record/series.json.gz": "2f28fa2c308b5c00f6c28cf163d155c9b757edb6def9945ff846d7500d6c4b5a",
+  "relabel.py": "ab39c1d644d649f39665c478fa483b0efdcdf91574c0738889fe878dc6af2fd5",
+  "score.py": "7ae92b7e3baae3f5af0eb224925b055bbb987f29f76a6c1a826d2491dbbbea0f",
+  "summary.json": "5966333bfffea787875d221f041dedb5869c648835ed56cf7dc125d1cfe39440",
+  "test_badges.py": "c4545ebdc4f0488ec385deb666e78c1873e3e144ff77366ebe2a95049637a509",
+  "viewer.html": "6929cda188a9a6d776b22f060ea073072b8fdc5356ae3250b5570dfc0a8ff08f",
+  "viewer.py": "59fae2bb78191a554c2c870c61e58a83d290fc7c8e80e941466dc264a772773e"
+}
