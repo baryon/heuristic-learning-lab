@@ -1,0 +1,122 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T27 · 旧工具还该跳过吗？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5ef;color:#143044;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;padding:24px 3vw 48px;margin:auto}
+small{color:#076e60;letter-spacing:.13em;font-weight:720}
+h1{font-size:clamp(23px,3.4vw,33px);margin:6px 0}h2{font-size:18px;margin:0}
+p{margin:7px 0;color:#516578}
+section{background:white;border:1px solid #cfdfd8;border-radius:13px;padding:15px 18px;margin:0 0 14px;min-width:0}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+button,select{font:inherit;border:1px solid #b4c9c5;border-radius:7px;color:inherit;background:white;padding:5px 9px;cursor:pointer;max-width:100%}
+button:disabled{opacity:.53;cursor:default}button[aria-pressed=true]{background:#086958;color:white}
+table{width:100%;border-collapse:collapse;text-align:right;margin:8px 0}td,th{padding:6px 3px;border-bottom:1px solid #e4ebe7}
+th{font-size:14px;color:#526474}td:first-child,th:first-child{text-align:left}
+.caption{font-size:14px;color:#526474}
+.call{background:#dfefe9;padding:9px 12px;border-radius:8px;margin:11px 0}
+code{font-family:ui-monospace,monospace;letter-spacing:.03em}
+@media(max-width:600px){
+ main{padding:15px 2.6vw}body,select,button{font-size:14px}
+ section{padding:11px}td,th{font-size:12px;padding:5px 2px}.caption{font-size:13px}nav{gap:6px}code{font-size:12px}
+}
+
+#chart{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
+#pos{width:100%;margin:0;accent-color:#116755;cursor:pointer}
+#scale{display:flex;justify-content:space-between;font-size:12px;color:#516578}
+.dot{display:inline-block;width:12px;height:12px;background:#12806e;margin-right:4px;border-radius:3px}
+.other{background:#bd5a26}.high{background:#fae9c7}
+.legend{display:flex;gap:14px;flex-wrap:wrap}
+#facts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 6px}
+#facts div{background:#f1f5f4;padding:8px 12px;border-radius:10px}
+#facts b{display:block;font-size:23px;font-weight:650;color:#096656}
+#facts div:nth-child(2) b{color:#b35220}
+#evidence{min-height:2.3em}
+@media(max-width:600px){#facts div{padding:5px;font-size:12px}#facts b{font-size:18px}.legend{gap:5px}}
+</style>
+<main>
+<small>自动工具柜　/　实验 27</small>
+<h1>旧工具还该跳过吗？</h1>
+<p>每台设备只有一次检查机会。程序知道哪件工具修过，只能看到自己查的结果。选择一条系列，比较允许临时换目标与始终执行常规建议的两次运行。</p>
+<nav><label>程序 <select id="role"><option>B</option><option>C</option></select></label>
+<label>复发率 <select id="kind"><option value="rise">升高</option><option value="low">保持低位</option><option value="high">保持高位</option><option value="fall">降低</option><option value="pulse">先升后降</option></select></label>
+<label>组号 <select id="idx"></select></label></nav>
+<section>
+<h2>从参考点起，96 台查到多少次故障？</h2>
+<p class="caption" id="ref"></p>
+<div id="facts"></div>
+<p id="mean" class="caption"></p>
+</section>
+<section>
+<h2>常规建议什么时候改了？</h2>
+<p class="caption">每个点表示截至这台、最近十台中建议检查旧件的次数。色带和故障真相供回放使用，程序看不到。</p>
+<div class="caption legend"><span><i class="dot"></i>允许自主实验</span><span><i class="dot other"></i>只执行常规建议</span><span><i class="dot high"></i>高复发期</span></div>
+<canvas id="chart" aria-label="最近十台的常规建议随作业变化"></canvas>
+<input type="range" id="pos" min="1" max="540" aria-label="设备序号">
+<div id="scale"><span>第 1 台</span><span>第 540 台</span></div>
+<nav><button id="prev">上一台</button><button id="next">下一台</button><button id="jump">下次改查旧件</button><button id="signal">首个分歧读数</button></nav>
+<div class="call" id="evidence"></div>
+<table><thead><tr><th>本台</th><th>常规建议</th><th>实际检查</th><th>读数</th></tr></thead><tbody id="actions"></tbody></table>
+<p class="caption" id="fork"></p>
+</section>
+</main>
+<script>
+const data=__DATA__,$=id=>document.getElementById(id);
+const kind=()=>$("kind").value,role=()=>$("role").value,row=()=>data[+$("idx").value];
+const get=x=>x[kind()][role()];
+const hits=(x,i)=>{let n=0;for(let j=x.a-1;j<x.a+95;j++)n+=get(x)[i][j]===x[kind()].fault[j];return n};
+const label=(x,j)=>x==="?"?"未执行":x===row().old[j]?x+"（旧）":x;
+function first(x){
+ for(let j=x.a-1;j<540;j++)if(x.rise[role()][1][j]===x.old[j]&&x.rise.fault[j]!==x.low.fault[j])return j+1;
+ return 0
+}
+function draw(){
+ const c=$("chart"),width=c.clientWidth,h=154;
+ const dpr=devicePixelRatio||1;c.width=width*dpr;c.height=h*dpr;c.style.height=h+"px";
+ const g=c.getContext("2d");g.scale(dpr,dpr);g.lineJoin="round";
+ const x=row(),p=j=>19+(width-22)*j/539,v=n=>139-12.6*n;
+ const spans={rise:[x.a,541],fall:[1,x.a],pulse:[x.a,x.b],high:[1,541],low:[1,1]}[kind()];
+ g.fillStyle="#fae9c7";g.fillRect(p(spans[0]-1),7,p(spans[1]-1)-p(spans[0]-1),137);
+ for(const n of [0,5,10]){g.fillStyle="#526474";g.fillText(n,0,v(n)+3);g.fillStyle="#c5d5ce";g.fillRect(19,v(n),width-20,1)}
+ for(const i of [2,0]){
+  const q=get(x)[i];let n=0;g.strokeStyle=i?"#bd5a26":"#12806e";g.lineWidth=i?3:1.9;g.beginPath();
+  for(let j=0;j<540;j++){n+=q[j]===x.old[j];if(j>=10)n-=q[j-10]===x.old[j-10];if(j>=9)g.lineTo(p(j),v(n))}
+  g.stroke()
+ }
+ g.fillStyle="#132e44";g.fillRect(p(+$("pos").value-1)-1,2,2,h-5)
+}
+function detail(){
+ const x=row(),j=+$("pos").value-1,f=x[kind()].fault[j],q=get(x);
+ $("evidence").textContent="第 "+(j+1)+" 台，旧工具为 "+x.old[j]+"。"+(f==="-"?"设备正常。":"工具 "+f+" 封顶。");
+ $("actions").innerHTML=[["自主",0,1],["常规",2,2]].map(([name,i,t])=>"<tr><td>"+name+"</td><td>"+label(q[i][j],j)+"</td><td>"+label(q[t][j],j)+"</td><td>"+(q[t][j]==="?"?"—":q[t][j]===f?"故障":"正常")+"</td></tr>").join("");
+ $("prev").disabled=j===0;$("next").disabled=j===539;draw()
+}
+function choose(n){$("pos").value=n;detail()}
+function update(){
+ const x=row(),a=hits(x,1),u=hits(x,2),d=a-u;
+ const text={rise:"从这台起升至 46%",fall:"从这台起降至 2%",low:"全程维持 2%",high:"全程维持 46%",pulse:"从这台起升至 46%，第 "+x.b+" 台降至 2%"};
+ $("ref").textContent="参考点为第 "+x.a+" 台，"+text[kind()]+"。每件其他工具的故障率始终为 12%。";
+ $("facts").innerHTML=[["自主实验",a],["常规检查",u],["检出差值",(d>0?"+":"")+d]].map(([s,v])=>"<div>"+s+"<b>"+v+"</b></div>").join("");
+ const mean=i=>(data.reduce((s,x)=>s+hits(x,i),0)/data.length).toFixed(2);
+ $("mean").textContent="全部 "+data.length+" 组相同窗口的均值分别为 "+mean(1)+" 和 "+mean(2)+" 次。";
+ const show=["rise","low"].includes(kind()),t=first(x);
+ $("signal").hidden=!show;$("signal").disabled=!t;
+ $("fork").textContent=show?(t?"在同组升高与保持低位两种环境中，自主程序第一次看到不同读数是在第 "+t+" 台。在此之前，两边的选择完全相同。":"直到最后，两种环境给自主程序的读数都相同。"):"常规组也会根据实际检查结果更新。两组后续的常规建议可能不同。";
+ choose(x.a)
+}
+data.forEach((x,i)=>$("idx").add(new Option(i+1,i)));
+for(const k of ["kind","idx","role"])$(k).onchange=update;
+$("pos").oninput=detail;
+$("prev").onclick=()=>choose(+$("pos").value-1);$("next").onclick=()=>choose(+$("pos").value+1);
+$("signal").onclick=()=>choose(first(row()));
+$("jump").onclick=()=>{
+ const x=row(),q=get(x);for(let i=0;i<540;i++){
+  const j=(+$("pos").value+i)%540;
+  if(q[1][j]===x.old[j]&&q[0][j]!==q[1][j]){choose(j+1);return}
+ }
+ $("fork").textContent="本系列没有临时改查旧件的记录。"
+};
+$("chart").onclick=e=>choose(1+Math.round(539*(e.offsetX-19)/($("chart").clientWidth-22)));
+window.onresize=draw;$("role").value="C";$("idx").value=2;update();choose(first(row()));
+</script></html>
