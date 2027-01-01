@@ -1,0 +1,172 @@
+--- parent
++++ A2
+@@ -1 +1,2 @@
+-"""对四条花带做逐层搜索，取得最高终分后空等。"""
++"""按总对准数从高到低枚举终点，反向验证能否从当前帧抵达。"""
++from itertools import product
+@@ -3,2 +4,2 @@
+-# 仅暂存本局一条最优路径。帧与预期不符时直接重算。
+-_pending = {}
++_order = sorted(product(range(4), repeat=4), key=sum, reverse=True)
++_saved = {}
+@@ -7,6 +8,17 @@
+-def _read_band(rgb, start, color):
+-    mask = 0
+-    for x in range(10):
+-        if rgb[start + 3 * x] == color:
+-            mask |= 1 << x
+-    return mask
++def _prepare(rows, goals, turns):
++    masks = []
++    choices = []
++    cross = []
++    for mask, goal in zip(rows, goals):
++        values = [[], [], [], []]
++        tape = []
++        counts = [0]
++        for distance in range(turns + 1):
++            tape.append(mask)
++            values[bin(mask & goal).count("1")].append(distance)
++            counts.append(counts[-1] + (mask >> 9))
++            mask = (mask << 1) & 1023 | (mask >> 9)
++        choices.append(values)
++        masks.append(tape)
++        cross.append(counts)
++    return masks, choices, cross
+@@ -15,6 +27,29 @@
+-def _rotations(mask):
+-    result = []
+-    for _ in range(10):
+-        result.append(mask)
+-        mask = ((mask << 1) & 1023) | (mask >> 9)
+-    return result
++def _proof(total, left, masks, cross, failed):
++    # 记录移动总数，既包括主动拉动，也包括联动。被动位移没有后续联动。
++    if not any(total):
++        return []
++    if max(total) > left or left <= failed.get(total, -1):
++        return None
++    a, b, c, d = total
++    # 一次触发最多省一拉。每带发出的联动既受过齿次数限制，也受下一带总移动限制。
++    possible = (min(cross[0][a], b) + min(cross[1][b], c)
++                + min(cross[2][c], d) + min(cross[3][d], a))
++    if a + b + c + d - possible > left:
++        return None
++    for i, distance in enumerate(total):
++        if not distance:
++            continue
++        before = list(total)
++        before[i] -= 1
++        if masks[i][distance - 1] & 512:
++            j = (i + 1) % 4
++            if before[j] == 0:
++                continue
++            before[j] -= 1
++        before = tuple(before)
++        trail = _proof(before, left - 1, masks, cross, failed)
++        if trail is not None:
++            trail.append((before, i))
++            return trail
++    failed[total] = left
++    return None
+@@ -23,25 +58,10 @@
+-def _plan(bands, goals, left):
+-    masks = [_rotations(band) for band in bands]
+-    # 逐带预计算每个旋转量下凸钉与样版孔的重合数。
+-    scores = [[bin(m & goal).count("1") for m in row]
+-              for row, goal in zip(masks, goals)]
+-    s0, s1, s2, s3 = scores
+-    link0, link1, link2, link3 = [[m & 512 for m in row] for row in masks]
+-    inc = (1, 2, 3, 4, 5, 6, 7, 8, 9, 0)
+-    start = (0, 0, 0, 0)
+-    prev = {start: None}
+-    layer = [start]
+-    best = start
+-    hits = -1
+-    # 同一状态先到的路径可空等，能实现后到路径的全部终局。
+-    for depth in range(left + 1):
+-        following = []
+-        for node in layer:
+-            a, b, c, d = node
+-            value = s0[a] + s1[b] + s2[c] + s3[d]
+-            if value > hits:
+-                hits = value
+-                best = node
+-                if hits == 12:
+-                    break
+-            if depth == left:
++def _solve(rows, goals, turns):
++    masks, choices, cross = _prepare(rows, goals, turns)
++    failed = {}
++    for scores in _order:
++        sets = [by_score[k] for by_score, k in zip(choices, scores)]
++        if not all(sets):
++            continue
++        for total in product(*sets):
++            trail = _proof(total, turns, masks, cross, failed)
++            if trail is None:
+@@ -49,31 +69,9 @@
+-            # 只检查主动花带动作前的第九列，联动至多发生一次。
+-            moves = (
+-                (inc[a], inc[b] if link0[a] else b, c, d),
+-                (a, inc[b], inc[c] if link1[b] else c, d),
+-                (a, b, inc[c], inc[d] if link2[c] else d),
+-                (inc[a] if link3[d] else a, b, c, inc[d]),
+-            )
+-            for action, dest in enumerate(moves):
+-                if dest not in prev:
+-                    prev[dest] = (node, action)
+-                    following.append(dest)
+-        if hits == 12 or not following:
+-            break
+-        layer = following
+-
+-    final = tuple(masks[j][best[j]] for j in range(4))
+-    path = []
+-    while best != start:
+-        parent, action = prev[best]
+-        path.append((parent, action))
+-        best = parent
+-    _pending.clear()
+-    for i, (node, action) in enumerate(reversed(path)):
+-        before = tuple(masks[j][node[j]] for j in range(4))
+-        _pending[(before, goals, left - i)] = (action, hits)
+-    # 终局的最佳对准数已达到，之后只需空等。
+-    for remaining in range(1, left - len(path) + 1):
+-        _pending[(final, goals, remaining)] = (4, hits)
+-    if left == 0:
+-        return 4, hits
+-    return _pending[(bands, goals, left)]
++            _saved.clear()
++            hits = sum(scores)
++            for k, (pos, action) in enumerate(trail):
++                before = tuple(tape[x] for tape, x in zip(masks, pos))
++                _saved[before, goals, turns - k] = action, hits
++            end = tuple(tape[x] for tape, x in zip(masks, total))
++            for left in range(1, turns - len(trail) + 1):
++                _saved[end, goals, left] = 4, hits
++            return
+@@ -83,11 +81,12 @@
+-    bands = tuple(_read_band(rgb, y, 255) for y in range(0, 240, 60))
+-    goals = tuple(_read_band(rgb, y, 70) for y in range(30, 240, 60))
+-    left = rgb[240:261:3].count(240) + rgb[270:291:3].count(240)
+-    key = (bands, goals, left)
+-    if key in _pending:
+-        action, hits = _pending[key]
+-    else:
+-        action, hits = _plan(bands, goals, left)
+-    if action == 4:
+-        return 4, "已达可行最高对准数%d，空等保分。" % hits
+-    return action, "拉动第%d号带，沿最短路径达到%d处对准。" % (action, hits)
++    bands = tuple(sum(1 << x for x in range(10) if rgb[b + 3*x] == 255)
++                  for b in range(0, 240, 60))
++    goals = tuple(sum(1 << x for x in range(10) if rgb[b + 3*x] == 70)
++                  for b in range(30, 240, 60))
++    turns = rgb[240::3].count(240)
++    key = bands, goals, turns
++    if key not in _saved:
++        _solve(*key)
++    act, hits = _saved[key]
++    if act == 4:
++        return act, "已对准%d处，空等保分。" % hits
++    return act, "拉动%d号带，沿逆推路径实现%d处对准。" % (act, hits)
