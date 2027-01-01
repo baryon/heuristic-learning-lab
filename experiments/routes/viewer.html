@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一开局，不同选择 · T38</title>
+<style>
+:root{color-scheme:light;--fg:#112d36;--ink:#285362;--line:#cbd6d1;--accent:#005e57}
+*{box-sizing:border-box}body{font:16px/1.58 system-ui,sans-serif;color:var(--fg);background:#f3f5f0;margin:0}
+main{max-width:1120px;margin:auto;padding:32px 22px 52px}
+h1,h2,p{margin:0}h1{font-size:clamp(1.65rem,4vw,2.55rem);line-height:1.23;margin:8px 0 12px}
+.tag{letter-spacing:.15em;font:700 .78rem ui-monospace,monospace;color:var(--accent)}
+nav,.row,header,.control{display:flex;align-items:center;flex-wrap:wrap;gap:10px}nav{margin:20px 0 12px}header{justify-content:space-between}
+button,select{border:1px solid #a0b6b6;border-radius:8px;padding:9px 12px;font:inherit;background:white;color:var(--fg);cursor:pointer;max-width:100%}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f5af44}button:hover{border-color:var(--accent)}
+button[aria-pressed=true],#play{color:white;background:var(--accent);border-color:var(--accent)}
+button:disabled{cursor:default;opacity:.45}.panel,article,details{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px}
+.panel{display:grid;gap:14px}.control{padding-top:12px;border-top:1px solid var(--line)}input{flex:1;accent-color:var(--accent);min-width:90px}
+#all{font-size:.94rem;color:var(--ink)}#cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+h2{font-size:1.12rem}strong{font-size:1.22rem;font-variant-numeric:tabular-nums}
+.win{color:#006c5e}.lost{color:#9c481a}.note,.meta,details{color:var(--ink);font-size:.93rem}
+.screen{background:#101d2b;display:grid;place-items:center;border-radius:10px;margin:12px 0;min-height:300px;padding:12px}
+canvas{image-rendering:pixelated;max-width:100%;width:100%;height:auto}
+.track{margin-top:9px;display:grid;gap:2px;grid-auto-flow:column;grid-auto-columns:1fr}
+.track span{text-align:center;background:#edf2ef;font:600 .85rem/1.8 ui-monospace,monospace;border-radius:3px}
+.track span.past{background:#c4e7df}.track span.next{background:#ffc453;color:#122732}
+summary{font-weight:bold;cursor:pointer}details p{white-space:pre-line;margin-top:12px}
+@media(max-width:700px){main{padding:20px 12px}#cards{grid-template-columns:1fr}nav,header,.control,.row{gap:7px}.panel,article{padding:13px}.screen{min-height:145px}button,select{font-size:.94rem;padding:7px 9px}.control input{order:5;flex-basis:100%}}
+</style>
+<main>
+<div class="tag">HEURISTIC LEARNING LAB　 /　 T38</div>
+<h1>同一开局，不同选择</h1>
+<p id="intro"></p>
+<nav id="tasks" aria-label="任务"></nav>
+<section class="panel">
+<div class="row">
+<select id="rep" aria-label="独立开发"><option value="1">第一次开发</option><option value="2">第二次开发</option></select>
+<select id="mode" aria-label="分布"><option value="stress">压力组</option><option value="standard">标准组</option></select>
+<select id="contrast" aria-label="比较对象"></select>
+</div>
+<div id="all"></div>
+<div class="row">
+<select id="kind" aria-label="观察范围"></select>
+<select id="case" aria-label="开局"></select>
+<button id="following">下一局</button>
+<span class="note" id="bound"></span>
+</div>
+<div class="control">
+<button id="play">播放</button><button id="prev">退一步</button><button id="next">走一步</button>
+<input id="time" type="range" min="0" value="0" aria-label="已走步数">
+<b id="step"></b>
+</div>
+</section>
+<div id="cards"></div>
+<details><summary>怎样读画面与动作</summary><p id="legend"></p><p id="rules"></p></details>
+<p class="note" style="margin-top:12px">展示验证选定版本与封存对照，保留回退前结果。画面来自可见 RGB。上界与示范者的反应均在评测结束后核算，策略无法读取。请用支持 DecompressionStream 的浏览器打开。</p>
+</main>
+<script>
+const runs=/*DATA*/;
+const $=id=>document.getElementById(id), text=(id,s)=>$(id).textContent=s;
+const names={A:"自主",C:"固定代码",R:"仅汇总",base:"基线"};
+const intros={
+ S:"云隙测星 · 在 20 拍内取得 76 分。每次只能看到当前和随后两拍。相机用完后需要冷却。",
+ I:"串珠换纹 · 每步取一列的首珠。交替使用同色与同纹接法得分更高，16 步后 75 分获胜。",
+ P:"花带对版 · 14 步内将凸钉对准样版。最右端的凸钉会带动下一条花带，至少对准 11 处获胜。"
+};
+const label=k=>k.endsWith("-ablation")?k.split("-")[0]+" 与消融":k.split("-").map(x=>names[x]||(x==="first"?"各自首版":names[x[0]]+"首版")).join(" 对 ");
+const code={code:"纯代码",model:"小模型",hybrid:"混合"};
+let t="S",study,data,vs,buf,timer,serial=0;
+for(const k of "SIP"){
+ const b=document.createElement("button");b.textContent=runs[k+"1"].info.title;b.onclick=()=>{t=k;setup()};b.id="task"+k;$("tasks").append(b)
+}
+function halt(){clearInterval(timer);timer=null;text("play","播放")}
+function setup(){
+ halt();study=runs[t+$("rep").value];text("intro",intros[t]);
+ for(const k of "SIP")$("task"+k).setAttribute("aria-pressed",k===t);
+ let prev=$("contrast").value;$("contrast").replaceChildren();
+ for(const k of Object.keys(study.contrasts))$("contrast").add(new Option(label(k),k));
+ if(study.contrasts[prev])$("contrast").value=prev;
+ text("legend",study.info.legend);let r=study.info.rules;text("rules",typeof r==="string"?r:Object.values(r).join("\n"));
+ $("time").max=study.info.limit;group()
+}
+function group(){
+ halt();vs=study.contrasts[$("contrast").value];
+ const start=$("mode").value==="stress"?0:300, parts={gain:[],loss:[],diff:[],fail:[],all:[]};
+ for(let i=start;i<start+300;i++){
+   let [l,r]=vs.map(k=>study.cases[i][1][k]);parts.all.push(i);
+   if((l[0]==="won")!==(r[0]==="won"))parts[l[0]==="won"?"gain":"loss"].push(i);
+   if(l[1]===r[1]&&String(l[2])!==String(r[2]))parts.diff.push(i);
+   if(l[0]!=="won"&&r[0]!=="won")parts.fail.push(i)
+ }
+ const delta=parts.gain.length-parts.loss.length;
+ text("all","左方翻胜 "+parts.gain.length+" 局，退步 "+parts.loss.length+" 局，净胜 "+(delta>0?"+":"")+delta+" 局。两边共用 300 个开局。");
+ $("kind").replaceChildren();
+ for(const [k,s] of Object.entries({gain:"左方翻胜",loss:"左方退步",diff:"同分不同走法",fail:"双方均负",all:"全部开局"})){
+   const o=new Option(s+" · "+parts[k].length,k);o.disabled=parts[k].length===0;$("kind").add(o)
+ }
+ $("kind").value=Object.keys(parts).find(k=>parts[k].length);
+ $("kind").onchange=()=>{
+    $("case").replaceChildren();
+    for(const i of parts[$("kind").value])$("case").add(new Option("开局 "+(i%300+1),i));
+    $("following").disabled=$("case").length<2;load()
+ };
+ $("kind").onchange()
+}
+async function load(){
+ halt();let ticket=++serial;buf=null;data=study.cases[+$("case").value];$("time").value=0;
+ const [upper,,blob]=data;
+ text("bound",upper==null?"示范者按各自当前局面重算":(t==="S"?"预知全部未来":"可达最高分")+" "+upper+" 分");
+ const blocks=new Blob([Uint8Array.from(atob(blob),x=>x.charCodeAt(0))]);
+ let bytes=new Uint8Array(await new Response(blocks.stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
+ if(serial!==ticket)return;
+ buf=bytes;render()
+}
+function action(a){
+ if(a===undefined)return "结束";
+ if(t==="S")return a?"相机 "+a:"等待";
+ if(t==="P")return a===4?"空等":"拉动 "+a+" 号带";
+ return "取第 "+(a+1)+" 列"
+}
+function render(){
+ if(!buf)return;
+ let n=+$("time").value;const {limit,width,height}=study.info;
+ text("step",n+" / "+limit);$("prev").disabled=n===0;$("next").disabled=n===limit;
+ const area=$("cards");area.replaceChildren();
+ let labels=label($("contrast").value).split(/ 对 | 与/);
+ vs.forEach((v,j)=>{
+    const [status,score,actions,start,scores,demo]=data[1][v], at=Math.min(n,scores.length-1);
+    const w=study.by[v][$("mode").value][0],ok=status==="won";
+    let card=document.createElement("article");
+    card.innerHTML='<header><h2></h2><b></b></header><div class="meta"></div><div class="screen"><canvas></canvas></div><header><strong></strong><span></span></header><div class="track"></div>';
+    card.querySelector("h2").textContent=labels[j]+" · "+v;
+    let badge=card.querySelector("b");badge.textContent=(ok?"胜":status==="lost"?"负":"异常")+" · 终局 "+score+" 分";badge.className=ok?"win":"lost";
+    card.querySelector(".meta").textContent=code[study.route[v]]+"　该组 "+w+" / 300 胜";
+    card.querySelector("strong").textContent=scores[at]+" 分";
+    let detail=n===limit?"已结束":"下一步 "+action(actions[n]);
+    if(demo.length&&n<limit)detail+=" · 示范者 "+action(demo[n]);
+    card.querySelector("span").textContent=detail;
+    const canvas=card.querySelector("canvas");canvas.width=width;canvas.height=height;
+    canvas.style.maxWidth=Math.min(width*26,300*width/height)+"px";
+    const ctx=canvas.getContext("2d"),image=ctx.createImageData(width,height);
+    let p=at===0?0:start+at*width*height*3;
+    for(let i=0;i<image.data.length;i+=4){
+      image.data[i]=buf[p++];image.data[i+1]=buf[p++];image.data[i+2]=buf[p++];image.data[i+3]=255
+    }
+    ctx.putImageData(image,0,0);
+    actions.forEach((a,k)=>{let cell=document.createElement("span");cell.textContent=a;cell.title=action(a);cell.className=k<n?"past":k===n?"next":"";card.querySelector(".track").append(cell)});
+    area.append(card)
+ })
+}
+function seek(n){$("time").value=n;render();if(n>=study.info.limit)halt()}
+$("play").onclick=()=>{
+ if(timer){halt();return}
+ if(+$("time").value===study.info.limit)seek(0);
+ text("play","暂停");timer=setInterval(()=>seek(+$("time").value+1),850)
+};
+$("prev").onclick=()=>{halt();seek(+$("time").value-1)};
+$("next").onclick=()=>{halt();seek(+$("time").value+1)};
+$("following").onclick=()=>{$("case").selectedIndex=($("case").selectedIndex+1)%$("case").length;load()};
+$("time").oninput=()=>{halt();render()};$("rep").onchange=setup;$("mode").onchange=group;
+$("contrast").onchange=group;$("case").onchange=load;setup();
+</script></html>
