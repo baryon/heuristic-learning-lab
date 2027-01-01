@@ -1,0 +1,132 @@
+--- parent
++++ C2
+@@ -1 +1 @@
+-"""云隙测星。三拍可见搜索，第四拍按公开分布积分，更远处近似为逐拍揭晓。"""
++"""云隙测星。三拍已知、下一拍按规则揭晓，其后将预览近似为两拍一组。"""
+@@ -52,0 +53,82 @@
++def terminal_pair(available, soon, stress):
++    """最后两拍都已知时的总分分布，仅需知道每台机在两拍是否可用。
++    相机编号在此处可交换，任何一次曝光至少冷却一拍。
++    """
++    # 第一拍可用机数为 available，第二拍额外解锁 soon 台。
++    from itertools import product
++    histogram = [0]*11
++    for vals in product(range(1, 6), repeat=available):
++        w = (3 if stress else 4)*5**(4-available)
++        if stress and len(set(vals)) <= 1:
++            w += 125 if available else 625
++        best = max((0,)+vals)
++        # 若第二拍要用第一拍最优的机，第一拍改用次高。
++        second = sorted((0,0)+vals)[-2]
++        alternatives = available+soon-1 if available else soon
++        previous = 0
++        for val in range(best, best+6):
++            fixed = min(5, val-second) if available else 5
++            rest = val-best if alternatives else 5
++            independent = rest**alternatives * 5**(4-alternatives)
++            if available:
++                independent = independent * fixed // 5
++            if stress:
++                mass = 3*independent + 125*min(fixed,rest)
++            else:
++                mass = 4*independent
++            histogram[val] += w*(mass-previous)
++            previous = mass
++    return sum(k*n for k,n in enumerate(histogram)), tuple(sum(histogram[k:]) for k in range(11))
++
++
++def weighted_pair(cool, n, need, stress):
++    """枚举两拍可行动作。合并第一拍分值组合中产生相同第二拍备选效用的部分。"""
++    tail = n-2
++    scale = SCALE[tail]
++    step = 5 if need else 1
++    size = 1+4*step
++    matrices = []
++    for a, first in moves(cool):
++        mat = [[-1]*size for _ in range(5 if a else 1)]
++        for b, nxt in moves(first):
++            j = 1+(b-1)*step if b else 0
++            if need:
++                # 两拍总分至多十种正数。落在同一总分时后续估值相同。
++                start = int(bool(a)) + int(bool(b))
++                width = 5 if b else 1
++                values = [t*scale+goal(nxt, tail, need-t, stress)
++                          for t in range(start, start+len(mat)+width-1)]
++                for i, row in enumerate(mat):
++                    row[j:j+width] = values[i:i+width]
++            else:
++                base = mean(nxt, tail, stress)
++                for row in mat:
++                    if a:
++                        base += scale
++                    row[j] = base
++        matrices.append(mat)
++    # 从每机最低分出发，依次对第一拍各机的五个分值累加组合数。
++    base = tuple(map(max, matrices[0][0], *(m[0] for m in matrices)))
++    weights = {base:(3 if stress else 4)*5**(5-len(matrices))}
++    for col in matrices[1:]:
++        nxt_weights = {}
++        for state, weight in weights.items():
++            for row in col:
++                key = tuple(map(max, state, row))
++                nxt_weights[key] = nxt_weights.get(key,0) + weight
++        weights = nxt_weights
++    if stress:
++        for x in range(5):
++            key = tuple(map(max, base, matrices[0][0], *(m[x] for m in matrices[1:])))
++            weights[key] = weights.get(key,0) + 125
++    total = 0
++    for state, count in weights.items():
++        if need:
++            rows = [state[k:k+5] for k in range(1,21,5) if state[k] >= 0]
++        else:
++            rows = [[v+x*scale for x in range(1,6)] for v in state[1:] if v >= 0]
++        total += count*integrate(state[0], rows, stress)
++    return total
++
++
++@lru_cache(None)
+@@ -54 +135,0 @@
+-    """未知尾段只见当拍的最优期望得分，分母为 SCALE[n]。"""
+@@ -57,9 +138,5 @@
+-    scale = SCALE[n-1]
+-    rows = []
+-    for action, nxt in moves(cool):
+-        base = mean(nxt, n-1, stress)
+-        if action == 0:
+-            wait = base
+-        else:
+-            rows.append([base + x * scale for x in range(1, 6)])
+-    return integrate(wait, rows, stress)
++    if n == 1:
++        return integrate(0, [range(1,6)]*cool.count(0), stress)
++    if n == 2:
++        return terminal_pair(cool.count(0),cool.count(1),stress)[0]
++    return weighted_pair(cool, n, 0, stress)
+@@ -70 +146,0 @@
+-    """结算临近时保留达标概率。已达标或必定失败时转为求期望得分。"""
+@@ -72 +148 @@
+-        return BONUS * SCALE[n] + mean(cool, n, stress)
++        return BONUS*SCALE[n] + mean(cool, n, stress)
+@@ -74,10 +150,8 @@
+-        return mean(cool, n, stress)
+-    scale = SCALE[n-1]
+-    rows = []
+-    for action, nxt in moves(cool):
+-        if action == 0:
+-            wait = goal(nxt, n-1, need, stress)
+-        else:
+-            rows.append([goal(nxt, n-1, need-x, stress) + x*scale
+-                         for x in range(1, 6)])
+-    return integrate(wait, rows, stress)
++        return mean(cool,n,stress)
++    if n == 1:
++        row = [x+BONUS*(x>=need) for x in range(1,6)]
++        return integrate(0, [row]*cool.count(0), stress)
++    if n == 2:
++        total, tail = terminal_pair(cool.count(0),cool.count(1),stress)
++        return total + BONUS*tail[need]
++    return weighted_pair(cool, n, need, stress)
+@@ -88 +162 @@
+-    # 一整轮最长冷却内的尾段，用达标概率比较。更早时，逐拍揭晓会
++    # 一整轮最长冷却内的尾段，用达标概率比较。更早时，组间缺少预览会
