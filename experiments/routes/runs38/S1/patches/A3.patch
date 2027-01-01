@@ -1,0 +1,42 @@
+--- parent
++++ A3
+@@ -2 +2 @@
+-"""三拍预告、两次条件积分与剩余得分分布。只缓存公开规则的递推值。"""
++"""三拍预告、条件积分与信息收益估计。只缓存公开规则的递推值。"""
+@@ -163 +163 @@
+-def _tail(stress, state, n, need):
++def _raw_tail(stress, state, n, need):
+@@ -171,0 +172,33 @@
++
++
++@lru_cache(None)
++def _gains(stress, n):
++    # 将同起点的期望差作为信息收益的不确定区间。
++    # 在整数收益点间线性插值并积分。省略同一 n 共用的归一化因子。
++    if n <= 2:
++        return (1,)
++    start=(0,0,0,0)
++    unit=_UNIT[n]
++    maximum=n*_distribution(stress,start,1)[1]*_UNIT[n-1]
++    spread=maximum-_distribution(stress,start,n)[1]
++    if spread <= 0:
++        return (1,)
++    whole,part=divmod(spread,unit)
++    weights=[0]*(whole+2)
++    for k in range(whole):
++        weights[k]+=unit*unit
++        weights[k+1]+=unit*unit
++    weights[whole]+=part*(2*unit-part)
++    weights[whole+1]+=part*part
++    return tuple(weights)
++
++
++@lru_cache(None)
++def _tail(stress, state, n, need):
++    # 任务规定的硬上界不会因信息增益而改变。
++    if need is None or need>5*n or n<=2:
++        return _raw_tail(stress,state,n,need)
++    weights=_gains(stress,n)
++    mean=_distribution(stress,state,n)[1]
++    value=sum(w*_raw_tail(stress,state,n,need-gain)[0] for gain,w in enumerate(weights))
++    return value,mean
