@@ -1,0 +1,74 @@
+Python 3.14.4
+test_calibration (__main__.Calibration.test_calibration) ... ok
+test_retract (__main__.Calibration.test_retract) ... ok
+test_static (__main__.Calibration.test_static) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.323s
+
+OK
+test_causality (__main__.Checks.test_causality) ... ok
+test_changes (__main__.Checks.test_changes) ... ok
+test_failure (__main__.Checks.test_failure) ... ok
+test_paired (__main__.Checks.test_paired) ... ok
+test_protocol (__main__.Checks.test_protocol) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.177s
+
+OK
+A N 400 errors 0
+A E1 400 errors 0
+A E2 400 errors 0
+A K 400 errors 0
+A X 400 errors 0
+R N 400 errors 0
+R E1 400 errors 0
+R E2 400 errors 0
+R K 400 errors 0
+R X 400 errors 0
+S N 400 errors 0
+S E1 400 errors 0
+S E2 400 errors 0
+S K 400 errors 0
+S X 400 errors 0
+I N 400 errors 0
+I E1 400 errors 0
+I E2 400 errors 0
+I K 400 errors 0
+I X 400 errors 0
+T N 400 errors 0
+T E1 400 errors 0
+T E2 400 errors 0
+T K 400 errors 0
+T X 400 errors 0
+N [('A', 0, 400, 400), ('R', 0, 400, 400), ('S', 0, 400, 400), ('I', 0, 400, 400), ('T', 0, 400, 400), ('F', 0, 400, 400)]
+E1 [('A', 0, 400, 400), ('R', 0, 400, 400), ('S', 0, 400, 400), ('I', 400, 400, 400), ('T', 0, 400, 400), ('F', 0, 400, 400)]
+E2 [('A', 400, 400, 400), ('R', 400, 400, 400), ('S', 400, 400, 400), ('I', 400, 400, 400), ('T', 0, 400, 400), ('F', 0, 400, 400)]
+K [('A', 394, 383, 391), ('R', 394, 354, 380), ('S', 394, 383, 391), ('I', 397, 387, 393), ('T', 394, 374, 391), ('F', 0, 0, 0)]
+X [('A', 332, 153, 258), ('R', 332, 68, 126), ('S', 332, 0, 0), ('I', 342, 188, 281), ('T', 319, 118, 234), ('F', 0, 0, 0)]
+OK code {'parameters': 0, 'bytes': 0}
+primary {'gain': 97, 'regression': 12, 'net': 85, 'pp': 21.25, 'ci': [16.5, 25.75]}
+A on X {'suspicion': 303, 'alarm': 297, 'change': 297, 'unfit': 247, 'rejected': 242, 'profile': 247, 'loss_improved': 149, 'loss_delta': -13831, 'errors_improved': 196, 'errors_delta': -16953, 'unresolved': 94, 'restored': 153, 'loss_tie': 94, 'loss_worse': 157, 'errors_worse': 136, 'old_still_fits': 50, 'errors_tie': 68, 'no_signal': 97, 'pending': 6}
+standard 4055248122083487853 10 wins 21580 bytes
+stress 4180322780427454930 10 wins 21580 bytes
+invalidation.html 793604
+T41 verified 10000 monitored episodes 2000 static controls
+paper-watch 10/10  runs/demo41/replay.html
+2400 new devices from 4848 eligible
+stress 2 [664, 542, 181, 272] {'better': 219, 'worse': 97, 'net': 122, 'pp': 10.166666666666666, 'ci': [7.333333333333333, 13.0], 'halves': [52, 70]}
+stress 3 [1104, 900, 232, 452] {'better': 237, 'worse': 33, 'net': 204, 'pp': 17.0, 'ci': [14.416666666666666, 19.5], 'halves': [96, 108]}
+stress 4 [1192, 1079, 278, 615] {'better': 117, 'worse': 4, 'net': 113, 'pp': 9.416666666666666, 'ci': [7.75, 11.166666666666666], 'halves': [54, 59]}
+standard 2 [647, 532, 219, 292] {'better': 208, 'worse': 93, 'net': 115, 'pp': 9.583333333333334, 'ci': [6.833333333333333, 12.416666666666666], 'halves': [63, 52]}
+standard 3 [1083, 878, 274, 464] {'better': 246, 'worse': 41, 'net': 205, 'pp': 17.083333333333332, 'ci': [14.583333333333334, 19.583333333333332], 'halves': [96, 109]}
+standard 4 [1190, 1086, 320, 626] {'better': 108, 'worse': 4, 'net': 104, 'pp': 8.666666666666666, 'ci': [7.083333333333333, 10.333333333333334], 'halves': [46, 58]}
+174528 {'2': {'A': 95996, 'perfect_adaptive_decoder': 109285, 'unique': 70274, 'preplanned_ceiling': 100586}, '3': {'A': 160574, 'perfect_adaptive_decoder': 164297, 'unique': 155132, 'preplanned_ceiling': 150027}, '4': {'A': 173191, 'perfect_adaptive_decoder': 173635, 'unique': 172749, 'preplanned_ceiling': 168417}}
+adaptivity.html 781225
+T40 verified 9600 trials 28800 budget outcomes
+verified 1 5400 {'A': 'A1', 'B': 'B1', 'C': 'C0'}
+verified 2 6000 {'A': 'A1', 'B': 'B1', 'C': 'C1'}
+{'exact': 27.833333333333336, 'unseen': 6.329166666666667, 'wins': 4.333333333333333}
+explicit 6 matched of 6
+natural 6 matched of 6
+induction.html 3947581 504504
+T39 11400 episodes 1640 distinct evaluation devices
