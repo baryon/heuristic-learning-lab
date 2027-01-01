@@ -1,0 +1,72 @@
+test_population (__main__.Contract.test_population) ... ok
+test_roles_and_oracle (__main__.Contract.test_roles_and_oracle) ... ok
+test_unrevealed (__main__.Contract.test_unrevealed) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.114s
+
+OK
+test_failed_policy (__main__.Checks.test_failed_policy) ... ok
+test_identifiability (__main__.Checks.test_identifiability) ... ok
+test_pairing (__main__.Checks.test_pairing) ... ok
+test_recorded (__main__.Checks.test_recorded) ... ok
+test_rejected (__main__.Checks.test_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.659s
+
+OK
+1 train A0 [(0, 0, 0), (0, 0, 0)] 100
+1 train B0 [(42, 2803, 71), (18, 783, 18)] 0
+1 train C0 [(59, 3016, 74), (14, 763, 19)] 0
+1 train A1 [(80, 3200, 80), (20, 800, 20)] 0
+1 train B1 [(42, 2803, 76), (18, 783, 19)] 0
+1 train C1 [(59, 3016, 74), (14, 763, 20)] 0
+1 valid A0 [(0, 0, 0), (0, 0, 0)] 100
+1 valid B0 [(47, 2881, 74), (12, 735, 19)] 0
+1 valid C0 [(59, 3000, 74), (14, 756, 19)] 0
+1 valid A1 [(80, 3200, 80), (20, 800, 20)] 0
+1 valid B1 [(47, 2881, 76), (12, 735, 20)] 0
+1 valid C1 [(59, 3000, 77), (14, 756, 20)] 0
+1 blind A0 [(0, 0, 0), (0, 0, 0)] 600
+1 blind B0 [(182, 10902, 271), (226, 11279, 291)] 0
+1 blind C0 [(211, 11215, 282), (248, 11472, 291)] 0
+1 blind A1 [(300, 12000, 300), (300, 12000, 300)] 0
+1 blind B1 [(182, 10902, 280), (226, 11279, 295)] 0
+1 blind A1B [(182, 10902, 271), (226, 11279, 291)] 0
+1 blind A1C [(211, 11215, 282), (248, 11472, 291)] 0
+verified 1 5400 {'A': 'A1', 'B': 'B1', 'C': 'C0'}
+2 train A0 [(0, 0, 0), (0, 0, 0)] 100
+2 train B0 [(45, 2920, 76), (17, 788, 20)] 0
+2 train C0 [(58, 3010, 75), (17, 774, 20)] 0
+2 train A1 [(80, 3200, 80), (20, 800, 20)] 0
+2 train B1 [(48, 2915, 76), (17, 788, 20)] 0
+2 train C1 [(58, 3010, 77), (17, 774, 20)] 0
+2 valid A0 [(0, 0, 0), (0, 0, 0)] 100
+2 valid B0 [(48, 2845, 75), (13, 718, 19)] 0
+2 valid C0 [(65, 3077, 77), (13, 716, 19)] 0
+2 valid A1 [(80, 3200, 80), (20, 800, 20)] 0
+2 valid B1 [(56, 2932, 75), (13, 718, 19)] 0
+2 valid C1 [(65, 3077, 80), (13, 716, 19)] 0
+2 blind A0 [(0, 0, 0), (0, 0, 0)] 600
+2 blind B0 [(171, 10749, 292), (225, 11346, 290)] 0
+2 blind C0 [(222, 11266, 289), (222, 11230, 282)] 0
+2 blind A1 [(300, 12000, 300), (300, 12000, 300)] 0
+2 blind B1 [(172, 10699, 291), (225, 11346, 292)] 0
+2 blind C1 [(222, 11266, 292), (222, 11230, 288)] 0
+2 blind A1B [(168, 10721, 281), (221, 11293, 279)] 0
+2 blind A1C [(222, 11266, 289), (222, 11230, 282)] 0
+verified 2 6000 {'A': 'A1', 'B': 'B1', 'C': 'C1'}
+{'exact': 27.833333333333336, 'unseen': 6.329166666666667, 'wins': 4.333333333333333}
+1 A1 {'delivered': True, 'version': 'A1', 'offline': {'ok': True, 'data': {'bytes': 19300, 'policy': '02f45ebe64c2abc791eba652b61c771d0de37e1936b76fac81661826103c9566', 'weights': {'parameters': 0, 'bytes': 0}, 'route': 'code'}}, 'destination': '.agents/skills/play-paper-town'}
+1 B1 {'delivered': True, 'version': 'B1', 'offline': {'ok': True, 'data': {'bytes': 21152, 'policy': '3d47711d79df0b62f9d41d330c98470ae50c653096ed424713dae4c094cb2e8f', 'weights': {'parameters': 0, 'bytes': 0}, 'route': 'code'}}, 'destination': 'experiments/induction/rep1/packages/B/play-paper-town'}
+1 C0 {'delivered': True, 'version': 'C0', 'offline': {'ok': True, 'data': {'bytes': 17745, 'policy': '68d175c528e001e0cf6239a9b262ff9f13c6ac3629c3f76d80a31fc7b337f7c6', 'weights': {'parameters': 0, 'bytes': 0}, 'route': 'code'}}, 'destination': 'experiments/induction/rep1/packages/C/play-paper-town'}
+2 A1 {'delivered': True, 'version': 'A1', 'offline': {'ok': True, 'data': {'bytes': 19684, 'policy': '1f0411740ad520632ebf5d641a9c3c54842b519ba23c4924ee0a7a509ddfc660', 'weights': {'parameters': 0, 'bytes': 0}, 'route': 'code'}}, 'destination': 'experiments/induction/rep2/packages/A/play-paper-town'}
+2 B1 {'delivered': True, 'version': 'B1', 'offline': {'ok': True, 'data': {'bytes': 20652, 'policy': 'c151ffca0cf8cd35b05342a5f2eea320ca3035e522cb16acc52249cf7859f0b9', 'weights': {'parameters': 0, 'bytes': 0}, 'route': 'code'}}, 'destination': 'experiments/induction/rep2/packages/B/play-paper-town'}
+2 C1 {'delivered': True, 'version': 'C1', 'offline': {'ok': True, 'data': {'bytes': 19723, 'policy': 'af7e105f80f546cc5360becbd4499a9b5feeb3f8583e5770a9e1a587cc3e3a20', 'weights': {'parameters': 0, 'bytes': 0}, 'route': 'code'}}, 'destination': 'experiments/induction/rep2/packages/C/play-paper-town'}
+explicit 6 matched of 6
+natural 6 matched of 6
+induction.html 3947581 504504
+T39 11400 episodes 1640 distinct evaluation devices
+OK code {'parameters': 0, 'bytes': 0}
+paper-town 10/10  runs/example39/replay.html
