@@ -1,0 +1,112 @@
+--- parent
++++ A2
+@@ -31,0 +32,46 @@
++def _links(items):
++    result = []
++    for c1, s1 in items:
++        row = []
++        for c2, s2 in items:
++            if c1 == c2 and s1 != s2:
++                row.append(1)
++            elif s1 == s2 and c1 != c2:
++                row.append(2)
++            else:
++                row.append(0)
++        result.append(row)
++    return result
++
++
++def _search(ids, links, prev):
++    # 五进制四位数表示四列深度。损失以两分为单位。
++    stride = (1, 5, 25, 125)
++    goal = sum(len(col) * step for col, step in zip(ids, stride))
++    n = sum(map(len, ids))
++    buckets = [[] for _ in range(3*n+1)]
++    buckets[0].append((0, 0, prev, 0))
++    visited = set()
++    options = {}
++    for loss, pending in enumerate(buckets):
++        while pending:
++            pos, last, how, path = pending.pop()
++            if pos == goal:
++                return loss, path, len(visited)
++            key = pos, last, how
++            if key in visited:
++                continue
++            visited.add(key)
++            if pos not in options:
++                moves = []
++                for m, step in enumerate(stride):
++                    depth = pos // step % 5
++                    if depth < len(ids[m]):
++                        moves.append((pos + step, ids[m][depth], m))
++                options[pos] = moves
++            for after, nxt, m in options[pos]:
++                kind = links[last][nxt]
++                extra = 3 if kind == 0 else int(kind == how)
++                buckets[loss+extra].append((after, nxt, kind, (path << 2) | m))
++
++
+@@ -33 +78,0 @@
+-    # 每颗珠子在本次规划中有固定位置编号，0 代表当前串尾。
+@@ -40,35 +85,6 @@
+-
+-    links = []
+-    for color, shape in beads:
+-        row = []
+-        for c, s in beads:
+-            if (c == color) == (s == shape):
+-                row.append(0)
+-            else:
+-                row.append(1 if c == color else 2)
+-        links.append(row)
+-    gains = ((0, 6, 6), (0, 4, 6), (0, 6, 4))
+-    memo = {}
+-
+-    def best(pos, last, previous):
+-        key = pos, last, previous
+-        saved = memo.get(key)
+-        if saved is not None:
+-            return saved[0]
+-        value, move = -1, -1
+-        for c, i in enumerate(pos):
+-            if i == len(ids[c]):
+-                continue
+-            nxt = ids[c][i]
+-            kind = links[last][nxt]
+-            after = pos[:c] + (i + 1,) + pos[c + 1:]
+-            total = gains[previous][kind] + best(after, nxt, kind)
+-            if total > value:
+-                value, move = total, c
+-        if move == -1:
+-            value = 0
+-        memo[key] = value, move
+-        return value
+-
+-    pos, last = (0, 0, 0, 0), 0
+-    best(pos, last, prev)
++    links = _links(beads)
++    loss, seq, _ = _search(ids, links, prev)
++    n = len(beads)-1
++    value = 6*n-2*loss
++    pos = [0, 0, 0, 0]
++    last = 0
+@@ -76,4 +92,2 @@
+-    while True:
+-        value, move = memo[pos, last, prev]
+-        if move < 0:
+-            break
++    for i in reversed(range(n)):
++        move = (seq >> (i*2)) & 3
+@@ -82 +96 @@
+-        gain = gains[prev][kind]
++        gain = (4 + 2*(kind != prev)) if kind else 0
+@@ -85 +99 @@
+-        remaining = tuple(col[i:] for col, i in zip(columns, pos))
++        remaining = tuple(col[j:] for col, j in zip(columns, pos))
+@@ -87 +101 @@
+-        pos = pos[:move] + (pos[move] + 1,) + pos[move + 1:]
++        pos[move] += 1
+@@ -89 +103 @@
+-    memo.clear()
++        value -= gain

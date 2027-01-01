@@ -1,0 +1,85 @@
+--- parent
++++ C2
+@@ -1,2 +1 @@
+-"""按四列的取珠进度求可达最高原始分。"""
+-
++"""取每步少得的分数除以二作为非负边长，搜索最小损失。"""
+@@ -40,28 +39,36 @@
+-def _best(columns, pos, tail, previous, left, memo):
+-    if left == 0:
+-        return 0, 0, 0, 0
+-    # 每次递归恰取一珠，同一帧内 pos 唯一确定剩余步数。
+-    key = pos, tail, previous
+-    if key in memo:
+-        return memo[key]
+-    best = -1, 0, 0, 0
+-    for c, p in enumerate(pos):
+-        if p == len(columns[c]):
+-            # 空列只耗步。删去空步后，末尾补取一珠不会损失分数。
+-            continue
+-        bead = columns[c][p]
+-        color = bead[0] == tail[0]
+-        shape = bead[1] == tail[1]
+-        if color == shape:
+-            link = gain = 0
+-        else:
+-            link = 1 if color else 2
+-            gain = 4 if previous == link else 6
+-        after = pos[:c] + (p + 1,) + pos[c + 1:]
+-        score = gain + _best(columns, after, bead, link, left - 1, memo)[0]
+-        if score > best[0]:
+-            best = score, c, gain, link
+-    if best[0] < 0:
+-        best = 0, 0, 0, 0
+-    memo[key] = best
+-    return best
++_POINTS = {_WHITE: 6, bytes.fromhex('68829d'): 2, bytes.fromhex('abc0db'): 4}
++_WEIGHTS = (1, 5, 25, 125)
++
++
++def _link(a, b):
++    if a == b:
++        return 0
++    if a[0] == b[0]:
++        return 1
++    return 2 if a[1] == b[1] else 0
++
++
++def _least_loss(cols, last, prev, left):
++    # 进度各占一位五进制数。仅在首次弹出时确定最短距离。
++    count = min(left, sum(map(len, cols)))
++    levels = [[] for _ in range(3 * count + 1)]
++    levels[0].append((0, last, prev, count, -1))
++    settled = set()
++    for loss, queue in enumerate(levels):
++        while queue:
++            pos, tail, old, remaining, first = queue.pop()
++            if remaining == 0:
++                return first, 6 * count - 2 * loss
++            key = pos, tail, old
++            if key in settled:
++                continue
++            settled.add(key)
++            for a, stride in enumerate(_WEIGHTS):
++                i = pos // stride % 5
++                if i == len(cols[a]):
++                    continue
++                bead = cols[a][i]
++                method = _link(tail, bead)
++                extra = int(method == old) if method else 3
++                levels[loss + extra].append((pos + stride, bead, method, remaining - 1,
++                                             a if first == -1 else first))
+@@ -71,4 +78,9 @@
+-    columns, tail, previous, left = _decode(rgb)
+-    score, action, gain, link = _best(columns, (0, 0, 0, 0), tail, previous, left, {})
+-    reason = _NAMES[link] + '得' + str(gain) + '分，含本步最多再得' + str(score) + '原始分。'
+-    return action, reason
++    cols, tail, prev, left = _decode(rgb)
++    a, value = _least_loss(cols, tail, prev, left)
++    if a < 0:
++        return 0, '无可取珠。'
++    link = _link(tail, cols[a][0])
++    gain = (4 if link == prev else 6) if link else 0
++    current = sum(_POINTS.get(_pixel(rgb, x, 28), 0) for x in range(2,18))
++    final = (current + value) * 100 // 96
++    return a, _NAMES[link] + '得' + str(gain) + '原始分，预计终局' + str(final) + '分。'

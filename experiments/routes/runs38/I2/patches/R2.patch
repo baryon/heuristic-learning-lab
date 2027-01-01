@@ -1,0 +1,69 @@
+--- parent
++++ R2
+@@ -1 +1 @@
+-"""串珠换纹。全盘可见，逐状态求出剩余原始分的最大值。"""
++"""串珠换纹。全盘可见，寻找累计失分最小的路径。"""
+@@ -51 +51,28 @@
+-    memo = {}
++    # 一单位损失为两分，所有边权非负。当前损失桶内还可产生零代价边。
++    count = len(beads) - 1
++    complete = tuple(map(len, columns))
++    buckets = [[] for _ in range(3 * count + 1)]
++    start = (0, 0, 0, 0)
++    buckets[0].append((start, 0, prev, 0))
++    fixed = set()
++    for debt, queue in enumerate(buckets):
++        while queue:
++            pos, last, old, route = queue.pop()
++            if pos == complete:
++                value = 6 * count - 2 * debt
++                break
++            key = pos, last, old
++            if key in fixed:
++                continue
++            fixed.add(key)
++            for c, i in enumerate(pos):
++                if i == complete[c]:
++                    continue
++                nxt = ids[c][i]
++                kind = links[last][nxt]
++                cost = int(old == kind) if kind else 3
++                after = pos[:c] + (i + 1,) + pos[c + 1:]
++                buckets[debt + cost].append((after, nxt, kind, (route << 2) | c))
++        else:
++            continue
++        break
+@@ -53,22 +80 @@
+-    def best(pos, last, previous):
+-        key = pos, last, previous
+-        saved = memo.get(key)
+-        if saved is not None:
+-            return saved[0]
+-        value, move = -1, -1
+-        for c, i in enumerate(pos):
+-            if i == len(ids[c]):
+-                continue
+-            nxt = ids[c][i]
+-            kind = links[last][nxt]
+-            after = pos[:c] + (i + 1,) + pos[c + 1:]
+-            total = gains[previous][kind] + best(after, nxt, kind)
+-            if total > value:
+-                value, move = total, c
+-        if move == -1:
+-            value = 0
+-        memo[key] = value, move
+-        return value
+-
+-    pos, last = (0, 0, 0, 0), 0
+-    best(pos, last, prev)
++    pos, last = start, 0
+@@ -76,4 +82,2 @@
+-    while True:
+-        value, move = memo[pos, last, prev]
+-        if move < 0:
+-            break
++    for shift in range(2 * count - 2, -1, -2):
++        move = (route >> shift) & 3
+@@ -89 +93 @@
+-    memo.clear()
++        value -= gain
