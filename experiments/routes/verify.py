@@ -147,6 +147,11 @@ def main():
         audit(i,args.full)
     data = result()
     check(load(ROOT/"summary.json")==data and not data["errors"],"summary")
+    from tables import publish
+    publish()
+    if args.full:
+        from viewer import render
+        render()
     print("T38",data["episodes"],data["totals"],data["aggregate"]["A-C"]["stress"])
 
 
