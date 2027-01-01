@@ -1,0 +1,6 @@
+100 failed games: 100
+cases with 2+ fits 100 range 10 621
+example {'mode': 'stress', 'visible': [[32, 2], [17, 0]], 'decisions': [[None, 'NameError']]} 165
+no injected math name 'math' is not defined
+with math 37 0 counts [40, 13, 8, 16, 30, 18, 12, 11, 7, 10]
+cpu_seconds 0.055638973

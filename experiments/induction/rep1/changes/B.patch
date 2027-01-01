@@ -1,0 +1,67 @@
+--- B0
++++ B1
+@@ -77,0 +78,58 @@
++
++def joint_controls(tables, targets, original):
++    """按候选编号存每个刻度的命中集合，保留父版能赢的所有情形。"""
++    n = len(tables)
++    all_tables = (1 << n) - 1
++    keep = perfect = all_tables
++    rows = []
++    leaves = 1
++    for x, target in enumerate(targets):
++        masks = [0] * 7
++        for i, table in enumerate(tables):
++            errors = [abs(z - target) for z in table[7 * x:7 * x + 7]]
++            best = min(errors)
++            for y, error in enumerate(errors):
++                if error == best:
++                    masks[y] |= 1 << i
++        hit = masks[original[x]]
++        keep = (keep & hit) | perfect
++        perfect &= hit
++        # 同集合只保留最小刻度。若另一刻度包含全部命中且还能多中，
++        # 则本刻度在六中胜率或总分上都无优势。
++        row = [(y, m) for y, m in enumerate(masks)
++               if masks.index(m) == y
++               and not any(other != m and m & other == m for other in masks)]
++        leaves *= len(row)
++        rows.append(row)
++    if keep == all_tables or leaves * n > 32768:
++        return original
++
++    # 每个前缀只需记住仍未失误、至多失误一次的候选集合。
++    # 已失误两次的候选无法再赢，原获胜候选若在其中即可剪枝。
++    answer = original
++    floor = keep.bit_count()
++    best_key = (floor, 0, 0)
++    stack = [(all_tables, all_tables, [], [])]
++    while stack:
++        clean, alive, path, hits = stack.pop()
++        row = rows[len(path)]
++        for y, mask in row:
++            possible = (alive & mask) | clean
++            wins = possible.bit_count()
++            if possible & keep != keep or wins <= floor or wins < best_key[0]:
++                continue
++            if len(path) < 6:
++                stack.append((clean & mask, possible, path + [y], hits + [mask]))
++                continue
++            controls = path + [y]
++            hits_all = hits + [mask]
++            points = sum(100 * sum((m >> i) & 1 for m in hits_all) // 7
++                         for i in range(n))
++            changed = sum(a != b for a, b in zip(controls, original))
++            key = (wins, points, -changed)
++            if key > best_key:
++                best_key = key
++                answer = controls
++    return answer
++
++
+@@ -95,0 +154,5 @@
++    if probe == -3 and len(tables) > 1:
++        improved = joint_controls(tables, targets, controls)
++        if improved != controls:
++            reason = '联合选择七个刻度，在保留逐行方案可获胜的情形下，让更多候选表至少命中六行。'
++            controls = improved

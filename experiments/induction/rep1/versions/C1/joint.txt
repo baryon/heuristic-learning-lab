@@ -1,0 +1,50 @@
+def joint(rows, targets, parent):
+    # 一位代表一张仍有可能的整表。
+    full = (1 << len(rows))-1
+    choices = []
+    perfect = live = full
+    for x, t in enumerate(targets):
+        options = [0]*7
+        for i, row in enumerate(rows):
+            d = [abs(t-z) for z in row[x*7:x*7+7]]
+            least = min(d)
+            for y, delta in enumerate(d):
+                if delta == least:
+                    options[y] |= 1 << i
+
+        old = options[parent[x]]
+        # perfect 尚未失手，live 至多一行失手。
+        perfect, live = perfect & old, (live & old) | perfect
+        unique = {}
+        for y, mask in enumerate(options):
+            if mask not in unique or y == parent[x]:
+                unique[mask] = y
+        choices.append([(mask, y, mask.bit_count()) for mask, y in unique.items()
+                        if not any(mask != b and (mask | b) == b for b in unique)])
+    if live == full:
+        return parent
+    required = live
+
+    # 每次只保留对未来等价且总命中较多、改动较少的一条路径。
+    paths = {(full, full): (0, 0, [])}
+    for x, options in enumerate(choices):
+        extension = {}
+        for (perfect, live), (hits, same, path) in paths.items():
+            for mask, y, count in options:
+                next_live = (live & mask) | perfect
+                if (next_live & required) != required or next_live == required:
+                    continue
+                key = (perfect & mask, next_live)
+                score = (hits+count, same+int(y == parent[x]), path+[y])
+                if key not in extension or score > extension[key]:
+                    extension[key] = score
+                    if len(extension) > 4096:
+                        return parent
+        if not extension:
+            return parent
+        paths = extension
+
+    return max((live.bit_count(), hits, same, path)
+               for (perfect,live), (hits,same,path) in paths.items())[3]
+
+

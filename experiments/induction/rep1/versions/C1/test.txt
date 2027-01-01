@@ -1,0 +1,5 @@
+old controls [0, 0, 5, 4, 0, 0, 0] [7, 5] new [0, 0, 6, 4, 0, 0, 0] [6, 6] r[20] [4, 9]
+pressure True 2500 exact 1843 correct 94243 changed 150 wins [2376, 2422] scores [243247, 242966]
+pressure False 2500 exact 1871 correct 94176 changed 146 wins [2370, 2412] scores [243055, 242818]
+p95, max (ms) 0.39979489520192146 1.1703020427376032
+steps 10002 cpu 3.082466795

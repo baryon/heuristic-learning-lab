@@ -1,0 +1,6 @@
+example [[7, 6], [5, 6]]
+100 feedback sequences with artificial targets verified 1602
+stress False 512 changes 24 previous/new wins, points [(493, 49978), (501, 49911)]
+stress True 7056 changes 769 previous/new wins, points [(6375, 663454), (6685, 663357)]
+steps 16738 wall ms p95, max 0.223 3.614
+cpu seconds 3.414446216

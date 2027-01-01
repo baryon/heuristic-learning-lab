@@ -1,0 +1,9 @@
+first feedback probe 37 prediction at 37 0
+opening checks passed 100
+stress False history N 24 sums [24, 960, 24, 2400]
+stress False synth N 400 sums [400, 16000, 400, 40000]
+stress False off_path N 10 sums [10, 400, 9, 956]
+stress True history N 24 sums [24, 960, 24, 2400]
+stress True synth N 400 sums [400, 16000, 400, 40000]
+stress True off_path N 10 sums [7, 363, 9, 956]
+steps 7044 max_ms 16.606805 P95_ms 1.4853330000001996 cpu_seconds 5.862753409
