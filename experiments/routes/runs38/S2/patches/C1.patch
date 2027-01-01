@@ -1,0 +1,176 @@
+--- parent
++++ C1
+@@ -1 +1 @@
+-"""云隙测星。三拍可见搜索，第四拍按公开分布积分，更远处近似为逐拍揭晓。"""
++"""三拍预览，随后两次按公开分布积分。"""
+@@ -86,4 +86,34 @@
+-def reveal(paths, tail, need, stress):
+-    """固定首动作。下一次决策能看见第四拍，届时才选第二至四拍路径。"""
+-    # 一整轮最长冷却内的尾段，用达标概率比较。更早时，逐拍揭晓会
+-    # 累积低估可达分数，改用得分期望度量冷却代价。
++def dominates(one, other):
++    """两条前缀的最后一拍都允许重选。每个可行结尾均可替换时，后者冗余。"""
++    for state, value in other:
++        for alt, gain in one:
++            if gain >= value and alt[0] <= state[0] and alt[1] <= state[1] and alt[2] <= state[2] and alt[3] <= state[3]:
++                break
++        else:
++            return False
++    return True
++
++
++def fronts(cool, values):
++    # 第二拍决策能看到第四拍，故不同第二拍动作保留各自的第三拍备选集。
++    one, two, three = values
++    opts = []
++    for a, state in moves(cool):
++        branches = []
++        for b, stage in moves(state):
++            choices = tuple((nxt, one[a] + two[b] + three[c]) for c, nxt in moves(stage))
++            if any(dominates(prev, choices) for prev in branches):
++                continue
++            branches = [prev for prev in branches if not dominates(choices, prev)]
++            branches.append(choices)
++        opts.append((one[a], -a, tuple(branches)))
++    out = []
++    for item in sorted(opts, reverse=True):
++        if not any(all(any(dominates(b, c) for b in prev[2]) for c in item[2]) for prev in out):
++            out = [prev for prev in out if not all(any(dominates(b, c) for b in item[2]) for c in prev[2])]
++            out.append(item)
++    return out
++
++
++def envelope(choices, tail, need, stress, use_goal):
++    # 固定第四拍动作及其分值。按第五拍动作分列，对第三拍取最优。
+@@ -91,26 +121,47 @@
+-    use_goal = tail <= COOL
+-    wait = -1
+-    rows = {}
+-    for cool, gained in paths.items():
+-        for action, nxt in moves(cool):
+-            if not use_goal:
+-                base = gained * scale + mean(nxt, tail, stress)
+-                if not action:
+-                    wait = max(wait, base)
+-                elif base > rows.get(action, -1):
+-                    rows[action] = base
+-            elif not action:
+-                wait = max(wait, gained*scale + goal(nxt, tail, need-gained, stress))
+-            else:
+-                # 只对该相机自己的分值有依赖，按相机逐列合并所有路径。
+-                row = rows.setdefault(action, [-1]*5)
+-                for x in range(1, 6):
+-                    points = gained + x
+-                    value = points*scale + goal(nxt, tail, need-points, stress)
+-                    if value > row[x-1]:
+-                        row[x-1] = value
+-    if not use_goal:
+-        options = [[base + x*scale for x in range(1, 6)] for base in rows.values()]
+-    else:
+-        options = list(rows.values())
+-    return integrate(wait, options, stress)
++    step = 5 if use_goal else 1
++    width = 1 + step*4
++    mat = [[[-1]*width for _ in range(5 if d else 1)] for d in range(5)]
++    for cd, gain in choices:
++        for d, after in moves(cd):
++            for e, nxt in moves(after):
++                pos = 1+(e-1)*step if e else 0
++                if not use_goal:
++                    base = gain * scale + mean(nxt, tail, stress)
++                    for row in mat[d]:
++                        if d:
++                            base += scale
++                        if base > row[pos]:
++                            row[pos] = base
++                else:
++                    points = gain
++                    for row in mat[d]:
++                        if d:
++                            points += 1
++                        for k in range(5 if e else 1):
++                            total = points + (k+1 if e else 0)
++                            value = total * scale + goal(nxt, tail, need-total, stress)
++                            if value > row[pos+k]:
++                                row[pos+k] = value
++    base = tuple(map(max, *(d[0] for d in mat)))
++    # 独立四机的 625 个组合按字典序排列。具有同一包络的组合共享后续计算。
++    states = [base]
++    codes = [0]
++    for col in mat[1:]:
++        if all(x <= y for x, y in zip(col[-1], base)):
++            codes = [k for k in codes for _ in range(5)]
++            continue
++        bank = {}
++        transitions = []
++        for state in states:
++            transitions.append([bank.setdefault(tuple(map(max, state, row)), len(bank)) for row in col])
++        codes = [idx for k in codes for idx in transitions[k]]
++        states = list(bank)
++    # 第五拍按与第四拍独立的同档分布积分。
++    integrated = []
++    for state in states:
++        if use_goal:
++            rows = [state[k:k+5] for k in range(1, 21, 5) if state[k] >= 0]
++        else:
++            rows = [[v+scale*x for x in range(1, 6)] for v in state[1:] if v >= 0]
++        integrated.append(integrate(state[0], rows, stress))
++    return [integrated[idx] for idx in codes]
+@@ -121,16 +172,38 @@
+-    for first, nxt in moves(cool):
+-        now = values[0][first]
+-        paths = {nxt: now}
+-        for turn in values[1:]:
+-            further = {}
+-            for state, gained in paths.items():
+-                for action, after in moves(state):
+-                    points = gained + turn[action]
+-                    if points > further.get(after, -1):
+-                        further[after] = points
+-            paths = further
+-        if remaining <= 3:
+-            utility = max(paths.values())
+-        else:
+-            utility = reveal(paths, remaining - 4, need, stress)
+-        best = max(best, (utility, now, -first))
++    if remaining < 5:
++        for first, nxt in moves(cool):
++            now = values[0][first]
++            paths = {nxt: now}
++            for turn in values[1:]:
++                further = {}
++                for state, gained in paths.items():
++                    for action, after in moves(state):
++                        points = gained + turn[action]
++                        if points > further.get(after, -1):
++                            further[after] = points
++                paths = further
++            if remaining == 4:
++                base = [-1]*5
++                for state, gained in paths.items():
++                    for a, after in moves(state):
++                        base[a] = max(base[a], gained)
++                rows = []
++                for v in base[1:]:
++                    if v >= 0:
++                        rows.append([v+x+BONUS*(v+x>=need) for x in range(1,6)])
++                utility = integrate(base[0]+BONUS*(base[0]>=need), rows, stress)
++            else:
++                utility = max(paths.values())
++            best = max(best, (utility, now, -first))
++        return -best[2]
++
++    options = fronts(cool, values)
++    if len(options) == 1:
++        return -options[0][1]
++    tail = remaining-5
++    use_goal = tail <= COOL and 0 < need <= remaining*5
++    for now, neg, branches in options:
++        outcomes = [envelope(branch, tail, need, stress, use_goal) for branch in branches]
++        # 已知第四拍，尚未知第五拍，取各第二拍动作的条件期望最大值。
++        scores = list(map(max, *outcomes)) if len(outcomes) > 1 else outcomes[0]
++        utility = 3*sum(scores) + 125*sum(scores[::156]) if stress else sum(scores)
++        best = max(best, (utility, now, neg))
+@@ -160 +233 @@
+-    elif remaining <= 4 + COOL:
++    elif remaining <= 5 + COOL:
