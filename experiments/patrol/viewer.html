@@ -1,0 +1,119 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T23 · 没有告警，什么时候能发现变化？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5ef;color:#143044;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;padding:24px 3vw 48px;margin:auto}
+small{color:#076e60;letter-spacing:.13em;font-weight:720}
+h1{font-size:clamp(23px,3.4vw,33px);margin:6px 0}h2{font-size:18px;margin:0}
+p{margin:7px 0;color:#516578}
+section{background:white;border:1px solid #cfdfd8;border-radius:13px;padding:15px 18px;margin:0 0 14px;min-width:0}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+button,select{font:inherit;border:1px solid #b4c9c5;border-radius:7px;color:inherit;background:white;padding:5px 9px;cursor:pointer;max-width:100%}
+button:disabled{opacity:.53;cursor:default}button[aria-pressed=true]{background:#086958;color:white}
+table{width:100%;border-collapse:collapse;text-align:right;margin:8px 0}td,th{padding:6px 3px;border-bottom:1px solid #e4ebe7}
+th{font-size:14px;color:#526474}td:first-child,th:first-child{text-align:left}
+.caption{font-size:14px;color:#526474}
+.call{background:#dfefe9;padding:9px 12px;border-radius:8px;margin:11px 0}
+code{font-family:ui-monospace,monospace;letter-spacing:.03em}
+@media(max-width:600px){
+ main{padding:15px 2.6vw}body,select,button{font-size:14px}
+ section{padding:11px}td,th{font-size:12px;padding:5px 2px}.caption{font-size:13px}nav{gap:6px}code{font-size:12px}
+}
+
+.chart{display:grid;grid-template-columns:5.8em 1fr 4.5em;gap:8px 6px;align-items:center;font-size:14px}
+.bar{display:grid;grid-template-columns:repeat(120,1fr);height:30px;position:relative;cursor:crosshair;overflow:hidden;border-radius:4px;background:#e9eeec}
+.bar i{background:#e8eeed;position:relative}.bar i.good{background:#218a79}.bar i.bad{background:#e68d52}
+.bar i.picked:after{content:"";position:absolute;top:0;left:0;right:0;height:7px;background:#1d3d5a}
+.bar i.cursor{box-shadow:0 0 0 2px #171e35 inset;background:#f8e69a;z-index:1}
+.caption b{padding:2px 6px;border-radius:4px;color:white;font-weight:500}
+#axis{display:flex;justify-content:space-between;color:#506176;font-size:12px}
+#day{min-width:120px;flex:1;accent-color:#066f60}
+strong{color:#0a6756}.badtext{color:#a24818}
+@media(max-width:600px){.chart{font-size:12px;grid-template-columns:4.8em 1fr 3.2em;gap:8px 3px}#readings code{font-size:11px;letter-spacing:0}.bar{height:25px}}
+</style>
+<main>
+<small>自动工具柜　/　实验 23</small>
+<h1>没有告警，什么时候能发现变化？</h1>
+<p>每天完成一笔均匀随机作业。120 天里最多做十次额外实验。程序不知道哪件工具会变，也不知道何时恢复。</p>
+<nav><label>程序 <select id="role"><option>B</option><option>C</option></select></label>
+<label>情境 <select id="kind"></select></label>
+<label>作业流 <select id="index"></select></label>
+<button id="diff">下一条有差异的流</button></nav>
+<section>
+<h2>逐日状态与判断</h2>
+<div id="scenario" class="call"></div>
+<div class="chart" id="chart"></div>
+<p class="caption"><b style="background:#218a79">绿色</b> 真实变化或正确识别变化　<b style="background:#b46127">橙色</b> 判断有误　<b style="background:#1d3d5a">深蓝</b> 当天复查　灰色表示正常</p>
+<p class="caption">右列是状态正确的天数。点击色带或拖动滑块查看当天证据。</p>
+<nav><label for="day" id="date"></label><input id="day" type="range" min="1" max="120"><button id="next">下次复查</button></nav>
+</section>
+<section>
+<h2 id="state"></h2>
+<p id="work"></p>
+<table id="readings"><thead><tr><th>方案</th><th>复查取件</th><th>实测</th><th>判断</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="caption">普通作业用前一天提交的状态预测，表中判断发生在当天作业和复查之后。若有工具封顶，计数到五即停止增加。每笔作业和每次复查独立重置。</p>
+</section>
+</main><script>
+const data=__DATA__,$=id=>document.getElementById(id);
+const names={stable:"一直正常",persist:"持续变化",return:"变化后恢复",brief:"短暂变化",again:"换件复发"};
+for(const k of data.kinds)$("kind").add(new Option(names[k],k));
+$("kind").value="return";
+data.traces.forEach((_,i)=>$("index").add(new Option(i+1,i)));
+$("index").value=1;
+const labels=["自主","定期","零预算","只等错误"];
+const fmt=x=>x==="-"?"正常":x==="?"?"异常":"工具 "+x;
+let tracks=[],actual="";
+function get(i){
+ const r=$("role").value,k=$("kind").value,all=data.traces[i];
+ return [r+"-auto",r+"-periodic",r+"-wait","base-error"].map(v=>all[k+"-"+v]);
+}
+function cabinet(t,tool){
+ const box=[0,1,2,3,4],n=[0,0,0,0,0];let y="";
+ for(const c of t){
+  const x=Number(c),i=box.indexOf(x);y+=i;n[x]=Math.min(tool===c?5:12,n[x]+1);
+  box.unshift(box.splice(i,1)[0]);box.sort((a,b)=>n[b]-n[a]);
+ }
+ return y;
+}
+function draw(){
+ const d=+$("day").value,a=actual[d-1],t=data.jobs[$("index").value][d-1];
+ $("date").textContent="第 "+d+" 天";
+ $("state").textContent="第 "+d+" 天 · 实际"+(a==="-"?"正常":"为工具 "+a+" 封顶");
+ $("work").innerHTML="普通作业 <code>"+t+"</code>　读数 <code>"+cabinet(t,a)+"</code>";
+ $("rows").innerHTML=tracks.map((v,j)=>{
+   const pair=v.checks[d]??["—","—"],x=v.states[d-1];
+   return "<tr><td>"+labels[j]+"</td><td><code>"+pair[0]+"</code></td><td><code>"+pair[1]+'</code></td><td><strong class="'+(x===a?"":"badtext")+'">'+fmt(x)+"</strong></td></tr>";
+ }).join("");
+ document.querySelectorAll(".bar").forEach(b=>{
+   b.querySelector(".cursor")?.classList.remove("cursor");b.children[d-1].classList.add("cursor")
+ });
+}
+function update(){
+ tracks=get(+$("index").value);
+ const es=tracks[0].es;
+ actual=Array.from({length:120},(_,i)=>es.find(e=>e.start<=i+1&&i+1<e.end)?.x??"-").join("");
+ $("scenario").textContent=es.map(e=>"第 "+e.start+" 至 "+(e.end-1)+" 天，工具 "+e.x+" 封顶").join("。")||"设备始终正常。";
+ $("chart").innerHTML=[{states:actual,checks:{}},...tracks].map((v,i)=>{
+  const bar=[...v.states].map((s,j)=>'<i class="'+(s!==actual[j]?"bad":s==="-"?"":"good")+(v.checks[j+1]?" picked":"")+'"></i>').join("");
+  return "<span>"+(i?labels[i-1]:"真实")+'</span><div class="bar">'+bar+"</div><span>"+(i?v.correct+" 天":"")+"</span>"
+ }).join("")+'<span></span><div id="axis"><span>1</span><span>30</span><span>60</span><span>90</span><span>120 天</span></div>';
+ document.querySelectorAll(".bar").forEach(b=>b.onclick=e=>{$("day").value=1+Math.floor(120*(e.clientX-b.getBoundingClientRect().left)/b.clientWidth);draw()});
+ $("day").value=es[0]?.test??es[0]?.start??6;draw();
+ $("diff").disabled=$("kind").value==="stable";
+}
+$("day").oninput=draw;
+$("next").onclick=()=>{
+ const days=tracks.flatMap(v=>Object.keys(v.checks).map(Number)).sort((a,b)=>a-b);
+ $("day").value=days.find(d=>d>+$("day").value)??days[0];draw();
+};
+$("diff").onclick=()=>{
+ for(let i=1;i<=data.traces.length;i++){
+   const n=(+$("index").value+i)%data.traces.length,rows=get(n);
+   if(rows[0].states!==rows[1].states){$("index").value=n;update();break}
+ }
+};
+document.querySelectorAll("select").forEach(s=>s.onchange=update);
+update();
+</script></html>
