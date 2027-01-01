@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>作者的预测有多准？ · T32</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#183247;background:#f1f3f6;font:16px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1030px;margin:3vh auto;padding:0 clamp(12px,4vw,42px)}
+header,.row,nav,.legend{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+h1{font-size:clamp(25px,4vw,35px);margin:4px 0}h2{font-size:19px;margin:0 0 8px}
+small,.subtle{color:#506677;font-size:14px}
+#tag{font-size:14px;letter-spacing:.1em;color:#09635d;font-weight:bold}
+p{margin:8px 0 14px}section{border-radius:15px;background:white;padding:clamp(12px,2.5vw,24px);border:1px solid #dae1e8;margin:15px 0}
+button,select{cursor:pointer;border-radius:8px;padding:7px 10px;border:1px solid #a6b7c5;color:inherit;font:inherit;font-size:15px;background:white;max-width:100%}
+button:hover,select:hover{border-color:#127568}
+.legend{justify-content:start;font-size:14px;gap:15px;margin:0 0 8px}
+.legend span{white-space:nowrap}
+.plots{display:grid;grid-template-columns:5.6em auto 11em;align-items:center;gap:10px;width:100%;text-align:left;border-color:transparent;padding:7px 9px}
+button.plots[aria-pressed=true]{background:#ecf7f4;border-color:#83bfb0}
+.track{position:relative;height:36px;background:repeating-linear-gradient(90deg,#cdd8df 0 1px,transparent 1px 25%);border-right:1px solid #cdd8df}
+.track::before{content:"";position:absolute;top:50%;width:100%;border-top:1px solid #ccd5dc}
+.track b{position:absolute;transform:translate(-50%,-50%);line-height:1;font-size:15px;text-shadow:0 0 2px white}
+.before{color:#245fc3;top:13%}.after{color:#00826f;top:87%}.actual{color:#b44a17;top:50%}
+.axis{display:flex;justify-content:space-between;color:#556b7d;font-size:13px}
+.group{margin:8px 0 0;font-size:13px;color:#476379;border-top:1px solid #e6ecf2;padding-top:6px}
+.values{text-align:right;font-size:14px}.dark{color:#fff;background:#15334b}
+#batch{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin:15px 0}
+#batch div{text-align:center;padding:6px 0;border-radius:7px;background:#445b71;font-size:14px}
+#batch .up{background:#96e3c8;color:#123936}#batch .down{background:#ffcaa9;color:#572411}
+#batch b{display:block;font-size:16px}#batch span{font-size:12px}
+.dark p{font-size:14px;color:#d6e5f1}.dark summary{cursor:pointer;color:#aeeedc}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:right;padding:6px 2px;border-bottom:1px solid #e1e8ee}
+td:first-child,th:first-child{text-align:left}
+#explain{font-size:15px}
+@media(max-width:650px){#batch{grid-template-columns:repeat(5,1fr)}.plots{grid-template-columns:2em auto 8em;gap:6px;padding:7px 2px}.values,.axis,.legend,small,.subtle{font-size:12px}td,th{font-size:13px}.legend{gap:7px}.track b{font-size:14px}}
+</style>
+<main>
+<header><div><div id="tag">T32　/　九份独立改写</div><h1>作者的预测有多准？</h1></div>
+<select id="choice" aria-label="预测方法">
+<option value="last">新增 130 局后的判断</option>
+<option value="train_sample">只重抽 100 局训练</option>
+<option value="extra_sample">只重抽新增 130 局</option>
+<option value="train_gate">只看训练是否胜出</option>
+<option value="half">固定猜 50%</option>
+</select></header>
+<p>预测一批 300 局中，改写能否严格胜过首版。先比胜局数，再比总分。十批都用全新的标准开局。</p>
+<section><div class="row"><h2>预测概率和实际胜出频率</h2><small id="brier"></small></div>
+<div class="legend"><span class="before">● 初次判断</span><span class="after">▲ <span id="current"></span></span><span class="actual">◆ 实际频率</span></div>
+<div class="plots"><span></span><div class="axis"><span>0%</span><span>50%</span><span>100%</span></div><div class="values">初次 / 所选 / 实际</div></div>
+<div id="chart"></div><p class="subtle">点一行查看十批结果。Brier 分数越低，预测越准。实际频率由十批观测得到，最小间隔为 10 个百分点。</p></section>
+<section class="dark"><div class="row"><h2 id="title"></h2><span id="count"></span></div>
+<div id="batch"></div>
+<p>每格显示一批的净胜局和总分差。绿色为改写胜出，橙色为首版胜出，灰蓝色为平局。</p>
+<div id="summary"></div>
+<details><summary>作者当时的判断依据</summary><p id="first"></p><p id="last"></p></details></section>
+<section><div class="row"><h2>如果照这些判断采用改写</h2><select id="mode" aria-label="测试难度"><option value="standard">标准</option><option value="stress">压力</option></select></div>
+<table><thead><tr><th>判据</th><th>采用数</th><th>新增</th><th>退步</th><th>净胜</th><th>均分差</th></tr></thead><tbody id="policy"></tbody></table>
+<p class="subtle">自评概率超过 50% 时采用。未采用时首版继续运行。每行都与始终保留首版配对，重复作者共用开局。</p></section>
+</main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+const pct=x=>+(100*x).toFixed(1)+'%';
+const delta=n=>(n>0?'+':'')+n;
+const names={'1':'三角洲供水公约','2':'峡谷翼航','3':'棱镜合光'};
+function add(el,tag,value,cls=''){
+ const n=document.createElement(tag);n.textContent=value;n.className=cls;el.append(n);return n;
+}
+let selected='1B';
+function show(g){
+ selected=g;
+ for(const n of $('chart').querySelectorAll('button'))n.setAttribute('aria-pressed',String(n.id===g));
+ const item=data.studies[g];
+ $('title').textContent=names[g[0]]+' · '+g;
+ $('count').textContent='胜出 '+item.success+' 批　持平 '+item.ties+' 批';
+ $('batch').replaceChildren();
+ for(let j=0;j<10;j++){
+  const r=item.paired['test'+j];
+  const box=add($('batch'),'div','',r.better?'up':r.equal?'':'down');
+  add(box,'span','第 '+(j+1)+' 批');add(box,'b',delta(r.net)+' 胜');add(box,'span',delta(r.score)+' 分');
+ }
+ $('summary').textContent='相对首版，训练净胜 '+delta(item.paired.train.net)+'，追加样本净胜 '+delta(item.extra.net)+'，最终十批净胜 '+delta(item.standard.net)+'。';
+ for(const stage of ['first','last']){
+  const entry=data.words[g][stage];
+  $(stage).textContent=(stage==='first'?'初次判断 ':'追加后 ')+pct(entry.p)+'。'+entry.reason+' '+entry.risk;
+ }
+}
+function chart(){
+ const kind=$('choice').value;
+ $('current').textContent=$('choice').selectedOptions[0].text;
+ $('brier').textContent='Brier　初次 '+data.brier.first.toFixed(3)+'　所选 '+data.brier[kind].toFixed(3);
+ $('chart').replaceChildren();
+ for(const [g,s] of Object.entries(data.studies)){
+  if(g[1]==='B')add($('chart'),'div',names[g[0]],'group');
+  const button=add($('chart'),'button','','plots');button.id=g;button.onclick=()=>show(g);
+  add(button,'span',g);
+  const track=add(button,'span','','track');
+  const values=[s.forecasts.first,s.forecasts[kind],s.success/10];
+  values.forEach((x,i)=>{add(track,'b',['●','▲','◆'][i],['before','after','actual'][i]).style.left=(100*x)+'%'});
+  add(button,'span',values.map(pct).join(' / '),'values');
+ }
+ show(selected);
+}
+function adoption(){
+ $('policy').replaceChildren();
+ const labels={never:'保留首版',always:'全部采用',first:'初次判断',last:'追加后判断',train_gate:'训练胜出',g0:'三批均胜',extra_gate:'追加组胜出'};
+ for(const [k,entry] of Object.entries(data.choices)){
+  const tr=add($('policy'),'tr','');
+  const s=entry[$('mode').value];
+  for(const v of [labels[k],entry.picked.length+'/9',s.gains,s.losses,delta(s.net),delta(+s.points.toFixed(3))])add(tr,'td',v);
+ }
+}
+$('mode').onchange=adoption;$('choice').onchange=chart;chart();adoption();
+</script>
+</html>

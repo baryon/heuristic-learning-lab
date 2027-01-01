@@ -1,0 +1,1602 @@
+{
+  "confirm": {
+    "parent": [
+      29,
+      2622
+    ],
+    "candidate": [
+      29,
+      2624
+    ],
+    "paired": {
+      "gain": 0,
+      "regression": 0,
+      "both_won": 29,
+      "both_lost": 1,
+      "delta": 0.0,
+      "exact_two_sided_p": 1.0
+    },
+    "rows": [
+      {
+        "parent": {
+          "status": "won",
+          "score": 80,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 80,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 92,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 92,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 97,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 97,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 85,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 85,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 87,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 87,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 82,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 82,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 83,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 83,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 81,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 81,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 94,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 94,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 98,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 98,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "lost",
+          "score": 74,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "lost",
+          "score": 74,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 98,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 98,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 81,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 81,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 95,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 97,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 87,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 87,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 78,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 78,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 78,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 78,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 78,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 78,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 83,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 83,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 78,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 78,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 78,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 78,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 96,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 96,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 88,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 88,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 94,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 94,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 85,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 85,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 94,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 94,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 97,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 97,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 88,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 88,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 96,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 96,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 97,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 97,
+          "steps": 10
+        }
+      }
+    ]
+  },
+  "validation": {
+    "parent": [
+      92,
+      8781
+    ],
+    "candidate": [
+      92,
+      8780
+    ],
+    "paired": {
+      "gain": 0,
+      "regression": 0,
+      "both_won": 92,
+      "both_lost": 8,
+      "delta": 0.0,
+      "exact_two_sided_p": 1.0
+    },
+    "rows": [
+      {
+        "parent": {
+          "status": "won",
+          "score": 95,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 95,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "lost",
+          "score": 64,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "lost",
+          "score": 64,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 99,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 99,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 79,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 79,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 89,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 89,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 95,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 95,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 96,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 96,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 94,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 94,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 94,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 94,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 85,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 85,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 88,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 88,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 93,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 92,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 100,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 100,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 97,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 95,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 80,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 80,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 97,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 99,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 100,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 100,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 89,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 89,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 91,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 91,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 89,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 89,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 87,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 87,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 85,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 85,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 84,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 84,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 80,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 80,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 88,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 88,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "lost",
+          "score": 67,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "lost",
+          "score": 67,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 81,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 81,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 84,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 84,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 86,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 86,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 85,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 85,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 95,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 95,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 86,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 88,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "lost",
+          "score": 68,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "lost",
+          "score": 68,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 87,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 87,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 100,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 100,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 79,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 79,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 81,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 81,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "lost",
+          "score": 77,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "lost",
+          "score": 77,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 100,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 100,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 93,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 93,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 91,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 91,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 87,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 87,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 82,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 82,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 84,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 84,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 82,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 82,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 82,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 82,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 96,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 96,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 87,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 87,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 94,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 94,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 81,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 81,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 89,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 89,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 85,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 85,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 100,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 100,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 98,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 98,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 83,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 83,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 100,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 100,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 96,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 96,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 78,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 78,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 97,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 97,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 85,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 85,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "lost",
+          "score": 62,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "lost",
+          "score": 62,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 88,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 88,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 87,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 87,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "lost",
+          "score": 66,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "lost",
+          "score": 66,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 88,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 88,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 93,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 93,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 92,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 92,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 98,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 98,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 95,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 95,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 90,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 90,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 90,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 90,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "lost",
+          "score": 75,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "lost",
+          "score": 75,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 79,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 79,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 82,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 82,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 86,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 86,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 100,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 100,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 81,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 81,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 84,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 84,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 84,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 84,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 81,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 81,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 94,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 94,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 90,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 90,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 87,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 87,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 88,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 88,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 97,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 97,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 92,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 92,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 97,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 97,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 90,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 90,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 89,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 89,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 80,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 80,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 97,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 95,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 88,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 88,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 81,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 81,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 85,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 85,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 90,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 90,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "lost",
+          "score": 76,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "lost",
+          "score": 76,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 91,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 91,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 99,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 99,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 91,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 91,
+          "steps": 10
+        }
+      },
+      {
+        "parent": {
+          "status": "won",
+          "score": 94,
+          "steps": 10
+        },
+        "candidate": {
+          "status": "won",
+          "score": 94,
+          "steps": 10
+        }
+      }
+    ]
+  }
+}

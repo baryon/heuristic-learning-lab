@@ -1,0 +1,93 @@
+--- parent.py
++++ candidate.py
+@@ -102,10 +102,78 @@
+         return s+ev+300*(1-(mass[min(14,80-s)]/3969 if s<81 else 0))
+     return estimate
+ 
++def last_pair(lines,peak,last):
++    # Each byte of a packed histogram is a count among 63 equiprobable orders.
++    # Infeasible orders have zero gain, so their mass can be inferred.
++    hist=[0]
++    for q in (1,2,3):
++        hist.append(hist[-1]+(0x010101<<(8*(2+q))))
++    coeff=[1+2*(v==last) for v in range(5)]
++    bits=(1,8,64,512)
++    by_water={}
++    rows={}
++    tables={}
++    def row(z,mask):
++        key=z*32+mask
++        if key in rows:
++            return rows[key]
++        if z not in by_water:
++            w=(z&7,(z>>3)&7,(z>>6)&7,z>>9)
++            by_water[z]=[hist[min(3,max(w[a],w[b]-1))]*f for (a,b),f in zip(lines,coeff)]
++        a,b,c,d,e=by_water[z]
++        h=((a<<56 if mask&1 else a)+(b<<56 if mask&2 else b)
++          +(c<<56 if mask&4 else c)+(d<<56 if mask&8 else d)
++          +(e<<56 if mask&16 else e))
++        if h not in tables:
++            cnt=0
++            wins=[]
++            for k in range(14,0,-1):
++                cnt+=(h>>(8*k))&255
++                wins.append(3969-(63-cnt)**2)
++            ev=sum(wins)
++            # Entry s is 3969 times the utility for score s before the last day.
++            tables[h]=[s*3969+ev+300*f for s,f in enumerate([0]*67+wins+[3969]*48)]
++        rows[key]=tables[h]
++        return rows[key]
++    actions={}
++    cache={}
++    weights=range(1,126,2)
++    def estimate(w,c,s):
++        z=w[0]+8*w[1]+64*w[2]+512*w[3]
++        key=(z,tuple(c),s)
++        if key in cache:
++            return cache[key]
++        state=key[:2]
++        if state not in actions:
++            mask=sum(1<<v for v,k in enumerate(c) if k==1)
++            fills=[row(z+t,mask) for i,t in enumerate(bits) if w[i]<7]
++            options=[]
++            for v,(a,b) in enumerate(lines):
++                after=mask^(1<<v) if c[v]<2 else mask
++                bonus=7 if c[v]==1 else 0
++                for q in range(1,4):
++                    left=row(z-bits[a]*q,after) if w[a]>=q else None
++                    right=row(z-bits[b]*(q+1),after) if w[b]>q else None
++                    if left or right:
++                        options.append((q+2+bonus,left or right,right or left,3 if peak==v else 1))
++            actions[state]=fills,options
++        fills,options=actions[state]
++        refill=max((x[s] for x in fills),default=-1)
++        scores=[]
++        for gain,x,y,m in options:
++            g=s+gain
++            scores.extend([max(refill,x[g],y[g]),max(refill,x[g+1],y[g+1]),
++                           max(refill,x[g+2],y[g+2])]*m)
++        scores.extend([refill]*(63-len(scores)))
++        scores.sort()
++        cache[key]=sum(x*y for x,y in zip(scores,weights))
++        return cache[key]
++    return estimate
++
+ def values(lines,w,c,s,e,n):
+     if n==1:
+         return lambda g:s+g+300*(s+g>=81)
+-    if n==2:
++    if n in (2,3):
+         return lambda g:e(w,c,s+g)
+     r=e(w,c,s)
+     return lambda g:r+g
+@@ -140,7 +208,9 @@
+     if not tomorrow:
+         return max(choices(w,c,today,lines),key=lambda p:p[-1])[0],"末日取最高可得分"
+     n=len(season)
+-    if n>2:
++    if n==3:
++        e=last_pair(lines,*season[1:])
++    elif n>3:
+         e=forecast(lines,season[1:])
+     elif n==2:
+         e=endgame(lines,season[1])

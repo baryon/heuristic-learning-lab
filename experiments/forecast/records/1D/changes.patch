@@ -1,0 +1,122 @@
+--- parent.py
++++ candidate.py
+@@ -102,9 +102,101 @@
+         return s+ev+300*(1-(mass[min(14,80-s)]/3969 if s<81 else 0))
+     return estimate
+ 
++def two_days(lines,peak):
++    # Days 10 and 11 belong to the same season. One draw has 63 equal
++    # outcomes. We retain integer weights for both pairs of draws.
++    last={}
++    tail={}
++    weights=range(1,126,2)
++    def utility(w,mask):
++        key=(tuple(w),mask)
++        t=last.get(key)
++        if t is not None:
++            return t
++        bins=[0]*15
++        for v,(a,b) in enumerate(lines):
++            m=min(3,max(w[a],w[b]-1))
++            f=3 if peak==v else 1
++            bins[0]+=(3-m)*3*f
++            g=3+7*((mask>>v)&1)
++            for i in range(g,g+m):
++                bins[i]+=f
++                bins[i+1]+=f
++                bins[i+2]+=f
++        ev=prev=0
++        bonus=[]
++        for k,x in enumerate(bins):
++            ev+=x*(2*prev+x)*k
++            prev+=x
++            bonus.append(300*(3969-prev*prev))
++        # Index by score after day 10. Only 67..80 depend on the target.
++        t=[ev]*67+[ev+x for x in bonus[-2::-1]]+[ev+300*3969]*20
++        last[key]=t
++        return t
++    def prepare(w,c,mask):
++        fills=[]
++        for i in range(4):
++            if w[i]<7:
++                w[i]+=1
++                fills.append(utility(w,mask))
++                w[i]-=1
++        offers=[]
++        for v,(a,b) in enumerate(lines):
++            new=mask^((c[v]<2)<<v)
++            base=2+7*(c[v]==1)
++            for q in range(1,4):
++                x=y=None
++                if w[a]>=q:
++                    w[a]-=q
++                    x=utility(w,new)
++                    w[a]+=q
++                if w[b]>q:
++                    w[b]-=q+1
++                    y=utility(w,new)
++                    w[b]+=q+1
++                if x is None:
++                    x,y=y,None
++                offers.append((x,y,base+q))
++        return fills,offers,{}
++    def evaluate(w,c,s):
++        key=(tuple(w),tuple(min(2,k) for k in c))
++        state=tail.get(key)
++        if state is None:
++            mask=sum((x==1)<<v for v,x in enumerate(c))
++            state=tail[key]=prepare(w,c,mask)
++        fills,offers,cache=state
++        def at(g):
++            score=s+g
++            u=min(score,81)
++            if u<53:
++                u=52
++            if u not in cache:
++                fill=max((t[u] for t in fills),default=-10**9)
++                scores=[]
++                for x,y,k in offers:
++                    if x is None:
++                        scores.extend((fill,fill,fill))
++                        continue
++                    i=u+k
++                    a,b,d=x[i],x[i+1],x[i+2]
++                    if y is not None:
++                        a=max(a,y[i])
++                        b=max(b,y[i+1])
++                        d=max(d,y[i+2])
++                    r=k*3969
++                    scores.extend((max(fill,a+r),max(fill,b+r+3969),max(fill,d+r+7938)))
++                scores+=scores[peak*9:peak*9+9]*2
++                scores.sort()
++                cache[u]=sum(x*i for x,i in zip(scores,weights))
++            return cache[u]+score*3969**2
++        return at
++    return evaluate
++
+ def values(lines,w,c,s,e,n):
+     if n==1:
+         return lambda g:s+g+300*(s+g>=81)
++    if n==3:
++        return e(w,c,s)
+     if n==2:
+         return lambda g:e(w,c,s+g)
+     r=e(w,c,s)
+@@ -140,7 +232,9 @@
+     if not tomorrow:
+         return max(choices(w,c,today,lines),key=lambda p:p[-1])[0],"末日取最高可得分"
+     n=len(season)
+-    if n>2:
++    if n==3:
++        e=two_days(lines,season[1])
++    elif n>2:
+         e=forecast(lines,season[1:])
+     elif n==2:
+         e=endgame(lines,season[1])
+@@ -173,4 +267,6 @@
+             if best is None or t>best:
+                 act=action
+                 best=t
++    if n==3:
++        return act,"按末两日订单分布估计过线概率和收益"
+     return act,"联合前瞻两日，按下一批订单的条件分布评估后续最优选择"

@@ -247,3 +247,9 @@ T18 程序保持不变，选择 48 批初始观测在四种设定下完全相同
 在供水、峡谷、棱镜三道独立新题上，每题共用一份首版。G1 的 12 条训练案例预测命中 8 条，6 轮中 3 轮达到独立确认门槛。标准测试 G1 比 G0 新增 14 胜、退步 17 局，压力组新增和退步各 5 局。六个包的 1,280 步离线决策均复现。
 
 [研究报告](33-method.zh-CN.md) · [事前方案](../experiments/method/protocol.md) · [调度纠正](../experiments/method/incident/README.md) · [复核档案](../experiments/method/README.md) · [同局回放](method.html)
+
+## 40　再看 130 局，预测会更准吗？
+
+T32 沿用 T31 的三份首版，每题重复三次独立开发。九位作者都调整了概率，五份更准、四份变差。平均 Brier 分数由 0.1688 变为 0.1747。供水三份源码在 3,300 个最终开局上的动作完全相同。九份改写都胜出至少六批，自评与始终采用给出相同选择。下次需专门检验能否拒绝有害改写，并控制再次思考的影响。
+
+[研究报告](34-forecast.zh-CN.md) · [事前方案](../experiments/forecast/protocol.md) · [复核档案](../experiments/forecast/README.md) · [比较九份预测](forecast.html)

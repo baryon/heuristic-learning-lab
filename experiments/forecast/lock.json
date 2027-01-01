@@ -1,0 +1,53 @@
+{
+  "commit": "57b50357a19422b7f90440c1e06cc99ad2b18fd1",
+  "time": 1798784161222179173,
+  "files": {
+    "protocol.md": "dfaca1c2c90f0a19a0a3a003c498ef80dc895af7a4f1b3e6cece96d9f310bb30",
+    "assignment.md": "957c4954be25f65aaa8f8aefc9a7118440baca5a098055b8f637b3d03b324b09",
+    "interface.md": "ac869bf97287d639b7e02493d91f568ff7acf3d513b9fcc99b61f8e023e4fb4a",
+    "../method/run_study.py": "66f1829f70bc74c0f5a4be2c8d9341945e6c0c098fd72a8fdff1c06a8c224094",
+    "../method/lock.json": "ae43bcdc78eb07b3a45c948c84293b9c3ed7f8f9da9fb807d55059bac1cbf437",
+    "../../.agents/skills/test-rgb-hypotheses/scripts/evidence.py": "94c6231ad8eeddb5b2fd1ca723c1aa321f68091f38afa0338b3ea72dc1afe93a",
+    "../method/tasks/1/task.json": "2c757ee0221e4ce15c944d6d48e46bc35dcd7c6f8431d56ce0f04b2ff74ed4d9",
+    "../method/tasks/1/judge.py": "8f2446035fc35405d6f3bbad9fbb1b6dea2256b828978fe900d3fcee9316d0a9",
+    "../method/tasks/2/task.json": "62b72b878f2fd610412edebdb84e84fd8509adb8876e48fb973f8b0d3bce3499",
+    "../method/tasks/2/judge.py": "fcaef77863bdf0440c47c17aaf7e5ea8265d22d2bba9b44d1634f18d7d8d373c",
+    "../method/tasks/3/task.json": "5916cf4678d19dd29d3b9abd8794e4cceab9792a65deabaf27b557e36b1d2448",
+    "../method/tasks/3/judge.py": "08acaaaebdd7b3e0291abb397043fab54240aa1d25e00d166494fa589ac7b636",
+    "../method/records/1/v0.py": "6e2b320f8bf436cacf5ad1095f3ec623c4f0d77bf6f65d955935ef8a0f0e6d79",
+    "../method/records/2/v0.py": "8de9920cf89f4785ff027852d3b91fe8efbb93e22495b0cda12f4656758ff99d",
+    "../method/records/3/v0.py": "0c409e6910df2acf52b0aa8e7e65f4d64e4b9a2ea901b2b035bd8fe868a229ad",
+    "../method/../../.agents/skills/learn-observable-task/SKILL.md": "8c3f520c2179793a6c3f55427c01d5da8d68b9036a8edbbbad970f75a84a7e99",
+    "../method/../../.agents/skills/learn-observable-task/scripts/lab.py": "3b93f9a0393364805e3603200ea1c23cd8a760e49c5b5de62a9a2707181fa2d1",
+    "../method/../../.agents/skills/learn-observable-task/scripts/metrics.py": "fb3c4bd679a7947e04fa2141b00efb7f676487b0dff8f68e592e72de281cdb7b",
+    "../method/../../.agents/skills/learn-observable-task/scripts/run.py": "f05c8fe950fc040a9781a0c5d8db2fcb7774788a93b80eafd4a1304cab994302",
+    "../method/../../.agents/skills/learn-observable-task/scripts/viewer.html": "52e60e1b8bf27feb90cb4a6650eac942558fd153b81c80b2d490b8bb139435a3",
+    "../method/../../.agents/skills/learn-observable-task/scripts/worker.py": "ea2d311b2c85525c767adac593839735b2238c4acf814673cab6e413d2bba8ae"
+  },
+  "tasks": [
+    "1",
+    "2",
+    "3"
+  ],
+  "authors": [
+    "B",
+    "C",
+    "D"
+  ],
+  "sizes": {
+    "train": 100,
+    "confirm": 30,
+    "validation": 100,
+    "test0": 300,
+    "test1": 300,
+    "test2": 300,
+    "test3": 300,
+    "test4": 300,
+    "test5": 300,
+    "test6": 300,
+    "test7": 300,
+    "test8": 300,
+    "test9": 300,
+    "stress": 300
+  }
+}

@@ -1,0 +1,79 @@
+--- parent.py
++++ candidate.py
+@@ -144,7 +144,16 @@
+             val = plan(known, rem, 8, 70, None)[0]
+             if val > best:
+                 best, pair = val, (a,b)
+-    return pair
++    a,b = pair
++    # Prefer to reveal the split that gives more useful early lit shots.
++    def early(first):
++        lit = [6.]*4
++        for v,r,c,mask in free:
++            if mask & first[3] and mask & (a[3]|b[3]) != mask:
++                new = (mask & ~first[3]).bit_length()-1
++                lit[r] = max(lit[r], (v+2)*k[new]*.2)
++        return sum(lit)
++    return (b,a) if early(b) > early(a) else pair
+ 
+ def options(known, free, last=False):
+     for i,e in enumerate(free):
+@@ -204,13 +213,37 @@
+             best, pick = val,e
+     return pick
+ 
++def before_second(known,free,need,hot,n):
++    # n exposures remain if we pay for the reserved split. For each
++    # option compare its value with and without a +2 opportunity.
++    debt = second[3]
++    if n < 4 or debt & bits[hot]:
++        return None
++    free = [e for e in free if e != second]
++    if not any(r == hot and b & known and not b & debt for v,r,c,b in free):
++        return None
++    plain = best = -1.
++    lit = [-1.]*4
++    for i,e,p,m in options(known|debt,free):
++        v,r,c,b = e
++        rem = free[:i]+free[i+1:]
++        hit,bright = plan(m,rem,n-1,need-v,need-v-2)
++        loss = 0.
++        if p < 1:
++            loss = (1.-p)*plan(m,rem,n-1,need,None)[0]
++        q = p*(hit+.0015*v) + loss
++        h = p*(bright+.0015*(v+2)) + loss
++        plain = max(plain,q)
++        lit[r] = max(lit[r],h)
++        if r == hot and not b & debt and h > best:
++            best, pick = h,e
++    split_now = .25*sum(max(plain,x) for x in lit)
++    return pick if best > split_now + .0005 else None
++
+ def decide(rgb):
+     global memo, second
+     green = rgb[1::3]
+     turns = green[750:760].count(255)
+-    if turns == 1:
+-        _,r,c,_ = second
+-        return [0,r,c-4], 'Complete the selected four-beam opening.'
+     memo = {}
+     if turns == 0:
+         setup(green)
+@@ -237,7 +270,16 @@
+                 phase[r] = (t-phase[c])%3
+     known = sum(bits[i] for i in range(9) if phase[i] is not None)
+     score = green[768:778].count(255)*10 + green[828:838].count(255)
+-    v,r,c,b = choose(known,free,78-score,hot,10-turns)
++    if green[762] == 255:
++        now = before_second(known,free,74-score,hot,9-turns)
++        if now is None:
++            _,r,c,_ = second
++            return [0,r,c-4], 'Complete the reserved split.'
++        v,r,c,b = now
++    else:
++        v,r,c,b = choose(known,free,78-score,hot,10-turns)
+     guess = sum(pred[i] if phase[i] is None else phase[i] for i in (r,c))%3
+     text = 'Lock in a known sum.' if b&known==b else 'Use forecast to reveal a new phase.'
++    if green[762] == 255:
++        text = 'Use the lit row now and save the second split.'
+     return [1,r,c-4,guess], text

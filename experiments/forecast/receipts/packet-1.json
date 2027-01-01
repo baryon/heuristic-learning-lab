@@ -1,0 +1,9 @@
+{
+  "time": 1798784208783650721,
+  "files": {
+    "records/1A/brief.json": "d82b5e39e7b8b5ca95f3256aad938f830d99db499576388e3cd41e668172ae5c",
+    "records/1A/frames.json": "41d71cb8461a10783e33fd5b0d5c6ec49af8ebcf0e093cbf5a3b49af980ddc9a",
+    "cases/1/train.json": "6fed27f73d88ee1bd19bd09a57219622a6251d11703c92d99f25adcd737b6c0a",
+    "results/1A/train.json": "212600c252d3e8bfeef787aab956fa2f846a6d6a20681bba8947c5bc14779feb"
+  }
+}

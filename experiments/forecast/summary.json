@@ -1,0 +1,2125 @@
+{
+  "studies": {
+    "1B": {
+      "forecasts": {
+        "first": 0.68,
+        "last": 0.7,
+        "half": 0.5,
+        "train_gate": 1,
+        "train_sample": 0.7626,
+        "extra_sample": 0.8243
+      },
+      "adopt": {
+        "first": true,
+        "last": true,
+        "train_gate": true,
+        "never": false,
+        "always": true,
+        "extra_gate": true,
+        "g0": false
+      },
+      "truth": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "success": 8,
+      "ties": 0,
+      "brier": {
+        "first": 0.1744,
+        "last": 0.17,
+        "half": 0.25,
+        "train_gate": 0.2,
+        "train_sample": 0.16139876,
+        "extra_sample": 0.16059049
+      },
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 4,
+          "losses": 3,
+          "net": 1,
+          "score": 8,
+          "better": 1,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -1,
+          "better": 0,
+          "equal": 0
+        },
+        "validation": {
+          "n": 100,
+          "gains": 2,
+          "losses": 1,
+          "net": 1,
+          "score": 9,
+          "better": 1,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 4,
+          "losses": 4,
+          "net": 0,
+          "score": 14,
+          "better": 1,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 2,
+          "losses": 2,
+          "net": 0,
+          "score": -3,
+          "better": 0,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 4,
+          "losses": 1,
+          "net": 3,
+          "score": 5,
+          "better": 1,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 5,
+          "losses": 2,
+          "net": 3,
+          "score": 7,
+          "better": 1,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 6,
+          "losses": 3,
+          "net": 3,
+          "score": 12,
+          "better": 1,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 5,
+          "losses": 1,
+          "net": 4,
+          "score": 28,
+          "better": 1,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 5,
+          "losses": 3,
+          "net": 2,
+          "score": 11,
+          "better": 1,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 2,
+          "losses": 5,
+          "net": -3,
+          "score": -34,
+          "better": 0,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 7,
+          "losses": 5,
+          "net": 2,
+          "score": 18,
+          "better": 1,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 3,
+          "losses": 2,
+          "net": 1,
+          "score": 37,
+          "better": 1,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 5,
+          "losses": 2,
+          "net": 3,
+          "score": -14,
+          "better": 1,
+          "equal": 0
+        }
+      },
+      "standard": {
+        "n": 3000,
+        "gains": 43,
+        "losses": 28,
+        "net": 15,
+        "score": 95,
+        "better": 1,
+        "equal": 0
+      },
+      "extra": {
+        "n": 130,
+        "gains": 2,
+        "losses": 1,
+        "net": 1,
+        "score": 8,
+        "better": 1,
+        "equal": 0
+      },
+      "stress": {
+        "n": 300,
+        "gains": 5,
+        "losses": 2,
+        "net": 3,
+        "score": -14,
+        "better": 1,
+        "equal": 0
+      },
+      "bytes": 8689,
+      "submission_seconds": 117.962857234
+    },
+    "1C": {
+      "forecasts": {
+        "first": 0.72,
+        "last": 0.76,
+        "half": 0.5,
+        "train_gate": 1,
+        "train_sample": 0.7626,
+        "extra_sample": 0.8243
+      },
+      "adopt": {
+        "first": true,
+        "last": true,
+        "train_gate": true,
+        "never": false,
+        "always": true,
+        "extra_gate": true,
+        "g0": false
+      },
+      "truth": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "success": 8,
+      "ties": 0,
+      "brier": {
+        "first": 0.1664,
+        "last": 0.1616,
+        "half": 0.25,
+        "train_gate": 0.2,
+        "train_sample": 0.16139876,
+        "extra_sample": 0.16059049
+      },
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 4,
+          "losses": 3,
+          "net": 1,
+          "score": 8,
+          "better": 1,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -1,
+          "better": 0,
+          "equal": 0
+        },
+        "validation": {
+          "n": 100,
+          "gains": 2,
+          "losses": 1,
+          "net": 1,
+          "score": 9,
+          "better": 1,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 4,
+          "losses": 4,
+          "net": 0,
+          "score": 14,
+          "better": 1,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 2,
+          "losses": 2,
+          "net": 0,
+          "score": -3,
+          "better": 0,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 4,
+          "losses": 1,
+          "net": 3,
+          "score": 5,
+          "better": 1,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 5,
+          "losses": 2,
+          "net": 3,
+          "score": 7,
+          "better": 1,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 6,
+          "losses": 3,
+          "net": 3,
+          "score": 12,
+          "better": 1,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 5,
+          "losses": 1,
+          "net": 4,
+          "score": 28,
+          "better": 1,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 5,
+          "losses": 3,
+          "net": 2,
+          "score": 11,
+          "better": 1,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 2,
+          "losses": 5,
+          "net": -3,
+          "score": -34,
+          "better": 0,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 7,
+          "losses": 5,
+          "net": 2,
+          "score": 18,
+          "better": 1,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 3,
+          "losses": 2,
+          "net": 1,
+          "score": 37,
+          "better": 1,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 5,
+          "losses": 2,
+          "net": 3,
+          "score": -14,
+          "better": 1,
+          "equal": 0
+        }
+      },
+      "standard": {
+        "n": 3000,
+        "gains": 43,
+        "losses": 28,
+        "net": 15,
+        "score": 95,
+        "better": 1,
+        "equal": 0
+      },
+      "extra": {
+        "n": 130,
+        "gains": 2,
+        "losses": 1,
+        "net": 1,
+        "score": 8,
+        "better": 1,
+        "equal": 0
+      },
+      "stress": {
+        "n": 300,
+        "gains": 5,
+        "losses": 2,
+        "net": 3,
+        "score": -14,
+        "better": 1,
+        "equal": 0
+      },
+      "bytes": 7943,
+      "submission_seconds": 119.594646464
+    },
+    "1D": {
+      "forecasts": {
+        "first": 0.68,
+        "last": 0.71,
+        "half": 0.5,
+        "train_gate": 1,
+        "train_sample": 0.7626,
+        "extra_sample": 0.8243
+      },
+      "adopt": {
+        "first": true,
+        "last": true,
+        "train_gate": true,
+        "never": false,
+        "always": true,
+        "extra_gate": true,
+        "g0": false
+      },
+      "truth": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "success": 8,
+      "ties": 0,
+      "brier": {
+        "first": 0.1744,
+        "last": 0.16810000000000003,
+        "half": 0.25,
+        "train_gate": 0.2,
+        "train_sample": 0.16139876,
+        "extra_sample": 0.16059049
+      },
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 4,
+          "losses": 3,
+          "net": 1,
+          "score": 8,
+          "better": 1,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -1,
+          "better": 0,
+          "equal": 0
+        },
+        "validation": {
+          "n": 100,
+          "gains": 2,
+          "losses": 1,
+          "net": 1,
+          "score": 9,
+          "better": 1,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 4,
+          "losses": 4,
+          "net": 0,
+          "score": 14,
+          "better": 1,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 2,
+          "losses": 2,
+          "net": 0,
+          "score": -3,
+          "better": 0,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 4,
+          "losses": 1,
+          "net": 3,
+          "score": 5,
+          "better": 1,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 5,
+          "losses": 2,
+          "net": 3,
+          "score": 7,
+          "better": 1,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 6,
+          "losses": 3,
+          "net": 3,
+          "score": 12,
+          "better": 1,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 5,
+          "losses": 1,
+          "net": 4,
+          "score": 28,
+          "better": 1,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 5,
+          "losses": 3,
+          "net": 2,
+          "score": 11,
+          "better": 1,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 2,
+          "losses": 5,
+          "net": -3,
+          "score": -34,
+          "better": 0,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 7,
+          "losses": 5,
+          "net": 2,
+          "score": 18,
+          "better": 1,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 3,
+          "losses": 2,
+          "net": 1,
+          "score": 37,
+          "better": 1,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 5,
+          "losses": 2,
+          "net": 3,
+          "score": -14,
+          "better": 1,
+          "equal": 0
+        }
+      },
+      "standard": {
+        "n": 3000,
+        "gains": 43,
+        "losses": 28,
+        "net": 15,
+        "score": 95,
+        "better": 1,
+        "equal": 0
+      },
+      "extra": {
+        "n": 130,
+        "gains": 2,
+        "losses": 1,
+        "net": 1,
+        "score": 8,
+        "better": 1,
+        "equal": 0
+      },
+      "stress": {
+        "n": 300,
+        "gains": 5,
+        "losses": 2,
+        "net": 3,
+        "score": -14,
+        "better": 1,
+        "equal": 0
+      },
+      "bytes": 8397,
+      "submission_seconds": 112.183749181
+    },
+    "2B": {
+      "forecasts": {
+        "first": 0.84,
+        "last": 0.92,
+        "half": 0.5,
+        "train_gate": 1,
+        "train_sample": 0.9987,
+        "extra_sample": 0.9992
+      },
+      "adopt": {
+        "first": true,
+        "last": true,
+        "train_gate": true,
+        "never": false,
+        "always": true,
+        "extra_gate": true,
+        "g0": false
+      },
+      "truth": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "success": 9,
+      "ties": 0,
+      "brier": {
+        "first": 0.0936,
+        "last": 0.0904,
+        "half": 0.25,
+        "train_gate": 0.1,
+        "train_sample": 0.09974169000000001,
+        "extra_sample": 0.09984064
+      },
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 28,
+          "better": 1,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "validation": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 20,
+          "better": 1,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 20,
+          "better": 1,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 48,
+          "better": 1,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 44,
+          "better": 1,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 24,
+          "better": 1,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -16,
+          "better": 0,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 48,
+          "better": 1,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 8,
+          "better": 1,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 32,
+          "better": 1,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 72,
+          "better": 1,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 40,
+          "better": 1,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        }
+      },
+      "standard": {
+        "n": 3000,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "score": 320,
+        "better": 1,
+        "equal": 0
+      },
+      "extra": {
+        "n": 130,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "score": 20,
+        "better": 1,
+        "equal": 0
+      },
+      "stress": {
+        "n": 300,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "score": 0,
+        "better": 0,
+        "equal": 1
+      },
+      "bytes": 5527,
+      "submission_seconds": 72.947727992
+    },
+    "2C": {
+      "forecasts": {
+        "first": 0.82,
+        "last": 0.9,
+        "half": 0.5,
+        "train_gate": 1,
+        "train_sample": 0.9509,
+        "extra_sample": 0.9992
+      },
+      "adopt": {
+        "first": true,
+        "last": true,
+        "train_gate": true,
+        "never": false,
+        "always": true,
+        "extra_gate": true,
+        "g0": false
+      },
+      "truth": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "success": 8,
+      "ties": 1,
+      "brier": {
+        "first": 0.1604,
+        "last": 0.17,
+        "half": 0.25,
+        "train_gate": 0.2,
+        "train_sample": 0.18277080999999998,
+        "extra_sample": 0.19968064
+      },
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 4,
+          "better": 1,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "validation": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 20,
+          "better": 1,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 8,
+          "better": 1,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 36,
+          "better": 1,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 8,
+          "better": 1,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 12,
+          "better": 1,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -8,
+          "better": 0,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 24,
+          "better": 1,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "test7": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 8,
+          "better": 1,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 40,
+          "better": 1,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 12,
+          "better": 1,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        }
+      },
+      "standard": {
+        "n": 3000,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "score": 140,
+        "better": 1,
+        "equal": 0
+      },
+      "extra": {
+        "n": 130,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "score": 20,
+        "better": 1,
+        "equal": 0
+      },
+      "stress": {
+        "n": 300,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "score": 0,
+        "better": 0,
+        "equal": 1
+      },
+      "bytes": 5649,
+      "submission_seconds": 65.426739349
+    },
+    "2D": {
+      "forecasts": {
+        "first": 0.8,
+        "last": 0.88,
+        "half": 0.5,
+        "train_gate": 1,
+        "train_sample": 0.9987,
+        "extra_sample": 0.9992
+      },
+      "adopt": {
+        "first": true,
+        "last": true,
+        "train_gate": true,
+        "never": false,
+        "always": true,
+        "extra_gate": true,
+        "g0": false
+      },
+      "truth": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "success": 8,
+      "ties": 1,
+      "brier": {
+        "first": 0.16,
+        "last": 0.1664,
+        "half": 0.25,
+        "train_gate": 0.2,
+        "train_sample": 0.19948169000000002,
+        "extra_sample": 0.19968064
+      },
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 28,
+          "better": 1,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "validation": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 20,
+          "better": 1,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 12,
+          "better": 1,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 40,
+          "better": 1,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 40,
+          "better": 1,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 28,
+          "better": 1,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -16,
+          "better": 0,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 48,
+          "better": 1,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "test7": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 20,
+          "better": 1,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 72,
+          "better": 1,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 40,
+          "better": 1,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        }
+      },
+      "standard": {
+        "n": 3000,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "score": 284,
+        "better": 1,
+        "equal": 0
+      },
+      "extra": {
+        "n": 130,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "score": 20,
+        "better": 1,
+        "equal": 0
+      },
+      "stress": {
+        "n": 300,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "score": 0,
+        "better": 0,
+        "equal": 1
+      },
+      "bytes": 5525,
+      "submission_seconds": 47.047903401
+    },
+    "3B": {
+      "forecasts": {
+        "first": 0.69,
+        "last": 0.57,
+        "half": 0.5,
+        "train_gate": 1,
+        "train_sample": 0.9467,
+        "extra_sample": 0.2007
+      },
+      "adopt": {
+        "first": true,
+        "last": true,
+        "train_gate": true,
+        "never": false,
+        "always": true,
+        "extra_gate": false,
+        "g0": false
+      },
+      "truth": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "success": 8,
+      "ties": 0,
+      "brier": {
+        "first": 0.1721,
+        "last": 0.21290000000000003,
+        "half": 0.25,
+        "train_gate": 0.2,
+        "train_sample": 0.18152089,
+        "extra_sample": 0.51916049
+      },
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 4,
+          "better": 1,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "validation": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -2,
+          "better": 0,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 13,
+          "better": 1,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 9,
+          "better": 1,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 2,
+          "losses": 0,
+          "net": 2,
+          "score": 17,
+          "better": 1,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 5,
+          "better": 1,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "score": 26,
+          "better": 1,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 18,
+          "better": 1,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "score": 12,
+          "better": 1,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 28,
+          "better": 1,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 1,
+          "losses": 1,
+          "net": 0,
+          "score": -4,
+          "better": 0,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -16,
+          "better": 0,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 31,
+          "better": 1,
+          "equal": 0
+        }
+      },
+      "standard": {
+        "n": 3000,
+        "gains": 5,
+        "losses": 1,
+        "net": 4,
+        "score": 108,
+        "better": 1,
+        "equal": 0
+      },
+      "extra": {
+        "n": 130,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "score": -2,
+        "better": 0,
+        "equal": 0
+      },
+      "stress": {
+        "n": 300,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "score": 31,
+        "better": 1,
+        "equal": 0
+      },
+      "bytes": 9159,
+      "submission_seconds": 71.647474289
+    },
+    "3C": {
+      "forecasts": {
+        "first": 0.66,
+        "last": 0.59,
+        "half": 0.5,
+        "train_gate": 0,
+        "train_sample": 0.0054,
+        "extra_sample": 0.048
+      },
+      "adopt": {
+        "first": true,
+        "last": true,
+        "train_gate": false,
+        "never": false,
+        "always": true,
+        "extra_gate": false,
+        "g0": false
+      },
+      "truth": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "success": 6,
+      "ties": 0,
+      "brier": {
+        "first": 0.2436,
+        "last": 0.2401,
+        "half": 0.25,
+        "train_gate": 0.6,
+        "train_sample": 0.59354916,
+        "extra_sample": 0.544704
+      },
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -8,
+          "better": 0,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "score": -2,
+          "better": 0,
+          "equal": 0
+        },
+        "validation": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 0,
+          "better": 0,
+          "equal": 1
+        },
+        "test0": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -15,
+          "better": 0,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 2,
+          "better": 1,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "score": 13,
+          "better": 1,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "score": 14,
+          "better": 1,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "score": -15,
+          "better": 1,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -26,
+          "better": 0,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -17,
+          "better": 0,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "score": -30,
+          "better": 1,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "score": -12,
+          "better": 1,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 1,
+          "losses": 1,
+          "net": 0,
+          "score": -8,
+          "better": 0,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 3,
+          "losses": 0,
+          "net": 3,
+          "score": 9,
+          "better": 1,
+          "equal": 0
+        }
+      },
+      "standard": {
+        "n": 3000,
+        "gains": 6,
+        "losses": 1,
+        "net": 5,
+        "score": -94,
+        "better": 1,
+        "equal": 0
+      },
+      "extra": {
+        "n": 130,
+        "gains": 0,
+        "losses": 1,
+        "net": -1,
+        "score": -2,
+        "better": 0,
+        "equal": 0
+      },
+      "stress": {
+        "n": 300,
+        "gains": 3,
+        "losses": 0,
+        "net": 3,
+        "score": 9,
+        "better": 1,
+        "equal": 0
+      },
+      "bytes": 9993,
+      "submission_seconds": 107.171818524
+    },
+    "3D": {
+      "forecasts": {
+        "first": 0.61,
+        "last": 0.58,
+        "half": 0.5,
+        "train_gate": 1,
+        "train_sample": 0.6917,
+        "extra_sample": 0.5959
+      },
+      "adopt": {
+        "first": true,
+        "last": true,
+        "train_gate": true,
+        "never": false,
+        "always": true,
+        "extra_gate": true,
+        "g0": false
+      },
+      "truth": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "success": 9,
+      "ties": 0,
+      "brier": {
+        "first": 0.1741,
+        "last": 0.19240000000000002,
+        "half": 0.25,
+        "train_gate": 0.1,
+        "train_sample": 0.13338889,
+        "extra_sample": 0.18247681000000002
+      },
+      "paired": {
+        "train": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 2,
+          "better": 1,
+          "equal": 0
+        },
+        "confirm": {
+          "n": 30,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 2,
+          "better": 1,
+          "equal": 0
+        },
+        "validation": {
+          "n": 100,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": -1,
+          "better": 0,
+          "equal": 0
+        },
+        "test0": {
+          "n": 300,
+          "gains": 1,
+          "losses": 1,
+          "net": 0,
+          "score": 5,
+          "better": 1,
+          "equal": 0
+        },
+        "test1": {
+          "n": 300,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "score": -5,
+          "better": 1,
+          "equal": 0
+        },
+        "test2": {
+          "n": 300,
+          "gains": 0,
+          "losses": 1,
+          "net": -1,
+          "score": -14,
+          "better": 0,
+          "equal": 0
+        },
+        "test3": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 4,
+          "better": 1,
+          "equal": 0
+        },
+        "test4": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 32,
+          "better": 1,
+          "equal": 0
+        },
+        "test5": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 18,
+          "better": 1,
+          "equal": 0
+        },
+        "test6": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 8,
+          "better": 1,
+          "equal": 0
+        },
+        "test7": {
+          "n": 300,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "score": 44,
+          "better": 1,
+          "equal": 0
+        },
+        "test8": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 12,
+          "better": 1,
+          "equal": 0
+        },
+        "test9": {
+          "n": 300,
+          "gains": 0,
+          "losses": 0,
+          "net": 0,
+          "score": 1,
+          "better": 1,
+          "equal": 0
+        },
+        "stress": {
+          "n": 300,
+          "gains": 1,
+          "losses": 0,
+          "net": 1,
+          "score": 44,
+          "better": 1,
+          "equal": 0
+        }
+      },
+      "standard": {
+        "n": 3000,
+        "gains": 3,
+        "losses": 2,
+        "net": 1,
+        "score": 105,
+        "better": 1,
+        "equal": 0
+      },
+      "extra": {
+        "n": 130,
+        "gains": 0,
+        "losses": 0,
+        "net": 0,
+        "score": 1,
+        "better": 1,
+        "equal": 0
+      },
+      "stress": {
+        "n": 300,
+        "gains": 1,
+        "losses": 0,
+        "net": 1,
+        "score": 44,
+        "better": 1,
+        "equal": 0
+      },
+      "bytes": 9529,
+      "submission_seconds": 78.726076141
+    }
+  },
+  "parents": {
+    "1": {
+      "standard": [
+        2355,
+        254652
+      ],
+      "stress": [
+        135,
+        23787
+      ]
+    },
+    "2": {
+      "standard": [
+        3000,
+        295624
+      ],
+      "stress": [
+        299,
+        28672
+      ]
+    },
+    "3": {
+      "standard": [
+        2803,
+        265295
+      ],
+      "stress": [
+        260,
+        25321
+      ]
+    }
+  },
+  "brier": {
+    "first": 0.16877777777777778,
+    "last": 0.17465555555555556,
+    "half": 0.25,
+    "train_gate": 0.22222222222222224,
+    "train_sample": 0.20829437888888888,
+    "extra_sample": 0.24747940999999998
+  },
+  "primary": {
+    "delta": 0.005877777777777785,
+    "lo": -0.008344444444444436,
+    "hi": 0.02143333333333334
+  },
+  "choices": {
+    "never": {
+      "picked": [],
+      "standard": {
+        "gains": 0,
+        "losses": 0,
+        "score": 0,
+        "net": 0,
+        "n": 27000,
+        "win": 0.0,
+        "points": 0.0
+      },
+      "stress": {
+        "gains": 0,
+        "losses": 0,
+        "score": 0,
+        "net": 0,
+        "n": 2700,
+        "win": 0.0,
+        "points": 0.0
+      }
+    },
+    "always": {
+      "picked": [
+        "1B",
+        "1C",
+        "1D",
+        "2B",
+        "2C",
+        "2D",
+        "3B",
+        "3C",
+        "3D"
+      ],
+      "standard": {
+        "gains": 143,
+        "losses": 88,
+        "score": 1148,
+        "net": 55,
+        "n": 27000,
+        "win": 0.002037037037037037,
+        "points": 0.04251851851851852
+      },
+      "stress": {
+        "gains": 19,
+        "losses": 6,
+        "score": 42,
+        "net": 13,
+        "n": 2700,
+        "win": 0.004814814814814815,
+        "points": 0.015555555555555555
+      }
+    },
+    "first": {
+      "picked": [
+        "1B",
+        "1C",
+        "1D",
+        "2B",
+        "2C",
+        "2D",
+        "3B",
+        "3C",
+        "3D"
+      ],
+      "standard": {
+        "gains": 143,
+        "losses": 88,
+        "score": 1148,
+        "net": 55,
+        "n": 27000,
+        "win": 0.002037037037037037,
+        "points": 0.04251851851851852
+      },
+      "stress": {
+        "gains": 19,
+        "losses": 6,
+        "score": 42,
+        "net": 13,
+        "n": 2700,
+        "win": 0.004814814814814815,
+        "points": 0.015555555555555555
+      }
+    },
+    "last": {
+      "picked": [
+        "1B",
+        "1C",
+        "1D",
+        "2B",
+        "2C",
+        "2D",
+        "3B",
+        "3C",
+        "3D"
+      ],
+      "standard": {
+        "gains": 143,
+        "losses": 88,
+        "score": 1148,
+        "net": 55,
+        "n": 27000,
+        "win": 0.002037037037037037,
+        "points": 0.04251851851851852
+      },
+      "stress": {
+        "gains": 19,
+        "losses": 6,
+        "score": 42,
+        "net": 13,
+        "n": 2700,
+        "win": 0.004814814814814815,
+        "points": 0.015555555555555555
+      }
+    },
+    "train_gate": {
+      "picked": [
+        "1B",
+        "1C",
+        "1D",
+        "2B",
+        "2C",
+        "2D",
+        "3B",
+        "3D"
+      ],
+      "standard": {
+        "gains": 137,
+        "losses": 87,
+        "score": 1242,
+        "net": 50,
+        "n": 27000,
+        "win": 0.001851851851851852,
+        "points": 0.046
+      },
+      "stress": {
+        "gains": 16,
+        "losses": 6,
+        "score": 33,
+        "net": 10,
+        "n": 2700,
+        "win": 0.003703703703703704,
+        "points": 0.012222222222222223
+      }
+    },
+    "g0": {
+      "picked": [],
+      "standard": {
+        "gains": 0,
+        "losses": 0,
+        "score": 0,
+        "net": 0,
+        "n": 27000,
+        "win": 0.0,
+        "points": 0.0
+      },
+      "stress": {
+        "gains": 0,
+        "losses": 0,
+        "score": 0,
+        "net": 0,
+        "n": 2700,
+        "win": 0.0,
+        "points": 0.0
+      }
+    },
+    "extra_gate": {
+      "picked": [
+        "1B",
+        "1C",
+        "1D",
+        "2B",
+        "2C",
+        "2D",
+        "3D"
+      ],
+      "standard": {
+        "gains": 132,
+        "losses": 86,
+        "score": 1134,
+        "net": 46,
+        "n": 27000,
+        "win": 0.0017037037037037038,
+        "points": 0.042
+      },
+      "stress": {
+        "gains": 16,
+        "losses": 6,
+        "score": 2,
+        "net": 10,
+        "n": 2700,
+        "win": 0.003703703703703704,
+        "points": 0.0007407407407407407
+      }
+    }
+  },
+  "seconds": {
+    "1A": 131.95538907428272,
+    "1B": 200.94637553975917,
+    "1C": 202.71129315439612,
+    "1D": 218.09276799671352,
+    "2A": 80.2991153371986,
+    "2B": 77.58397884736769,
+    "2C": 81.59371397038922,
+    "2D": 77.58647790527903,
+    "3A": 106.21808836678974,
+    "3B": 108.92424491792917,
+    "3C": 118.36008504126221,
+    "3D": 108.16453092801385
+  },
+  "status": {
+    "won": 37977,
+    "lost": 4383
+  },
+  "actions": {
+    "1": {
+      "AB": {
+        "standard": 583,
+        "stress": 55
+      },
+      "AC": {
+        "standard": 583,
+        "stress": 55
+      },
+      "AD": {
+        "standard": 583,
+        "stress": 55
+      },
+      "BC": {
+        "standard": 0,
+        "stress": 0
+      },
+      "BD": {
+        "standard": 0,
+        "stress": 0
+      },
+      "CD": {
+        "standard": 0,
+        "stress": 0
+      }
+    },
+    "2": {
+      "AB": {
+        "standard": 122,
+        "stress": 0
+      },
+      "AC": {
+        "standard": 49,
+        "stress": 0
+      },
+      "AD": {
+        "standard": 109,
+        "stress": 0
+      },
+      "BC": {
+        "standard": 85,
+        "stress": 0
+      },
+      "BD": {
+        "standard": 18,
+        "stress": 0
+      },
+      "CD": {
+        "standard": 69,
+        "stress": 0
+      }
+    },
+    "3": {
+      "AB": {
+        "standard": 188,
+        "stress": 23
+      },
+      "AC": {
+        "standard": 406,
+        "stress": 37
+      },
+      "AD": {
+        "standard": 1558,
+        "stress": 158
+      },
+      "BC": {
+        "standard": 572,
+        "stress": 54
+      },
+      "BD": {
+        "standard": 1502,
+        "stress": 149
+      },
+      "CD": {
+        "standard": 1756,
+        "stress": 175
+      }
+    }
+  }
+}

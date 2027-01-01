@@ -1,0 +1,516 @@
+{
+  "rows": [
+    {
+      "status": "won",
+      "score": 88,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 94,
+      "steps": 12
+    },
+    {
+      "status": "lost",
+      "score": 76,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 93,
+      "steps": 12
+    },
+    {
+      "status": "lost",
+      "score": 79,
+      "steps": 12
+    },
+    {
+      "status": "lost",
+      "score": 80,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 95,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 93,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 86,
+      "steps": 12
+    },
+    {
+      "status": "lost",
+      "score": 75,
+      "steps": 12
+    },
+    {
+      "status": "lost",
+      "score": 78,
+      "steps": 12
+    },
+    {
+      "status": "lost",
+      "score": 80,
+      "steps": 12
+    },
+    {
+      "status": "lost",
+      "score": 79,
+      "steps": 12
+    },
+    {
+      "status": "lost",
+      "score": 77,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 81,
+      "steps": 12
+    },
+    {
+      "status": "lost",
+      "score": 74,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 91,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 95,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 96,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 86,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 91,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 96,
+      "steps": 12
+    },
+    {
+      "status": "lost",
+      "score": 79,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 89,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 87,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 82,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 86,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 82,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 85,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 84,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 84,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 84,
+      "steps": 12
+    },
+    {
+      "status": "lost",
+      "score": 75,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 93,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 81,
+      "steps": 12
+    },
+    {
+      "status": "lost",
+      "score": 80,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 93,
+      "steps": 12
+    },
+    {
+      "status": "lost",
+      "score": 76,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 84,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 87,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 96,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 99,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 81,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 93,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 83,
+      "steps": 12
+    },
+    {
+      "status": "lost",
+      "score": 79,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 95,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 86,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 81,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 86,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 84,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 81,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 88,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 90,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 83,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 100,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 81,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 86,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 87,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 93,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 89,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 88,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 86,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 82,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 85,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 86,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 81,
+      "steps": 12
+    },
+    {
+      "status": "lost",
+      "score": 76,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 95,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 93,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 82,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 84,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 86,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 81,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 90,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 95,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 84,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 81,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 94,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 93,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 89,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 87,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 81,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 83,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 82,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 84,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 84,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 84,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 95,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 91,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 83,
+      "steps": 12
+    },
+    {
+      "status": "lost",
+      "score": 75,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 89,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 82,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 82,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 95,
+      "steps": 12
+    },
+    {
+      "status": "lost",
+      "score": 70,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 90,
+      "steps": 12
+    },
+    {
+      "status": "won",
+      "score": 89,
+      "steps": 12
+    },
+    {
+      "status": "lost",
+      "score": 75,
+      "steps": 12
+    }
+  ],
+  "examples": [
+    2,
+    4,
+    5,
+    9,
+    10,
+    11,
+    0,
+    1,
+    3
+  ],
+  "parent": "6e2b320f8bf436cacf5ad1095f3ec623c4f0d77bf6f65d955935ef8a0f0e6d79"
+}

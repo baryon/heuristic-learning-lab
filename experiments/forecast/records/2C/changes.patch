@@ -1,0 +1,48 @@
+--- parent.py
++++ candidate.py
+@@ -1,5 +1,7 @@
+-# Points are in units of four. A terminal win is worth more than the
+-# largest possible score difference over the entire tree of hidden winds.
++# Score units are four points. In standard mode the primary value is
++# score + 1024 per win. Reserve the low part for wins to break ties.
++WIN_UNITS = 1024
++SCALE = 4**8 + 1
+ PINK = b'\xff\x68\xdb'
+ WHITE = b'\xff\xff\xff'
+ GREEN = b'\x80\xfd\x54'
+@@ -19,10 +21,13 @@
+     # One integer contains a vector indexed by the uncapped star tally.
+     # 0..27 covers all attainable totals. In standard mode concatenate
+     # three such vectors for the three possible values of the next wind.
+-    width = 38 if standard else 48
++    width = 44 if standard else 48
+     block = width * 28
+     mask = (1 << block) - 1
+-    bonus = 25 * (4**8 if standard else 5**9) + 1
++    # A single standard field is bounded by
++    # ((25 + WIN_UNITS) * SCALE + 1) * 4**8 < 2**43.
++    scale = SCALE if standard else 1
++    bonus = WIN_UNITS*SCALE + 1 if standard else 25*5**9 + 1
+     high = sum(1 << (i*width+width-1) for i in range(84 if standard else 28))
+ 
+     def larger(x, y):
+@@ -43,7 +48,7 @@
+ 
+     # After entering row 10 no further wind exists. Only the lowest
+     # vector is filled so average() passes this row through unchanged.
+-    terminal = [sum((min(s, 18) + land*(7 + bonus*(s >= 13))) << (s*width)
++    terminal = [sum(((min(s, 18) + land*7)*scale + land*bonus*(s >= 13)) << (s*width)
+                     for s in range(28)) for land in (0, 1)]
+     table = [None]*11
+     table[10] = [terminal[int(tile(c, 10) == GREEN)] for c in range(9) for _ in range(12)]
+@@ -134,5 +139,9 @@
+             if value > best:
+                 best, move, col = value, [a, j], dest // 12
+     denom = 4**max(0, 8-r) if standard else 5**(9-r)
+-    chance, score = divmod(best, bonus)
++    if standard:
++        utility, chance = divmod(best, SCALE)
++        score = utility - WIN_UNITS*chance
++    else:
++        chance, score = divmod(best, bonus)
+     return move, f'进入第{r+1}排，目标列{col}，预计胜率{chance/denom:.1%}，均分{4*score/denom:.2f}'

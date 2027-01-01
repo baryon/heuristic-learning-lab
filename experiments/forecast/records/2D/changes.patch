@@ -1,0 +1,32 @@
+--- parent.py
++++ candidate.py
+@@ -1,5 +1,5 @@
+-# Points are in units of four. A terminal win is worth more than the
+-# largest possible score difference over the entire tree of hidden winds.
++# Points are in units of four. Standard mode adds 512 real points for
++# a win. Pressure mode keeps the original lexicographic objective.
+ PINK = b'\xff\x68\xdb'
+ WHITE = b'\xff\xff\xff'
+ GREEN = b'\x80\xfd\x54'
+@@ -19,10 +19,11 @@
+     # One integer contains a vector indexed by the uncapped star tally.
+     # 0..27 covers all attainable totals. In standard mode concatenate
+     # three such vectors for the three possible values of the next wind.
+-    width = 38 if standard else 48
++    # Standard fields hold at most (25 + 128)*4**8 < 2**24.
++    width = 25 if standard else 48
+     block = width * 28
+     mask = (1 << block) - 1
+-    bonus = 25 * (4**8 if standard else 5**9) + 1
++    bonus = 128 if standard else 25 * 5**9 + 1
+     high = sum(1 << (i*width+width-1) for i in range(84 if standard else 28))
+ 
+     def larger(x, y):
+@@ -134,5 +135,7 @@
+             if value > best:
+                 best, move, col = value, [a, j], dest // 12
+     denom = 4**max(0, 8-r) if standard else 5**(9-r)
++    if standard:
++        return move, f'进入第{r+1}排，目标列{col}，含胜局奖励512分的期望值{4*best/denom:.2f}'
+     chance, score = divmod(best, bonus)
+     return move, f'进入第{r+1}排，目标列{col}，预计胜率{chance/denom:.1%}，均分{4*score/denom:.2f}'
