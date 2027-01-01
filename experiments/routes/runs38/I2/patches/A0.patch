@@ -1,0 +1,124 @@
+--- parent
++++ A0
+@@ -1 +1,3 @@
+-"""只比较当前四个列首与串尾的接法。"""
++"""串珠换纹。全盘可见，逐状态求出剩余原始分的最大值。"""
++
++_plan = []
+@@ -4 +6 @@
+-def decide(rgb):
++def _read(rgb):
+@@ -6 +8 @@
+-        i = 3 * (21 * y + x)
++        i = (y * 21 + x) * 3
+@@ -11,3 +13,5 @@
+-        pattern = tuple(pixel(x + dx, y + dy) == color
+-                        for dy in (-1, 0, 1) for dx in (-1, 0, 1))
+-        return color, pattern
++        if color == b'\x10\x18\x27':
++            return None
++        shape = tuple(pixel(x + dx, y + dy) == color
++                      for dy in (-1, 0, 1) for dx in (-1, 0, 1))
++        return color, shape
+@@ -15,19 +19,82 @@
+-    last_color, last_shape = bead(2, 2)
+-    previous = pixel(17, 2)
+-    chosen, reason, best = 0, '当前无可接珠。', -1
+-    for c in range(4):
+-        color, shape = bead(2 + 5 * c, 7)
+-        if color == b'\x10\x18\x27':
+-            continue
+-        same_color = color == last_color
+-        same_shape = shape == last_shape
+-        if same_color == same_shape:
+-            gain, message = 0, '没有能得分的接法，取最左非空列。'
+-        else:
+-            link = b'\x53\xe4\xe4' if same_color else b'\xff\x9f\x48'
+-            gain = 4 if previous == link else 6
+-            name = '同色' if same_color else '同纹'
+-            message = name + '衔接，本步可得' + str(gain) + '原始分。'
+-        if gain > best:
+-            chosen, reason, best = c, message, gain
+-    return chosen, reason
++    columns = []
++    for x in (2, 7, 12, 17):
++        col = []
++        for y in (7, 12, 17, 22):
++            item = bead(x, y)
++            if item is None:
++                break
++            col.append(item)
++        columns.append(tuple(col))
++    prev = {b'\x53\xe4\xe4': 1, b'\xff\x9f\x48': 2}.get(pixel(17, 2), 0)
++    return tuple(columns), bead(2, 2), prev
++
++
++def _solve(columns, tail, prev):
++    # 每颗珠子在本次规划中有固定位置编号，0 代表当前串尾。
++    beads = [tail]
++    ids = []
++    for col in columns:
++        start = len(beads)
++        beads.extend(col)
++        ids.append(tuple(range(start, len(beads))))
++
++    links = []
++    for color, shape in beads:
++        row = []
++        for c, s in beads:
++            if (c == color) == (s == shape):
++                row.append(0)
++            else:
++                row.append(1 if c == color else 2)
++        links.append(row)
++    gains = ((0, 6, 6), (0, 4, 6), (0, 6, 4))
++    memo = {}
++
++    def best(pos, last, previous):
++        key = pos, last, previous
++        saved = memo.get(key)
++        if saved is not None:
++            return saved[0]
++        value, move = -1, -1
++        for c, i in enumerate(pos):
++            if i == len(ids[c]):
++                continue
++            nxt = ids[c][i]
++            kind = links[last][nxt]
++            after = pos[:c] + (i + 1,) + pos[c + 1:]
++            total = gains[previous][kind] + best(after, nxt, kind)
++            if total > value:
++                value, move = total, c
++        if move == -1:
++            value = 0
++        memo[key] = value, move
++        return value
++
++    pos, last = (0, 0, 0, 0), 0
++    best(pos, last, prev)
++    path = []
++    while True:
++        value, move = memo[pos, last, prev]
++        if move < 0:
++            break
++        nxt = ids[move][pos[move]]
++        kind = links[last][nxt]
++        gain = gains[prev][kind]
++        reason = ('换珠', '同色', '同纹')[kind] + '，本步得' + str(gain)
++        reason += '分，含本步余程最高' + str(value) + '原始分。'
++        remaining = tuple(col[i:] for col, i in zip(columns, pos))
++        path.append(((remaining, beads[last], prev), (move, reason)))
++        pos = pos[:move] + (pos[move] + 1,) + pos[move + 1:]
++        last, prev = nxt, kind
++    memo.clear()
++    return path
++
++
++def decide(rgb):
++    state = _read(rgb)
++    if not _plan or _plan[-1][0] != state:
++        _plan.clear()
++        _plan.extend(reversed(_solve(*state)))
++    if not _plan:
++        return 0, '已取完全部珠子。'
++    return _plan.pop()[1]
