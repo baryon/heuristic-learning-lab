@@ -1,0 +1,36 @@
+Python 3.14.4
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+test_bound (__main__.Tests.test_bound) ... ok
+test_paired (__main__.Tests.test_paired) ... ok
+test_precommit (__main__.Tests.test_precommit) ... ok
+test_prior (__main__.Tests.test_prior) ... ok
+test_worker (__main__.Tests.test_worker) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.809s
+
+OK
+2400 new devices from 4848 eligible
+A 2400 trials 0 errors
+P 2400 trials 0 errors
+F 2400 trials 0 errors
+R 2400 trials 0 errors
+stress 2 [664, 542, 181, 272] {'better': 219, 'worse': 97, 'net': 122, 'pp': 10.166666666666666, 'ci': [7.333333333333333, 13.0], 'halves': [52, 70]}
+stress 3 [1104, 900, 232, 452] {'better': 237, 'worse': 33, 'net': 204, 'pp': 17.0, 'ci': [14.416666666666666, 19.5], 'halves': [96, 108]}
+stress 4 [1192, 1079, 278, 615] {'better': 117, 'worse': 4, 'net': 113, 'pp': 9.416666666666666, 'ci': [7.75, 11.166666666666666], 'halves': [54, 59]}
+standard 2 [647, 532, 219, 292] {'better': 208, 'worse': 93, 'net': 115, 'pp': 9.583333333333334, 'ci': [6.833333333333333, 12.416666666666666], 'halves': [63, 52]}
+standard 3 [1083, 878, 274, 464] {'better': 246, 'worse': 41, 'net': 205, 'pp': 17.083333333333332, 'ci': [14.583333333333334, 19.583333333333332], 'halves': [96, 109]}
+standard 4 [1190, 1086, 320, 626] {'better': 108, 'worse': 4, 'net': 104, 'pp': 8.666666666666666, 'ci': [7.083333333333333, 10.333333333333334], 'halves': [46, 58]}
+3298 nonempty initial classes, fixed-design optima computed
+174528 {'2': {'A': 95996, 'perfect_adaptive_decoder': 109285, 'unique': 70274, 'preplanned_ceiling': 100586}, '3': {'A': 160574, 'perfect_adaptive_decoder': 164297, 'unique': 155132, 'preplanned_ceiling': 150027}, '4': {'A': 173191, 'perfect_adaptive_decoder': 173635, 'unique': 172749, 'preplanned_ceiling': 168417}}
+unpruned combinations 645289978
+{'2': {'correct': 95996, 'outside_factory': 1518, 'excluded': 11771}, '3': {'correct': 160574, 'outside_factory': 660, 'excluded': 3063}, '4': {'correct': 173191, 'outside_factory': 95, 'excluded': 349}}
+adaptivity.html 781225
+T40 verified 9600 trials 28800 budget outcomes
+verified 1 5400 {'A': 'A1', 'B': 'B1', 'C': 'C0'}
+verified 2 6000 {'A': 'A1', 'B': 'B1', 'C': 'C1'}
+{'exact': 27.833333333333336, 'unseen': 6.329166666666667, 'wins': 4.333333333333333}
+explicit 6 matched of 6
+natural 6 matched of 6
+induction.html 3947581 504504
+T39 11400 episodes 1640 distinct evaluation devices
