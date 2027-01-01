@@ -1,0 +1,1 @@
+{"ok":true,"data":{"version":"codex-cli 0.180.0","name":"play-cloud-gap","scope":"repo","enabled":true,"path":".agents/skills/play-cloud-gap/SKILL.md","methods":["initialize","initialized","skills/list"]}}

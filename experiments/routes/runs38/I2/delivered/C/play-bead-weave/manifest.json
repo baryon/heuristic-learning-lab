@@ -1,0 +1,24 @@
+{
+  "version": "C0",
+  "route": "code",
+  "weights": {
+    "parameters": 0,
+    "bytes": 0
+  },
+  "runtime": [
+    "Python >= 3.10",
+    "Linux libseccomp.so.2 for filtered workers"
+  ],
+  "task": {
+    "task.json": "367319f5d91c6693d4244724c15fe269c44e6afe0b158c50b4d19ca517ce5039",
+    "judge.py": "4371ffee3dbeb65002be8d5f5809c259d9b994ca28c88baed970b1ee6c12d9ba"
+  },
+  "files": {
+    "SKILL.md": "abab3fee0cab751e32b2c4639afbaf48b854d996e5318967e07a19cff5a9104a",
+    "scripts/check.py": "933ddaada7982ad9151d8b5cc6ad129aaae4c55b13cca02509d6108a39d994e4",
+    "scripts/policy.py": "01586399a4f370ffcaf0b11aecdd5406df798b4575b42aeed470dcfc6946f1c8",
+    "scripts/run.py": "f05c8fe950fc040a9781a0c5d8db2fcb7774788a93b80eafd4a1304cab994302",
+    "scripts/viewer.html": "52e60e1b8bf27feb90cb4a6650eac942558fd153b81c80b2d490b8bb139435a3",
+    "scripts/worker.py": "ea2d311b2c85525c767adac593839735b2238c4acf814673cab6e413d2bba8ae"
+  }
+}

@@ -1,0 +1,1 @@
+{"ok":true,"data":{"version":"codex-cli 0.180.0","name":"play-loop-print","scope":"repo","enabled":true,"path":".agents/skills/play-loop-print/SKILL.md","methods":["initialize","initialized","skills/list"]}}
