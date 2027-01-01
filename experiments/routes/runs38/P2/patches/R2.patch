@@ -1,0 +1,179 @@
+--- parent
++++ R2
+@@ -1 +1,8 @@
+-# 每个整数的千、百、十、个位分别记录花带 3、2、1、0 的右移量。
++# 相位 0 对应该带样版。十进制的每一位都是相对样版向右的偏移。
++_ALL = (1 << 10000) - 1
++_UNITS = (1, 10, 100, 1000)
++_PHASE = []
++for width in _UNITS:
++    zeros = (_ALL // ((1 << (10 * width)) - 1)) * ((1 << width) - 1)
++    _PHASE.append([zeros << (width * k) for k in range(10)])
++_NONZERO = [_ALL ^ row[0] for row in _PHASE]
+@@ -5,33 +12,3 @@
+-def _search(edges, low, high, remaining):
+-    # 空等可以移到路径末尾。先到同一状态的路径可以替代后到的路径。
+-    previous = [-1] * 10000
+-    previous[0] = 0
+-    moves = [4] * 10000
+-    best = 0
+-    hits = low[0] + high[0]
+-    layer = [0]
+-    for turn in range(remaining):
+-        if hits == 12 or not layer:
+-            break
+-        following = []
+-        for pos in layer:
+-            a = pos % 10
+-            b = pos // 10 % 10
+-            c = pos // 100 % 10
+-            d = pos // 1000
+-            changes = (edges[0][a][b], edges[1][b][c],
+-                       edges[2][c][d], edges[3][d][a])
+-            for action, delta in enumerate(changes):
+-                nxt = pos + delta
+-                if previous[nxt] >= 0:
+-                    continue
+-                previous[nxt] = pos
+-                moves[nxt] = action
+-                following.append(nxt)
+-                count = low[nxt % 100] + high[nxt // 100]
+-                if count > hits:
+-                    best, hits = nxt, count
+-                    if hits == 12:
+-                        return best, hits, previous, moves
+-        layer = following
+-    return best, hits, previous, moves
++def _read(rgb, start):
++    return tuple(sum(1 << j for j in range(10) if rgb[k + 3*j] != 32)
++                 for k in range(start, 240, 60))
+@@ -40,4 +17,30 @@
+-def _plan(bands, targets, remaining):
+-    rotations = []
+-    overlap = []
+-    changes = []
++def _targets(holes):
++    # 以得分分组。每增加一条花带，把已有分组按该带的相位切分。
++    groups = {0: _ALL}
++    head = []
++    cycles = []
++    for i, target in enumerate(holes):
++        cycle = [((target << k) & 1023) | (target >> (10-k)) for k in range(10)]
++        cycles.append(cycle)
++        head.append(sum(mask for row,mask in zip(cycle,_PHASE[i]) if row & 1))
++        by_hits = [0] * 4
++        for k, row in enumerate(cycle):
++            by_hits[(row & target).bit_count()] |= _PHASE[i][k]
++        combined = {}
++        for old, states in groups.items():
++            for extra, mask in enumerate(by_hits):
++                if mask:
++                    key = old + extra
++                    combined[key] = combined.get(key, 0) | (states & mask)
++        groups = combined
++    return groups, head, cycles
++
++
++def _undo(states, i):
++    width = _UNITS[i]
++    return ((states & _NONZERO[i]) >> width) | ((states & _PHASE[i][0]) << (9 * width))
++
++
++def _previous(layer, head):
++    # 若动作结束后主动带第 0 列有凸钉，则之前必定触发了联动。
++    result = 0
+@@ -45,7 +48,3 @@
+-        row = bands[i]
+-        cycle = [row[10-k:] + row[:10-k] for k in range(10)]
+-        rotations.append(cycle)
+-        overlap.append([sum(a == 255 and b == 70 for a, b in zip(r, targets[i]))
+-                        for r in cycle])
+-        unit = 10 ** i
+-        changes.append([unit] * 9 + [-9 * unit])
++        linked = layer & head[i]
++        result |= _undo((layer ^ linked) | _undo(linked, (i+1) % 4), i)
++    return result
+@@ -53,12 +51,0 @@
+-    # 一次动作最多移动两条带，判断联动只看主动带移动前的最后一格。
+-    edges = []
+-    for i in range(4):
+-        neighbor = (i + 1) % 4
+-        table = []
+-        for k, row in enumerate(rotations[i]):
+-            delta = changes[i][k]
+-            if row[9] == 255:
+-                table.append([delta + x for x in changes[neighbor]])
+-            else:
+-                table.append([delta] * 10)
+-        edges.append(table)
+@@ -66,3 +53,14 @@
+-    low = [x + y for y in overlap[1] for x in overlap[0]]
+-    high = [x + y for y in overlap[3] for x in overlap[2]]
+-    best, hits, previous, moves = _search(edges, low, high, remaining)
++def _reverse(origin, groups, head, remaining):
++    for hits in sorted(groups, reverse=True):
++        layer = seen = groups[hits]
++        layers = [layer]
++        if origin & layer:
++            return hits, layers
++        for _ in range(remaining):
++            layer = _previous(layer, head) & ~seen
++            if not layer:
++                break
++            layers.append(layer)
++            if origin & layer:
++                return hits, layers
++            seen |= layer
+@@ -70,3 +67,0 @@
+-    def state(pos):
+-        return (rotations[0][pos % 10], rotations[1][pos // 10 % 10],
+-                rotations[2][pos // 100 % 10], rotations[3][pos // 1000])
+@@ -74,10 +69,23 @@
+-    # 逆序保存计划，校验下一次观察后即可从末尾弹出动作。
+-    rev = []
+-    cur = best
+-    while cur != 0:
+-        action = moves[cur]
+-        cur = previous[cur]
+-        reason = f"拉动{action}号带，含本步共拉动{len(rev) + 1}次可对准{hits}处。"
+-        rev.append((state(cur), targets, action, reason))
+-    wait = (state(best), targets, 4, f"已达到可得的最高对准数{hits}，空等保持。")
+-    return [wait] * (remaining - len(rev)) + rev
++def _plan(bands, holes, remaining):
++    groups, head, cycles = _targets(holes)
++    phases = [cycle.index(row) for cycle, row in zip(cycles, bands)]
++    origin = 1 << sum(x * width for x,width in zip(phases, _UNITS))
++    hits, layers = _reverse(origin, groups, head, remaining)
++    steps = []
++    for d in range(len(layers)-1, 0, -1):
++        for i in range(4):
++            after = phases.copy()
++            after[i] = (after[i] + 1) % 10
++            if bands[i] & 512:
++                j = (i+1) % 4
++                after[j] = (after[j] + 1) % 10
++            index = sum(x * width for x,width in zip(after, _UNITS))
++            if layers[d-1] & (1 << index):
++                steps.append((bands, holes, i, f"拉动{i}号带，含本步再拉{d}次可对准{hits}处。"))
++                phases = after
++                bands = tuple(cycle[x] for cycle,x in zip(cycles, phases))
++                break
++    wait = bands, holes, 4, f"最多可对准{hits}处，已达到，空等保持。"
++    steps.extend([wait] * (remaining - len(steps)))
++    steps.reverse()
++    return steps
+@@ -87,7 +95,7 @@
+-    bands = tuple(rgb[start:start+30:3] for start in range(0, 240, 60))
+-    targets = tuple(rgb[start:start+30:3] for start in range(30, 240, 60))
+-    remaining = rgb[240:300:3].count(240)
+-    if remaining == 0:
+-        return 4, "步数已经用完。"
+-    if len(_pending) != remaining or _pending[-1][:2] != (bands, targets):
+-        _pending[:] = _plan(bands, targets, remaining)
++    remaining = rgb[240::3].count(240)
++    if not remaining:
++        return 4, "步数已用完。"
++    bands = _read(rgb, 0)
++    holes = _read(rgb, 30)
++    if len(_pending) != remaining or _pending[-1][:2] != (bands, holes):
++        _pending[:] = _plan(bands, holes, remaining)

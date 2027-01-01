@@ -1,0 +1,182 @@
+--- parent
++++ A2
+@@ -1,2 +1,4 @@
+-# 每个整数的千、百、十、个位分别记录花带 3、2、1、0 的右移量。
+-_pending = []
++# 用十位整数直接保存每一条带上的凸钉，状态为四条带的元组。
++_RIGHT = tuple((v << 1 & 1023) | (v >> 9) for v in range(1024))
++_LEFT = tuple((v >> 1) | ((v & 1) << 9) for v in range(1024))
++_queue = []
+@@ -5,33 +7,9 @@
+-def _search(edges, low, high, remaining):
+-    # 空等可以移到路径末尾。先到同一状态的路径可以替代后到的路径。
+-    previous = [-1] * 10000
+-    previous[0] = 0
+-    moves = [4] * 10000
+-    best = 0
+-    hits = low[0] + high[0]
+-    layer = [0]
+-    for turn in range(remaining):
+-        if hits == 12 or not layer:
+-            break
+-        following = []
+-        for pos in layer:
+-            a = pos % 10
+-            b = pos // 10 % 10
+-            c = pos // 100 % 10
+-            d = pos // 1000
+-            changes = (edges[0][a][b], edges[1][b][c],
+-                       edges[2][c][d], edges[3][d][a])
+-            for action, delta in enumerate(changes):
+-                nxt = pos + delta
+-                if previous[nxt] >= 0:
+-                    continue
+-                previous[nxt] = pos
+-                moves[nxt] = action
+-                following.append(nxt)
+-                count = low[nxt % 100] + high[nxt // 100]
+-                if count > hits:
+-                    best, hits = nxt, count
+-                    if hits == 12:
+-                        return best, hits, previous, moves
+-        layer = following
+-    return best, hits, previous, moves
++def _edges(board, reverse):
++    # 动作后的第 0 格是否有钉，等同动作前第 9 格是否有钉。
++    turn, trigger = (_LEFT, 1) if reverse else (_RIGHT, 512)
++    a, b, c, d = board
++    aa, bb, cc, dd = turn[a], turn[b], turn[c], turn[d]
++    return ((aa, bb if a & trigger else b, c, d),
++            (a, bb, cc if b & trigger else c, d),
++            (a, b, cc, dd if c & trigger else d),
++            (aa if d & trigger else a, b, c, dd))
+@@ -40,12 +18,9 @@
+-def _plan(bands, targets, remaining):
+-    rotations = []
+-    overlap = []
+-    changes = []
+-    for i in range(4):
+-        row = bands[i]
+-        cycle = [row[10-k:] + row[:10-k] for k in range(10)]
+-        rotations.append(cycle)
+-        overlap.append([sum(a == 255 and b == 70 for a, b in zip(r, targets[i]))
+-                        for r in cycle])
+-        unit = 10 ** i
+-        changes.append([unit] * 9 + [-9 * unit])
++def _terminal_choices(board, sample):
++    groups = []
++    for band, goal in zip(board, sample):
++        options = [[] for _ in range(4)]
++        for _ in range(10):
++            options[(band & goal).bit_count()].append(band)
++            band = _RIGHT[band]
++        groups.append(options)
++    return groups
+@@ -53,12 +27,0 @@
+-    # 一次动作最多移动两条带，判断联动只看主动带移动前的最后一格。
+-    edges = []
+-    for i in range(4):
+-        neighbor = (i + 1) % 4
+-        table = []
+-        for k, row in enumerate(rotations[i]):
+-            delta = changes[i][k]
+-            if row[9] == 255:
+-                table.append([delta + x for x in changes[neighbor]])
+-            else:
+-                table.append([delta] * 10)
+-        edges.append(table)
+@@ -66,3 +29,9 @@
+-    low = [x + y for y in overlap[1] for x in overlap[0]]
+-    high = [x + y for y in overlap[3] for x in overlap[2]]
+-    best, hits, previous, moves = _search(edges, low, high, remaining)
++def _ends(groups, hits, prefix=()):
++    i = len(prefix)
++    if i == 4:
++        yield prefix
++        return
++    low = max(0, hits - 3 * (3-i))
++    for s in range(low, min(3, hits)+1):
++        for band in groups[i][s]:
++            yield from _ends(groups, hits-s, prefix + (band,))
+@@ -70,3 +38,0 @@
+-    def state(pos):
+-        return (rotations[0][pos % 10], rotations[1][pos // 10 % 10],
+-                rotations[2][pos // 100 % 10], rotations[3][pos // 1000])
+@@ -74,10 +40,47 @@
+-    # 逆序保存计划，校验下一次观察后即可从末尾弹出动作。
+-    rev = []
+-    cur = best
+-    while cur != 0:
+-        action = moves[cur]
+-        cur = previous[cur]
+-        reason = f"拉动{action}号带，含本步共拉动{len(rev) + 1}次可对准{hits}处。"
+-        rev.append((state(cur), targets, action, reason))
+-    wait = (state(best), targets, 4, f"已达到可得的最高对准数{hits}，空等保持。")
+-    return [wait] * (remaining - len(rev)) + rev
++def _front(board, limit):
++    paths = {board: ()}
++    layer = [board]
++    for _ in range(limit):
++        new = []
++        for current in layer:
++            for action, nxt in enumerate(_edges(current, False)):
++                if nxt not in paths:
++                    paths[nxt] = paths[current] + (action,)
++                    new.append(nxt)
++        layer = new
++    return paths
++
++
++def _connect(front, goals, limit):
++    # 每条逆边对应一个从前驱走向当前状态的合法动作。
++    tail = {}
++    for goal in goals:
++        if goal in front:
++            return front[goal]
++        tail[goal] = ()
++    layer = list(tail)
++    for _ in range(limit):
++        new = []
++        for current in layer:
++            for action, prev in enumerate(_edges(current, True)):
++                if prev in tail:
++                    continue
++                suffix = (action,) + tail[current]
++                if prev in front:
++                    return front[prev] + suffix
++                tail[prev] = suffix
++                new.append(prev)
++        if not new:
++            break
++        layer = new
++
++
++def _solve(board, sample, left):
++    # 空等可补齐两段中省下的步数，无需再额外展开。
++    cut = left // 2
++    front = _front(board, cut)
++    choices = _terminal_choices(board, sample)
++    for hits in range(12, -1, -1):
++        path = _connect(front, _ends(choices, hits), left-cut)
++        if path is not None:
++            return [(4, hits)] * (left-len(path)) + [(i, hits) for i in reversed(path)]
+@@ -87,8 +90,11 @@
+-    bands = tuple(rgb[start:start+30:3] for start in range(0, 240, 60))
+-    targets = tuple(rgb[start:start+30:3] for start in range(30, 240, 60))
+-    remaining = rgb[240:300:3].count(240)
+-    if remaining == 0:
+-        return 4, "步数已经用完。"
+-    if len(_pending) != remaining or _pending[-1][:2] != (bands, targets):
+-        _pending[:] = _plan(bands, targets, remaining)
+-    return _pending.pop()[2:]
++    left = rgb[240::3].count(240)
++    if left == 0:
++        return 4, "步数已用尽。"
++    if len(_queue) != left:
++        rows = tuple(sum(1 << x for x in range(10) if rgb[y+3*x] in (255, 70))
++                     for y in range(0, 240, 30))
++        _queue[:] = _solve(rows[::2], rows[1::2], left)
++    action, hits = _queue.pop()
++    if action == 4:
++        return 4, f"已达最高对准数{hits}，保持不动。"
++    return action, f"拉动{action}号带，沿双向搜索找到的路线对准{hits}处。"
