@@ -1,0 +1,2 @@
+# Keep the exact bytes of the submitted ranking functions.
+records/*/rank.py -text whitespace=-blank-at-eof

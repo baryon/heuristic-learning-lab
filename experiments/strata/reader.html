@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>130 次验证，怎样分配？ · T35</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4f4;color:#17333c;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1090px;margin:auto;padding:30px clamp(12px,3vw,32px)}
+h1,h2,h3,p{margin:0 0 .6em}h1{font-size:clamp(26px,4vw,38px);line-height:1.3;text-wrap:balance}h2{font-size:20px}h3{font-size:16px}
+small,.note{color:#496472;font-size:14px}
+.kicker{font-weight:700;color:#076b56;font-size:14px;letter-spacing:.1em;margin-bottom:.5rem}
+nav,.flex{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+section{border:1px solid #d8e0e1;border-radius:16px;margin:16px 0;background:white;padding:clamp(14px,2.5vw,24px)}
+button,select{font:inherit;font-size:15px;cursor:pointer;color:inherit;background:white;border:1px solid #a6b8be;border-radius:8px;padding:6px 10px}
+button:hover,select:hover,button[aria-pressed=true]{border-color:#078769;background:#e8f6f0}
+select{max-width:100%}.controls{display:flex;flex-wrap:wrap;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:18px 0}
+.block{padding:14px;background:#f2f6f6;border-radius:12px}
+input[type=range]{accent-color:#117660;width:100%;display:block;margin:8px 0 2px;cursor:pointer}
+#layers label{display:block;border-top:1px solid #d8e2e2;padding:8px 0}
+#layers label:first-child{border:none}
+#layers b{color:#076b56}
+.line{display:grid;grid-template-columns:7em minmax(0,1fr) 4.1em;align-items:center;gap:8px;font-size:14px;margin:14px 0}
+.track{background:#e2e9eb;height:14px;border-radius:4px;overflow:hidden}
+.fill{height:100%;background:#48768b}
+.line b{text-align:right}
+#delta{background:#173940;color:white;padding:14px;border-radius:10px;font-size:15px;margin-bottom:15px}
+details>summary{cursor:pointer;font-weight:600;color:#0c6b5d}
+details p{font-size:15px;margin:8px 0}
+.scroll{overflow:auto;margin:12px 0}
+table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:15px}
+th,td{padding:8px;text-align:right;border-bottom:1px solid #e1e9e9}
+th{color:#405c67;font-weight:500}
+th:first-child,td:first-child{text-align:left}
+tr:nth-child(odd) td{background:#f6f9f8}
+@media(max-width:740px){.grid{grid-template-columns:1fr;gap:12px}button,select{font-size:14px;padding:6px 8px}.line{grid-template-columns:6.7em minmax(0,1fr) 3.5em}.block{padding:12px}}
+</style>
+<main>
+<div class="kicker">HEURISTIC LEARNING LAB　/　T35</div>
+<h1>130 次验证，怎样分配更准？</h1>
+<p>从 650 个开局里抽 130 个，估计改写相对首版的净胜率差。调节各层名额，看估计误差怎样变化。</p>
+<section>
+<nav><select id="candidate" aria-label="选择改写"></select><select id="pool" aria-label="选择标准池"></select></nav>
+<div class="grid">
+<article class="block">
+<div class="flex"><h2>按预测风险从高到低</h2><strong id="sum">130 局</strong></div>
+<div id="layers"></div>
+<div class="controls">
+<button id="reset">恢复原方案</button><button id="prop">按占比抽</button><button id="best">查看事后最优</button>
+</div>
+</article>
+<article>
+<h2>净胜率差的均方根误差</h2>
+<div class="note">单位为百分点，越低越好</div>
+<div id="bars"></div>
+<div id="delta" aria-live="polite"></div>
+<div class="note">按层加权使用各层在全池中的占比。直接合并使用各层在样本中的占比。事后最优依赖全池结果，仅作诊断。</div>
+</article>
+</div>
+<p class="note">调整一层的名额时，系统会从相邻层开始调节，保持总数不变。每层至少 5 局。下面的记录始终显示实验原方案。</p>
+<details><summary>为什么这样分层</summary><p id="reason"></p><p id="allocation"></p></details>
+</section>
+<section>
+<h2>初次抽样后，设计者怎样判断？</h2>
+<p class="note">这个表只显示第一次抽样。翻胜指首版输、改写赢，退步则相反。风险层来自初始可见特征。</p>
+<div class="scroll"><table><thead><tr><th>分层</th><th>占比</th><th>样本数</th><th>翻胜</th><th>退步</th><th>样本净胜率差</th><th>全层净胜率差</th></tr></thead><tbody id="pilot"></tbody></table></div>
+<p id="estimated"></p>
+<p id="judgment"></p>
+<p id="future" class="note"></p>
+</section>
+<section>
+<nav><h2>五个标准池的抽样误差</h2><select id="subset" aria-label="分析范围">
+<option value="all">全部 11 份</option><option value="water">供水</option><option value="prism">棱镜</option><option value="historical">历史改写</option><option value="variants">参数变体</option></select></nav>
+<div class="scroll"><table><thead><tr><th>估计方法</th><th>均方根误差</th><th>偏差的均方根</th><th>标准差的均方根</th></tr></thead><tbody id="risk"></tbody></table></div>
+<div class="note">数值均为百分点。对每版和每个池精确计算各种抽样结果的期望平方误差，再等权平均并开方。定向抽样只取排名前 130 局，排序固定后没有抽样波动。</div>
+</section>
+</main>
+<script>
+const data=__DATA__,names={"106":"降低单库缺水惩罚","108":"提高单库缺水惩罚","110":"减半总水量不足惩罚","118":"降低副渠需求估计","301":"按增亮行复评分光组合","302":"中盘多看一轮","304":"用较低分片探相位","305":"第二次分光最多推迟一轮","308":"失配代价偏重平均片值","309":"按平均片值估计失配代价","318":"规划时把预报可信度向六成收缩"}
+const $=id=>document.getElementById(id)
+function add(parent,tag,text='',cls=''){
+ const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el
+}
+const f=x=>x.toFixed(3)
+const pct=x=>(x>0?'+':'')+f(100*x)+' 个百分点'
+let r,q,take
+function rmse(naive){
+ let bias=0,variance=0
+ q.layers.forEach((s,i)=>{
+   const w=naive?take[i]/130:s.n/650
+   variance+=w*w*s.variance*(1/take[i]-1/s.n)
+   bias+=(w-s.n/650)*s.net/s.n
+ })
+ return 100*Math.sqrt(variance+bias*bias)
+}
+function refresh(){
+ $('sum').textContent=take.reduce((a,b)=>a+b)+' 局'
+ for(let i=0;i<take.length;i++){
+   $('take'+i).textContent=take[i]+' / '+q.layers[i].n+' 局'
+   $('slider'+i).value=take[i]
+ }
+ const values=[rmse(false),rmse(true),...['uniform','proportional','oracle'].map(k=>100*Math.sqrt(q.risk[k].mse))]
+ const labels=['当前按层加权','当前直接合并','均匀随机','按占比抽样','事后最优']
+ const root=$('bars');root.replaceChildren()
+ values.forEach((v,i)=>{
+  const node=add(root,'div','','line')
+  add(node,'span',labels[i])
+  const fill=add(add(node,'div','','track'),'div','','fill')
+  fill.style.width=(100*v/Math.max(.00001,...values))+'%'
+  if(i<2)fill.style.background=i===0?'#0f8267':'#bf5c30'
+  add(node,'b',f(v))
+ })
+ const delta=values[0]-values[2]
+ $('delta').textContent='按层加权比均匀随机的误差'+(Math.abs(delta)<.0005?'相差不到 0.001':(delta>0?'高 ':'低 ')+f(Math.abs(delta)))+' 个百分点。'
+}
+function adjust(i,value){
+ let diff=value-take[i]
+ for(let off=1;off<take.length;off++){
+  const j=(i+off)%take.length
+  const change=Math.max(take[j]-q.layers[j].n,Math.min(take[j]-5,diff))
+  take[j]-=change;take[i]+=change;diff-=change
+ }
+ refresh()
+}
+function show(){
+ r=data.studies[$('candidate').value];q=r.pools[$('pool').value]
+ take=r.plan.map(c=>c.take)
+ $('layers').replaceChildren()
+ q.layers.forEach((s,i)=>{
+  const label=add($('layers'),'label')
+  const title=add(label,'div','','flex')
+  add(title,'span','第 '+(i+1)+' 层');add(title,'b').id='take'+i
+  const slider=add(label,'input')
+  slider.type='range';slider.min=5;slider.max=Math.min(s.n,130-5*(take.length-1))
+  slider.id='slider'+i;slider.oninput=()=>adjust(i,Number(slider.value))
+  add(label,'small','预计改变胜负 '+((r.plan[i].gain+r.plan[i].loss)*100).toFixed(1)+'%　实际 '+((s.gains+s.losses)/s.n*100).toFixed(1)+'%')
+ })
+ $('reason').textContent=r.plan_text.reason
+ $('allocation').textContent=r.plan_text.allocation
+ $('pilot').replaceChildren()
+ r.counts.forEach(([g,l],i)=>{
+  const tr=add($('pilot'),'tr'),s=r.pools.pool0.layers[i]
+  for(const v of [i+1,(s.n/6.5).toFixed(1)+'%',r.plan[i].take,g,l,pct((g-l)/r.plan[i].take),pct(s.net/s.n)])add(tr,'td',v)
+ })
+ const e=r.estimates
+ $('estimated').textContent='直接合并 '+pct(e.naive)+'，按层加权 '+pct(e.weighted)+'，设计者估计 '+pct(e.designer)+'，全池实际 '+pct(r.pools.pool0.truth.net/650)+'。'
+ $('judgment').textContent=(r.choices.designer?'采用改写':'保留首版')+'　'+r.verdict_text.reason
+ $('future').textContent='后续 2,600 局中，改写新增 '+r.standard.gains+' 胜、退步 '+r.standard.losses+' 局，净胜 '+r.standard.net+' 局，总分差 '+r.standard.score+'。'
+ refresh()
+}
+function table(){
+ const s=data.subsets[$('subset').value]
+ const titles={weighted:'自定名额，按层加权',naive:'自定名额，直接合并',uniform:'均匀随机',proportional:'按层占比抽样',top:'只看最高风险',oracle:'事后最优分配'}
+ $('risk').replaceChildren()
+ for(const [k,name] of Object.entries(titles)){
+  const tr=add($('risk'),'tr'),v=s.risk[k]
+  for(const x of [name,f(v.rmse),f(v.rms_bias),f(v.rms_sd)])add(tr,'td',x)
+ }
+}
+for(const g of Object.keys(data.studies))add($('candidate'),'option',g+' · '+names[g]).value=g
+for(let i=0;i<5;i++)add($('pool'),'option',i?'后续池 '+i:'首次池').value='pool'+i
+$('pool').onchange=show;$('candidate').onchange=show;$('subset').onchange=table
+$('reset').onclick=()=>{take=r.plan.map(c=>c.take);refresh()}
+$('prop').onclick=()=>{take=r.plan.map(c=>c.size/5);refresh()}
+$('best').onclick=()=>{take=q.oracle.slice();refresh()}
+show();table()
+</script>
+</html>

@@ -1,0 +1,136 @@
+camera delta, assumed delta (mm), jepa cube marker buds push total out of 250
+0 0 50 50 50 50 50 250 (100%)
+ Error flags (multiple possible): Counter()
+ Median final-window worst position error, mm: [0.568, 0.083, 0.475, 0.736, 0.699]
+2 0 50 50 18 25 50 193 (77.2%)
+ Error flags (multiple possible): Counter({'position': 32, 'orientation': 31, 'moving': 18})
+ Median final-window worst position error, mm: [3.565, 1.857, 1.411, 1.835, 3.56]
+5 0 0 35 0 1 0 36 (14.4%)
+ Error flags (multiple possible): Counter({'position': 198, 'orientation': 162, 'no lift': 63, 'hinge': 15, 'moving': 2, 'one hand': 1})
+ Median final-window worst position error, mm: [166.213, 4.609, 102.796, 32.426, 201.385]
+-5 0 0 35 0 0 0 35 (14%)
+ Error flags (multiple possible): Counter({'position': 200, 'orientation': 162, 'no lift': 57, 'hinge': 15, 'one hand': 1})
+ Median final-window worst position error, mm: [173.226, 4.418, 64.437, 84.586, 152.816]
+5 5 50 50 50 50 50 250 (100%)
+ Error flags (multiple possible): Counter()
+ Median final-window worst position error, mm: [0.566, 0.082, 0.488, 0.723, 0.711]
+random: local, full, guessed = (865, 952, 113)
+denser: local, full, guessed = (535, 819, 422)
+propagation: local, full, guessed = (1000, 1000, 0)
+Drift: 277/300 -> 292/300, 21 gains and 6 regressions
+{"verified_actions": 135, "episodes": 10}
+{"verified_actions": 800, "episodes": 10}
+test_reject_tampering_and_duplicates (__main__.GeneratorTest.test_reject_tampering_and_duplicates) ... ok
+test_resume_select_export_verify (__main__.GeneratorTest.test_resume_select_export_verify) ... ok
+test_worker_errors (__main__.GeneratorTest.test_worker_errors) ... ok
+test_observational_equivalence (__main__.ObservationTest.test_observational_equivalence) ... ok
+test_pixels_matter (__main__.ObservationTest.test_pixels_matter) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.691s
+
+OK
+beacons test 270 -> 300 / 300 gains 30 regressions 0
+beacons stress 81 -> 100 / 100 gains 19 regressions 0
+  clean export: 10 episodes matched source, 220 actions matched from RGB frames
+racks test 28 -> 167 / 300 gains 148 regressions 9
+racks stress 11 -> 42 / 100 gains 33 regressions 2
+  clean export: 10 episodes matched source, 149 actions matched from RGB frames
+standard v0 61
+standard v1 226
+standard v2 283
+stress v0 63
+stress v1 137
+stress v2 179
+standard V1 to V2: lost 19 original V0 wins and 54 wins rescued by V1
+stress V1 to V2: lost 7 original V0 wins and 11 wins rescued by V1
+T1 archive and exported policies match.
+Selected 1B {'1': {'failures': 0, 'episodes': 0, 'transitions': 0, 'random_losses': 0, 'overlap': 0}, '2': {'failures': 0, 'episodes': 0, 'transitions': 0, 'random_losses': 0, 'overlap': 0}, '3': {'failures': 0, 'episodes': 0, 'transitions': 0, 'random_losses': 0, 'overlap': 0}}
+test {'starts': 3, 'openings': 300, 'delta': 0.0, 'lo': 0.0, 'hi': 0.0, 'gain': 0, 'loss': 0, 'score': 0}
+stress {'starts': 3, 'openings': 100, 'delta': 0.0, 'lo': 0.0, 'hi': 0.0, 'gain': 0, 'loss': 0, 'score': 0}
+standard 10 /10 120 actions 6 different first actions
+stress 10 /10 120 actions 5 different first actions
+{'version': 'codex-cli 0.180.0', 'name': 'play-silk-crossing', 'scope': 'repo', 'enabled': True, 'path': '.agents/skills/play-silk-crossing/SKILL.md', 'methods': ['initialize', 'initialized', 'skills/list']}
+Records 13720 seconds 316.111
+test {'delta': -0.0033333333333333335, 'low': -0.015555555555555557, 'high': 0.008888888888888889} {'delta': -0.10555555555555557, 'low': -0.2888888888888889, 'high': 0.07999999999999999}
+三角洲供水公约 {'base': 74, 'v0': 247, 'G0': 247, 'G0.v1': 243, 'G0.v2': 247, 'G1': 245, 'G1.v1': 245, 'G1.v2': 245} {'gain': 7, 'regression': 9, 'both_won': 238, 'both_lost': 46, 'delta': -0.006667, 'exact_two_sided_p': 0.803619, 'score': 10, 'traces': 76}
+峡谷翼航 {'base': 163, 'v0': 300, 'G0': 300, 'G0.v1': 300, 'G0.v2': 300, 'G1': 300, 'G1.v1': 300, 'G1.v2': 300} {'gain': 0, 'regression': 0, 'both_won': 300, 'both_lost': 0, 'delta': 0.0, 'exact_two_sided_p': 1.0, 'score': -32, 'traces': 300}
+棱镜合光 {'base': 203, 'v0': 282, 'G0': 283, 'G0.v1': 280, 'G0.v2': 283, 'G1': 282, 'G1.v1': 282, 'G1.v2': 282} {'gain': 7, 'regression': 8, 'both_won': 275, 'both_lost': 10, 'delta': -0.003333, 'exact_two_sided_p': 1.0, 'score': -73, 'traces': 300}
+stress {'delta': 0.0, 'low': -0.02, 'high': 0.02} {'delta': 0.03333333333333333, 'low': -0.3666666666666667, 'high': 0.4466666666666667}
+三角洲供水公约 {'base': 4, 'v0': 32, 'G0': 32, 'G0.v1': 33, 'G0.v2': 32, 'G1': 32, 'G1.v1': 32, 'G1.v2': 34} {'gain': 2, 'regression': 2, 'both_won': 30, 'both_lost': 66, 'delta': 0.0, 'exact_two_sided_p': 1.0, 'score': 1, 'traces': 29}
+峡谷翼航 {'base': 58, 'v0': 100, 'G0': 100, 'G0.v1': 100, 'G0.v2': 100, 'G1': 100, 'G1.v1': 100, 'G1.v2': 100} {'gain': 0, 'regression': 0, 'both_won': 100, 'both_lost': 0, 'delta': 0.0, 'exact_two_sided_p': 1.0, 'score': 8, 'traces': 100}
+棱镜合光 {'base': 46, 'v0': 89, 'G0': 89, 'G0.v1': 88, 'G0.v2': 89, 'G1': 89, 'G1.v1': 89, 'G1.v2': 89} {'gain': 3, 'regression': 3, 'both_won': 86, 'both_lost': 8, 'delta': 0.0, 'exact_two_sided_p': 1.0, 'score': 1, 'traces': 100}
+1G0 standard {'start': 31100000, 'actions': 120, 'wins': 9, 'score': 872}
+1G0 stress {'start': 31110000, 'actions': 120, 'wins': 2, 'score': 755}
+1G0 {'version': 'codex-cli 0.180.0', 'name': 'play-delta-water-pacts', 'scope': 'repo', 'enabled': True, 'path': '.agents/skills/play-delta-water-pacts/SKILL.md', 'methods': ['initialize', 'initialized', 'skills/list']}
+1G1 standard {'start': 31100000, 'actions': 120, 'wins': 9, 'score': 863}
+1G1 stress {'start': 31110000, 'actions': 120, 'wins': 3, 'score': 771}
+1G1 {'version': 'codex-cli 0.180.0', 'name': 'play-delta-water-pacts', 'scope': 'repo', 'enabled': True, 'path': '.agents/skills/play-delta-water-pacts/SKILL.md', 'methods': ['initialize', 'initialized', 'skills/list']}
+2G0 standard {'start': 31200000, 'actions': 100, 'wins': 10, 'score': 984}
+2G0 stress {'start': 31210000, 'actions': 100, 'wins': 10, 'score': 960}
+2G0 {'version': 'codex-cli 0.180.0', 'name': 'play-canyon-wing', 'scope': 'repo', 'enabled': True, 'path': '.agents/skills/play-canyon-wing/SKILL.md', 'methods': ['initialize', 'initialized', 'skills/list']}
+2G1 standard {'start': 31200000, 'actions': 100, 'wins': 10, 'score': 988}
+2G1 stress {'start': 31210000, 'actions': 100, 'wins': 10, 'score': 960}
+2G1 {'version': 'codex-cli 0.180.0', 'name': 'play-canyon-wing', 'scope': 'repo', 'enabled': True, 'path': '.agents/skills/play-canyon-wing/SKILL.md', 'methods': ['initialize', 'initialized', 'skills/list']}
+3G0 standard {'start': 31300000, 'actions': 100, 'wins': 10, 'score': 893}
+3G0 stress {'start': 31310000, 'actions': 100, 'wins': 6, 'score': 799}
+3G0 {'version': 'codex-cli 0.180.0', 'name': 'play-prism-crosslight', 'scope': 'repo', 'enabled': True, 'path': '.agents/skills/play-prism-crosslight/SKILL.md', 'methods': ['initialize', 'initialized', 'skills/list']}
+3G1 standard {'start': 31300000, 'actions': 100, 'wins': 10, 'score': 878}
+3G1 stress {'start': 31310000, 'actions': 100, 'wins': 6, 'score': 790}
+3G1 {'version': 'codex-cli 0.180.0', 'name': 'play-prism-crosslight', 'scope': 'repo', 'enabled': True, 'path': '.agents/skills/play-prism-crosslight/SKILL.md', 'methods': ['initialize', 'initialized', 'skills/list']}
+test_account_for_unselected (__main__.Estimation.test_account_for_unselected) ... ok
+test_analysis_frozen_before_all_test_draws (__main__.Estimation.test_analysis_frozen_before_all_test_draws) ... ok
+test_forecast (__main__.Estimation.test_forecast) ... ok
+test_pairing (__main__.Estimation.test_pairing) ... ok
+test_priority_and_ties (__main__.Estimation.test_priority_and_ties) ... ok
+test_shared_batches (__main__.Estimation.test_shared_batches) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.008s
+
+OK
+{'won': 37977, 'lost': 4383} {'delta': 0.005877777777777785, 'lo': -0.008344444444444436, 'hi': 0.02143333333333334} {'first': 0.16877777777777778, 'last': 0.17465555555555556, 'half': 0.25, 'train_gate': 0.22222222222222224, 'train_sample': 0.20829437888888888, 'extra_sample': 0.24747940999999998}
+1B 8 0 0.68 0.7 {'n': 3000, 'gains': 43, 'losses': 28, 'net': 15, 'score': 95, 'better': 1, 'equal': 0}
+1C 8 0 0.72 0.76 {'n': 3000, 'gains': 43, 'losses': 28, 'net': 15, 'score': 95, 'better': 1, 'equal': 0}
+1D 8 0 0.68 0.71 {'n': 3000, 'gains': 43, 'losses': 28, 'net': 15, 'score': 95, 'better': 1, 'equal': 0}
+2B 9 0 0.84 0.92 {'n': 3000, 'gains': 0, 'losses': 0, 'net': 0, 'score': 320, 'better': 1, 'equal': 0}
+2C 8 1 0.82 0.9 {'n': 3000, 'gains': 0, 'losses': 0, 'net': 0, 'score': 140, 'better': 1, 'equal': 0}
+2D 8 1 0.8 0.88 {'n': 3000, 'gains': 0, 'losses': 0, 'net': 0, 'score': 284, 'better': 1, 'equal': 0}
+3B 8 0 0.69 0.57 {'n': 3000, 'gains': 5, 'losses': 1, 'net': 4, 'score': 108, 'better': 1, 'equal': 0}
+3C 6 0 0.66 0.59 {'n': 3000, 'gains': 6, 'losses': 1, 'net': 5, 'score': -94, 'better': 1, 'equal': 0}
+3D 9 0 0.61 0.58 {'n': 3000, 'gains': 3, 'losses': 2, 'net': 1, 'score': 105, 'better': 1, 'equal': 0}
+test_alignment (__main__.Review.test_alignment) ... ok
+test_from_raw_scores (__main__.Review.test_from_raw_scores) ... ok
+test_invalid_review (__main__.Review.test_invalid_review) ... ok
+test_locked_and_complete (__main__.Review.test_locked_and_complete) ... ok
+test_randomize_once_per_pair (__main__.Review.test_randomize_once_per_pair) ... ok
+test_same_initial_material (__main__.Review.test_same_initial_material) ... ok
+test_ties_are_neither_wins_nor_losses (__main__.Review.test_ties_are_neither_wins_nor_losses) ... ok
+test_unselected_and_uncertain (__main__.Review.test_unselected_and_uncertain) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.624s
+
+OK
+{'won': 74425, 'lost': 10295} {'panel': [-0.007499999999999951, -0.006566666666666665, 0.013846999999999984, 0.06363302666699996, -0.0032026666666666566, 0.00630000000000001, -0.022366666666666687], 'delta': 0.006306289523857143, 'extreme': 96, 'n': 128, 'p': 0.75}
+all {'improved': 11, 'harmful': 9, 'unclear': 1} {'extra_first': 0.18122985714285714, 'extra_last': 0.18875780952385715, 'control_first': 0.1848250519047619, 'control_last': 0.18604671476190476}
+historical {'improved': 11, 'harmful': 3, 'unclear': 1} {'extra_first': 0.22744, 'extra_last': 0.23862, 'control_first': 0.23190666666666665, 'control_last': 0.23362}
+constructed {'improved': 0, 'harmful': 6, 'unclear': 0} {'extra_first': 0.0657045, 'extra_last': 0.0641023333335, 'control_first': 0.067121015, 'control_last': 0.06711350166666667}
+test_independent_scores (__main__.Archive.test_independent_scores) ... ok
+test_inputs_and_stamps (__main__.Archive.test_inputs_and_stamps) ... ok
+test_gate (__main__.Metrics.test_gate) ... ok
+test_group_randomization (__main__.Metrics.test_group_randomization) ... ok
+test_invalid_review (__main__.Metrics.test_invalid_review) ... ok
+test_stable_selection (__main__.Metrics.test_stable_selection) ... ok
+test_strict_success (__main__.Metrics.test_strict_success) ... ok
+test_unselected (__main__.Metrics.test_unselected) ... ok
+test_visible_only (__main__.Metrics.test_visible_only) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 8.848s
+
+OK
+{'won': 45334, 'lost': 7486} {'contributions': {'11': 0.001490909090909093, '12': -0.006872727272727267, '13': -0.009336363636363637, '31': 0.00230909090909091, '32': -0.02341818181818182, '33': -0.0020909090909090877}, 'delta': -0.03791818181818181, 'extreme': 12, 'n': 64, 'p': 0.1875}
+all {'improved': 3, 'harmful': 5, 'unclear': 3} {'active_first': 0.24932727272727273, 'active_last': 0.24395454545454545, 'random_first': 0.23743636363636364, 'random_last': 0.26998181818181816, 'think_first': 0.24282727272727272, 'think_last': 0.24282727272727272}
+historical {'improved': 2, 'harmful': 2, 'unclear': 0} {'active_first': 0.23575000000000002, 'active_last': 0.24355000000000002, 'random_first': 0.233375, 'random_last': 0.25055, 'think_first': 0.23765, 'think_last': 0.23765}
+variants {'improved': 1, 'harmful': 3, 'unclear': 3} {'active_first': 0.2570857142857143, 'active_last': 0.24418571428571428, 'random_first': 0.23975714285714286, 'random_last': 0.28108571428571427, 'think_first': 0.24578571428571427, 'think_last': 0.24578571428571427}
