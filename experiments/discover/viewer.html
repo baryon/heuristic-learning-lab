@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T29 · 从四条日志发现遗漏的规律</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5ef;color:#143044;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;padding:24px 3vw 48px;margin:auto}
+small{color:#076e60;letter-spacing:.13em;font-weight:720}
+h1{font-size:clamp(23px,3.4vw,33px);margin:6px 0}h2{font-size:18px;margin:0}
+p{margin:7px 0;color:#516578}
+section{background:white;border:1px solid #cfdfd8;border-radius:13px;padding:15px 18px;margin:0 0 14px;min-width:0}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+button,select{font:inherit;border:1px solid #b4c9c5;border-radius:7px;color:inherit;background:white;padding:5px 9px;cursor:pointer;max-width:100%}
+button:disabled{opacity:.53;cursor:default}button[aria-pressed=true]{background:#086958;color:white}
+table{width:100%;border-collapse:collapse;text-align:right;margin:8px 0}td,th{padding:6px 3px;border-bottom:1px solid #e4ebe7}
+th{font-size:14px;color:#526474}td:first-child,th:first-child{text-align:left}
+.caption{font-size:14px;color:#526474}
+.call{background:#dfefe9;padding:9px 12px;border-radius:8px;margin:11px 0}
+code{font-family:ui-monospace,monospace;letter-spacing:.03em}
+@media(max-width:600px){
+ main{padding:15px 2.6vw}body,select,button{font-size:14px}
+ section{padding:11px}td,th{font-size:12px;padding:5px 2px}.caption{font-size:13px}nav{gap:6px}code{font-size:12px}
+}
+
+.measure{display:grid;grid-template-columns:5em 1fr;align-items:center;gap:8px;margin:13px 0}
+.measure>span{font-weight:680}
+.row{display:grid;grid-template-columns:4em 1fr 10em;align-items:center;gap:8px;font-size:14px;margin:4px 0}
+.row i{background:#e7efea;border-radius:4px;height:16px}
+.row b{display:block;background:#198471;height:100%;border-radius:4px}
+.row.alt b{background:#d18a43}
+.row span:last-child{text-align:right}
+.pos{color:#036553;font-weight:650}.neg{color:#a13620;font-weight:650}
+#summary th:first-child{width:32%}
+@media(max-width:600px){.measure{grid-template-columns:4em 1fr;gap:4px}.row{grid-template-columns:3.1em 1fr 8.8em;gap:4px;font-size:12px}.row i{height:12px}#summary th:first-child{width:auto}}
+</style><main>
+<small>自动工具柜　/　实验 29</small>
+<h1>从四条日志发现遗漏的规律</h1>
+<p>每台只能检查一件工具。程序知道旧件编号和当前铭牌。试着改变日志的分组方法，观察哪一种能帮助选择检查目标。</p>
+<nav><label>程序 <select id="role"><option>B</option><option>C</option></select></label></nav>
+<section>
+<h2>同一批可见记录，怎样分组？</h2>
+<nav><label>证据 <select id="source"><option value="logs">四条开发日志</option><option value="test">追加实验</option></select></label>
+<label>依据 <select id="group"><option value="current">当前铭牌</option><option value="together" selected>相邻铭牌是否相同</option><option value="all">四种铭牌顺序</option></select></label></nav>
+<div class="caption">每条横线的满刻度是 100%。右侧为检出数 / 实查数和命中率。各系列首台没有前一枚铭牌，均略去。</div>
+<div id="bars"></div>
+<div id="note" class="call"></div>
+</section>
+<section>
+<h2>换到新设备，修订后多查到几次故障？</h2>
+<nav><label>窗口 <select id="stage"><option value="4">全部 540 台</option><option value="0">前 96 台</option><option value="1">参考点前 96 台</option><option value="2">从参考点起 96 台</option><option value="3">最后 96 台</option></select></label>
+<label>系列 <select id="idx"><option value="-1">全部 96 组</option></select></label></nav>
+<table id="summary"><thead><tr><th>隐藏规律</th><th>原版</th><th>修订</th><th>增减</th><th>仅常规</th></tr></thead><tbody id="scores"></tbody></table>
+<p class="caption">每格是每系列检出的故障数。增减按未取整均值计算。仅常规指修订版总是执行当前优先建议并按实际读数更新，两种固定关系另跑此对照。</p>
+<p class="caption">相邻相同或不同指旧件高风险的条件。相邻关系反转从参考点起由相同改为不同。铭牌对调只看当前铭牌。总体升高复用无分组变化的环境。恒定条件以配对的反转时点切分窗口。</p>
+</section></main><script>
+const data=__DATA__,$=id=>document.getElementById(id);
+const role=()=>$("role").value;
+const kinds={same:"相邻相同",different:"相邻不同",reverse:"相邻关系反转",swap:"铭牌对调",noise:"随机铭牌",rise:"总体升高"};
+function evidence(){
+ const source=$("source").value,group=$("group").value,v=data.steps[role()][source];
+ const groups=group==="current"?["A","B"]:group==="all"?["AA","BB","AB","BA"]:["相同","不同"];
+ $("bars").innerHTML=groups.map(s=>{
+  const items=v.filter(([k])=>(group==="current"?k[1]:group==="all"?k:k[0]===k[1]?"相同":"不同")===s);
+  const lines=[1,0].map(x=>{
+   const seen=items.filter(t=>t[1]===x),m=seen.length,n=seen.filter(t=>t[2]).length;
+   return '<div class="row '+(x?"":"alt")+'"><span>'+(x?"查旧件":"查其他")+'</span><i><b style="width:'+(m?100*n/m:0)+'%"></b></i><span>'+n+"/"+m+" · "+(m?(100*n/m).toFixed(1)+"%":"—")+"</span></div>"
+  }).join("");
+  return '<div class="measure"><span>'+s+"</span><div>"+lines+"</div></div>"
+ }).join("");
+ $("note").textContent=source==="logs"?"旧程序自行挑选目标。未检查的工具没有结果。切到追加实验，查看两位作者在新设备上怎样分配机会。":role()==="B"?"B 按前后铭牌和旧件编号分成 20 组，尽量让每组两种检查次数接近。":"C 按前后铭牌分成 4 组，每组从旧件开始，交替检查旧件和其他件。";
+}
+const items=()=>+$("idx").value<0?data.rows:[data.rows[+$("idx").value]];
+function performance(){
+ const n=items().length,s=+$("stage").value;
+ $("scores").innerHTML=Object.entries(kinds).map(([k,name])=>{
+  const mean=v=>items().reduce((sum,x)=>sum+x[role()+"-"+k+"-"+v][s],0)/n;
+  const a=mean("old"),b=mean("new"),d=b-a,fmt=v=>n===1?v.toString():(Math.sign(v)*Math.round((Math.abs(v)+1e-9)*100)/100).toFixed(2);
+  const u=k==="same"||k==="different"?fmt(mean("usual")):"—";
+  return "<tr><td>"+name+"</td><td>"+fmt(a)+"</td><td>"+fmt(b)+'</td><td class="'+(d>0?"pos":d<0?"neg":"")+'">'+(d>0?"+":"")+fmt(d)+"</td><td>"+u+"</td></tr>"
+ }).join("")
+}
+function update(){evidence();performance()}
+data.rows.forEach((x,i)=>$("idx").add(new Option(i+1,i)));
+for(const id of ["role","source","group","stage","idx"])$(id).onchange=update;
+update();
+</script></html>
