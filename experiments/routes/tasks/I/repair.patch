@@ -1,0 +1,11 @@
+--- tasks/I/judge.py.initial	2027-01-02 01:02:21.124953770 +0900
++++ tasks/I/judge.py	2027-01-02 01:02:21.124977431 +0900
+@@ -29,7 +29,7 @@
+         link, gain = _join(last, prev, bead)
+         value = (6 + depth) * gain
+         if depth > 1:
+-            new = columns[:i] + (col[1:],) + columns[i + 1:]
++            new = columns[:i] + [col[1:]] + columns[i + 1:]
+             value += _choose(new, bead, link, depth - 1)[0]
+         key = (value, gain, len(col), -i)
+         if best is None or key > best:
