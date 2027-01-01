@@ -1,0 +1,50 @@
+{
+  "comparison": {
+    "parent": [
+      100,
+      3600
+    ],
+    "candidate": [
+      100,
+      3600
+    ],
+    "paired": {
+      "gain": 0,
+      "regression": 0,
+      "both_won": 100,
+      "both_lost": 0,
+      "delta": 0.0,
+      "exact_two_sided_p": 1.0
+    }
+  },
+  "v0": {
+    "n": 100,
+    "wins": 100,
+    "rate": 1.0,
+    "wilson95": [
+      0.963007,
+      1
+    ],
+    "mean_steps": 12.0,
+    "mean_score": 36.0,
+    "median_score": 36.0,
+    "status": {
+      "won": 100
+    }
+  },
+  "v1": {
+    "n": 100,
+    "wins": 100,
+    "rate": 1.0,
+    "wilson95": [
+      0.963007,
+      1
+    ],
+    "mean_steps": 12.0,
+    "mean_score": 36.0,
+    "median_score": 36.0,
+    "status": {
+      "won": 100
+    }
+  }
+}

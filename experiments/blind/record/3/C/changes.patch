@@ -1,0 +1,109 @@
+--- v0.py
++++ candidate.py
+@@ -83,7 +83,42 @@
+     return nodes, lookup
+ 
+ 
+-def plan(nodes, wrong, later, budget, partial=False):
++def score_solver(nodes, wrong, later):
++    # No reachable win in this subtree. Minimize weighted mismatches
++    # without an error budget, using the same information at each move.
++    earlier = [sum(1 << j for j, group in enumerate(later) if group & (1 << i))
++               for i in range(12)]
++    cache = {(0, FULL): (0, -1)}
++    def solve(n, mask):
++        key = n, mask
++        if key in cache:
++            return cache[key]
++        c, children, mass = nodes[n]
++        free = bits = FULL ^ mask
++        best = None
++        while bits:
++            b = bits & -bits
++            bits -= b
++            i = b.bit_length()-1
++            if free & earlier[i]:
++                continue
++            value = (mask & wrong[i][c]).bit_count() * mass
++            if best is not None and value >= best[0]:
++                continue
++            for child, _ in children:
++                value += solve(child, mask | b)[0]
++                if best is not None and value >= best[0]:
++                    break
++            else:
++                best = value, i
++                if not value:
++                    break
++        cache[key] = best
++        return best
++    return solve
++
++
++def plan(nodes, wrong, later, budget, partial=None):
+     # Value at (information node, error allowance, occupied lines) equals
+     # total future mismatches over every compatible hidden permutation.
+     # Reverse transitions only generate masks with useful continuations.
+@@ -110,18 +145,18 @@
+         opts = [{} for _ in range(budget+1)]
+         for k in range(budget+1):
+             # A single move must work before the next color is revealed.
+-            child = [(tables[n][k], w) for n, w in children]
++            child = [(tables[n][k], w, n) for n, w in children]
+             if partial:
+-                masks = set().union(*(t for t, _ in child))
++                masks = set().union(*(t for t, _, _ in child))
+             else:
+-                masks = min((t for t, _ in child), key=len)
++                masks = min((t for t, _, _ in child), key=len)
+             for m in masks:
+                 future = 0
+-                for table, weight in child:
++                for table, weight, n in child:
+                     if m in table:
+                         future += table[m][0]
+                     elif partial:
+-                        future += LOSS*weight
++                        future += LOSS*weight + partial(n, m)[0]
+                     else:
+                         break
+                 else:
+@@ -139,7 +174,7 @@
+ 
+ 
+ def decide(rgb):
+-    global known, prefix, wrong, lookup, policy, left
++    global known, prefix, wrong, lookup, policy, left, fallback
+     mask = sum(1 << i for i in range(12) if rgb[MARK[i]] != 242)
+     h = mask.bit_count()
+     if h == 0:
+@@ -152,21 +187,24 @@
+         wrong, later, mult = prepare(rgb)
+         orders = posterior(known, wrong, later, mult)
+         nodes, lookup = information(orders, len(known))
++        fallback = None
+         left = 0
+         policy = plan(nodes, wrong, later, left)
+         if policy is None:
+             left = 4
+             policy = plan(nodes, wrong, later, left)
+         if policy is None:
+-            policy = plan(nodes, wrong, later, left, True)
++            fallback = score_solver(nodes, wrong, later)
++            policy = plan(nodes, wrong, later, left, fallback)
+     idx = lookup[h][prefix]
+     c = known[h]
+     item = policy[idx][left].get(mask) if left >= 0 else None
+     if item is None:
+-        i = min((j for j in range(12) if not (mask >> j) & 1),
+-                key=lambda j: (mask & wrong[j][c]).bit_count())
+-        return i, "保留尽量多的正确交点"
++        item = fallback(idx, mask)
++        reason = "胜局已不可达，最小化余下期望错格，本步锁定错格数 "
++    else:
++        reason = "对所有可能供线次序逆推，本步锁定错格数 "
+     _, i = item
+     d = (mask & wrong[i][c]).bit_count()
+     left -= d
+-    return i, "对所有可能供线次序逆推，本步锁定错格数 " + str(d)
++    return i, reason + str(d)

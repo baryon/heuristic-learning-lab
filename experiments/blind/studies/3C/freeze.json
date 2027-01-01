@@ -1,0 +1,25 @@
+{
+  "versions": {
+    "base": "684d2c51033c035c3bdb1a9e19f8a86a21a5ab6995bff5cc933bf100eb995629",
+    "v0": "8ccd72fecee9fdf7ff42a98e1bc9d16cb29196b06b6186a0b9afface7ecbf00e",
+    "v1": "aaed4861ab96c3e915a9c5da77c40898ebdf6f9d8ea94d08eba2e13c3fdfccb2"
+  },
+  "selected": "v0",
+  "validation": {
+    "gain": 0,
+    "regression": 0,
+    "both_won": 100,
+    "both_lost": 0,
+    "delta": 0.0,
+    "exact_two_sided_p": 1.0
+  },
+  "challenger": "v0",
+  "v0_rank": [
+    100,
+    3600
+  ],
+  "challenger_rank": [
+    100,
+    3600
+  ]
+}

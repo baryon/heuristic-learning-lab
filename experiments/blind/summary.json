@@ -1,0 +1,3114 @@
+{
+  "winner": "1B",
+  "studies": {
+    "1B": {
+      "winner": "v0",
+      "decision": {
+        "comparison": {
+          "train": {
+            "parent": [
+              100,
+              3600
+            ],
+            "candidate": [
+              100,
+              3600
+            ],
+            "paired": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0
+            }
+          },
+          "confirm-1": {
+            "parent": [
+              30,
+              1080
+            ],
+            "candidate": [
+              30,
+              1080
+            ],
+            "paired": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 30,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0
+            }
+          }
+        },
+        "selected": "v0"
+      },
+      "sizes": [
+        6262,
+        6583
+      ],
+      "rank": [
+        100,
+        3600
+      ],
+      "elapsed": 28.532785684229808,
+      "costs": {
+        "confirm-1.v0": {
+          "seconds": 0.509,
+          "p50_us": 21,
+          "p95_us": 733
+        },
+        "confirm-1.v1": {
+          "seconds": 0.523,
+          "p50_us": 19,
+          "p95_us": 737
+        },
+        "stress.base": {
+          "seconds": 1.51,
+          "p50_us": 19,
+          "p95_us": 69
+        },
+        "stress.v0": {
+          "seconds": 1.834,
+          "p50_us": 20,
+          "p95_us": 969
+        },
+        "test.base": {
+          "seconds": 4.677,
+          "p50_us": 20,
+          "p95_us": 69
+        },
+        "test.v0": {
+          "seconds": 5.269,
+          "p50_us": 20,
+          "p95_us": 767
+        },
+        "train.base": {
+          "seconds": 1.627,
+          "p50_us": 22,
+          "p95_us": 71
+        },
+        "train.v0": {
+          "seconds": 1.725,
+          "p50_us": 20,
+          "p95_us": 750
+        },
+        "train.v1": {
+          "seconds": 1.829,
+          "p50_us": 20,
+          "p95_us": 758
+        },
+        "validation.v0": {
+          "seconds": 1.911,
+          "p50_us": 23,
+          "p95_us": 825
+        },
+        "test.discarded": {
+          "seconds": 5.2616387160960585
+        },
+        "stress.discarded": {
+          "seconds": 1.8571469681337476
+        }
+      }
+    },
+    "1C": {
+      "winner": "v0",
+      "decision": {
+        "comparison": {
+          "train": {
+            "parent": [
+              100,
+              3600
+            ],
+            "candidate": [
+              100,
+              3600
+            ],
+            "paired": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0
+            }
+          },
+          "confirm-1": {
+            "parent": [
+              30,
+              1080
+            ],
+            "candidate": [
+              30,
+              1080
+            ],
+            "paired": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 30,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0
+            }
+          }
+        },
+        "selected": "v0"
+      },
+      "sizes": [
+        6262,
+        8242
+      ],
+      "rank": [
+        100,
+        3600
+      ],
+      "elapsed": 28.713414811886846,
+      "costs": {
+        "confirm-1.v0": {
+          "seconds": 0.51,
+          "p50_us": 20,
+          "p95_us": 685
+        },
+        "confirm-1.v1": {
+          "seconds": 0.522,
+          "p50_us": 20,
+          "p95_us": 738
+        },
+        "stress.base": {
+          "seconds": 1.499,
+          "p50_us": 19,
+          "p95_us": 68
+        },
+        "stress.v0": {
+          "seconds": 1.844,
+          "p50_us": 20,
+          "p95_us": 1008
+        },
+        "test.base": {
+          "seconds": 4.641,
+          "p50_us": 20,
+          "p95_us": 68
+        },
+        "test.v0": {
+          "seconds": 5.31,
+          "p50_us": 20,
+          "p95_us": 795
+        },
+        "train.base": {
+          "seconds": 1.619,
+          "p50_us": 23,
+          "p95_us": 70
+        },
+        "train.v0": {
+          "seconds": 1.742,
+          "p50_us": 20,
+          "p95_us": 757
+        },
+        "train.v1": {
+          "seconds": 1.877,
+          "p50_us": 21,
+          "p95_us": 791
+        },
+        "validation.v0": {
+          "seconds": 1.877,
+          "p50_us": 23,
+          "p95_us": 792
+        },
+        "test.discarded": {
+          "seconds": 5.409973898902535
+        },
+        "stress.discarded": {
+          "seconds": 1.8624409129843116
+        }
+      }
+    },
+    "1D": {
+      "winner": "v0",
+      "decision": {
+        "comparison": {
+          "train": {
+            "parent": [
+              100,
+              3600
+            ],
+            "candidate": [
+              100,
+              3600
+            ],
+            "paired": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0
+            }
+          },
+          "confirm-1": {
+            "parent": [
+              30,
+              1080
+            ],
+            "candidate": [
+              30,
+              1080
+            ],
+            "paired": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 30,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0
+            }
+          }
+        },
+        "selected": "v0"
+      },
+      "sizes": [
+        6262,
+        8343
+      ],
+      "rank": [
+        100,
+        3600
+      ],
+      "elapsed": 28.70026282399334,
+      "costs": {
+        "confirm-1.v0": {
+          "seconds": 0.516,
+          "p50_us": 19,
+          "p95_us": 740
+        },
+        "confirm-1.v1": {
+          "seconds": 0.521,
+          "p50_us": 19,
+          "p95_us": 742
+        },
+        "stress.base": {
+          "seconds": 1.488,
+          "p50_us": 19,
+          "p95_us": 68
+        },
+        "stress.v0": {
+          "seconds": 1.847,
+          "p50_us": 21,
+          "p95_us": 1063
+        },
+        "test.base": {
+          "seconds": 4.66,
+          "p50_us": 21,
+          "p95_us": 68
+        },
+        "test.v0": {
+          "seconds": 5.244,
+          "p50_us": 20,
+          "p95_us": 760
+        },
+        "train.base": {
+          "seconds": 1.637,
+          "p50_us": 22,
+          "p95_us": 73
+        },
+        "train.v0": {
+          "seconds": 1.731,
+          "p50_us": 21,
+          "p95_us": 718
+        },
+        "train.v1": {
+          "seconds": 1.876,
+          "p50_us": 22,
+          "p95_us": 764
+        },
+        "validation.v0": {
+          "seconds": 1.891,
+          "p50_us": 23,
+          "p95_us": 784
+        },
+        "test.discarded": {
+          "seconds": 5.428155977046117
+        },
+        "stress.discarded": {
+          "seconds": 1.861106846947223
+        }
+      }
+    },
+    "2B": {
+      "winner": "v0",
+      "decision": {
+        "comparison": {
+          "train": {
+            "parent": [
+              100,
+              3600
+            ],
+            "candidate": [
+              100,
+              3600
+            ],
+            "paired": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0
+            }
+          },
+          "confirm-1": {
+            "parent": [
+              30,
+              1080
+            ],
+            "candidate": [
+              30,
+              1080
+            ],
+            "paired": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 30,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0
+            }
+          }
+        },
+        "selected": "v0"
+      },
+      "sizes": [
+        4234,
+        5354
+      ],
+      "rank": [
+        100,
+        3600
+      ],
+      "elapsed": 27.74380058815144,
+      "costs": {
+        "confirm-1.v0": {
+          "seconds": 0.48,
+          "p50_us": 13,
+          "p95_us": 291
+        },
+        "confirm-1.v1": {
+          "seconds": 0.503,
+          "p50_us": 14,
+          "p95_us": 287
+        },
+        "stress.base": {
+          "seconds": 1.512,
+          "p50_us": 21,
+          "p95_us": 83
+        },
+        "stress.v0": {
+          "seconds": 1.761,
+          "p50_us": 14,
+          "p95_us": 944
+        },
+        "test.base": {
+          "seconds": 4.691,
+          "p50_us": 22,
+          "p95_us": 83
+        },
+        "test.v0": {
+          "seconds": 5.009,
+          "p50_us": 15,
+          "p95_us": 322
+        },
+        "train.base": {
+          "seconds": 1.636,
+          "p50_us": 24,
+          "p95_us": 86
+        },
+        "train.v0": {
+          "seconds": 1.656,
+          "p50_us": 14,
+          "p95_us": 323
+        },
+        "train.v1": {
+          "seconds": 1.793,
+          "p50_us": 15,
+          "p95_us": 327
+        },
+        "validation.v0": {
+          "seconds": 1.82,
+          "p50_us": 16,
+          "p95_us": 331
+        },
+        "test.discarded": {
+          "seconds": 5.081569801084697
+        },
+        "stress.discarded": {
+          "seconds": 1.8012307870667428
+        }
+      }
+    },
+    "2C": {
+      "winner": "v0",
+      "decision": {
+        "comparison": {
+          "train": {
+            "parent": [
+              100,
+              3600
+            ],
+            "candidate": [
+              100,
+              3600
+            ],
+            "paired": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0
+            }
+          },
+          "confirm-1": {
+            "parent": [
+              30,
+              1080
+            ],
+            "candidate": [
+              30,
+              1080
+            ],
+            "paired": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 30,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0
+            }
+          }
+        },
+        "selected": "v0"
+      },
+      "sizes": [
+        4234,
+        5433
+      ],
+      "rank": [
+        100,
+        3600
+      ],
+      "elapsed": 27.805341869005932,
+      "costs": {
+        "confirm-1.v0": {
+          "seconds": 0.485,
+          "p50_us": 13,
+          "p95_us": 323
+        },
+        "confirm-1.v1": {
+          "seconds": 0.504,
+          "p50_us": 13,
+          "p95_us": 696
+        },
+        "stress.base": {
+          "seconds": 1.501,
+          "p50_us": 21,
+          "p95_us": 83
+        },
+        "stress.v0": {
+          "seconds": 1.751,
+          "p50_us": 14,
+          "p95_us": 926
+        },
+        "test.base": {
+          "seconds": 4.682,
+          "p50_us": 22,
+          "p95_us": 84
+        },
+        "test.v0": {
+          "seconds": 5.038,
+          "p50_us": 15,
+          "p95_us": 320
+        },
+        "train.base": {
+          "seconds": 1.659,
+          "p50_us": 24,
+          "p95_us": 86
+        },
+        "train.v0": {
+          "seconds": 1.654,
+          "p50_us": 14,
+          "p95_us": 333
+        },
+        "train.v1": {
+          "seconds": 1.788,
+          "p50_us": 16,
+          "p95_us": 679
+        },
+        "validation.v0": {
+          "seconds": 1.818,
+          "p50_us": 17,
+          "p95_us": 341
+        },
+        "test.discarded": {
+          "seconds": 5.105787009932101
+        },
+        "stress.discarded": {
+          "seconds": 1.8195548590738326
+        }
+      }
+    },
+    "2D": {
+      "winner": "v0",
+      "decision": {
+        "comparison": {
+          "train": {
+            "parent": [
+              100,
+              3600
+            ],
+            "candidate": [
+              100,
+              3600
+            ],
+            "paired": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0
+            }
+          },
+          "confirm-1": {
+            "parent": [
+              30,
+              1080
+            ],
+            "candidate": [
+              30,
+              1080
+            ],
+            "paired": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 30,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0
+            }
+          }
+        },
+        "selected": "v0"
+      },
+      "sizes": [
+        4234,
+        7019
+      ],
+      "rank": [
+        100,
+        3600
+      ],
+      "elapsed": 28.823748770851644,
+      "costs": {
+        "confirm-1.v0": {
+          "seconds": 0.493,
+          "p50_us": 14,
+          "p95_us": 300
+        },
+        "confirm-1.v1": {
+          "seconds": 0.54,
+          "p50_us": 14,
+          "p95_us": 1638
+        },
+        "stress.base": {
+          "seconds": 1.51,
+          "p50_us": 20,
+          "p95_us": 81
+        },
+        "stress.v0": {
+          "seconds": 1.75,
+          "p50_us": 14,
+          "p95_us": 904
+        },
+        "test.base": {
+          "seconds": 4.706,
+          "p50_us": 22,
+          "p95_us": 84
+        },
+        "test.v0": {
+          "seconds": 5.048,
+          "p50_us": 15,
+          "p95_us": 324
+        },
+        "train.base": {
+          "seconds": 1.644,
+          "p50_us": 24,
+          "p95_us": 87
+        },
+        "train.v0": {
+          "seconds": 1.647,
+          "p50_us": 14,
+          "p95_us": 328
+        },
+        "train.v1": {
+          "seconds": 1.977,
+          "p50_us": 16,
+          "p95_us": 1801
+        },
+        "validation.v0": {
+          "seconds": 1.803,
+          "p50_us": 16,
+          "p95_us": 319
+        },
+        "test.discarded": {
+          "seconds": 5.727858048863709
+        },
+        "stress.discarded": {
+          "seconds": 1.977890721987933
+        }
+      }
+    },
+    "3B": {
+      "winner": "v0",
+      "decision": {
+        "comparison": {
+          "train": {
+            "parent": [
+              100,
+              3600
+            ],
+            "candidate": [
+              100,
+              3600
+            ],
+            "paired": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0
+            }
+          },
+          "confirm-1": {
+            "parent": [
+              30,
+              1080
+            ],
+            "candidate": [
+              30,
+              1080
+            ],
+            "paired": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 30,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0
+            }
+          }
+        },
+        "selected": "v0"
+      },
+      "sizes": [
+        6402,
+        6836
+      ],
+      "rank": [
+        100,
+        3600
+      ],
+      "elapsed": 30.52784497981146,
+      "costs": {
+        "confirm-1.v0": {
+          "seconds": 0.493,
+          "p50_us": 12,
+          "p95_us": 297
+        },
+        "confirm-1.v1": {
+          "seconds": 0.513,
+          "p50_us": 14,
+          "p95_us": 303
+        },
+        "stress.base": {
+          "seconds": 1.642,
+          "p50_us": 60,
+          "p95_us": 275
+        },
+        "stress.v0": {
+          "seconds": 1.741,
+          "p50_us": 14,
+          "p95_us": 731
+        },
+        "test.base": {
+          "seconds": 6.699,
+          "p50_us": 118,
+          "p95_us": 2689
+        },
+        "test.v0": {
+          "seconds": 5.03,
+          "p50_us": 13,
+          "p95_us": 315
+        },
+        "train.base": {
+          "seconds": 2.269,
+          "p50_us": 118,
+          "p95_us": 2743
+        },
+        "train.v0": {
+          "seconds": 1.646,
+          "p50_us": 13,
+          "p95_us": 323
+        },
+        "train.v1": {
+          "seconds": 1.81,
+          "p50_us": 14,
+          "p95_us": 379
+        },
+        "validation.v0": {
+          "seconds": 1.845,
+          "p50_us": 14,
+          "p95_us": 338
+        },
+        "test.discarded": {
+          "seconds": 5.186684436863288
+        },
+        "stress.discarded": {
+          "seconds": 1.6531605429481715
+        }
+      }
+    },
+    "3C": {
+      "winner": "v0",
+      "decision": {
+        "comparison": {
+          "train": {
+            "parent": [
+              100,
+              3600
+            ],
+            "candidate": [
+              100,
+              3600
+            ],
+            "paired": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0
+            }
+          },
+          "confirm-1": {
+            "parent": [
+              30,
+              1080
+            ],
+            "candidate": [
+              30,
+              1080
+            ],
+            "paired": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 30,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0
+            }
+          }
+        },
+        "selected": "v0"
+      },
+      "sizes": [
+        6402,
+        7677
+      ],
+      "rank": [
+        100,
+        3600
+      ],
+      "elapsed": 30.625430617174136,
+      "costs": {
+        "confirm-1.v0": {
+          "seconds": 0.497,
+          "p50_us": 13,
+          "p95_us": 297
+        },
+        "confirm-1.v1": {
+          "seconds": 0.508,
+          "p50_us": 14,
+          "p95_us": 327
+        },
+        "stress.base": {
+          "seconds": 1.649,
+          "p50_us": 58,
+          "p95_us": 272
+        },
+        "stress.v0": {
+          "seconds": 1.715,
+          "p50_us": 13,
+          "p95_us": 416
+        },
+        "test.base": {
+          "seconds": 6.658,
+          "p50_us": 120,
+          "p95_us": 2697
+        },
+        "test.v0": {
+          "seconds": 5.064,
+          "p50_us": 13,
+          "p95_us": 309
+        },
+        "train.base": {
+          "seconds": 2.293,
+          "p50_us": 120,
+          "p95_us": 2692
+        },
+        "train.v0": {
+          "seconds": 1.632,
+          "p50_us": 14,
+          "p95_us": 319
+        },
+        "train.v1": {
+          "seconds": 1.834,
+          "p50_us": 14,
+          "p95_us": 342
+        },
+        "validation.v0": {
+          "seconds": 1.855,
+          "p50_us": 15,
+          "p95_us": 394
+        },
+        "test.discarded": {
+          "seconds": 5.2425399869680405
+        },
+        "stress.discarded": {
+          "seconds": 1.6778906302060932
+        }
+      }
+    },
+    "3D": {
+      "winner": "v0",
+      "decision": {
+        "comparison": {
+          "train": {
+            "parent": [
+              100,
+              3600
+            ],
+            "candidate": [
+              100,
+              3600
+            ],
+            "paired": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0
+            }
+          },
+          "confirm-1": {
+            "parent": [
+              30,
+              1080
+            ],
+            "candidate": [
+              30,
+              1080
+            ],
+            "paired": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 30,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0
+            }
+          }
+        },
+        "selected": "v0"
+      },
+      "sizes": [
+        6402,
+        7174
+      ],
+      "rank": [
+        100,
+        3600
+      ],
+      "elapsed": 30.530721525026486,
+      "costs": {
+        "confirm-1.v0": {
+          "seconds": 0.496,
+          "p50_us": 14,
+          "p95_us": 313
+        },
+        "confirm-1.v1": {
+          "seconds": 0.504,
+          "p50_us": 14,
+          "p95_us": 303
+        },
+        "stress.base": {
+          "seconds": 1.648,
+          "p50_us": 58,
+          "p95_us": 275
+        },
+        "stress.v0": {
+          "seconds": 1.731,
+          "p50_us": 14,
+          "p95_us": 485
+        },
+        "test.base": {
+          "seconds": 6.651,
+          "p50_us": 119,
+          "p95_us": 2680
+        },
+        "test.v0": {
+          "seconds": 5.07,
+          "p50_us": 13,
+          "p95_us": 320
+        },
+        "train.base": {
+          "seconds": 2.287,
+          "p50_us": 119,
+          "p95_us": 2733
+        },
+        "train.v0": {
+          "seconds": 1.647,
+          "p50_us": 13,
+          "p95_us": 367
+        },
+        "train.v1": {
+          "seconds": 1.818,
+          "p50_us": 14,
+          "p95_us": 341
+        },
+        "validation.v0": {
+          "seconds": 1.855,
+          "p50_us": 15,
+          "p95_us": 331
+        },
+        "test.discarded": {
+          "seconds": 5.205203546909615
+        },
+        "stress.discarded": {
+          "seconds": 1.61851797811687
+        }
+      }
+    }
+  },
+  "feedback": {
+    "1": {
+      "failures": 0,
+      "episodes": 0,
+      "transitions": 0,
+      "random_losses": 0,
+      "overlap": 0
+    },
+    "2": {
+      "failures": 0,
+      "episodes": 0,
+      "transitions": 0,
+      "random_losses": 0,
+      "overlap": 0
+    },
+    "3": {
+      "failures": 0,
+      "episodes": 0,
+      "transitions": 0,
+      "random_losses": 0,
+      "overlap": 0
+    }
+  },
+  "seconds": 262.0033516701311,
+  "final": {
+    "test": {
+      "teams": {
+        "1": {
+          "arms": {
+            "base": {
+              "n": 300,
+              "wins": 0,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.012643
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 14.17,
+              "median_score": 14.0,
+              "status": {
+                "lost": 300
+              }
+            },
+            "A": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            },
+            "B": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            },
+            "C": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            },
+            "D": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            }
+          },
+          "pairs": {
+            "A-base": {
+              "gain": 300,
+              "regression": 0,
+              "both_won": 0,
+              "both_lost": 0,
+              "delta": 1.0,
+              "exact_two_sided_p": 9.81819e-91,
+              "score": 6549,
+              "traces_changed": 300
+            },
+            "B-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "D-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-D": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "D-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            }
+          }
+        },
+        "2": {
+          "arms": {
+            "base": {
+              "n": 300,
+              "wins": 103,
+              "rate": 0.343333,
+              "wilson95": [
+                0.291888,
+                0.39874
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 29.16,
+              "median_score": 30.0,
+              "status": {
+                "lost": 197,
+                "won": 103
+              }
+            },
+            "A": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            },
+            "B": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            },
+            "C": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            },
+            "D": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            }
+          },
+          "pairs": {
+            "A-base": {
+              "gain": 197,
+              "regression": 0,
+              "both_won": 103,
+              "both_lost": 0,
+              "delta": 0.656667,
+              "exact_two_sided_p": 9.95682e-60,
+              "score": 2052,
+              "traces_changed": 300
+            },
+            "B-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "D-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-D": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "D-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            }
+          }
+        },
+        "3": {
+          "arms": {
+            "base": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 35.977,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            },
+            "A": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            },
+            "B": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            },
+            "C": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            },
+            "D": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            }
+          },
+          "pairs": {
+            "A-base": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 7,
+              "traces_changed": 300
+            },
+            "B-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "D-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-D": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "D-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            }
+          }
+        }
+      },
+      "paired": {
+        "B-A": {
+          "starts": 3,
+          "openings": 300,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        },
+        "C-A": {
+          "starts": 3,
+          "openings": 300,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        },
+        "D-A": {
+          "starts": 3,
+          "openings": 300,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        },
+        "C-B": {
+          "starts": 3,
+          "openings": 300,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        },
+        "C-D": {
+          "starts": 3,
+          "openings": 300,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        },
+        "D-B": {
+          "starts": 3,
+          "openings": 300,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        }
+      }
+    },
+    "stress": {
+      "teams": {
+        "1": {
+          "arms": {
+            "base": {
+              "n": 100,
+              "wins": 0,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.036993
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 14.31,
+              "median_score": 14.0,
+              "status": {
+                "lost": 100
+              }
+            },
+            "A": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            },
+            "B": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            },
+            "C": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            },
+            "D": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            }
+          },
+          "pairs": {
+            "A-base": {
+              "gain": 100,
+              "regression": 0,
+              "both_won": 0,
+              "both_lost": 0,
+              "delta": 1.0,
+              "exact_two_sided_p": 1.57772e-30,
+              "score": 2169,
+              "traces_changed": 100
+            },
+            "B-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "D-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-D": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "D-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            }
+          }
+        },
+        "2": {
+          "arms": {
+            "base": {
+              "n": 100,
+              "wins": 39,
+              "rate": 0.39,
+              "wilson95": [
+                0.300169,
+                0.48797
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 29.65,
+              "median_score": 30.0,
+              "status": {
+                "lost": 61,
+                "won": 39
+              }
+            },
+            "A": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            },
+            "B": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            },
+            "C": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            },
+            "D": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            }
+          },
+          "pairs": {
+            "A-base": {
+              "gain": 61,
+              "regression": 0,
+              "both_won": 39,
+              "both_lost": 0,
+              "delta": 0.61,
+              "exact_two_sided_p": 8.67362e-19,
+              "score": 635,
+              "traces_changed": 100
+            },
+            "B-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "D-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-D": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "D-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            }
+          }
+        },
+        "3": {
+          "arms": {
+            "base": {
+              "n": 100,
+              "wins": 69,
+              "rate": 0.69,
+              "wilson95": [
+                0.593739,
+                0.772203
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 31.96,
+              "median_score": 34.0,
+              "status": {
+                "won": 69,
+                "lost": 31
+              }
+            },
+            "A": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            },
+            "B": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            },
+            "C": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            },
+            "D": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            }
+          },
+          "pairs": {
+            "A-base": {
+              "gain": 31,
+              "regression": 0,
+              "both_won": 69,
+              "both_lost": 0,
+              "delta": 0.31,
+              "exact_two_sided_p": 9.31323e-10,
+              "score": 404,
+              "traces_changed": 100
+            },
+            "B-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "D-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-D": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "D-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            }
+          }
+        }
+      },
+      "paired": {
+        "B-A": {
+          "starts": 3,
+          "openings": 100,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        },
+        "C-A": {
+          "starts": 3,
+          "openings": 100,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        },
+        "D-A": {
+          "starts": 3,
+          "openings": 100,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        },
+        "C-B": {
+          "starts": 3,
+          "openings": 100,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        },
+        "C-D": {
+          "starts": 3,
+          "openings": 100,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        },
+        "D-B": {
+          "starts": 3,
+          "openings": 100,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        }
+      }
+    }
+  },
+  "attempts": {
+    "test": {
+      "teams": {
+        "1": {
+          "arms": {
+            "base": {
+              "n": 300,
+              "wins": 0,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.012643
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 14.17,
+              "median_score": 14.0,
+              "status": {
+                "lost": 300
+              }
+            },
+            "A": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            },
+            "B": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            },
+            "C": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            },
+            "D": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            }
+          },
+          "pairs": {
+            "A-base": {
+              "gain": 300,
+              "regression": 0,
+              "both_won": 0,
+              "both_lost": 0,
+              "delta": 1.0,
+              "exact_two_sided_p": 9.81819e-91,
+              "score": 6549,
+              "traces_changed": 300
+            },
+            "B-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "D-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-D": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "D-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            }
+          }
+        },
+        "2": {
+          "arms": {
+            "base": {
+              "n": 300,
+              "wins": 103,
+              "rate": 0.343333,
+              "wilson95": [
+                0.291888,
+                0.39874
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 29.16,
+              "median_score": 30.0,
+              "status": {
+                "lost": 197,
+                "won": 103
+              }
+            },
+            "A": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            },
+            "B": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            },
+            "C": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            },
+            "D": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            }
+          },
+          "pairs": {
+            "A-base": {
+              "gain": 197,
+              "regression": 0,
+              "both_won": 103,
+              "both_lost": 0,
+              "delta": 0.656667,
+              "exact_two_sided_p": 9.95682e-60,
+              "score": 2052,
+              "traces_changed": 300
+            },
+            "B-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "D-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 300
+            },
+            "C-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-D": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 300
+            },
+            "D-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 300
+            }
+          }
+        },
+        "3": {
+          "arms": {
+            "base": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 35.977,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            },
+            "A": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            },
+            "B": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            },
+            "C": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            },
+            "D": {
+              "n": 300,
+              "wins": 300,
+              "rate": 1.0,
+              "wilson95": [
+                0.987357,
+                1.0
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 300
+              }
+            }
+          },
+          "pairs": {
+            "A-base": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 7,
+              "traces_changed": 300
+            },
+            "B-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 1
+            },
+            "C-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "D-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 1
+            },
+            "C-D": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "D-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 300,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 1
+            }
+          }
+        }
+      },
+      "paired": {
+        "B-A": {
+          "starts": 3,
+          "openings": 300,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        },
+        "C-A": {
+          "starts": 3,
+          "openings": 300,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        },
+        "D-A": {
+          "starts": 3,
+          "openings": 300,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        },
+        "C-B": {
+          "starts": 3,
+          "openings": 300,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        },
+        "C-D": {
+          "starts": 3,
+          "openings": 300,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        },
+        "D-B": {
+          "starts": 3,
+          "openings": 300,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        }
+      }
+    },
+    "stress": {
+      "teams": {
+        "1": {
+          "arms": {
+            "base": {
+              "n": 100,
+              "wins": 0,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.036993
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 14.31,
+              "median_score": 14.0,
+              "status": {
+                "lost": 100
+              }
+            },
+            "A": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            },
+            "B": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            },
+            "C": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            },
+            "D": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            }
+          },
+          "pairs": {
+            "A-base": {
+              "gain": 100,
+              "regression": 0,
+              "both_won": 0,
+              "both_lost": 0,
+              "delta": 1.0,
+              "exact_two_sided_p": 1.57772e-30,
+              "score": 2169,
+              "traces_changed": 100
+            },
+            "B-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "D-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-D": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "D-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            }
+          }
+        },
+        "2": {
+          "arms": {
+            "base": {
+              "n": 100,
+              "wins": 39,
+              "rate": 0.39,
+              "wilson95": [
+                0.300169,
+                0.48797
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 29.65,
+              "median_score": 30.0,
+              "status": {
+                "lost": 61,
+                "won": 39
+              }
+            },
+            "A": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            },
+            "B": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            },
+            "C": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            },
+            "D": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            }
+          },
+          "pairs": {
+            "A-base": {
+              "gain": 61,
+              "regression": 0,
+              "both_won": 39,
+              "both_lost": 0,
+              "delta": 0.61,
+              "exact_two_sided_p": 8.67362e-19,
+              "score": 635,
+              "traces_changed": 100
+            },
+            "B-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "D-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 100
+            },
+            "C-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-D": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 100
+            },
+            "D-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 100
+            }
+          }
+        },
+        "3": {
+          "arms": {
+            "base": {
+              "n": 100,
+              "wins": 69,
+              "rate": 0.69,
+              "wilson95": [
+                0.593739,
+                0.772203
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 31.96,
+              "median_score": 34.0,
+              "status": {
+                "won": 69,
+                "lost": 31
+              }
+            },
+            "A": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            },
+            "B": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            },
+            "C": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            },
+            "D": {
+              "n": 100,
+              "wins": 100,
+              "rate": 1.0,
+              "wilson95": [
+                0.963007,
+                1
+              ],
+              "mean_steps": 12.0,
+              "mean_score": 36.0,
+              "median_score": 36.0,
+              "status": {
+                "won": 100
+              }
+            }
+          },
+          "pairs": {
+            "A-base": {
+              "gain": 31,
+              "regression": 0,
+              "both_won": 69,
+              "both_lost": 0,
+              "delta": 0.31,
+              "exact_two_sided_p": 9.31323e-10,
+              "score": 404,
+              "traces_changed": 100
+            },
+            "B-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 1
+            },
+            "C-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "D-A": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "C-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 1
+            },
+            "C-D": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 0
+            },
+            "D-B": {
+              "gain": 0,
+              "regression": 0,
+              "both_won": 100,
+              "both_lost": 0,
+              "delta": 0.0,
+              "exact_two_sided_p": 1.0,
+              "score": 0,
+              "traces_changed": 1
+            }
+          }
+        }
+      },
+      "paired": {
+        "B-A": {
+          "starts": 3,
+          "openings": 100,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        },
+        "C-A": {
+          "starts": 3,
+          "openings": 100,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        },
+        "D-A": {
+          "starts": 3,
+          "openings": 100,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        },
+        "C-B": {
+          "starts": 3,
+          "openings": 100,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        },
+        "C-D": {
+          "starts": 3,
+          "openings": 100,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        },
+        "D-B": {
+          "starts": 3,
+          "openings": 100,
+          "delta": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "gain": 0,
+          "loss": 0,
+          "score": 0
+        }
+      }
+    }
+  }
+}

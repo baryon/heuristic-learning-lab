@@ -1,0 +1,3 @@
+# The single space in a unified diff represents an empty context line.
+record/*/*/changes.patch -text whitespace=-blank-at-eol,-blank-at-eof
+record/initial.rgb binary

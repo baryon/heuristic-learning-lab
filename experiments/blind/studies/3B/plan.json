@@ -1,0 +1,33 @@
+{
+  "created": "2027-01-01T02:13:26+00:00",
+  "task_path": "../../task",
+  "task": {
+    "task.json": "b36ff5b71f77e4529bfbb3e83087ccc6387afdf497b600cfcb235b06fa3d97c9",
+    "judge.py": "f58915555e40277f8331433cb7dd8a6115e7d7457345d6d46a162526e2b68291"
+  },
+  "core": {
+    "run.py": "f05c8fe950fc040a9781a0c5d8db2fcb7774788a93b80eafd4a1304cab994302",
+    "viewer.html": "52e60e1b8bf27feb90cb4a6650eac942558fd153b81c80b2d490b8bb139435a3",
+    "worker.py": "ea2d311b2c85525c767adac593839735b2238c4acf814673cab6e413d2bba8ae",
+    "lab.py": "3b93f9a0393364805e3603200ea1c23cd8a760e49c5b5de62a9a2707181fa2d1",
+    "metrics.py": "fb3c4bd679a7947e04fa2141b00efb7f676487b0dff8f68e592e72de281cdb7b",
+    "../SKILL.md": "8c3f520c2179793a6c3f55427c01d5da8d68b9036a8edbbbad970f75a84a7e99"
+  },
+  "versions": {
+    "base": "684d2c51033c035c3bdb1a9e19f8a86a21a5ab6995bff5cc933bf100eb995629",
+    "v0": "8ccd72fecee9fdf7ff42a98e1bc9d16cb29196b06b6186a0b9afface7ecbf00e"
+  },
+  "rounds": 1,
+  "sizes": {
+    "train": 100,
+    "confirm": 30,
+    "validation": 100,
+    "test": 300,
+    "stress": 100
+  },
+  "python": "3.14.4",
+  "ranking": [
+    "wins",
+    "total_score"
+  ]
+}

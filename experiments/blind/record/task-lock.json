@@ -1,0 +1,14 @@
+{
+  "time": 1798769263918819979,
+  "files": {
+    "task/judge.py": "f58915555e40277f8331433cb7dd8a6115e7d7457345d6d46a162526e2b68291",
+    "task/task.json": "b36ff5b71f77e4529bfbb3e83087ccc6387afdf497b600cfcb235b06fa3d97c9",
+    "task/design.md": "ea25bc048e3ea04727ec6a045e4eeebfb8ddbb7a8f04b2da204271cc9e341ca7",
+    "forms/interface.md": "648da0da83496cb8fc7fbee115069d88c38c200a14a104bf8f351bcf2764eed9",
+    "forms/rewrite.md": "6e946565404c270ca995e4535a92a50c1ac9a063a9bef857521241f7b187df50",
+    "forms/initial.md": "6fc632216b0582bbce5edbb013eb97fff49478471a4f44576a2e2f09d0bc3051",
+    "record/initial.rgb": "b76d2220934256d1c1e7caab99e49c408228ad80f37a490a1c1be5c5e816b954"
+  },
+  "example": "BBBBBBCCCCDCBBBBBBAACDDDAAAAAACCCCCC/BDDACACDBACB",
+  "seed": 0
+}

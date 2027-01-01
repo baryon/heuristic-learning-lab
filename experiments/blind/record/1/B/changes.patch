@@ -1,0 +1,15 @@
+--- v0.py
++++ candidate.py
+@@ -148,6 +148,12 @@
+         key=prefix,mask
+         answer=(INF,0)
+         for k in sorted({0,min(1,budget),budget}):
++            if k>1 and answer[1]:
++                # To beat the completed one-error plan, even the lightest
++                # sequence must contribute strictly less than its full cost.
++                lightest=min(weights[s] for s in group)
++                k=min(k,(answer[0]-1)//lightest)
++                if k<=1: break
+             try:
+                 answer=min(answer,best(group,prefix,mask,k))
+             except ValueError:

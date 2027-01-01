@@ -1,0 +1,72 @@
+--- v0.py
++++ candidate.py
+@@ -141,8 +141,56 @@
+         memo[key]=answer
+         return answer
+ 
++    # A feasible one-error plan bounds the clipped optimum from above.
++    # Every child suffix table at costs 0 and 1 already exists if the
++    # one-error search succeeded. Do not spend the full search's work.
++    clipped={}
++    effort=0
++    def bound(group,prefix,mask,cap):
++        nonlocal effort
++        if mask==ALL or (prefix,mask) in solved:
++            return 0
++        key=prefix,mask,cap
++        if key in clipped: return clipped[key]
++        upper=memo.get((prefix,mask,cap-1),(INF,0))[0]
++        if not upper: return 0
++        effort+=len(group)
++        if effort>50000: raise ValueError
++        weight=sum(weights[s] for s in group)
++        full=cap*weight
++        upper=min(upper,full)
++        t=mask.bit_count()
++        # A move saves at most cap minus the perfect-information loss,
++        # or zero for a sequence that would already hit the cap.
++        gain={}
++        for s in group:
++            suffix=s[t:]
++            for d in range(cap):
++                bits=endings[suffix,d].get(mask,0)
++                while bits:
++                    b=bits&-bits
++                    bits^=b
++                    gain[b]=gain.get(b,0)+weights[s]
++        parts={}
++        for b in sorted(gain,key=gain.get,reverse=True):
++            if full-gain[b]>=upper: break
++            if not parts:
++                for s in group:
++                    parts.setdefault(s[:len(prefix)+1],[]).append(s)
++            d=(mask&bad[prefix[t]][b.bit_length()-1]).bit_count()
++            # Positive gain implies d < cap. The paid error reduces the
++            # cap in every child, including those with no exact finish.
++            loss=d*weight
++            for p,subset in parts.items():
++                loss+=bound(subset,p,mask^b,cap-d)
++                if loss>=upper: break
++            if loss<upper: upper=loss
++        clipped[key]=upper
++        return upper
++
+     def turn(mask,prefix,budget):
+-        nonlocal work
++        nonlocal work,effort
++        effort=0
+         work=0
+         group=[s for s in weights if s.startswith(prefix)]
+         key=prefix,mask
+@@ -153,6 +201,11 @@
+             except ValueError:
+                 break
+             if key in solved: break
++            if k==1 and budget>1 and 0<answer[0]<INF:
++                try:
++                    if bound(group,prefix,mask,2)==answer[0]: break
++                except ValueError:
++                    pass
+         return answer,len(group),work
+     return turn,bad
+ 

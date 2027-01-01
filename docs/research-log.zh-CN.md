@@ -235,3 +235,9 @@ T18 程序保持不变，选择 48 批初始观测在四种设定下完全相同
 开发、追加实验和复测三次分开抽样。两人均独立提出相邻铭牌关系，追加实验通过预设判断。主条件每系列多检出 35.71、29.39 次，反方向多检出 31.88、22.38 次。2,688 条系列重跑一致。
 
 [研究报告](31-discover.zh-CN.md) · [事前方案](../experiments/discover/protocol.md) · [复核档案](../experiments/discover/README.md) · [交互回放](discover.html)
+
+## 38　首版已经满分，能测出失败反馈的作用吗？
+
+独立出题，冻结 G0。三份首版各分出 B、C、D，九份改写在训练和确认上均与首版打平。训练没有败局，C、D 同收空列表，无法估计反馈增益。正式包在 400 个新开局上满分。14,940 条评测记录重跑一致，另在干净安装中核对 20 局共 240 步。
+
+[研究报告](32-blind.zh-CN.md) · [事前方案](../experiments/blind/protocol.md) · [复核档案](../experiments/blind/README.md) · [离线回放](silk-crossing.html) · [改写对照](silk-comparison.html)

@@ -1,0 +1,70 @@
+--- v0.py
++++ candidate.py
+@@ -141,6 +141,57 @@
+         memo[key]=answer
+         return answer
+ 
++    # Every sequence for which perfect play is lost costs at least
++    # its weight. Minimize this lost weight under gradual revelation.
++    def tight(group,prefix,mask,target):
++        remaining=50000
++        cache={}
++        def lost(g,p,m):
++            nonlocal remaining
++            if (p,m) in solved: return 0
++            key=p,m,tuple(g)
++            if key in cache: return cache[key]
++            remaining-=len(g)
++            if remaining<0: raise ValueError
++            t=m.bit_count()
++            total=0
++            support={}
++            fits=[]
++            for s in g:
++                w=weights[s]
++                total+=w
++                bits=roll(s[t:],0).get(m,0)
++                fits.append((s,bits))
++                while bits:
++                    b=bits&-bits
++                    bits^=b
++                    support[b]=support.get(b,0)+w
++            if len(g)==1:
++                return 0 if support else total
++            least=total
++            for b in sorted(support,key=support.get,reverse=True):
++                missed=total-support[b]
++                if missed>=least: break
++                remaining-=len(g)
++                if remaining<0: raise ValueError
++                parts={}
++                for s,bits in fits:
++                    if b&bits:
++                        parts.setdefault(s[:len(p)+1],[]).append(s)
++                # A singleton that passed the filter has an exact suffix.
++                for q,part in parts.items():
++                    if len(part)>1:
++                        missed+=lost(part,q,m|b)
++                        if missed>=least: break
++                least=min(least,missed)
++                if not least: break
++            cache[key]=least
++            return least
++        try:
++            return lost(group,prefix,mask)==target
++        except ValueError:
++            return False
++
+     def turn(mask,prefix,budget):
+         nonlocal work
+         work=0
+@@ -153,6 +204,9 @@
+             except ValueError:
+                 break
+             if key in solved: break
++            if (k==1 and budget>1 and 0<answer[0]<INF
++                    and tight(group,prefix,mask,answer[0])):
++                break
+         return answer,len(group),work
+     return turn,bad
+ 

@@ -1,0 +1,63 @@
+{
+  "time": 1798770414725358672,
+  "files": {
+    "studies/1B/freeze.json": "ab119f1c10fab22e8d6ae749a183ba7b48139c1de3638b6b09769d8cc7b7f95d",
+    "studies/1C/freeze.json": "c450455ee444421a93202ca91c36e2ee0353afab8bf286f6f235223c273987cb",
+    "studies/1D/freeze.json": "913ef88402d3073870eb55cc8eee2dd0ac9cec1b293853b7e91c35be3ca83210",
+    "studies/2B/freeze.json": "5b61d6285093595357647a009ed8059028722d37391fcbc999c68232a2145f3c",
+    "studies/2C/freeze.json": "86490df25d16b18228295269a9196fd8846ff76d9c2be375ed6ae4a8c0221100",
+    "studies/2D/freeze.json": "70c3cae9e09dfd5d513520e5974dd36b7424b94251596962eac3b39782966b67",
+    "studies/3B/freeze.json": "63b74a4a9bdf9c46a62b9c7b13a4acff976c69d16a754c34d9b734c2e922fd15",
+    "studies/3C/freeze.json": "22921a268d66f5aaafda54ca33583bf5a2e540febfa44e1b458a961e18c8fffd",
+    "studies/3D/freeze.json": "baf55a6a1804c851b9e490df13245052b60f909b4f24ac6a1b44d0e21e8f74ba",
+    "exports/1B/play-silk-crossing/manifest.json": "f341186e76fbabdc5c266d6967b2d4df4fdac2bf2272486316c25bc3114296b2",
+    "exports/1C/play-silk-crossing/manifest.json": "f341186e76fbabdc5c266d6967b2d4df4fdac2bf2272486316c25bc3114296b2",
+    "exports/1D/play-silk-crossing/manifest.json": "f341186e76fbabdc5c266d6967b2d4df4fdac2bf2272486316c25bc3114296b2",
+    "exports/2B/play-silk-crossing/manifest.json": "03b66364c3e3a34c6a6b2b53299370598a70e7e5e5b4a8c42a5172b73d699444",
+    "exports/2C/play-silk-crossing/manifest.json": "03b66364c3e3a34c6a6b2b53299370598a70e7e5e5b4a8c42a5172b73d699444",
+    "exports/2D/play-silk-crossing/manifest.json": "03b66364c3e3a34c6a6b2b53299370598a70e7e5e5b4a8c42a5172b73d699444",
+    "exports/3B/play-silk-crossing/manifest.json": "925ae9e5d4213bd0ce509769c0e6d69f4fa41564702f709611cd308cd986e281",
+    "exports/3C/play-silk-crossing/manifest.json": "925ae9e5d4213bd0ce509769c0e6d69f4fa41564702f709611cd308cd986e281",
+    "exports/3D/play-silk-crossing/manifest.json": "925ae9e5d4213bd0ce509769c0e6d69f4fa41564702f709611cd308cd986e281"
+  },
+  "ranks": {
+    "1B": [
+      100,
+      3600
+    ],
+    "1C": [
+      100,
+      3600
+    ],
+    "1D": [
+      100,
+      3600
+    ],
+    "2B": [
+      100,
+      3600
+    ],
+    "2C": [
+      100,
+      3600
+    ],
+    "2D": [
+      100,
+      3600
+    ],
+    "3B": [
+      100,
+      3600
+    ],
+    "3C": [
+      100,
+      3600
+    ],
+    "3D": [
+      100,
+      3600
+    ]
+  },
+  "selected": "1B",
+  "manifest": "f341186e76fbabdc5c266d6967b2d4df4fdac2bf2272486316c25bc3114296b2"
+}

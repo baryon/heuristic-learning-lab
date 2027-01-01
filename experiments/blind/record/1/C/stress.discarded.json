@@ -1,0 +1,906 @@
+{
+  "seconds": 1.8624409129843116,
+  "rows": [
+    {
+      "seed": 7384929575203885680,
+      "case": "CBCCDBCBBCDBCBDCDDCBACDAAAAAAADDDCDD/ACBBDACBDCDA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "a4ea4bdd947f77631920bfcc4e579f0d6df50b7e797ffb874a06ae95667abacb",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7401982625029551408,
+      "case": "BDBABBBDAAAABDCADABDCABBBDDDDDBDCCCC/CDABCBACADDB",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "0ed49bd6f69a355ca84cd1d62b87912fde3e49acd9d1fc86df7d66106d905bdd",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6398895666212520341,
+      "case": "DCCBAADDDDDDDCBBAAAAABAADBBBBBDCBBAA/DCBCCAABDABD",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "6d037bda7d0d91b478267b16db6012799e988be9fddb68b68be06db8ab76c616",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6944448367306087428,
+      "case": "BAACCABAADDDCAACCCBAACBADAADDDDAADDD/BCBACDBDCDAA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "1ca627c219a25cbd8fa130774bb63ecf00153efc58b16f2206e77df7dbe7ba08",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5726801159820289213,
+      "case": "CCCCBAAAAABABBBBBADCDBBAAAAABACCDCBA/DBCDCDCBAAAB",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "070966d5d89fb74b9e2910949cfa5f7eef4063cb2c5b3b8e77596e1327ea2d59",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2159571888602317852,
+      "case": "BDCABADDDDDDBDCACCDDDDDDBDBABABDAAAA/CBCBACABDADD",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "a2321ceac863a27f9a1ce037c1d5d7c88e0da0d8d41c6a218f4382889f1383f1",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1330937752746623450,
+      "case": "AAAAAAABBABBACCADCABBADBABCADDACCADC/DDCBCBCDBAAA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "bbe81c00017d3d60b8229c13c4ceda281f7972dee8da9a8cc5e48b330f7c117d",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 9119464331888615734,
+      "case": "CCCCCCCCCCCCDDBBDDAABBCCAAAAAABBBBBB/DDCAABDBBCCA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "999f85ac377cbc6cb0f0edf2e7571122b690240dd3b994b5588d4cb27a67ac98",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1451184339221698474,
+      "case": "AAACADDDDDDDBBBBBBDACCBDAACCBDBBBBBB/CDABCACADBBD",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "824596346c8d5368ec4ca9fdd4280f72acd0ade54814a117f00f206f0b55ebfb",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3985284941699410482,
+      "case": "BBBBBBDCCCDDAACADADCCCDADBCBDBBBCBDB/ADACCBDBADCB",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "51d93f86c6017b4b573e17200c1d944dfdec6b70c37b0357db00ed0b511e3bb5",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 432968986646282383,
+      "case": "CDAAABCDAAABCDCCCCCDACACBDBBBBCDBBBB/DDBACAABCCBD",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "0a6dc6ba7ba01d05790ff11af6b4c8264f5cea58d7b7dd54e4a127e9da7d6606",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5468330633990158353,
+      "case": "DDDADDAAAAAACCCACCCCCACCBBDACADDDADD/BADCBBDDCCAA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "8e401c7254ee359a4cdab676748dd97fd17fd676f4dce61623dbcea236995719",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2794112508305177402,
+      "case": "DCADCDDCCDCDDCCDCDDBBBCDDAAACDDBBBCD/BACACDBBADDC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "33b69365bcc2283de8880303f540bb262e9fdac9891116379cbafcb178825c17",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6675122982986754264,
+      "case": "DCABADCCABAADCABADBCABBBCCABAACCABAA/BDCCADDABCBA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "7d15bb45dfb856e1779b944a8ceda8a6bf8d09fa5724007892545035cdffad51",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5005573602111303055,
+      "case": "AABABCDDDADCAABADCCCCACCDADADCAACACC/BDBBCADADCCA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "83eb49efb29fba3ef3afa8888d35f1fa7842726033a906c3d3ab0e832d04a312",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5254921196218520403,
+      "case": "CABDCCDABDDCDDDDDDBABDBCAABAACCABDCC/ABBCCDADABCD",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "0eb25417561a6f0ede0f0590c35fcec41654c2216f2e3d6587db7d75cd20bee1",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6500851313006037009,
+      "case": "DABBBDDACCCDCCCCCCDADDBDDAACBDDAABBD/ABCADBBCDADC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "71e9ccd3dae305b80bac93fcf55208b5515424e76bb6d9394004b9e358c15d1e",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 78903716490276256,
+      "case": "DAABCACAABCACAABCABABBCBDADBCDDAABCA/BCCDDAADBBCA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "3388da2f17f3cb3faa9c3e65fd518742dd20ee710411567056cd86e67e3586fd",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2651661752395377026,
+      "case": "CBACDACAACAACCACCCCDACDDCBACBBCBACDB/DABBDDABCACC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "774da8defce2d3b754b73f29fb3846221a0bc03630482992c6595253e330f85e",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3519908419911259858,
+      "case": "CADDABCADDCBCADDCBCADDBBCADDABCADDCB/CDBCABADBCAD",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "e73e4a64484c09658e8ef9a130a8ff726f3ca2259e5199e91a3220039ee707bd",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8425557372954896711,
+      "case": "ACCAADDCCBADDCCBBDBBCBBDDCCBCDDCCBDD/ABADCBDACBCD",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "92b0adc00a1398b4b78b9f08b4ab64d5a0421f75f6f3d16f664f0f9c0057adda",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2682475339559276016,
+      "case": "BBBBCCAAAAAABBBBBBCCCCCCAAAACCADDDCC/BDDDAABCCCAB",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "65d940019359486360e2b10efc9d52f8ca5d34d1b931cba059c22ac0c75802b5",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3799002127951339447,
+      "case": "ABABACCBCBCCABABACBBBBBCDBDBDCCBCBCC/DDAACCADBBBC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "a85b91ef41c62746a7065e9a23ee019ac201e8d719104ccadd2ceff64a59f126",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8379658115976006645,
+      "case": "AAAAAADBBBBBDACACBDDCCCBAAAAAADDCDCB/BDCDACBCBDAA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "26ce767f9837b9368050fd37f70cf5774422ead340500d51736b70b37140ed95",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5372904798193555051,
+      "case": "DDCDDDCCCCCCDDCDDDCCCCCCAACAAAAAAAAA/BDBABDCACDCA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "04df913e545fd25e041af7fc23bcb6617253980fe3a706d5c7a2728288c8c1e2",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8868942776529629619,
+      "case": "BCDADBBCDADBBCDADBBCDAAACCCCCCBCDADA/CDBBADABADCC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "af0cf0cd76a2ebfcf151bac6314bed895c3f9219cf01e68cdf759bff039f525c",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8295155746544542437,
+      "case": "AADDAACADDCDCADDCCAAAAAACADDCCBADDBB/BBCDACBCDDAA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "a4fa4be624db21c99b47a47f9ee151f857b937bbbfb107a9c2f2986c09eea092",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 718380184217666883,
+      "case": "ACCCCAAAACAACCCCCADDDCDABBBCBAADBCDA/BBDDCAACBDAC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "a0242556f47beb99a55913ba4633a1b6765cdef64dbc3064e92fabf765cf9917",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6784474300842558449,
+      "case": "BBBBBBDDACDDABACDBABACAACCACCCDBACDD/CABDADBCDACB",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "2d476530e867dc5bdfa5a6e357f67a576a205c217f22dfc809e594a770f4cb80",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6076040910872378758,
+      "case": "ACDDABADDDABACDDABACCCABACAAABABBBBB/CBDDCACDBABA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "c3e53f9d0cd38ba3c86794a03aa3d3174d518d280b6e0910ca6cf0a2e3430b9c",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7971425701179786878,
+      "case": "BDCADDBDBBBDCCCCCCCCCCCCAAAAAAAAAAAA/BDACBBDDACCA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "421b2ae495d5b41f877b062c506636d5600a88b5479539cdc08e71931ad4b8aa",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4128282377598950008,
+      "case": "DDDDCDAAAACABBBBCBCDCACDCBCACDCBCACD/ADBBCADCDABC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "d64668d976b3824a399e732fc8c78e47cb3b521af981888d6894f51086c69df0",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3646307939835941979,
+      "case": "BBBBBBCCCCCCBBBBBBADAAAACDCCCCBBBBBB/CDADACADCBBB",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "a70b6f0d677f4b6ea6f6456abb2cf215abc10bad05e1ec4983b560b3edd4c36c",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2798076956626904263,
+      "case": "ABDCCBDDDDDDAADCCBAADACBDDDDDDCCCCCC/BBAACADCBCDD",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "b83636bcc7d61531553414df487cb1eb5d45ebe9924f9a9e1b0f59449d5ef7f0",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7753539850679688095,
+      "case": "DAAAAADBBBBBDCABBBDDDDDDDCACCCDCACAB/DBACCBACABDD",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "ec3b778461648cd53e28c8c2d003d829a1b61060fa8ce57dd169ac9d66c85e1c",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5053639344619023202,
+      "case": "CCCCCCAACBBAAACBBDDADBBDDADBBDCACBBC/BDAACCDDABBC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "dc515a1965d0ff6ee2360fda47977dd730c3ddf44b2454cf0051eb40911cc04f",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3395871643822725924,
+      "case": "CCAADBAAAAAABCBBBBDDDDDDCCCCCCCCAADB/DBBADACBCDCA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "66e49ec49c6a0c07821a5eaaf98f9b03e046ccec5dbcd67bbc0cd97e660f8efd",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 429944501214260328,
+      "case": "DBCBCCDBCBCADBDBDADDDBDDAAAAAADBBBBA/ACCDBACBDDBA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "f7dbd59635054575127d6caa7e526fce29ce8d362074cf12407682a9f61db809",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3361358046089044139,
+      "case": "ADCCADADBBABBBBBBBADBBBBCCCCCCADAAAA/DCCDABABDABC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "31ae36e77d8de26e557bdd68b38f1b0ec184efcf3ae21a6236510697945ce166",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7636148097328877642,
+      "case": "BADADCBADADBBADADBBADADCBADADDBADADA/CABCDBCDDBAA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "30d846068f64e2502413aa0e8f08c22fc4eb9740c05206ed30a9e6668c038450",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8372898545048112353,
+      "case": "BBBBBBCAAABACCCCCCCBDBBBCDDDBDCDDABA/ACADBDADBCCB",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "ab953b36c203b49b5500d89f827c746eefb20e20133500de6fc7202ed51562f9",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3610930270579406507,
+      "case": "ACCDCBABCDCBAACDCBDDCDCDABCDCBAACDCB/ADACBBBADDCC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "c608e35a51e1146c6dc7b3c29d2cc154c6be6f7e5830f0a7d8939d512f44a888",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2819368098898367917,
+      "case": "CDADBACCCCCCCCCDCCDDDDDDCDADBACAADBA/BBDAAABCCDDC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "105e38a571d013df52f1df749896362a052b4b7f5a9eaa2ad537fba84556a5c0",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 9142624937877158526,
+      "case": "DDDDDDBBCDCBDBCDCDAAAAAACBCDCCABAACA/ABBCDDCABCDA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "9b9820fb06858e723ffcf79e3e5de155dbf58f930b8cd1f8f0b04371fd34dcf5",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6662931993632467846,
+      "case": "DDCDBDCCCCBDBBBBBDCDCCBDAACAADBBBBBB/AACDCDBACBDB",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "f9d5d7039627e6d4ec2dee26ecf9ff265b0b751db09880f544375183cd885b2f",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2064661262991701131,
+      "case": "BBBDBBCDCDBACCCCCCCACDBABBBBBBCDCDBA/ADADCCABBDCB",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "a6b020dee8250e89d8bc76e66e756b00f8d5ddf77c739c3d7a7853e4523ce5c9",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3894954126419979603,
+      "case": "CDDDBDCAAABACBBBBBCCCCBDCBBABDCAAABD/DCABACDDBACB",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "e1fe25a73cbf66f39149e7c9790615c373ecc2451012442f542feba76886fe29",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6482071643091775821,
+      "case": "BDBACAAAAACABDBACABBBBCBDDDDDDCDCACA/CDCBBADAABCD",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "94fb86fb17333a7ddff3544d9f141402a3db6c1cbacfd873e07b6c0031596e9f",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8080803554922126312,
+      "case": "CACBCCDDDBDDBABBBBCCCBCCDACBBADDDBDD/ABDCABCADCDB",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "7df25422b1981f46e6b36acac2bcf3ae1615d0d5a8c5e35ec7aeb28508593009",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5606570545774159451,
+      "case": "DCCDDDCCCCCCBCCBBABCCBBBACCAAADCCDDD/DABBADDBACCC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "d1e5fb376d608506495f2fb85832d084728c17fa8f497fc1be80634b744b0c1a",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3540239942503392752,
+      "case": "CCADBDCCADBBCCADBBCCADBDCCCCCCACAABA/ADDBBCADACBC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "34f76a6d33496a262473b8fcc5feb9284e3fdc6164628f0d2a71b773b4619b1b",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7383938518331256505,
+      "case": "BBBBBBCCCCBCDCDDDDDCDDBDBBBBBBAAAAAA/ADCACDBDCABB",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "80451dd7704a8de7f8d87a62c0aba80f1e05e90d2fe1bb5b9548729c98898963",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2245640627510376063,
+      "case": "ABBBCAABBBCCABBBCAADBBDDABBBCDABBBCC/DCCDAACBDBAB",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "f5850eb69835fde1200afce4b0d6480fb839429caa39f087064bd8eee4373aee",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8457441585810494193,
+      "case": "BCAADCDDDDDDDDAADCBBAABCACAADCCCCCCC/BABDCBDAACCD",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "6fe955509d164225194bdc63eb451d58e0426f255dcd2311c79b1fe776982db8",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 716304052254901555,
+      "case": "DDABABDDABABDDABABDDABABDDABABCCACCC/BACCDDADBBCA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "0afe2e438a4f1f2cb6fc56370225a0a3b5e80a0daceada6fc01f5e46bc59d372",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1870270935186974378,
+      "case": "BAADDDBCCDDCBBBBBBBAAADACCCCDCBBBBBB/CDAACDABCDBB",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "7d5dfba606c83ca93993b3de3359e8abc03b160f84b37bf46a8c74b4ef96f2a3",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8807417226039858528,
+      "case": "DCDDDDCCCCCCACAAAACCCCCCACAAAADCDDDD/BBBADDCDAACC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "7864b768795d7a84b4cc764f106b249daf6f8e4a6efdbc09af9942e2bc94722d",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8714521175443084503,
+      "case": "CDCDABCBCBBBAAAAAACAAAAACDCDDDBBBBBB/CDABDDBCACBA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "b8cfb88d3ce2db74c96f5cf2e39eaf99ec3c74bd63fad89247ce1059aa6c2c80",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6983540211539673990,
+      "case": "DABBBADCCBCCDDDBDDDAABAADDDBDDBBBBBB/CCBAAACDDDBB",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "856fe802965f8fb20d54a3387b7ba5b8269a8b8572eed5a53d8559bd85ca1e21",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4145357061368538023,
+      "case": "BABCBCBAACACBADDDCBBBBBBBDDDDDBADDDC/ACABCDDCABDB",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "a15d92921696ea9367215230cbb9b6ea83819b2d04330758255a83bdbfc4ed96",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5120203806955789808,
+      "case": "DDDDBDDCCCBADCDDBAAAAAAADCBBBABBBBBB/CACDBCDADBBA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "6eb85dff529e9c33d190bd0aee8f07142435abc0bffbb073449fd43fcc8e3c50",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5781156125378979934,
+      "case": "ACABBBACABBCACABBDACABBDDCDDDDCCCBBC/ADDBCAACBBDC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "793f3fe9b52dcd9e1d9885d1255527380d72f1e1bd0167f9c4269b86e1546ef7",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 9019128462638401251,
+      "case": "CACBCCAABBADCABBCCAABBAADABBDDCABBCC/BDDADACCBCBA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "ce4fa82c72755a111689b91154d6820c89b5a3becdd105f28f9ff01f9ac7d068",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8635756938652196599,
+      "case": "DDDDDABBBBBABBBBBACCACCACBBBBAAAAAAA/DDCACBCABBDA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "8415cfc168c6013f7df675eab1b912e25bdc2d120465bb87e853ab6834a13296",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6258755644278019867,
+      "case": "BBBBBBCDBCAADDDDDDCDBBAACAAAAACDBCAA/DCCBBDAACABD",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "3de3f1ab7c8c32af6cb1fe2c7b1217a0b4b72cbff9d820099310e7c5db7dbbbe",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4104777141173507750,
+      "case": "CCCCCCAAAAAACBDCCACDDDDDCBDBAACBDBAA/BDBACDABDCAC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "82095fdecac924f4012bb1a4605bec01254234f35cbd07765fcb93847d4d7a4a",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1173230453956786003,
+      "case": "DDDCABDCDCABDADCAADBDCABDBDCABDDDCAB/CADCBBBAACDD",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "5221cd422d141153159ba9e4b28ee4505c893251987bea0a86718a0097d41f74",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1840232895019519604,
+      "case": "ADBBBDCDBCCDADBCBDADBBBDADBAAAADBAAA/DCBCBACDAABD",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "3a99ec94bc9c8cc6da8da57c5a009c8b1989fb90b1216b6093483f29d8c5e86d",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4204410785657738552,
+      "case": "BDACDACDACDCBDAADABDBBDBBDACDABDBBDB/CDCABACABBDD",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "ccf478c46ac60399ea0714c03bf40a25c9d829829f2e4086b7fce29ecccec7fb",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 9104809206474744679,
+      "case": "BDBCBBAAACBAADACBACDCCBCADDCBCDDDCBD/BDACDBACDABC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "5340db72541ebedb9adeffc2958ddea0cf9f0425880d7ee0efdf11e1fc53124a",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4568117244305603829,
+      "case": "CCCCCADCBADAAAAAAABCBBBABCBBBADCDDDA/CDBDADBBCACA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "f168f92b3128f60f01e92d5374a9d43405381140d9fb96be359d43e51df0cc38",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5983295568436907577,
+      "case": "CAACDDCCCCDDBBBCDDBABCDDDDDCDDAAACDD/BCABADBACDDC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "43656f7728eb6266c28f9ebac328c989614c0e2e95c2be63458592970e9638a5",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2890923057807737834,
+      "case": "BADCDABAACDACACCDABABCDABABCDABADCDA/CDBBADCBCDAA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "a5de4afc4795c337ef6edc455deed58c6f089d4d441470477c1196f58d5a7c93",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7841575332625230517,
+      "case": "AAAAAAAAAAAADCCBDBCCCBCBACCBABDCDBDB/DBDCACDCBBAA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "cf864b3e2b5e85b4156086ce6d1918fabb836887d05dfab85863267dec3ab898",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 705179014140077361,
+      "case": "CCCCCCCCCCCCDDDDDDDCDDDBAAAAAABCDAAB/BADABDBCCADC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "232f1cd0a95c64bed1ed2dc052c783fcc8610cfd0be05226dfd14d2812bdc9a3",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 9130267463783321742,
+      "case": "CCCCCCDDBDDDADBCBDAABAAABBBCBBADBCBA/CDADABBCADBC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "6c2479fd4ea10c353dc8d9d6414a8abe70ebe16fcc75e6d7f50950dc91485420",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7514477380606434729,
+      "case": "BACDBDBACDBDCCCCCCBACDBDCCCCCCAACAAA/DABBDBDAACCC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "1d6c44637fc67391dc11827fc2b1162142b8e49b2b85512042a96c65165c6fa9",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8541170833505449602,
+      "case": "CCCCCCBABBBBBBBBBBCABBDDCACCCDDADDDD/AABDCCDBDABC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "e7e7f336d08db1e725e67c3652fe443a4a44b52007d7766b73a621261eb1860e",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 875870112096041029,
+      "case": "DCBCBCAAAAAADDBCBDDBBCBBAABAAADCBCBC/ADDBCCDCBABA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "8af241b04bd28b0f2eb9002b624eab537f2642cb4f062b5a7acca9e776359b0c",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3000432194571692615,
+      "case": "BACDACBCCCCCBACDACBACDACBACDACBBCBAC/BADDADBCACCB",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "b296e535dc79e2076c2297523739038b40ab4e76d6ddbc9cb97e837b0744436a",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 65202696466017271,
+      "case": "BDCBAADDDBAABBBBAACCCCACDDDDDDAAAAAA/CDBCBDBACADA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "e1e3b8b3fb6bd09f96bdb32287a18b48327db8abe0a1528e3bf088e4f7e9d7c0",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6789391754512583157,
+      "case": "AAAAAAACABBDBBABBBACACCDACADDDADADDD/CBBCDDCDABAA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "ebeeabc0f95453a8628839de653f35c82c07238db738831f098a1b94921e5336",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2614280526615947681,
+      "case": "BBCBBBDCCADDBCCABBBBBBBBDCCADAAACAAA/CDDADBCABACB",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "03f48639e62a5593aa1a674f689d2c7cda73d0a8c00042674d4fed4d5eda74f2",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6007380674782435359,
+      "case": "ABCAAADBCCBCABCCBCBBCCBCDBCCBCABCAAA/DBDADBCCAACB",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "2fb676f071ca36d1f6f9c502c4ed7bee249c9818b4dcdd1483a51ffa6147a8ae",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7401199930937623610,
+      "case": "BBBBBBAAAAAADCDDBDCCDBBDAAAAAACCDBBD/ACCDDBDCBAAB",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "4d60f081962fbd9282396db709a98aec8bb4306e9690853b04a7f2f31197889a",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1880993756501137396,
+      "case": "AADBCCAADBCCDADDCCBADBCCBADBCCAADAAA/CDABBBDCCAAD",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "5498ab859aac93d61342845f7effd6919a48d5e73cdac0a0bf4df027c0a71e45",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 4786647602076367275,
+      "case": "BDDCBBCDDCBCDDDCBDADDCBAADACAACCCCCC/BAACDBDBACDC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "8c48a80783c7a235f991b2ee01d64e883903f790be805acc1e950ee5402a0f55",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 624138183493341206,
+      "case": "CDDCBAAAACAACDDCBADDDCDDBBBCBBCCCCCC/BADDCBAACBDC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "bef79c61b6ffa9548749ee8c1aca944f2d3e2a3cdf0ceeecc04a7791172af8df",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 5934216444440533405,
+      "case": "DBDCCADDDCCADBDCCADBDCCADBBBCBDBDCCA/CAABDBADCBCD",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "98d1814f33ed66b35253d60c846de5f462b98c7d309fad8a7af4a2ec03bb9161",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7552391654110106914,
+      "case": "BABCABAABCABDDDDDDDABCABDADCDBCABCAB/CABCDBADABCD",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "07f5bba0b0848d24bde4918115b265e869691253deb5d677f2eec825aa159b5f",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1642212679910586896,
+      "case": "CCDDAACADDAACCDDAACBBDAACDDDDDCBDDAA/BCCABDBAADDC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "c99567dadec3bf7539854d09cd55270d3ee84c63380f88f18caffceb0d43390c",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 8061644357043209785,
+      "case": "CCCCCCDDDDDDDDDADADBBABADCBAAADBBABA/CCABBBDDAADC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "8b165ecb1e12ed402a27216c7c82669231fbf38595a9942aa47a00c0f12921e9",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2482784316839004437,
+      "case": "AAAAAADCBBBAACAABADCDDDDDCBBBACCCCCC/CDBDABABDCAC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "44305df5f9ed93dccfa032d36bdfe4a7978611a3a620ed1f882640982cfe1478",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 3961689459706381019,
+      "case": "DAAAAABBBBBBDCACBDDCACBADCBCBBDDDDDD/CADBACCBADBD",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "b0f417a6b93fce96bdd0381fdc3722c70af2db382fc613a1d7155a966d22f81b",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2892765248597663886,
+      "case": "DCCDDBDCBBDBDCCDDBDCBBDBDCCCDBDCAAAB/AACDBBCDADBC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "3040c51d4fd894d62630e632f43a57724d4d1bb361fb3cc80393f018a442d261",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 675334116529116452,
+      "case": "BCDDDBBCDAABAAAAAABCDAAACCCCCCBCDBBB/CDDABBABDCCA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "8e7e3abc3199a108332cfb94d84b1d06c24499b6efb5cb686a930eaba294205d",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 6440727206391529819,
+      "case": "DCADCDBCBDCDACADCDBCBDBDACADADCCCDCD/BDACBACBADDC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "37bdcde1d72e059bd67a6fe4dc9a9914ea307c90916293d8380c2417dab273e3",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 1708757767679999135,
+      "case": "BBBBBCCCCACCBBBABCDDDDDCADBABCADCACC/ADBCADBCABDC",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "209a265e22e94f4394067ef72711df2e9972879c833f2bed85383a0508cb874d",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 7126887031437394942,
+      "case": "DCABBDCCCCCCAAAAAADDDDDDAAAAAACCCCCC/BADBBCDCCADA",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "df17925936286289206c6ae55c9b9988eae74856c3f604e4a2e30288c8b6788d",
+      "mode": "seccomp"
+    },
+    {
+      "seed": 2592396277323890539,
+      "case": "BBBDBBDDDDDDCDCDCCCDCDAABBBBBBBBBBBB/AACACCDBDDBB",
+      "status": "won",
+      "score": 36,
+      "steps": 12,
+      "trace": "ada2e65b44400468df6c6a71d874d4871bd54bea9494000c0e7168ddd31b2532",
+      "mode": "seccomp"
+    }
+  ],
+  "policy": "7c093c9f720d3e41f66185d66511d073576e473c0aa4d8262d8a455abc2223eb"
+}

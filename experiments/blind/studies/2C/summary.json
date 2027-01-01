@@ -1,0 +1,115 @@
+{
+  "selected": "v0",
+  "test": {
+    "base": {
+      "n": 300,
+      "wins": 103,
+      "rate": 0.343333,
+      "wilson95": [
+        0.291888,
+        0.39874
+      ],
+      "mean_steps": 12.0,
+      "mean_score": 29.16,
+      "median_score": 30.0,
+      "status": {
+        "lost": 197,
+        "won": 103
+      }
+    },
+    "v0": {
+      "n": 300,
+      "wins": 300,
+      "rate": 1.0,
+      "wilson95": [
+        0.987357,
+        1.0
+      ],
+      "mean_steps": 12.0,
+      "mean_score": 36.0,
+      "median_score": 36.0,
+      "status": {
+        "won": 300
+      }
+    },
+    "final": {
+      "n": 300,
+      "wins": 300,
+      "rate": 1.0,
+      "wilson95": [
+        0.987357,
+        1.0
+      ],
+      "mean_steps": 12.0,
+      "mean_score": 36.0,
+      "median_score": 36.0,
+      "status": {
+        "won": 300
+      }
+    },
+    "paired": {
+      "gain": 0,
+      "regression": 0,
+      "both_won": 300,
+      "both_lost": 0,
+      "delta": 0.0,
+      "exact_two_sided_p": 1.0
+    }
+  },
+  "stress": {
+    "base": {
+      "n": 100,
+      "wins": 39,
+      "rate": 0.39,
+      "wilson95": [
+        0.300169,
+        0.48797
+      ],
+      "mean_steps": 12.0,
+      "mean_score": 29.65,
+      "median_score": 30.0,
+      "status": {
+        "lost": 61,
+        "won": 39
+      }
+    },
+    "v0": {
+      "n": 100,
+      "wins": 100,
+      "rate": 1.0,
+      "wilson95": [
+        0.963007,
+        1
+      ],
+      "mean_steps": 12.0,
+      "mean_score": 36.0,
+      "median_score": 36.0,
+      "status": {
+        "won": 100
+      }
+    },
+    "final": {
+      "n": 100,
+      "wins": 100,
+      "rate": 1.0,
+      "wilson95": [
+        0.963007,
+        1
+      ],
+      "mean_steps": 12.0,
+      "mean_score": 36.0,
+      "median_score": 36.0,
+      "status": {
+        "won": 100
+      }
+    },
+    "paired": {
+      "gain": 0,
+      "regression": 0,
+      "both_won": 100,
+      "both_lost": 0,
+      "delta": 0.0,
+      "exact_two_sided_p": 1.0
+    }
+  }
+}
