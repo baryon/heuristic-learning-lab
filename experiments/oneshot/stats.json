@@ -1,0 +1,7071 @@
+{
+  "tasks": {
+    "P": {
+      "n": 27,
+      "solvable": 18,
+      "one": 13,
+      "minimum": {
+        "1": 13,
+        "2": 4,
+        "None": 9,
+        "4": 1
+      },
+      "R": 1.5,
+      "D_expected": 5.0,
+      "B": {
+        "won": 13,
+        "hit": 13,
+        "false_positive": 0,
+        "false_negative": 0,
+        "errors": [],
+        "brier": 0.07768216851851852,
+        "calibration": {
+          "n": 27,
+          "predicted": 0.42941111111111113,
+          "observed": 0.48148148148148145
+        },
+        "bins": [
+          {
+            "n": 14,
+            "predicted": 0.047792857142857144,
+            "observed": 0.14285714285714285
+          },
+          {
+            "n": 3,
+            "predicted": 0.3854333333333333,
+            "observed": 0.3333333333333333
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "n": 10,
+            "predicted": 0.97687,
+            "observed": 1
+          }
+        ],
+        "decision_us": 53580,
+        "peak_us": 3842,
+        "cold_us": 658715,
+        "play_us": 480582,
+        "steps": 269
+      },
+      "C": {
+        "won": 13,
+        "hit": 13,
+        "false_positive": 0,
+        "false_negative": 0,
+        "errors": [],
+        "brier": 0.04357681481481482,
+        "calibration": {
+          "n": 27,
+          "predicted": 0.42748148148148146,
+          "observed": 0.48148148148148145
+        },
+        "bins": [
+          {
+            "n": 13,
+            "predicted": 0.010384615384615384,
+            "observed": 0
+          },
+          {
+            "n": 3,
+            "predicted": 0.32666666666666666,
+            "observed": 0.6666666666666666
+          },
+          {
+            "n": 1,
+            "predicted": 0.559,
+            "observed": 1
+          },
+          {
+            "n": 10,
+            "predicted": 0.9868,
+            "observed": 1
+          }
+        ],
+        "decision_us": 52222,
+        "peak_us": 4776,
+        "cold_us": 661006,
+        "play_us": 489065,
+        "steps": 269
+      },
+      "D": {
+        "won": 5,
+        "hit": 6,
+        "false_positive": 9,
+        "false_negative": 0,
+        "errors": [],
+        "brier": 0.25,
+        "calibration": {
+          "n": 27,
+          "predicted": 0.5,
+          "observed": 0.18518518518518517
+        },
+        "bins": [
+          {
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "n": 27,
+            "predicted": 0.5,
+            "observed": 0.18518518518518517
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "decision_us": 4144,
+        "peak_us": 225,
+        "cold_us": 512002,
+        "play_us": 488638,
+        "steps": 269
+      },
+      "control": {
+        "different": {
+          "n": 18,
+          "solvable": 16,
+          "one": 13,
+          "minimum": {
+            "1": 13,
+            "2": 3,
+            "None": 2
+          },
+          "R": 1.5,
+          "D_expected": 5,
+          "B": {
+            "won": 13,
+            "hit": 13,
+            "false_positive": 0,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.11621480388888888,
+            "calibration": {
+              "n": 18,
+              "predicted": 0.6385388888888889,
+              "observed": 0.7222222222222222
+            },
+            "bins": [
+              {
+                "n": 5,
+                "predicted": 0.11374000000000001,
+                "observed": 0.4
+              },
+              {
+                "n": 3,
+                "predicted": 0.3854333333333333,
+                "observed": 0.3333333333333333
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 10,
+                "predicted": 0.97687,
+                "observed": 1
+              }
+            ],
+            "decision_us": 43472,
+            "peak_us": 3842,
+            "cold_us": 441324,
+            "play_us": 317449,
+            "steps": 179
+          },
+          "C": {
+            "won": 13,
+            "hit": 13,
+            "false_positive": 0,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.06535411111111111,
+            "calibration": {
+              "n": 18,
+              "predicted": 0.6401111111111111,
+              "observed": 0.7222222222222222
+            },
+            "bins": [
+              {
+                "n": 4,
+                "predicted": 0.02875,
+                "observed": 0
+              },
+              {
+                "n": 3,
+                "predicted": 0.32666666666666666,
+                "observed": 0.6666666666666666
+              },
+              {
+                "n": 1,
+                "predicted": 0.559,
+                "observed": 1
+              },
+              {
+                "n": 10,
+                "predicted": 0.9868,
+                "observed": 1
+              }
+            ],
+            "decision_us": 41825,
+            "peak_us": 4776,
+            "cold_us": 449143,
+            "play_us": 323688,
+            "steps": 179
+          },
+          "D": {
+            "won": 5,
+            "hit": 6,
+            "false_positive": 2,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.25,
+            "calibration": {
+              "n": 18,
+              "predicted": 0.5,
+              "observed": 0.2777777777777778
+            },
+            "bins": [
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 18,
+                "predicted": 0.5,
+                "observed": 0.2777777777777778
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              }
+            ],
+            "decision_us": 3066,
+            "peak_us": 225,
+            "cold_us": 341637,
+            "play_us": 325617,
+            "steps": 179
+          }
+        },
+        "same": {
+          "n": 1,
+          "solvable": 0,
+          "one": 0,
+          "minimum": {
+            "None": 1
+          },
+          "R": 0.0,
+          "D_expected": 0.0,
+          "B": {
+            "won": 0,
+            "hit": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.0,
+            "calibration": {
+              "n": 1,
+              "predicted": 0.0,
+              "observed": 0
+            },
+            "bins": [
+              {
+                "n": 1,
+                "predicted": 0.0,
+                "observed": 0
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              }
+            ],
+            "decision_us": 732,
+            "peak_us": 732,
+            "cold_us": 22902,
+            "play_us": 17665,
+            "steps": 10
+          },
+          "C": {
+            "won": 0,
+            "hit": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.0,
+            "calibration": {
+              "n": 1,
+              "predicted": 0.0,
+              "observed": 0
+            },
+            "bins": [
+              {
+                "n": 1,
+                "predicted": 0.0,
+                "observed": 0
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              }
+            ],
+            "decision_us": 1209,
+            "peak_us": 1209,
+            "cold_us": 22067,
+            "play_us": 18141,
+            "steps": 10
+          },
+          "D": {
+            "won": 0,
+            "hit": 0,
+            "false_positive": 1,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.25,
+            "calibration": {
+              "n": 1,
+              "predicted": 0.5,
+              "observed": 0
+            },
+            "bins": [
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 1,
+                "predicted": 0.5,
+                "observed": 0
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              }
+            ],
+            "decision_us": 146,
+            "peak_us": 146,
+            "cold_us": 18168,
+            "play_us": 17537,
+            "steps": 10
+          }
+        },
+        "absent": {
+          "n": 8,
+          "solvable": 2,
+          "one": 0,
+          "minimum": {
+            "None": 6,
+            "2": 1,
+            "4": 1
+          },
+          "R": 0.0,
+          "D_expected": 0.0,
+          "B": {
+            "won": 0,
+            "hit": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.0006940099999999999,
+            "calibration": {
+              "n": 8,
+              "predicted": 0.012549999999999999,
+              "observed": 0
+            },
+            "bins": [
+              {
+                "n": 8,
+                "predicted": 0.012549999999999999,
+                "observed": 0
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              }
+            ],
+            "decision_us": 9376,
+            "peak_us": 3211,
+            "cold_us": 194489,
+            "play_us": 145468,
+            "steps": 80
+          },
+          "C": {
+            "won": 0,
+            "hit": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 2.5e-05,
+            "calibration": {
+              "n": 8,
+              "predicted": 0.0025,
+              "observed": 0
+            },
+            "bins": [
+              {
+                "n": 8,
+                "predicted": 0.0025,
+                "observed": 0
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              }
+            ],
+            "decision_us": 9188,
+            "peak_us": 1924,
+            "cold_us": 189796,
+            "play_us": 147236,
+            "steps": 80
+          },
+          "D": {
+            "won": 0,
+            "hit": 0,
+            "false_positive": 6,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.25,
+            "calibration": {
+              "n": 8,
+              "predicted": 0.5,
+              "observed": 0
+            },
+            "bins": [
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 8,
+                "predicted": 0.5,
+                "observed": 0
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              }
+            ],
+            "decision_us": 932,
+            "peak_us": 125,
+            "cold_us": 152197,
+            "play_us": 145484,
+            "steps": 80
+          }
+        }
+      },
+      "pairs": {
+        "CD": {
+          "11": 5,
+          "10": 8,
+          "01": 0,
+          "00": 5
+        },
+        "CB": {
+          "11": 13,
+          "10": 0,
+          "01": 0,
+          "00": 5
+        },
+        "BD": {
+          "11": 5,
+          "10": 8,
+          "01": 0,
+          "00": 5
+        }
+      }
+    },
+    "Q": {
+      "n": 24,
+      "solvable": 12,
+      "one": 11,
+      "minimum": {
+        "None": 12,
+        "1": 11,
+        "2": 1
+      },
+      "R": 1.9000000000000001,
+      "D_expected": 2.3,
+      "B": {
+        "won": 11,
+        "hit": 11,
+        "false_positive": 0,
+        "false_negative": 0,
+        "errors": [],
+        "brier": 0.0021542752333333333,
+        "calibration": {
+          "n": 24,
+          "predicted": 0.4410275,
+          "observed": 0.4583333333333333
+        },
+        "bins": [
+          {
+            "n": 13,
+            "predicted": 0.0031376923076923075,
+            "observed": 0
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "n": 11,
+            "predicted": 0.9585336363636363,
+            "observed": 1
+          }
+        ],
+        "decision_us": 44086,
+        "peak_us": 3822,
+        "cold_us": 562620,
+        "play_us": 419052,
+        "steps": 240
+      },
+      "C": {
+        "won": 11,
+        "hit": 11,
+        "false_positive": 0,
+        "false_negative": 0,
+        "errors": [],
+        "brier": 0.05485195833333333,
+        "calibration": {
+          "n": 24,
+          "predicted": 0.3647083333333333,
+          "observed": 0.4583333333333333
+        },
+        "bins": [
+          {
+            "n": 14,
+            "predicted": 0.027142857142857142,
+            "observed": 0.07142857142857142
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "n": 4,
+            "predicted": 0.65225,
+            "observed": 1
+          },
+          {
+            "n": 6,
+            "predicted": 0.9606666666666667,
+            "observed": 1
+          }
+        ],
+        "decision_us": 39570,
+        "peak_us": 2876,
+        "cold_us": 569069,
+        "play_us": 422188,
+        "steps": 240
+      },
+      "D": {
+        "won": 2,
+        "hit": 2,
+        "false_positive": 12,
+        "false_negative": 0,
+        "errors": [],
+        "brier": 0.25,
+        "calibration": {
+          "n": 24,
+          "predicted": 0.5,
+          "observed": 0.08333333333333333
+        },
+        "bins": [
+          {
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "n": 24,
+            "predicted": 0.5,
+            "observed": 0.08333333333333333
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "decision_us": 3352,
+        "peak_us": 206,
+        "cold_us": 452240,
+        "play_us": 420881,
+        "steps": 240
+      },
+      "control": {
+        "different": {
+          "n": 5,
+          "solvable": 3,
+          "one": 3,
+          "minimum": {
+            "1": 3,
+            "None": 2
+          },
+          "R": 0.6000000000000001,
+          "D_expected": 1,
+          "B": {
+            "won": 3,
+            "hit": 3,
+            "false_positive": 0,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.0015598322000000009,
+            "calibration": {
+              "n": 5,
+              "predicted": 0.575084,
+              "observed": 0.6
+            },
+            "bins": [
+              {
+                "n": 2,
+                "predicted": 0.0,
+                "observed": 0
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 3,
+                "predicted": 0.9584733333333333,
+                "observed": 1
+              }
+            ],
+            "decision_us": 9299,
+            "peak_us": 2667,
+            "cold_us": 116398,
+            "play_us": 87492,
+            "steps": 50
+          },
+          "C": {
+            "won": 3,
+            "hit": 3,
+            "false_positive": 0,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.0381698,
+            "calibration": {
+              "n": 5,
+              "predicted": 0.4774,
+              "observed": 0.6
+            },
+            "bins": [
+              {
+                "n": 2,
+                "predicted": 0.0,
+                "observed": 0
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 2,
+                "predicted": 0.6935,
+                "observed": 1
+              },
+              {
+                "n": 1,
+                "predicted": 1.0,
+                "observed": 1
+              }
+            ],
+            "decision_us": 7689,
+            "peak_us": 1801,
+            "cold_us": 117605,
+            "play_us": 87460,
+            "steps": 50
+          },
+          "D": {
+            "won": 1,
+            "hit": 1,
+            "false_positive": 2,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.25,
+            "calibration": {
+              "n": 5,
+              "predicted": 0.5,
+              "observed": 0.2
+            },
+            "bins": [
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 5,
+                "predicted": 0.5,
+                "observed": 0.2
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              }
+            ],
+            "decision_us": 618,
+            "peak_us": 127,
+            "cold_us": 93023,
+            "play_us": 88153,
+            "steps": 50
+          }
+        },
+        "same": {
+          "n": 9,
+          "solvable": 7,
+          "one": 6,
+          "minimum": {
+            "1": 6,
+            "None": 2,
+            "2": 1
+          },
+          "R": 1.1,
+          "D_expected": 1.1,
+          "B": {
+            "won": 6,
+            "hit": 6,
+            "false_positive": 0,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.0011863829111111108,
+            "calibration": {
+              "n": 9,
+              "predicted": 0.6546133333333334,
+              "observed": 0.6666666666666666
+            },
+            "bins": [
+              {
+                "n": 3,
+                "predicted": 0.013596666666666667,
+                "observed": 0
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 6,
+                "predicted": 0.9751216666666667,
+                "observed": 1
+              }
+            ],
+            "decision_us": 17334,
+            "peak_us": 3822,
+            "cold_us": 211410,
+            "play_us": 157942,
+            "steps": 90
+          },
+          "C": {
+            "won": 6,
+            "hit": 6,
+            "false_positive": 0,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.04417655555555556,
+            "calibration": {
+              "n": 9,
+              "predicted": 0.5821111111111111,
+              "observed": 0.6666666666666666
+            },
+            "bins": [
+              {
+                "n": 3,
+                "predicted": 0.07766666666666668,
+                "observed": 0
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 2,
+                "predicted": 0.611,
+                "observed": 1
+              },
+              {
+                "n": 4,
+                "predicted": 0.946,
+                "observed": 1
+              }
+            ],
+            "decision_us": 16154,
+            "peak_us": 2876,
+            "cold_us": 211701,
+            "play_us": 160058,
+            "steps": 90
+          },
+          "D": {
+            "won": 1,
+            "hit": 1,
+            "false_positive": 2,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.25,
+            "calibration": {
+              "n": 9,
+              "predicted": 0.5,
+              "observed": 0.1111111111111111
+            },
+            "bins": [
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 9,
+                "predicted": 0.5,
+                "observed": 0.1111111111111111
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              }
+            ],
+            "decision_us": 1352,
+            "peak_us": 206,
+            "cold_us": 165788,
+            "play_us": 157491,
+            "steps": 90
+          }
+        },
+        "absent": {
+          "n": 10,
+          "solvable": 2,
+          "one": 2,
+          "minimum": {
+            "None": 8,
+            "1": 2
+          },
+          "R": 0.2,
+          "D_expected": 0.2,
+          "B": {
+            "won": 2,
+            "hit": 2,
+            "false_positive": 0,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.00332259984,
+            "calibration": {
+              "n": 10,
+              "predicted": 0.181772,
+              "observed": 0.2
+            },
+            "bins": [
+              {
+                "n": 8,
+                "predicted": 0.0,
+                "observed": 0
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 2,
+                "predicted": 0.90886,
+                "observed": 1
+              }
+            ],
+            "decision_us": 17453,
+            "peak_us": 2203,
+            "cold_us": 234812,
+            "play_us": 173618,
+            "steps": 100
+          },
+          "C": {
+            "won": 2,
+            "hit": 2,
+            "false_positive": 0,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.0728009,
+            "calibration": {
+              "n": 10,
+              "predicted": 0.1127,
+              "observed": 0.2
+            },
+            "bins": [
+              {
+                "n": 9,
+                "predicted": 0.01633333333333333,
+                "observed": 0.1111111111111111
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 1,
+                "predicted": 0.98,
+                "observed": 1
+              }
+            ],
+            "decision_us": 15727,
+            "peak_us": 2515,
+            "cold_us": 239763,
+            "play_us": 174670,
+            "steps": 100
+          },
+          "D": {
+            "won": 0,
+            "hit": 0,
+            "false_positive": 8,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.25,
+            "calibration": {
+              "n": 10,
+              "predicted": 0.5,
+              "observed": 0
+            },
+            "bins": [
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 10,
+                "predicted": 0.5,
+                "observed": 0
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              }
+            ],
+            "decision_us": 1382,
+            "peak_us": 202,
+            "cold_us": 193429,
+            "play_us": 175237,
+            "steps": 100
+          }
+        }
+      },
+      "pairs": {
+        "CD": {
+          "11": 2,
+          "10": 9,
+          "01": 0,
+          "00": 1
+        },
+        "CB": {
+          "11": 11,
+          "10": 0,
+          "01": 0,
+          "00": 1
+        },
+        "BD": {
+          "11": 2,
+          "10": 9,
+          "01": 0,
+          "00": 1
+        }
+      }
+    },
+    "W": {
+      "n": 29,
+      "solvable": 10,
+      "one": 10,
+      "minimum": {
+        "None": 19,
+        "1": 10
+      },
+      "R": 1.819047619047619,
+      "D_expected": 3.0,
+      "B": {
+        "won": 10,
+        "hit": 10,
+        "false_positive": 1,
+        "false_negative": 0,
+        "errors": [],
+        "brier": 0.044352413793103444,
+        "calibration": {
+          "n": 29,
+          "predicted": 0.26475862068965517,
+          "observed": 0.3448275862068966
+        },
+        "bins": [
+          {
+            "n": 20,
+            "predicted": 0.008400000000000001,
+            "observed": 0.05
+          },
+          {
+            "n": 2,
+            "predicted": 0.489,
+            "observed": 1
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "n": 7,
+            "predicted": 0.9331428571428572,
+            "observed": 1
+          }
+        ],
+        "decision_us": 138827,
+        "peak_us": 9917,
+        "cold_us": 766197,
+        "play_us": 517423,
+        "steps": 119
+      },
+      "C": {
+        "won": 10,
+        "hit": 10,
+        "false_positive": 1,
+        "false_negative": 0,
+        "errors": [],
+        "brier": 0.010521758620689655,
+        "calibration": {
+          "n": 29,
+          "predicted": 0.30010344827586205,
+          "observed": 0.3448275862068966
+        },
+        "bins": [
+          {
+            "n": 19,
+            "predicted": 0.0,
+            "observed": 0
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "n": 1,
+            "predicted": 0.577,
+            "observed": 1
+          },
+          {
+            "n": 9,
+            "predicted": 0.9028888888888889,
+            "observed": 1
+          }
+        ],
+        "decision_us": 26903,
+        "peak_us": 3635,
+        "cold_us": 657525,
+        "play_us": 514490,
+        "steps": 116
+      },
+      "D": {
+        "won": 4,
+        "hit": 4,
+        "false_positive": 19,
+        "false_negative": 0,
+        "errors": [],
+        "brier": 0.25,
+        "calibration": {
+          "n": 29,
+          "predicted": 0.5,
+          "observed": 0.13793103448275862
+        },
+        "bins": [
+          {
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          },
+          {
+            "n": 29,
+            "predicted": 0.5,
+            "observed": 0.13793103448275862
+          },
+          {
+            "n": 0,
+            "predicted": null,
+            "observed": null
+          }
+        ],
+        "decision_us": 3717,
+        "peak_us": 204,
+        "cold_us": 549283,
+        "play_us": 515637,
+        "steps": 88
+      },
+      "control": {
+        "different": {
+          "n": 12,
+          "solvable": 6,
+          "one": 6,
+          "minimum": {
+            "1": 6,
+            "None": 6
+          },
+          "R": 0.819047619047619,
+          "D_expected": 2,
+          "B": {
+            "won": 6,
+            "hit": 6,
+            "false_positive": 1,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.10163466666666666,
+            "calibration": {
+              "n": 12,
+              "predicted": 0.3363333333333333,
+              "observed": 0.5
+            },
+            "bins": [
+              {
+                "n": 7,
+                "predicted": 0.024,
+                "observed": 0.14285714285714285
+              },
+              {
+                "n": 2,
+                "predicted": 0.489,
+                "observed": 1
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 3,
+                "predicted": 0.9633333333333333,
+                "observed": 1
+              }
+            ],
+            "decision_us": 70846,
+            "peak_us": 9917,
+            "cold_us": 335690,
+            "play_us": 214741,
+            "steps": 62
+          },
+          "C": {
+            "won": 6,
+            "hit": 6,
+            "false_positive": 1,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.024106000000000002,
+            "calibration": {
+              "n": 12,
+              "predicted": 0.4098333333333333,
+              "observed": 0.5
+            },
+            "bins": [
+              {
+                "n": 6,
+                "predicted": 0.0,
+                "observed": 0
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 1,
+                "predicted": 0.577,
+                "observed": 1
+              },
+              {
+                "n": 5,
+                "predicted": 0.8682,
+                "observed": 1
+              }
+            ],
+            "decision_us": 12864,
+            "peak_us": 1982,
+            "cold_us": 268983,
+            "play_us": 213427,
+            "steps": 62
+          },
+          "D": {
+            "won": 2,
+            "hit": 2,
+            "false_positive": 6,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.25,
+            "calibration": {
+              "n": 12,
+              "predicted": 0.5,
+              "observed": 0.16666666666666666
+            },
+            "bins": [
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 12,
+                "predicted": 0.5,
+                "observed": 0.16666666666666666
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              }
+            ],
+            "decision_us": 1624,
+            "peak_us": 204,
+            "cold_us": 225327,
+            "play_us": 211581,
+            "steps": 43
+          }
+        },
+        "same": {
+          "n": 3,
+          "solvable": 2,
+          "one": 2,
+          "minimum": {
+            "None": 1,
+            "1": 2
+          },
+          "R": 0.3333333333333333,
+          "D_expected": 0.3333333333333333,
+          "B": {
+            "won": 2,
+            "hit": 2,
+            "false_positive": 0,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.02133466666666667,
+            "calibration": {
+              "n": 3,
+              "predicted": 0.5673333333333334,
+              "observed": 0.6666666666666666
+            },
+            "bins": [
+              {
+                "n": 1,
+                "predicted": 0.0,
+                "observed": 0
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 2,
+                "predicted": 0.851,
+                "observed": 1
+              }
+            ],
+            "decision_us": 10193,
+            "peak_us": 7163,
+            "cold_us": 73671,
+            "play_us": 55031,
+            "steps": 15
+          },
+          "C": {
+            "won": 2,
+            "hit": 2,
+            "false_positive": 0,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.002763333333333333,
+            "calibration": {
+              "n": 3,
+              "predicted": 0.624,
+              "observed": 0.6666666666666666
+            },
+            "bins": [
+              {
+                "n": 1,
+                "predicted": 0.0,
+                "observed": 0
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 2,
+                "predicted": 0.9359999999999999,
+                "observed": 1
+              }
+            ],
+            "decision_us": 5207,
+            "peak_us": 2765,
+            "cold_us": 73364,
+            "play_us": 53701,
+            "steps": 15
+          },
+          "D": {
+            "won": 1,
+            "hit": 1,
+            "false_positive": 1,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.25,
+            "calibration": {
+              "n": 3,
+              "predicted": 0.5,
+              "observed": 0.3333333333333333
+            },
+            "bins": [
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 3,
+                "predicted": 0.5,
+                "observed": 0.3333333333333333
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              }
+            ],
+            "decision_us": 439,
+            "peak_us": 164,
+            "cold_us": 58181,
+            "play_us": 53856,
+            "steps": 14
+          }
+        },
+        "absent": {
+          "n": 14,
+          "solvable": 2,
+          "one": 2,
+          "minimum": {
+            "None": 12,
+            "1": 2
+          },
+          "R": 0.6666666666666667,
+          "D_expected": 0.6666666666666667,
+          "B": {
+            "won": 2,
+            "hit": 2,
+            "false_positive": 0,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.00018571428571428604,
+            "calibration": {
+              "n": 14,
+              "predicted": 0.13857142857142857,
+              "observed": 0.14285714285714285
+            },
+            "bins": [
+              {
+                "n": 12,
+                "predicted": 0.0,
+                "observed": 0
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 2,
+                "predicted": 0.97,
+                "observed": 1
+              }
+            ],
+            "decision_us": 57788,
+            "peak_us": 8525,
+            "cold_us": 356836,
+            "play_us": 247651,
+            "steps": 42
+          },
+          "C": {
+            "won": 2,
+            "hit": 2,
+            "false_positive": 0,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.0005406428571428567,
+            "calibration": {
+              "n": 14,
+              "predicted": 0.13664285714285715,
+              "observed": 0.14285714285714285
+            },
+            "bins": [
+              {
+                "n": 12,
+                "predicted": 0.0,
+                "observed": 0
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 2,
+                "predicted": 0.9565,
+                "observed": 1
+              }
+            ],
+            "decision_us": 8832,
+            "peak_us": 3635,
+            "cold_us": 315178,
+            "play_us": 247362,
+            "steps": 39
+          },
+          "D": {
+            "won": 1,
+            "hit": 1,
+            "false_positive": 12,
+            "false_negative": 0,
+            "errors": [],
+            "brier": 0.25,
+            "calibration": {
+              "n": 14,
+              "predicted": 0.5,
+              "observed": 0.07142857142857142
+            },
+            "bins": [
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              },
+              {
+                "n": 14,
+                "predicted": 0.5,
+                "observed": 0.07142857142857142
+              },
+              {
+                "n": 0,
+                "predicted": null,
+                "observed": null
+              }
+            ],
+            "decision_us": 1654,
+            "peak_us": 189,
+            "cold_us": 265775,
+            "play_us": 250200,
+            "steps": 31
+          }
+        }
+      },
+      "pairs": {
+        "CD": {
+          "11": 4,
+          "10": 6,
+          "01": 0,
+          "00": 0
+        },
+        "CB": {
+          "11": 10,
+          "10": 0,
+          "01": 0,
+          "00": 0
+        },
+        "BD": {
+          "11": 4,
+          "10": 6,
+          "01": 0,
+          "00": 0
+        }
+      }
+    }
+  },
+  "all": {
+    "n": 80,
+    "solvable": 40,
+    "one": 34,
+    "minimum": {
+      "1": 34,
+      "2": 5,
+      "None": 40,
+      "4": 1
+    },
+    "R": 5.219047619047619,
+    "D_expected": 10.3,
+    "B": {
+      "won": 34,
+      "hit": 34,
+      "false_positive": 1,
+      "false_negative": 0,
+      "errors": [],
+      "brier": 0.042941764444999996,
+      "calibration": {
+        "n": 80,
+        "predicted": 0.37320949999999997,
+        "observed": 0.425
+      },
+      "bins": [
+        {
+          "n": 47,
+          "predicted": 0.018678510638297872,
+          "observed": 0.06382978723404255
+        },
+        {
+          "n": 5,
+          "predicted": 0.42685999999999996,
+          "observed": 0.6
+        },
+        {
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "n": 28,
+          "predicted": 0.9587346428571428,
+          "observed": 1
+        }
+      ],
+      "decision_us": 236493,
+      "peak_us": 9917,
+      "cold_us": 1987532,
+      "play_us": 1417057,
+      "steps": 628
+    },
+    "C": {
+      "won": 34,
+      "hit": 34,
+      "false_positive": 1,
+      "false_negative": 0,
+      "errors": [],
+      "brier": 0.0349769,
+      "calibration": {
+        "n": 80,
+        "predicted": 0.362475,
+        "observed": 0.425
+      },
+      "bins": [
+        {
+          "n": 46,
+          "predicted": 0.011195652173913044,
+          "observed": 0.021739130434782608
+        },
+        {
+          "n": 3,
+          "predicted": 0.32666666666666666,
+          "observed": 0.6666666666666666
+        },
+        {
+          "n": 6,
+          "predicted": 0.6241666666666666,
+          "observed": 1
+        },
+        {
+          "n": 25,
+          "predicted": 0.95032,
+          "observed": 1
+        }
+      ],
+      "decision_us": 118695,
+      "peak_us": 4776,
+      "cold_us": 1887600,
+      "play_us": 1425743,
+      "steps": 625
+    },
+    "D": {
+      "won": 11,
+      "hit": 12,
+      "false_positive": 40,
+      "false_negative": 0,
+      "errors": [],
+      "brier": 0.25,
+      "calibration": {
+        "n": 80,
+        "predicted": 0.5,
+        "observed": 0.1375
+      },
+      "bins": [
+        {
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        },
+        {
+          "n": 80,
+          "predicted": 0.5,
+          "observed": 0.1375
+        },
+        {
+          "n": 0,
+          "predicted": null,
+          "observed": null
+        }
+      ],
+      "decision_us": 11213,
+      "peak_us": 225,
+      "cold_us": 1513525,
+      "play_us": 1425156,
+      "steps": 597
+    },
+    "control": {
+      "different": {
+        "n": 35,
+        "solvable": 25,
+        "one": 22,
+        "minimum": {
+          "1": 22,
+          "2": 3,
+          "None": 10
+        },
+        "R": 2.919047619047619,
+        "D_expected": 8,
+        "B": {
+          "won": 22,
+          "hit": 22,
+          "false_positive": 1,
+          "false_negative": 0,
+          "errors": [],
+          "brier": 0.09483661802857142,
+          "calibration": {
+            "n": 35,
+            "predicted": 0.5258605714285715,
+            "observed": 0.6285714285714286
+          },
+          "bins": [
+            {
+              "n": 14,
+              "predicted": 0.052621428571428576,
+              "observed": 0.21428571428571427
+            },
+            {
+              "n": 5,
+              "predicted": 0.42685999999999996,
+              "observed": 0.6
+            },
+            {
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "n": 16,
+              "predicted": 0.9708825,
+              "observed": 1
+            }
+          ],
+          "decision_us": 123617,
+          "peak_us": 9917,
+          "cold_us": 893412,
+          "play_us": 619682,
+          "steps": 291
+        },
+        "C": {
+          "won": 22,
+          "hit": 22,
+          "false_positive": 1,
+          "false_negative": 0,
+          "errors": [],
+          "brier": 0.04732842857142858,
+          "calibration": {
+            "n": 35,
+            "predicted": 0.5379142857142857,
+            "observed": 0.6285714285714286
+          },
+          "bins": [
+            {
+              "n": 12,
+              "predicted": 0.009583333333333334,
+              "observed": 0
+            },
+            {
+              "n": 3,
+              "predicted": 0.32666666666666666,
+              "observed": 0.6666666666666666
+            },
+            {
+              "n": 4,
+              "predicted": 0.63075,
+              "observed": 1
+            },
+            {
+              "n": 16,
+              "predicted": 0.9505625,
+              "observed": 1
+            }
+          ],
+          "decision_us": 62378,
+          "peak_us": 4776,
+          "cold_us": 835731,
+          "play_us": 624575,
+          "steps": 291
+        },
+        "D": {
+          "won": 8,
+          "hit": 9,
+          "false_positive": 10,
+          "false_negative": 0,
+          "errors": [],
+          "brier": 0.25,
+          "calibration": {
+            "n": 35,
+            "predicted": 0.5,
+            "observed": 0.22857142857142856
+          },
+          "bins": [
+            {
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "n": 35,
+              "predicted": 0.5,
+              "observed": 0.22857142857142856
+            },
+            {
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            }
+          ],
+          "decision_us": 5308,
+          "peak_us": 225,
+          "cold_us": 659987,
+          "play_us": 625351,
+          "steps": 272
+        }
+      },
+      "same": {
+        "n": 13,
+        "solvable": 9,
+        "one": 8,
+        "minimum": {
+          "None": 4,
+          "1": 8,
+          "2": 1
+        },
+        "R": 1.4333333333333333,
+        "D_expected": 1.4333333333333333,
+        "B": {
+          "won": 8,
+          "hit": 8,
+          "false_positive": 0,
+          "false_negative": 0,
+          "errors": [],
+          "brier": 0.005744726630769231,
+          "calibration": {
+            "n": 13,
+            "predicted": 0.5841169230769231,
+            "observed": 0.6153846153846154
+          },
+          "bins": [
+            {
+              "n": 5,
+              "predicted": 0.008158,
+              "observed": 0
+            },
+            {
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "n": 8,
+              "predicted": 0.94409125,
+              "observed": 1
+            }
+          ],
+          "decision_us": 28259,
+          "peak_us": 7163,
+          "cold_us": 307983,
+          "play_us": 230638,
+          "steps": 115
+        },
+        "C": {
+          "won": 8,
+          "hit": 8,
+          "false_positive": 0,
+          "false_negative": 0,
+          "errors": [],
+          "brier": 0.031221461538461538,
+          "calibration": {
+            "n": 13,
+            "predicted": 0.547,
+            "observed": 0.6153846153846154
+          },
+          "bins": [
+            {
+              "n": 5,
+              "predicted": 0.0466,
+              "observed": 0
+            },
+            {
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "n": 2,
+              "predicted": 0.611,
+              "observed": 1
+            },
+            {
+              "n": 6,
+              "predicted": 0.9426666666666667,
+              "observed": 1
+            }
+          ],
+          "decision_us": 22570,
+          "peak_us": 2876,
+          "cold_us": 307132,
+          "play_us": 231900,
+          "steps": 115
+        },
+        "D": {
+          "won": 2,
+          "hit": 2,
+          "false_positive": 4,
+          "false_negative": 0,
+          "errors": [],
+          "brier": 0.25,
+          "calibration": {
+            "n": 13,
+            "predicted": 0.5,
+            "observed": 0.15384615384615385
+          },
+          "bins": [
+            {
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "n": 13,
+              "predicted": 0.5,
+              "observed": 0.15384615384615385
+            },
+            {
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            }
+          ],
+          "decision_us": 1937,
+          "peak_us": 206,
+          "cold_us": 242137,
+          "play_us": 228884,
+          "steps": 114
+        }
+      },
+      "absent": {
+        "n": 32,
+        "solvable": 6,
+        "one": 4,
+        "minimum": {
+          "None": 26,
+          "2": 1,
+          "4": 1,
+          "1": 4
+        },
+        "R": 0.8666666666666667,
+        "D_expected": 0.8666666666666667,
+        "B": {
+          "won": 4,
+          "hit": 4,
+          "false_positive": 0,
+          "false_negative": 0,
+          "errors": [],
+          "brier": 0.0012930649500000001,
+          "calibration": {
+            "n": 32,
+            "predicted": 0.12056625,
+            "observed": 0.125
+          },
+          "bins": [
+            {
+              "n": 28,
+              "predicted": 0.0035857142857142854,
+              "observed": 0
+            },
+            {
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "n": 4,
+              "predicted": 0.93943,
+              "observed": 1
+            }
+          ],
+          "decision_us": 84617,
+          "peak_us": 8525,
+          "cold_us": 786137,
+          "play_us": 566737,
+          "steps": 222
+        },
+        "C": {
+          "won": 4,
+          "hit": 4,
+          "false_positive": 0,
+          "false_negative": 0,
+          "errors": [],
+          "brier": 0.022993062499999998,
+          "calibration": {
+            "n": 32,
+            "predicted": 0.095625,
+            "observed": 0.125
+          },
+          "bins": [
+            {
+              "n": 29,
+              "predicted": 0.005758620689655172,
+              "observed": 0.034482758620689655
+            },
+            {
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "n": 3,
+              "predicted": 0.9643333333333334,
+              "observed": 1
+            }
+          ],
+          "decision_us": 33747,
+          "peak_us": 3635,
+          "cold_us": 744737,
+          "play_us": 569268,
+          "steps": 219
+        },
+        "D": {
+          "won": 1,
+          "hit": 1,
+          "false_positive": 26,
+          "false_negative": 0,
+          "errors": [],
+          "brier": 0.25,
+          "calibration": {
+            "n": 32,
+            "predicted": 0.5,
+            "observed": 0.03125
+          },
+          "bins": [
+            {
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            },
+            {
+              "n": 32,
+              "predicted": 0.5,
+              "observed": 0.03125
+            },
+            {
+              "n": 0,
+              "predicted": null,
+              "observed": null
+            }
+          ],
+          "decision_us": 3968,
+          "peak_us": 202,
+          "cold_us": 611401,
+          "play_us": 570921,
+          "steps": 211
+        }
+      }
+    },
+    "pairs": {
+      "CD": {
+        "11": 11,
+        "10": 23,
+        "01": 0,
+        "00": 6
+      },
+      "CB": {
+        "11": 34,
+        "10": 0,
+        "01": 0,
+        "00": 6
+      },
+      "BD": {
+        "11": 11,
+        "10": 23,
+        "01": 0,
+        "00": 6
+      }
+    }
+  },
+  "comparisons": {
+    "C-D": {
+      "delta": {
+        "P": 0.4444444444444444,
+        "Q": 0.75,
+        "W": 0.6
+      },
+      "macro": 0.5981481481481481,
+      "sd": 0.15278619505432078,
+      "leave_out": {
+        "P": 0.675,
+        "Q": 0.5222222222222221,
+        "W": 0.5972222222222222
+      },
+      "bootstrap": [
+        0.4444444444444444,
+        0.4962962962962963,
+        0.4962962962962963,
+        0.4962962962962963,
+        0.5462962962962963,
+        0.5462962962962963,
+        0.5462962962962963,
+        0.5481481481481482,
+        0.5481481481481482,
+        0.5481481481481482,
+        0.5981481481481481,
+        0.5981481481481481,
+        0.5981481481481481,
+        0.5981481481481481,
+        0.5981481481481481,
+        0.5981481481481481,
+        0.6,
+        0.6481481481481481,
+        0.6481481481481481,
+        0.6481481481481481,
+        0.65,
+        0.65,
+        0.65,
+        0.7,
+        0.7,
+        0.7,
+        0.75
+      ],
+      "interval": [
+        0.4444444444444444,
+        0.75
+      ],
+      "normal_n": 19
+    },
+    "C-B": {
+      "delta": {
+        "P": 0.0,
+        "Q": 0.0,
+        "W": 0.0
+      },
+      "macro": 0.0,
+      "sd": 0.0,
+      "leave_out": {
+        "P": 0.0,
+        "Q": 0.0,
+        "W": 0.0
+      },
+      "bootstrap": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "normal_n": 0,
+      "null": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "p": 1.0
+    },
+    "B-D": {
+      "delta": {
+        "P": 0.4444444444444444,
+        "Q": 0.75,
+        "W": 0.6
+      },
+      "macro": 0.5981481481481481,
+      "sd": 0.15278619505432078,
+      "leave_out": {
+        "P": 0.675,
+        "Q": 0.5222222222222221,
+        "W": 0.5972222222222222
+      },
+      "bootstrap": [
+        0.4444444444444444,
+        0.4962962962962963,
+        0.4962962962962963,
+        0.4962962962962963,
+        0.5462962962962963,
+        0.5462962962962963,
+        0.5462962962962963,
+        0.5481481481481482,
+        0.5481481481481482,
+        0.5481481481481482,
+        0.5981481481481481,
+        0.5981481481481481,
+        0.5981481481481481,
+        0.5981481481481481,
+        0.5981481481481481,
+        0.5981481481481481,
+        0.6,
+        0.6481481481481481,
+        0.6481481481481481,
+        0.6481481481481481,
+        0.65,
+        0.65,
+        0.65,
+        0.7,
+        0.7,
+        0.7,
+        0.75
+      ],
+      "interval": [
+        0.4444444444444444,
+        0.75
+      ],
+      "normal_n": 19
+    },
+    "C-D_expected": {
+      "delta": {
+        "P": 0.4444444444444444,
+        "Q": 0.725,
+        "W": 0.7
+      },
+      "macro": 0.6231481481481481,
+      "sd": 0.15526593408750627,
+      "leave_out": {
+        "P": 0.7124999999999999,
+        "Q": 0.5722222222222222,
+        "W": 0.5847222222222221
+      },
+      "bootstrap": [
+        0.4444444444444444,
+        0.5296296296296296,
+        0.5296296296296296,
+        0.5296296296296296,
+        0.537962962962963,
+        0.537962962962963,
+        0.537962962962963,
+        0.6148148148148148,
+        0.6148148148148148,
+        0.6148148148148148,
+        0.6231481481481481,
+        0.6231481481481481,
+        0.6231481481481481,
+        0.6231481481481481,
+        0.6231481481481481,
+        0.6231481481481481,
+        0.6314814814814814,
+        0.6314814814814814,
+        0.6314814814814814,
+        0.7,
+        0.7083333333333333,
+        0.7083333333333333,
+        0.7083333333333333,
+        0.7166666666666667,
+        0.7166666666666667,
+        0.7166666666666667,
+        0.725
+      ],
+      "interval": [
+        0.4444444444444444,
+        0.725
+      ],
+      "normal_n": 19
+    },
+    "C-R": {
+      "delta": {
+        "P": 0.6388888888888888,
+        "Q": 0.7583333333333333,
+        "W": 0.818095238095238
+      },
+      "macro": 0.7384391534391533,
+      "sd": 0.09124452144766547,
+      "leave_out": {
+        "P": 0.7882142857142856,
+        "Q": 0.7284920634920634,
+        "W": 0.6986111111111111
+      },
+      "bootstrap": [
+        0.6388888888888888,
+        0.6787037037037037,
+        0.6787037037037037,
+        0.6787037037037037,
+        0.6986243386243386,
+        0.6986243386243386,
+        0.6986243386243386,
+        0.7185185185185184,
+        0.7185185185185184,
+        0.7185185185185184,
+        0.7384391534391533,
+        0.7384391534391533,
+        0.7384391534391533,
+        0.7384391534391533,
+        0.7384391534391533,
+        0.7384391534391533,
+        0.7583333333333333,
+        0.7583597883597882,
+        0.7583597883597882,
+        0.7583597883597882,
+        0.7782539682539682,
+        0.7782539682539682,
+        0.7782539682539682,
+        0.7981746031746031,
+        0.7981746031746031,
+        0.7981746031746031,
+        0.818095238095238
+      ],
+      "interval": [
+        0.6388888888888888,
+        0.818095238095238
+      ],
+      "normal_n": 7
+    },
+    "rates": {
+      "n": {
+        "B": 0.42821413367390376,
+        "C": 0.42821413367390376,
+        "D": 0.13548318433375905,
+        "D_expected": 0.1281555981268625,
+        "R": 0.06581600072979384
+      },
+      "solvable": {
+        "B": 0.8796296296296297,
+        "C": 0.8796296296296297,
+        "D": 0.2814814814814815,
+        "D_expected": 0.2564814814814815,
+        "R": 0.1411904761904762
+      },
+      "one": {
+        "B": 1.0,
+        "C": 1.0,
+        "D": 0.32214452214452216,
+        "D_expected": 0.2979020979020979,
+        "R": 0.15667221667221667
+      }
+    }
+  },
+  "budget": {
+    "P": {
+      "roles": {
+        "author": {
+          "id": "setP",
+          "calls": 10,
+          "seconds": 299.40185618400574,
+          "guest_seconds": 71.54989409446716,
+          "bytes": 0
+        },
+        "B": {
+          "id": "P0",
+          "calls": 10,
+          "seconds": 413.9775462150574,
+          "guest_seconds": 42.735207319259644,
+          "bytes": 13344
+        },
+        "C": {
+          "id": "P1",
+          "calls": 10,
+          "seconds": 547.3121471405029,
+          "guest_seconds": 42.51538133621216,
+          "bytes": 14598
+        }
+      },
+      "examples": {
+        "n": 22,
+        "steps": 216,
+        "step_us": 7256,
+        "wall_us": 405636
+      },
+      "main": {
+        "n": 48,
+        "steps": 464,
+        "step_us": 13793,
+        "wall_us": 920396
+      },
+      "neighbors": {
+        "n": 91,
+        "steps": 906,
+        "step_us": 27877,
+        "wall_us": 1763123
+      },
+      "reference": {
+        "n": 27,
+        "steps": 260,
+        "step_us": 10325,
+        "wall_us": 430888
+      },
+      "alternative": {
+        "n": 540,
+        "steps": 5392,
+        "step_us": 76402,
+        "wall_us": 105443
+      },
+      "demo": {
+        "n": 18,
+        "steps": 175,
+        "step_us": 4952,
+        "wall_us": 284331
+      },
+      "disagreement": [],
+      "nodes": 1229030,
+      "queries": 8666
+    },
+    "Q": {
+      "roles": {
+        "author": {
+          "id": "setQ",
+          "calls": 11,
+          "seconds": 299.224059343338,
+          "guest_seconds": 83.14264035224915,
+          "bytes": 0
+        },
+        "B": {
+          "id": "Q0",
+          "calls": 9,
+          "seconds": 529.5610702037811,
+          "guest_seconds": 38.21717977523804,
+          "bytes": 11080
+        },
+        "C": {
+          "id": "Q1",
+          "calls": 8,
+          "seconds": 507.60220289230347,
+          "guest_seconds": 33.658642292022705,
+          "bytes": 11373
+        }
+      },
+      "examples": {
+        "n": 17,
+        "steps": 170,
+        "step_us": 3951,
+        "wall_us": 310846
+      },
+      "main": {
+        "n": 48,
+        "steps": 480,
+        "step_us": 12896,
+        "wall_us": 903064
+      },
+      "neighbors": {
+        "n": 102,
+        "steps": 1020,
+        "step_us": 25724,
+        "wall_us": 1910460
+      },
+      "reference": {
+        "n": 24,
+        "steps": 240,
+        "step_us": 8470,
+        "wall_us": 405653
+      },
+      "alternative": {
+        "n": 240,
+        "steps": 2400,
+        "step_us": 31213,
+        "wall_us": 44204
+      },
+      "demo": {
+        "n": 12,
+        "steps": 120,
+        "step_us": 2618,
+        "wall_us": 187984
+      },
+      "disagreement": [],
+      "nodes": 32369,
+      "queries": 167
+    },
+    "W": {
+      "roles": {
+        "author": {
+          "id": "setW",
+          "calls": 14,
+          "seconds": 456.32142066955566,
+          "guest_seconds": 130.48648357391357,
+          "bytes": 0
+        },
+        "C": {
+          "id": "W0",
+          "calls": 10,
+          "seconds": 468.0164985656738,
+          "guest_seconds": 42.344290256500244,
+          "bytes": 10700
+        },
+        "B": {
+          "id": "W1",
+          "calls": 10,
+          "seconds": 470.92925238609314,
+          "guest_seconds": 42.273537397384644,
+          "bytes": 9209
+        }
+      },
+      "examples": {
+        "n": 21,
+        "steps": 98,
+        "step_us": 3466,
+        "wall_us": 384593
+      },
+      "main": {
+        "n": 48,
+        "steps": 240,
+        "step_us": 9204,
+        "wall_us": 881286
+      },
+      "neighbors": {
+        "n": 126,
+        "steps": 455,
+        "step_us": 21245,
+        "wall_us": 2311792
+      },
+      "reference": {
+        "n": 29,
+        "steps": 125,
+        "step_us": 5401,
+        "wall_us": 464533
+      },
+      "alternative": {
+        "n": 214,
+        "steps": 790,
+        "step_us": 13926,
+        "wall_us": 21249
+      },
+      "demo": {
+        "n": 10,
+        "steps": 70,
+        "step_us": 2328,
+        "wall_us": 172704
+      },
+      "disagreement": [],
+      "nodes": 603,
+      "queries": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "P02",
+      "group": "different",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.15,
+      "possible": 3,
+      "branches": 20,
+      "B": {
+        "pair": [
+          2,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.8526,
+        "latency_us": 3187,
+        "cold_us": 24851,
+        "play_us": 18305,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          2,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.933,
+        "latency_us": 2731,
+        "cold_us": 24881,
+        "play_us": 17961,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          1,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 174,
+        "cold_us": 18370,
+        "play_us": 18621,
+        "steps": 10
+      },
+      "D_expected": 1
+    },
+    {
+      "id": "P03",
+      "group": "different",
+      "minimum": 2,
+      "solvable": true,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 20,
+      "B": {
+        "pair": [
+          5,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.3157,
+        "latency_us": 3756,
+        "cold_us": 26459,
+        "play_us": 17898,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          5,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.016,
+        "latency_us": 2799,
+        "cold_us": 25813,
+        "play_us": 17836,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          9,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 215,
+        "cold_us": 19955,
+        "play_us": 18417,
+        "steps": 10
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "P04",
+      "group": "different",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.05,
+      "possible": 1,
+      "branches": 20,
+      "B": {
+        "pair": [
+          1,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.41,
+        "latency_us": 3842,
+        "cold_us": 24534,
+        "play_us": 17900,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          1,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.309,
+        "latency_us": 4776,
+        "cold_us": 26408,
+        "play_us": 17127,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          2,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 133,
+        "cold_us": 18770,
+        "play_us": 17513,
+        "steps": 10
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "P06",
+      "group": "same",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 20,
+      "B": {
+        "pair": [
+          7,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 732,
+        "cold_us": 22902,
+        "play_us": 17665,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          0,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1209,
+        "cold_us": 22067,
+        "play_us": 18141,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          6,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 146,
+        "cold_us": 18168,
+        "play_us": 17537,
+        "steps": 10
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "P07",
+      "group": "different",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 20,
+      "B": {
+        "pair": [
+          5,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 513,
+        "cold_us": 20332,
+        "play_us": 16936,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          0,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 669,
+        "cold_us": 21558,
+        "play_us": 17389,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          0,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 139,
+        "cold_us": 19292,
+        "play_us": 18174,
+        "steps": 10
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "P08",
+      "group": "different",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.1,
+      "possible": 2,
+      "branches": 20,
+      "B": {
+        "pair": [
+          1,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.9161,
+        "latency_us": 2635,
+        "cold_us": 24908,
+        "play_us": 17183,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          1,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.559,
+        "latency_us": 3413,
+        "cold_us": 25478,
+        "play_us": 18082,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          1,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 225,
+        "cold_us": 22254,
+        "play_us": 18224,
+        "steps": 10
+      },
+      "D_expected": 1
+    },
+    {
+      "id": "P10",
+      "group": "different",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.1,
+      "possible": 2,
+      "branches": 20,
+      "B": {
+        "pair": [
+          3,
+          2
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 1.0,
+        "latency_us": 2818,
+        "cold_us": 25204,
+        "play_us": 17524,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          3,
+          2
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 1.0,
+        "latency_us": 1992,
+        "cold_us": 22768,
+        "play_us": 18256,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          3,
+          2
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 210,
+        "cold_us": 18248,
+        "play_us": 18297,
+        "steps": 10
+      },
+      "D_expected": 1
+    },
+    {
+      "id": "P11",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 20,
+      "B": {
+        "pair": [
+          4,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 744,
+        "cold_us": 21575,
+        "play_us": 19055,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          3,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 945,
+        "cold_us": 23875,
+        "play_us": 18151,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          6,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 124,
+        "cold_us": 19851,
+        "play_us": 17078,
+        "steps": 10
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "P12",
+      "group": "different",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.15,
+      "possible": 3,
+      "branches": 20,
+      "B": {
+        "pair": [
+          5,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 1.0,
+        "latency_us": 2906,
+        "cold_us": 24535,
+        "play_us": 17434,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          5,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 1.0,
+        "latency_us": 3278,
+        "cold_us": 24281,
+        "play_us": 18592,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          5,
+          1
+        ],
+        "hit": true,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 181,
+        "cold_us": 19093,
+        "play_us": 17989,
+        "steps": 10
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "P14",
+      "group": "different",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.2,
+      "possible": 4,
+      "branches": 20,
+      "B": {
+        "pair": [
+          3,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 1.0,
+        "latency_us": 1541,
+        "cold_us": 24359,
+        "play_us": 17860,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          3,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 1.0,
+        "latency_us": 2038,
+        "cold_us": 23104,
+        "play_us": 17771,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          2,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 224,
+        "cold_us": 19977,
+        "play_us": 17469,
+        "steps": 10
+      },
+      "D_expected": 1
+    },
+    {
+      "id": "P15",
+      "group": "different",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.1,
+      "possible": 2,
+      "branches": 20,
+      "B": {
+        "pair": [
+          1,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.1449,
+        "latency_us": 2758,
+        "cold_us": 27157,
+        "play_us": 18426,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          0,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.371,
+        "latency_us": 1890,
+        "cold_us": 25401,
+        "play_us": 18004,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          7,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 142,
+        "cold_us": 17872,
+        "play_us": 18087,
+        "steps": 10
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "P16",
+      "group": "different",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.15,
+      "possible": 3,
+      "branches": 20,
+      "B": {
+        "pair": [
+          3,
+          2
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 1.0,
+        "latency_us": 2504,
+        "cold_us": 23046,
+        "play_us": 17377,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          3,
+          2
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 1.0,
+        "latency_us": 2267,
+        "cold_us": 26567,
+        "play_us": 19130,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          4,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 130,
+        "cold_us": 17807,
+        "play_us": 18955,
+        "steps": 10
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "P17",
+      "group": "different",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 20,
+      "B": {
+        "pair": [
+          7,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 782,
+        "cold_us": 23966,
+        "play_us": 18534,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          3,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1116,
+        "cold_us": 23796,
+        "play_us": 18231,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          4,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 203,
+        "cold_us": 18181,
+        "play_us": 17629,
+        "steps": 10
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "P19",
+      "group": "different",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.1,
+      "possible": 2,
+      "branches": 20,
+      "B": {
+        "pair": [
+          3,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.1958,
+        "latency_us": 2251,
+        "cold_us": 22471,
+        "play_us": 17441,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          3,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.935,
+        "latency_us": 1190,
+        "cold_us": 23545,
+        "play_us": 17241,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          9,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 135,
+        "cold_us": 17174,
+        "play_us": 18009,
+        "steps": 10
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "P25",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 20,
+      "B": {
+        "pair": [
+          8,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 826,
+        "cold_us": 24618,
+        "play_us": 18333,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1119,
+        "cold_us": 23521,
+        "play_us": 19368,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          4,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 125,
+        "cold_us": 17435,
+        "play_us": 17666,
+        "steps": 10
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "P26",
+      "group": "absent",
+      "minimum": 2,
+      "solvable": true,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 20,
+      "B": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.0342,
+        "latency_us": 3211,
+        "cold_us": 25893,
+        "play_us": 17684,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          2,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.01,
+        "latency_us": 1714,
+        "cold_us": 23254,
+        "play_us": 18407,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          2,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 111,
+        "cold_us": 19864,
+        "play_us": 17797,
+        "steps": 10
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "P28",
+      "group": "different",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.1,
+      "possible": 2,
+      "branches": 20,
+      "B": {
+        "pair": [
+          4,
+          2
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 1.0,
+        "latency_us": 1887,
+        "cold_us": 24211,
+        "play_us": 17384,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          4,
+          2
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 1.0,
+        "latency_us": 1203,
+        "cold_us": 27805,
+        "play_us": 18422,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          6,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 138,
+        "cold_us": 17994,
+        "play_us": 18997,
+        "steps": 10
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "P29",
+      "group": "different",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.05,
+      "possible": 1,
+      "branches": 20,
+      "B": {
+        "pair": [
+          5,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 1.0,
+        "latency_us": 1422,
+        "cold_us": 22269,
+        "play_us": 17805,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          5,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 1.0,
+        "latency_us": 1073,
+        "cold_us": 22298,
+        "play_us": 17824,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          9,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 213,
+        "cold_us": 20111,
+        "play_us": 18354,
+        "steps": 10
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "P31",
+      "group": "different",
+      "minimum": 2,
+      "solvable": true,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 20,
+      "B": {
+        "pair": [
+          1,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.4306,
+        "latency_us": 2976,
+        "cold_us": 23346,
+        "play_us": 17382,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          0,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.3,
+        "latency_us": 2518,
+        "cold_us": 26909,
+        "play_us": 18085,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 136,
+        "cold_us": 18189,
+        "play_us": 17678,
+        "steps": 10
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "P32",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 20,
+      "B": {
+        "pair": [
+          8,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 490,
+        "cold_us": 23981,
+        "play_us": 17861,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          0,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 688,
+        "cold_us": 22473,
+        "play_us": 18485,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          3,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 125,
+        "cold_us": 17807,
+        "play_us": 17612,
+        "steps": 10
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "P33",
+      "group": "different",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.15,
+      "possible": 3,
+      "branches": 20,
+      "B": {
+        "pair": [
+          4,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 1.0,
+        "latency_us": 3349,
+        "cold_us": 27961,
+        "play_us": 17317,
+        "steps": 9
+      },
+      "C": {
+        "pair": [
+          4,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 1.0,
+        "latency_us": 4062,
+        "cold_us": 28847,
+        "play_us": 18246,
+        "steps": 9
+      },
+      "D": {
+        "pair": [
+          1,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 132,
+        "cold_us": 17671,
+        "play_us": 17095,
+        "steps": 10
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "P35",
+      "group": "different",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.1,
+      "possible": 2,
+      "branches": 20,
+      "B": {
+        "pair": [
+          5,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 1.0,
+        "latency_us": 2442,
+        "cold_us": 25693,
+        "play_us": 17283,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          5,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 1.0,
+        "latency_us": 3620,
+        "cold_us": 25776,
+        "play_us": 17361,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          3,
+          2
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 191,
+        "cold_us": 20561,
+        "play_us": 18252,
+        "steps": 9
+      },
+      "D_expected": 1
+    },
+    {
+      "id": "P36",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 20,
+      "B": {
+        "pair": [
+          5,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 590,
+        "cold_us": 24643,
+        "play_us": 17708,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          1,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 821,
+        "cold_us": 23385,
+        "play_us": 18642,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          7,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 112,
+        "cold_us": 20604,
+        "play_us": 17473,
+        "steps": 10
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "P40",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 20,
+      "B": {
+        "pair": [
+          3,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 721,
+        "cold_us": 25168,
+        "play_us": 18242,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          0,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 969,
+        "cold_us": 25064,
+        "play_us": 17209,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          4,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 110,
+        "cold_us": 18960,
+        "play_us": 20204,
+        "steps": 10
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "P41",
+      "group": "absent",
+      "minimum": 4,
+      "solvable": true,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 20,
+      "B": {
+        "pair": [
+          0,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.0662,
+        "latency_us": 2005,
+        "cold_us": 25567,
+        "play_us": 19078,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          0,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.01,
+        "latency_us": 1924,
+        "cold_us": 25441,
+        "play_us": 17977,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          2,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 112,
+        "cold_us": 19176,
+        "play_us": 19535,
+        "steps": 10
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "P43",
+      "group": "different",
+      "minimum": 2,
+      "solvable": true,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 20,
+      "B": {
+        "pair": [
+          2,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.228,
+        "latency_us": 1903,
+        "cold_us": 26022,
+        "play_us": 17460,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          2,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.099,
+        "latency_us": 1190,
+        "cold_us": 23908,
+        "play_us": 18130,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          3,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 145,
+        "cold_us": 20118,
+        "play_us": 17857,
+        "steps": 10
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "P46",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 20,
+      "B": {
+        "pair": [
+          8,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 789,
+        "cold_us": 23044,
+        "play_us": 17507,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          0,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1008,
+        "cold_us": 22783,
+        "play_us": 18997,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          2,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 113,
+        "cold_us": 18500,
+        "play_us": 18119,
+        "steps": 10
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "Q01",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 10,
+      "B": {
+        "pair": [
+          1,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1187,
+        "cold_us": 22191,
+        "play_us": 16887,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          1,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 998,
+        "cold_us": 23340,
+        "play_us": 18124,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          9,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 105,
+        "cold_us": 20100,
+        "play_us": 18109,
+        "steps": 10
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "Q04",
+      "group": "same",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.3,
+      "possible": 3,
+      "branches": 10,
+      "B": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.96026,
+        "latency_us": 1972,
+        "cold_us": 24102,
+        "play_us": 16885,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.703,
+        "latency_us": 2411,
+        "cold_us": 23294,
+        "play_us": 17788,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          7,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 130,
+        "cold_us": 17583,
+        "play_us": 16986,
+        "steps": 10
+      },
+      "D_expected": 0.3
+    },
+    {
+      "id": "Q06",
+      "group": "same",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.2,
+      "possible": 2,
+      "branches": 10,
+      "B": {
+        "pair": [
+          7,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 1.0,
+        "latency_us": 3822,
+        "cold_us": 25186,
+        "play_us": 17758,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          7,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.973,
+        "latency_us": 2876,
+        "cold_us": 26117,
+        "play_us": 17070,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          7,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 127,
+        "cold_us": 18858,
+        "play_us": 17002,
+        "steps": 10
+      },
+      "D_expected": 0.2
+    },
+    {
+      "id": "Q08",
+      "group": "absent",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.1,
+      "possible": 1,
+      "branches": 10,
+      "B": {
+        "pair": [
+          8,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 1.0,
+        "latency_us": 2203,
+        "cold_us": 23741,
+        "play_us": 16637,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          8,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.98,
+        "latency_us": 2515,
+        "cold_us": 26146,
+        "play_us": 17300,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          1,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 108,
+        "cold_us": 20143,
+        "play_us": 17357,
+        "steps": 10
+      },
+      "D_expected": 0.1
+    },
+    {
+      "id": "Q09",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 10,
+      "B": {
+        "pair": [
+          6,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1699,
+        "cold_us": 21959,
+        "play_us": 17877,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          8,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1242,
+        "cold_us": 21563,
+        "play_us": 17022,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          7,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 202,
+        "cold_us": 18071,
+        "play_us": 17395,
+        "steps": 10
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "Q10",
+      "group": "different",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.4,
+      "possible": 4,
+      "branches": 10,
+      "B": {
+        "pair": [
+          3,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 1.0,
+        "latency_us": 1991,
+        "cold_us": 22599,
+        "play_us": 17220,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          3,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 1.0,
+        "latency_us": 1801,
+        "cold_us": 22443,
+        "play_us": 17858,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          3,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 126,
+        "cold_us": 18878,
+        "play_us": 17631,
+        "steps": 10
+      },
+      "D_expected": 1
+    },
+    {
+      "id": "Q11",
+      "group": "different",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 10,
+      "B": {
+        "pair": [
+          1,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1508,
+        "cold_us": 21961,
+        "play_us": 17142,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          4,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1458,
+        "cold_us": 25412,
+        "play_us": 17647,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          1,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 121,
+        "cold_us": 17816,
+        "play_us": 17588,
+        "steps": 10
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "Q12",
+      "group": "absent",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.1,
+      "possible": 1,
+      "branches": 10,
+      "B": {
+        "pair": [
+          0,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.81772,
+        "latency_us": 1541,
+        "cold_us": 23135,
+        "play_us": 17897,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          0,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.147,
+        "latency_us": 1669,
+        "cold_us": 21856,
+        "play_us": 17083,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          9,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 115,
+        "cold_us": 20251,
+        "play_us": 17402,
+        "steps": 10
+      },
+      "D_expected": 0.1
+    },
+    {
+      "id": "Q13",
+      "group": "same",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.2,
+      "possible": 2,
+      "branches": 10,
+      "B": {
+        "pair": [
+          5,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.97203,
+        "latency_us": 1366,
+        "cold_us": 23188,
+        "play_us": 17255,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          5,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.851,
+        "latency_us": 1350,
+        "cold_us": 22200,
+        "play_us": 17995,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 125,
+        "cold_us": 19830,
+        "play_us": 18000,
+        "steps": 10
+      },
+      "D_expected": 0.2
+    },
+    {
+      "id": "Q14",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 10,
+      "B": {
+        "pair": [
+          8,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1877,
+        "cold_us": 24499,
+        "play_us": 16852,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          8,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1943,
+        "cold_us": 25909,
+        "play_us": 17324,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          2,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 182,
+        "cold_us": 19216,
+        "play_us": 17470,
+        "steps": 10
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "Q17",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 10,
+      "B": {
+        "pair": [
+          5,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 2037,
+        "cold_us": 23244,
+        "play_us": 18383,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          5,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1432,
+        "cold_us": 22608,
+        "play_us": 17902,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          1,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 102,
+        "cold_us": 17163,
+        "play_us": 17270,
+        "steps": 10
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "Q19",
+      "group": "different",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 10,
+      "B": {
+        "pair": [
+          8,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1473,
+        "cold_us": 21987,
+        "play_us": 17605,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          8,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1408,
+        "cold_us": 22525,
+        "play_us": 16705,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          7,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 121,
+        "cold_us": 17819,
+        "play_us": 17572,
+        "steps": 10
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "Q21",
+      "group": "same",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 10,
+      "B": {
+        "pair": [
+          3,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1880,
+        "cold_us": 24204,
+        "play_us": 17414,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          3,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1493,
+        "cold_us": 23073,
+        "play_us": 19236,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          3,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 206,
+        "cold_us": 19432,
+        "play_us": 17462,
+        "steps": 10
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "Q22",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 10,
+      "B": {
+        "pair": [
+          4,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1230,
+        "cold_us": 21604,
+        "play_us": 17077,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          4,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1487,
+        "cold_us": 25179,
+        "play_us": 18248,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          0,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 151,
+        "cold_us": 19617,
+        "play_us": 17724,
+        "steps": 10
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "Q23",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 10,
+      "B": {
+        "pair": [
+          5,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1811,
+        "cold_us": 26293,
+        "play_us": 17320,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          5,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1464,
+        "cold_us": 23771,
+        "play_us": 17088,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          3,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 109,
+        "cold_us": 18317,
+        "play_us": 17385,
+        "steps": 10
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "Q24",
+      "group": "different",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.1,
+      "possible": 1,
+      "branches": 10,
+      "B": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.94213,
+        "latency_us": 2667,
+        "cold_us": 26061,
+        "play_us": 18259,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.655,
+        "latency_us": 1665,
+        "cold_us": 22623,
+        "play_us": 18389,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          3,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 127,
+        "cold_us": 19951,
+        "play_us": 17989,
+        "steps": 10
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "Q28",
+      "group": "same",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.2,
+      "possible": 2,
+      "branches": 10,
+      "B": {
+        "pair": [
+          7,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 1.0,
+        "latency_us": 1990,
+        "cold_us": 22603,
+        "play_us": 17292,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          7,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.98,
+        "latency_us": 980,
+        "cold_us": 22638,
+        "play_us": 17298,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          4,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 123,
+        "cold_us": 18038,
+        "play_us": 18623,
+        "steps": 10
+      },
+      "D_expected": 0.2
+    },
+    {
+      "id": "Q31",
+      "group": "same",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.1,
+      "possible": 1,
+      "branches": 10,
+      "B": {
+        "pair": [
+          1,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.91844,
+        "latency_us": 1512,
+        "cold_us": 24575,
+        "play_us": 17156,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          1,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.519,
+        "latency_us": 1839,
+        "cold_us": 23721,
+        "play_us": 18062,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          5,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 183,
+        "cold_us": 17523,
+        "play_us": 16986,
+        "steps": 10
+      },
+      "D_expected": 0.1
+    },
+    {
+      "id": "Q33",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 10,
+      "B": {
+        "pair": [
+          2,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1839,
+        "cold_us": 24979,
+        "play_us": 17157,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          2,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1854,
+        "cold_us": 25717,
+        "play_us": 16911,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          6,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 192,
+        "cold_us": 19891,
+        "play_us": 17586,
+        "steps": 10
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "Q36",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 10,
+      "B": {
+        "pair": [
+          5,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 2029,
+        "cold_us": 23167,
+        "play_us": 17531,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          5,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1123,
+        "cold_us": 23674,
+        "play_us": 17668,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          2,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 116,
+        "cold_us": 20660,
+        "play_us": 17539,
+        "steps": 10
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "Q38",
+      "group": "different",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.1,
+      "possible": 1,
+      "branches": 10,
+      "B": {
+        "pair": [
+          0,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.93329,
+        "latency_us": 1660,
+        "cold_us": 23790,
+        "play_us": 17266,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          0,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.732,
+        "latency_us": 1357,
+        "cold_us": 24602,
+        "play_us": 16861,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          2,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 123,
+        "cold_us": 18559,
+        "play_us": 17373,
+        "steps": 10
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "Q41",
+      "group": "same",
+      "minimum": 2,
+      "solvable": true,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 10,
+      "B": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.04079,
+        "latency_us": 1196,
+        "cold_us": 21688,
+        "play_us": 18510,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.233,
+        "latency_us": 1595,
+        "cold_us": 23209,
+        "play_us": 17743,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          4,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 148,
+        "cold_us": 18065,
+        "play_us": 16907,
+        "steps": 10
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "Q43",
+      "group": "same",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.1,
+      "possible": 1,
+      "branches": 10,
+      "B": {
+        "pair": [
+          7,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 1.0,
+        "latency_us": 2167,
+        "cold_us": 24484,
+        "play_us": 17555,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          7,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.98,
+        "latency_us": 2404,
+        "cold_us": 23506,
+        "play_us": 17773,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          3,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 178,
+        "cold_us": 17194,
+        "play_us": 17954,
+        "steps": 10
+      },
+      "D_expected": 0.1
+    },
+    {
+      "id": "Q46",
+      "group": "same",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 10,
+      "B": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1429,
+        "cold_us": 21380,
+        "play_us": 18117,
+        "steps": 10
+      },
+      "C": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 1206,
+        "cold_us": 23943,
+        "play_us": 17093,
+        "steps": 10
+      },
+      "D": {
+        "pair": [
+          2,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 132,
+        "cold_us": 19265,
+        "play_us": 17571,
+        "steps": 10
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "W02",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 10,
+      "B": {
+        "pair": [
+          0,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 475,
+        "cold_us": 20814,
+        "play_us": 17734,
+        "steps": 5
+      },
+      "C": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 441,
+        "cold_us": 22113,
+        "play_us": 17763,
+        "steps": 2
+      },
+      "D": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 121,
+        "cold_us": 21407,
+        "play_us": 18306,
+        "steps": 2
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "W04",
+      "group": "same",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 2,
+      "B": {
+        "pair": [
+          0,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 254,
+        "cold_us": 21419,
+        "play_us": 16948,
+        "steps": 1
+      },
+      "C": {
+        "pair": [
+          0,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 231,
+        "cold_us": 22361,
+        "play_us": 16856,
+        "steps": 1
+      },
+      "D": {
+        "pair": [
+          0,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 119,
+        "cold_us": 20208,
+        "play_us": 18025,
+        "steps": 1
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "W05",
+      "group": "different",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.16666666666666666,
+      "possible": 1,
+      "branches": 6,
+      "B": {
+        "pair": [
+          0,
+          2
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.494,
+        "latency_us": 5527,
+        "cold_us": 27648,
+        "play_us": 17078,
+        "steps": 7
+      },
+      "C": {
+        "pair": [
+          0,
+          2
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.806,
+        "latency_us": 1785,
+        "cold_us": 23942,
+        "play_us": 17914,
+        "steps": 7
+      },
+      "D": {
+        "pair": [
+          2,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 112,
+        "cold_us": 17562,
+        "play_us": 16869,
+        "steps": 3
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "W06",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 2,
+      "B": {
+        "pair": [
+          0,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 233,
+        "cold_us": 23200,
+        "play_us": 17969,
+        "steps": 1
+      },
+      "C": {
+        "pair": [
+          0,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 263,
+        "cold_us": 21733,
+        "play_us": 17736,
+        "steps": 1
+      },
+      "D": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 100,
+        "cold_us": 18732,
+        "play_us": 17339,
+        "steps": 1
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "W07",
+      "group": "different",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 6,
+      "B": {
+        "pair": [
+          2,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 9917,
+        "cold_us": 29912,
+        "play_us": 17649,
+        "steps": 3
+      },
+      "C": {
+        "pair": [
+          2,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 259,
+        "cold_us": 20809,
+        "play_us": 17530,
+        "steps": 3
+      },
+      "D": {
+        "pair": [
+          2,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 113,
+        "cold_us": 20759,
+        "play_us": 17306,
+        "steps": 3
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "W08",
+      "group": "different",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 2,
+      "B": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 283,
+        "cold_us": 21672,
+        "play_us": 18905,
+        "steps": 1
+      },
+      "C": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 200,
+        "cold_us": 21557,
+        "play_us": 18002,
+        "steps": 1
+      },
+      "D": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 111,
+        "cold_us": 18938,
+        "play_us": 17038,
+        "steps": 1
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "W10",
+      "group": "different",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.1,
+      "possible": 1,
+      "branches": 10,
+      "B": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.484,
+        "latency_us": 4948,
+        "cold_us": 28527,
+        "play_us": 17383,
+        "steps": 7
+      },
+      "C": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.577,
+        "latency_us": 1982,
+        "cold_us": 22676,
+        "play_us": 16718,
+        "steps": 7
+      },
+      "D": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 121,
+        "cold_us": 20894,
+        "play_us": 17187,
+        "steps": 7
+      },
+      "D_expected": 1
+    },
+    {
+      "id": "W12",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 2,
+      "B": {
+        "pair": [
+          0,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 237,
+        "cold_us": 22691,
+        "play_us": 16338,
+        "steps": 1
+      },
+      "C": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 258,
+        "cold_us": 21764,
+        "play_us": 18069,
+        "steps": 1
+      },
+      "D": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 88,
+        "cold_us": 20188,
+        "play_us": 17687,
+        "steps": 1
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "W15",
+      "group": "different",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.16666666666666666,
+      "possible": 2,
+      "branches": 12,
+      "B": {
+        "pair": [
+          2,
+          2
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.95,
+        "latency_us": 4899,
+        "cold_us": 29068,
+        "play_us": 17349,
+        "steps": 7
+      },
+      "C": {
+        "pair": [
+          3,
+          2
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.949,
+        "latency_us": 1681,
+        "cold_us": 23325,
+        "play_us": 17213,
+        "steps": 7
+      },
+      "D": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 203,
+        "cold_us": 17620,
+        "play_us": 17389,
+        "steps": 1
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "W16",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 4,
+      "B": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 8106,
+        "cold_us": 29051,
+        "play_us": 18100,
+        "steps": 4
+      },
+      "C": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 475,
+        "cold_us": 23310,
+        "play_us": 17029,
+        "steps": 4
+      },
+      "D": {
+        "pair": [
+          1,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 87,
+        "cold_us": 17356,
+        "play_us": 17711,
+        "steps": 2
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "W17",
+      "group": "different",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 6,
+      "B": {
+        "pair": [
+          2,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 7450,
+        "cold_us": 29970,
+        "play_us": 17584,
+        "steps": 3
+      },
+      "C": {
+        "pair": [
+          2,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 270,
+        "cold_us": 20658,
+        "play_us": 16895,
+        "steps": 3
+      },
+      "D": {
+        "pair": [
+          1,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 111,
+        "cold_us": 18677,
+        "play_us": 18316,
+        "steps": 2
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "W19",
+      "group": "absent",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.5833333333333334,
+      "possible": 7,
+      "branches": 12,
+      "B": {
+        "pair": [
+          3,
+          2
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.95,
+        "latency_us": 5287,
+        "cold_us": 26943,
+        "play_us": 17083,
+        "steps": 7
+      },
+      "C": {
+        "pair": [
+          1,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.913,
+        "latency_us": 3635,
+        "cold_us": 24610,
+        "play_us": 17351,
+        "steps": 7
+      },
+      "D": {
+        "pair": [
+          1,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 189,
+        "cold_us": 19070,
+        "play_us": 17775,
+        "steps": 7
+      },
+      "D_expected": 0.5833333333333334
+    },
+    {
+      "id": "W20",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 6,
+      "B": {
+        "pair": [
+          0,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 264,
+        "cold_us": 20256,
+        "play_us": 17711,
+        "steps": 3
+      },
+      "C": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 300,
+        "cold_us": 23066,
+        "play_us": 18605,
+        "steps": 3
+      },
+      "D": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 91,
+        "cold_us": 17868,
+        "play_us": 18623,
+        "steps": 3
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "W21",
+      "group": "same",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.16666666666666666,
+      "possible": 2,
+      "branches": 12,
+      "B": {
+        "pair": [
+          3,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.95,
+        "latency_us": 2776,
+        "cold_us": 24295,
+        "play_us": 17600,
+        "steps": 7
+      },
+      "C": {
+        "pair": [
+          3,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.943,
+        "latency_us": 2211,
+        "cold_us": 25478,
+        "play_us": 18294,
+        "steps": 7
+      },
+      "D": {
+        "pair": [
+          5,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 156,
+        "cold_us": 19101,
+        "play_us": 17058,
+        "steps": 6
+      },
+      "D_expected": 0.16666666666666666
+    },
+    {
+      "id": "W22",
+      "group": "different",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 10,
+      "B": {
+        "pair": [
+          2,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 7980,
+        "cold_us": 30473,
+        "play_us": 18339,
+        "steps": 3
+      },
+      "C": {
+        "pair": [
+          2,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 364,
+        "cold_us": 22889,
+        "play_us": 19093,
+        "steps": 3
+      },
+      "D": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 122,
+        "cold_us": 19189,
+        "play_us": 17126,
+        "steps": 1
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "W25",
+      "group": "different",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 8,
+      "B": {
+        "pair": [
+          1,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 3960,
+        "cold_us": 27617,
+        "play_us": 18400,
+        "steps": 3
+      },
+      "C": {
+        "pair": [
+          1,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 402,
+        "cold_us": 22191,
+        "play_us": 18073,
+        "steps": 3
+      },
+      "D": {
+        "pair": [
+          1,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 202,
+        "cold_us": 19699,
+        "play_us": 18678,
+        "steps": 3
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "W26",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 2,
+      "B": {
+        "pair": [
+          0,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 8525,
+        "cold_us": 29303,
+        "play_us": 18174,
+        "steps": 1
+      },
+      "C": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 271,
+        "cold_us": 24498,
+        "play_us": 17350,
+        "steps": 1
+      },
+      "D": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 175,
+        "cold_us": 21110,
+        "play_us": 19337,
+        "steps": 1
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "W27",
+      "group": "same",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.16666666666666666,
+      "possible": 2,
+      "branches": 12,
+      "B": {
+        "pair": [
+          3,
+          2
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.752,
+        "latency_us": 7163,
+        "cold_us": 27957,
+        "play_us": 20483,
+        "steps": 7
+      },
+      "C": {
+        "pair": [
+          3,
+          2
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.929,
+        "latency_us": 2765,
+        "cold_us": 25525,
+        "play_us": 18551,
+        "steps": 7
+      },
+      "D": {
+        "pair": [
+          3,
+          2
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 164,
+        "cold_us": 18872,
+        "play_us": 18773,
+        "steps": 7
+      },
+      "D_expected": 0.16666666666666666
+    },
+    {
+      "id": "W30",
+      "group": "different",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.1,
+      "possible": 1,
+      "branches": 10,
+      "B": {
+        "pair": [
+          2,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.95,
+        "latency_us": 6685,
+        "cold_us": 27661,
+        "play_us": 17522,
+        "steps": 7
+      },
+      "C": {
+        "pair": [
+          2,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.865,
+        "latency_us": 1612,
+        "cold_us": 23158,
+        "play_us": 17397,
+        "steps": 7
+      },
+      "D": {
+        "pair": [
+          2,
+          1
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 111,
+        "cold_us": 17325,
+        "play_us": 18785,
+        "steps": 7
+      },
+      "D_expected": 1
+    },
+    {
+      "id": "W31",
+      "group": "different",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 6,
+      "B": {
+        "pair": [
+          1,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.0,
+        "latency_us": 5401,
+        "cold_us": 24102,
+        "play_us": 17694,
+        "steps": 7
+      },
+      "C": {
+        "pair": [
+          1,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.0,
+        "latency_us": 1210,
+        "cold_us": 19587,
+        "play_us": 18494,
+        "steps": 7
+      },
+      "D": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 101,
+        "cold_us": 18444,
+        "play_us": 18226,
+        "steps": 1
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "W32",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 8,
+      "B": {
+        "pair": [
+          1,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 7299,
+        "cold_us": 27839,
+        "play_us": 17055,
+        "steps": 2
+      },
+      "C": {
+        "pair": [
+          1,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 241,
+        "cold_us": 19686,
+        "play_us": 16986,
+        "steps": 2
+      },
+      "D": {
+        "pair": [
+          0,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 91,
+        "cold_us": 18654,
+        "play_us": 17441,
+        "steps": 1
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "W33",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 4,
+      "B": {
+        "pair": [
+          1,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 6382,
+        "cold_us": 28277,
+        "play_us": 17517,
+        "steps": 2
+      },
+      "C": {
+        "pair": [
+          1,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 210,
+        "cold_us": 22705,
+        "play_us": 17477,
+        "steps": 2
+      },
+      "D": {
+        "pair": [
+          0,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 86,
+        "cold_us": 18078,
+        "play_us": 17039,
+        "steps": 1
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "W37",
+      "group": "different",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.21428571428571427,
+      "possible": 3,
+      "branches": 14,
+      "B": {
+        "pair": [
+          4,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.99,
+        "latency_us": 6077,
+        "cold_us": 30193,
+        "play_us": 19264,
+        "steps": 7
+      },
+      "C": {
+        "pair": [
+          4,
+          0
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.941,
+        "latency_us": 1655,
+        "cold_us": 24809,
+        "play_us": 17978,
+        "steps": 7
+      },
+      "D": {
+        "pair": [
+          6,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 204,
+        "cold_us": 17860,
+        "play_us": 17237,
+        "steps": 7
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "W38",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 6,
+      "B": {
+        "pair": [
+          1,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 5933,
+        "cold_us": 26402,
+        "play_us": 17389,
+        "steps": 3
+      },
+      "C": {
+        "pair": [
+          1,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 600,
+        "cold_us": 23508,
+        "play_us": 17888,
+        "steps": 3
+      },
+      "D": {
+        "pair": [
+          1,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 91,
+        "cold_us": 17548,
+        "play_us": 17049,
+        "steps": 3
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "W41",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 4,
+      "B": {
+        "pair": [
+          1,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 6611,
+        "cold_us": 25748,
+        "play_us": 18801,
+        "steps": 2
+      },
+      "C": {
+        "pair": [
+          1,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 184,
+        "cold_us": 21043,
+        "play_us": 17282,
+        "steps": 2
+      },
+      "D": {
+        "pair": [
+          1,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 100,
+        "cold_us": 20080,
+        "play_us": 17395,
+        "steps": 2
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "W42",
+      "group": "different",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.07142857142857142,
+      "possible": 1,
+      "branches": 14,
+      "B": {
+        "pair": [
+          3,
+          2
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.168,
+        "latency_us": 7719,
+        "cold_us": 28847,
+        "play_us": 17574,
+        "steps": 7
+      },
+      "C": {
+        "pair": [
+          3,
+          2
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.78,
+        "latency_us": 1444,
+        "cold_us": 23382,
+        "play_us": 18120,
+        "steps": 7
+      },
+      "D": {
+        "pair": [
+          6,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 113,
+        "cold_us": 18360,
+        "play_us": 17424,
+        "steps": 7
+      },
+      "D_expected": 0
+    },
+    {
+      "id": "W43",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 2,
+      "B": {
+        "pair": [
+          0,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 144,
+        "cold_us": 23864,
+        "play_us": 16853,
+        "steps": 1
+      },
+      "C": {
+        "pair": [
+          0,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 286,
+        "cold_us": 21139,
+        "play_us": 18324,
+        "steps": 1
+      },
+      "D": {
+        "pair": [
+          0,
+          2
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 96,
+        "cold_us": 18254,
+        "play_us": 18381,
+        "steps": 1
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "W44",
+      "group": "absent",
+      "minimum": null,
+      "solvable": false,
+      "R": 0.0,
+      "possible": 0,
+      "branches": 10,
+      "B": {
+        "pair": [
+          2,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 364,
+        "cold_us": 21361,
+        "play_us": 18718,
+        "steps": 3
+      },
+      "C": {
+        "pair": [
+          2,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": false,
+        "prob": 0.0,
+        "latency_us": 270,
+        "cold_us": 21330,
+        "play_us": 16798,
+        "steps": 3
+      },
+      "D": {
+        "pair": [
+          3,
+          0
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 152,
+        "cold_us": 19799,
+        "play_us": 17683,
+        "steps": 4
+      },
+      "D_expected": 0.0
+    },
+    {
+      "id": "W45",
+      "group": "absent",
+      "minimum": 1,
+      "solvable": true,
+      "R": 0.08333333333333333,
+      "possible": 1,
+      "branches": 12,
+      "B": {
+        "pair": [
+          4,
+          2
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 0.99,
+        "latency_us": 7928,
+        "cold_us": 31087,
+        "play_us": 18209,
+        "steps": 7
+      },
+      "C": {
+        "pair": [
+          4,
+          2
+        ],
+        "hit": true,
+        "won": true,
+        "error": null,
+        "forecast": true,
+        "prob": 1.0,
+        "latency_us": 1398,
+        "cold_us": 24673,
+        "play_us": 18704,
+        "steps": 7
+      },
+      "D": {
+        "pair": [
+          1,
+          1
+        ],
+        "hit": false,
+        "won": false,
+        "error": null,
+        "forecast": true,
+        "prob": 0.5,
+        "latency_us": 187,
+        "cold_us": 17631,
+        "play_us": 18434,
+        "steps": 2
+      },
+      "D_expected": 0.08333333333333333
+    }
+  ]
+}

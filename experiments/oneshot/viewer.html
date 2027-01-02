@@ -36,7 +36,7 @@ article{grid-template-columns:58px minmax(0,1fr);font-size:14px}
 </style>
 <header><div><div><b>META-HL　/　T48</b><h1>改一步，还来得及吗？</h1></div><p>80 个原始失败　·　994 个单步替换<br>选一个时刻改动作，再交还原程序</p></div></header>
 <main>
-<nav><select id="filter" aria-label="按可解性筛选"><option value="*">全部失败</option><option value="one">可单步挽回</option><option value="many">至少需要两步</option><option value="none">无解</option><option value="split">B 与 C 胜负不同</option></select>
+<nav><select id="filter" aria-label="按可解性筛选"><option value="*">全部失败</option><option value="one">可单步挽回</option><option value="many">至少需要两步</option><option value="none">无解</option><option value="split">B 与 C 选择不同</option><option value="benefit">C 胜而 D 负</option></select>
 <button id="prev" aria-label="上一局">←</button><select id="choose" aria-label="选择失败样本"></select><button id="next" aria-label="下一局">→</button></nav>
 <div id="facts"></div>
 <h2>三种方法各自选了哪一步？</h2>
@@ -70,7 +70,8 @@ function options(){
  const f=el("filter").value;
  data.forEach((d,i)=>{
   if(f==="one"&&d.minimum!==1||f==="many"&&!(d.minimum>1)||f==="none"&&d.minimum!==null||
-     f==="split"&&d.picks.B.won===d.picks.C.won)return;
+     f==="split"&&d.picks.B.t===d.picks.C.t&&d.picks.B.u===d.picks.C.u||
+     f==="benefit"&&(!d.picks.C.won||d.picks.D.won))return;
   choose.add(new Option(d.id+" · "+d.title+" · "+label(d),i));
  });
  show();

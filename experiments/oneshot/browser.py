@@ -60,6 +60,7 @@ with sync_playwright() as p:
             return [visits,plans,cards,groups];
         }""")
         assert checks[:2]==[994,40] and checks[3][:4]==[80,34,6,40]
+        assert checks[3][-1]==23 and min(checks[3])>0
         assert not errors,errors
         print(w,n,checks,"OK")
         page.close()
