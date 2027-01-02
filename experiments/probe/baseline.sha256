@@ -1,0 +1,11 @@
+f60b18df25a40565b0277749c257cbf32db334485bd2f29fcb2d6048308738f5  ../adoption/versions/I.py
+d228de2e4898a3bd1286044f502e001e300ce7b6d6085d49f6c83992011c2db4  ../adoption/versions/V.py
+442e286cc1bc1776a5a01c763fc1f24ab29d37218fb9a5f90422a086820bf71c  ../adoption/task/judge.py
+61592d6c7e4668c928b8aa4f587d0f288834e723fd4cc11cfbfa670542191858  ../adoption/task/task.json
+a8f3a67e32808b3d9958ab39eadd48a4d0bb967539d961ea192281f02f5eb310  ../adoption/devices.json
+c4a44f1059295edce3a3af4123865f9282d359ae4b9f44036661ffdf4ec76048  ../adoption/offline-cases.json
+fcb03e4efd1147990f2282346a2fde55ad5b82094fa8104f2d8d263ad72ad764  ../adoption/scoring.py
+6fa8e07af2fa2ac365180dd0b25ea0e61599fd0bb6d2b62f030e30fe6de31188  ../adoption/design.py
+56e2257b7ff70191b92be177fcb91a55bc03cc2f3ed47b9d7c255185dd17c770  ../adoption/scores.json
+e2f58a22a611a95f3707c7de347ff2d709bc34c7e34f8ed64d35075fa7ea728c  ../adoption/summary.json
+474e44803c46db9290e571745bfbeaebf4951629839af86e11a3197c7b163c1a  ../adoption/audit.json
