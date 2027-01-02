@@ -43,7 +43,7 @@ aside{margin-top:14px}
 </style>
 <main>
 <header><div class="kicker">META-HL　/　T47　·　动作干预</div><small id="count"></small></header>
-<h1>只换一个动作，结局会改变吗？</h1>
+<h1>换一步能挽回吗？</h1>
 <p>对照和变例只差一个场景参数。选中一个格子，查看变例在该步改用另一个动作、随后交还原程序的实际结果。</p>
 <section>
 <div class="row"><select id="choose" aria-label="样本"></select><div id="scene"></div></div>
@@ -52,6 +52,7 @@ aside{margin-top:14px}
 <div id="grid"></div>
 <span class="tag success">胜 · 挽回</span><span class="tag fail">负 · 仍失败</span><span class="tag used">蓝线 · 开发时试过</span><span class="tag delta">首次动作分歧</span><span class="tag mark">执行原动作后无解</span>
 <aside id="interpret"></aside>
+<button id="plan" style="margin-top:10px">查看完整可行路径</button>
 </section>
 <section>
 <div class="row"><h2 id="choice"></h2><small id="outcome"></small></div>
@@ -59,7 +60,7 @@ aside{margin-top:14px}
 <div id="states"></div>
 <aside id="why"></aside>
 </section>
-<aside>每行“改为”只在对应步替换一次动作。横线表示原动作。没找到单步解的样本也可能有完整可行路径。无解判断由独立搜索给出。步号从 0 起。所有开发触发均展示，包含未提交和未获确认的病例。单步挽回不等于已经解释成因。</aside>
+<aside>每行“改为”只在对应步替换一次动作。完整可行路径允许更改后续多步。横线表示原动作。没找到单步解的样本也可能有完整可行路径。无解判断由独立搜索给出。步号从 0 起。所有开发触发均展示，包含未提交和未获确认的病例。单步挽回不等于已经解释成因。</aside>
 </main>
 <script>
 const data=/*DATA*/;
@@ -80,7 +81,7 @@ function trace(x,t,title){
 function display(){
  const t=+bar.value;
  $('time').textContent=t+' / '+limit;$('back').disabled=t===0;$('next').disabled=t===limit;
- $('states').replaceChildren(trace(entry.base,t,'原变例'),trace(trial,t,t===trial.t?'本步替换':t<trial.t?'替换之前':'交还原程序'));
+ $('states').replaceChildren(trace(entry.base,t,'原变例'),trace(trial,t,trial.full?(t<trial.t?'变例原前缀':'完整方案 · 后续重新规划'):t===trial.t?'本步替换':t<trial.t?'替换之前':'交还原程序'));
  $('why').textContent=entry.reasons[t]?'原变例在这一步的说明 · '+entry.reasons[t]:'原变例已结束。';
 }
 function branch(v,button){
@@ -88,8 +89,8 @@ function branch(v,button){
  document.querySelectorAll('.active').forEach(x=>x.classList.remove('active'));
  button.classList.add('active');
  limit=Math.max(entry.base.actions.length,v.actions.length)-1;bar.max=limit;
- $('choice').textContent='第 '+v.t+' 步，'+labels[entry.base.actions[v.t]]+' 改为 '+labels[v.u];
- $('outcome').textContent=(v.won?'挽回成功':'仍然失败')+(v.used?' · 开发者试过':' · 封卷后补查');
+ $('choice').textContent=v.full?'保留历史，从第 '+v.t+' 步重新规划':'第 '+v.t+' 步，'+labels[entry.base.actions[v.t]]+' 改为 '+labels[v.u];
+ $('outcome').textContent=v.full?'已在原裁判验证 · 允许改多步':(v.won?'挽回成功':'仍然失败')+(v.used?' · 开发者试过':' · 封卷后补查');
  bar.value=v.t;display()
 }
 function select(){
@@ -123,6 +124,8 @@ function select(){
     if(v===good.at(-1))initial=btn;
     return btn
  }));
+ $('plan').hidden=!entry.plan;
+ $('plan').onclick=()=>branch({...entry.plan,full:true,t:entry.loss},$('plan'));
  (initial||first).click();
 }
 $('count').textContent=data.length+' 对触发 · '+data.reduce((s,r)=>s+r.branches.length,0)+' 个替换分支';

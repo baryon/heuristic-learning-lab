@@ -1,0 +1,150 @@
+{
+  "A": {
+    "triggers": 22,
+    "distinct_failed_inputs": 22,
+    "solvable": 22,
+    "single": 22,
+    "first_choice": 22,
+    "previous_choice": 22,
+    "first_at_loss": 21,
+    "random": {
+      "expected_wins": "117/20",
+      "rates": [
+        0.26591,
+        0.26591
+      ]
+    },
+    "first": {
+      "expected_wins": "21",
+      "rates": [
+        0.95455,
+        0.95455
+      ]
+    },
+    "last": {
+      "expected_wins": "0",
+      "rates": [
+        0.0,
+        0.0
+      ]
+    },
+    "previous": {
+      "expected_wins": "10",
+      "rates": [
+        0.45455,
+        0.45455
+      ]
+    }
+  },
+  "K": {
+    "triggers": 20,
+    "distinct_failed_inputs": 16,
+    "solvable": 20,
+    "single": 20,
+    "first_choice": 17,
+    "previous_choice": 17,
+    "first_at_loss": 17,
+    "random": {
+      "expected_wins": "13/5",
+      "rates": [
+        0.13,
+        0.13
+      ]
+    },
+    "first": {
+      "expected_wins": "17",
+      "rates": [
+        0.85,
+        0.85
+      ]
+    },
+    "last": {
+      "expected_wins": "0",
+      "rates": [
+        0.0,
+        0.0
+      ]
+    },
+    "previous": {
+      "expected_wins": "3/2",
+      "rates": [
+        0.075,
+        0.075
+      ]
+    }
+  },
+  "L": {
+    "triggers": 26,
+    "distinct_failed_inputs": 26,
+    "solvable": 26,
+    "single": 23,
+    "first_choice": 6,
+    "previous_choice": 6,
+    "first_at_loss": 0,
+    "random": {
+      "expected_wins": "7/2",
+      "rates": [
+        0.13462,
+        0.15217
+      ]
+    },
+    "first": {
+      "expected_wins": "0",
+      "rates": [
+        0.0,
+        0.0
+      ]
+    },
+    "last": {
+      "expected_wins": "0",
+      "rates": [
+        0.0,
+        0.0
+      ]
+    },
+    "previous": {
+      "expected_wins": "6",
+      "rates": [
+        0.23077,
+        0.26087
+      ]
+    }
+  },
+  "*": {
+    "triggers": 68,
+    "distinct_failed_inputs": 64,
+    "solvable": 68,
+    "single": 65,
+    "first_choice": 45,
+    "previous_choice": 45,
+    "first_at_loss": 38,
+    "random": {
+      "expected_wins": "239/20",
+      "rates": [
+        0.17574,
+        0.18385
+      ]
+    },
+    "first": {
+      "expected_wins": "38",
+      "rates": [
+        0.55882,
+        0.58462
+      ]
+    },
+    "last": {
+      "expected_wins": "0",
+      "rates": [
+        0.0,
+        0.0
+      ]
+    },
+    "previous": {
+      "expected_wins": "35/2",
+      "rates": [
+        0.25735,
+        0.26923
+      ]
+    }
+  }
+}

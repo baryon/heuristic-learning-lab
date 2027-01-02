@@ -27,6 +27,11 @@ with sync_playwright() as p:
                         ||!document.getElementById('outcome').textContent.includes(trial.won?'成功':'失败')
                         ||trial.actions[trial.t]!==trial.u)throw new Error('incorrect selection');
                 }
+                if(entry.plan){
+                    document.getElementById('plan').click();
+                    if(!trial.full||!trial.won||+bar.value!==entry.loss)throw new Error('invalid plan');
+                    choices[0].click();
+                }
                 bar.value=0;display();
                 document.getElementById('next').click();
                 if (+bar.value!==1)throw new Error('navigation failed');
