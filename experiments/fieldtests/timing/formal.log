@@ -1,0 +1,72 @@
++ date -Is
+2027-01-02T13:17:59+09:00
++ for stage in VIT SPWO forks
++ python3 -ISB trials45.py VIT
+N-V 400 errors 0
+N-I 400 errors 0
+N-T 400 errors 0
+E1-V 400 errors 0
+E1-I 400 errors 0
+E1-T 400 errors 0
+E2-V 400 errors 0
+E2-I 400 errors 0
+E2-T 400 errors 0
+B-V 400 errors 0
+B-I 400 errors 0
+B-T 400 errors 0
+K-V 400 errors 0
+K-I 400 errors 0
+K-T 400 errors 0
+X-V 400 errors 0
+X-I 400 errors 0
+X-T 400 errors 0
++ date -Is
+2027-01-02T13:18:15+09:00
++ for stage in VIT SPWO forks
++ python3 -ISB trials45.py SPWO
+N-S 400 errors 0
+N-P 400 errors 0
+N-W 400 errors 0
+N-O 400 errors 0
+E1-S 400 errors 0
+E1-P 400 errors 0
+E1-W 400 errors 0
+E1-O 400 errors 0
+E2-S 400 errors 0
+E2-P 400 errors 0
+E2-W 400 errors 0
+E2-O 400 errors 0
+B-S 400 errors 0
+B-P 400 errors 0
+B-W 400 errors 0
+B-O 400 errors 0
+K-S 400 errors 0
+K-P 400 errors 0
+K-W 400 errors 0
+K-O 400 errors 0
+X-S 400 errors 0
+X-P 400 errors 0
+X-W 400 errors 0
+X-O 400 errors 0
++ date -Is
+2027-01-02T13:18:55+09:00
++ for stage in VIT SPWO forks
++ python3 -ISB trials45.py forks
+N alternatives 0 errors 0
+E1 alternatives 0 errors 0
+E2 alternatives 0 errors 0
+B alternatives 1607 errors 0
+K alternatives 342 errors 0
+X alternatives 2581 errors 0
++ date -Is
+2027-01-02T13:19:06+09:00
++ python3 -ISB score45.py --record
+N 0 [('I', 1600, 400, 400), ('V', 1600, 400, 400), ('T', 1600, 400, 400), ('S', 1600, 400, 400), ('P', 1600, 400, 400), ('W', 1600, 400, 400), ('O', 1600, 400, 400)]
+E1 0 [('I', 1600, 400, 400), ('V', 1600, 400, 400), ('T', 1600, 400, 400), ('S', 1600, 400, 400), ('P', 1600, 400, 400), ('W', 1600, 400, 400), ('O', 1600, 400, 400)]
+E2 0 [('I', 1517.358, 400, 400), ('V', 1600, 400, 400), ('T', 1600, 400, 400), ('S', 1600, 400, 400), ('P', 1600, 400, 400), ('W', 1600, 400, 400), ('O', 1600, 400, 400)]
+B 1607 [('I', 1357.295, 214, 214), ('V', 1563.88, 395, 214), ('T', 1565.332, 393, 257), ('S', 1563.553, 395, 316), ('P', 1563.88, 395, 214), ('W', 1563.858, 395, 265), ('O', 1563.503, 392, 312)]
+K 342 [('I', 1437.125, 387, 387), ('V', 1315.98, 376, 387), ('T', 1344.72, 381, 387), ('S', 1331.415, 385, 387), ('P', 1315.98, 376, 387), ('W', 1325.092, 378, 387), ('O', 1330.035, 383, 387)]
+X 2581 [('I', 1340.24, 276, 276), ('V', 1309.17, 43, 276), ('T', 1334.945, 128, 265), ('S', 1329.987, 166, 265), ('P', 1350.912, 168, 275), ('W', 1321.245, 107, 265), ('O', 1330.92, 148, 261)]
+P-T {'points': 15.9675, 'ci': [11.0125, 21.18], 'better': 92, 'lower': 24, 'tied': 284, 'harm_added': 2, 'harm_removed': 17, 'correct16_added': 79, 'correct16_removed': 39, 'proposal16_added': 15, 'proposal16_removed': 5} P-E(W) {'points': 27.984673921198464, 'ci': [23.34826238291379, 32.9578312486013], 'better': 172, 'lower': 30, 'tied': 198} replace False
++ date -Is
+2027-01-02T13:19:47+09:00
