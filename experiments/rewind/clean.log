@@ -1,0 +1,80 @@
+Source 36edd7c2fd79d25d823bf85ace77388f0cbeb61c
+Python 3.14.4
+play-twin-halls code 0 matched 6/6 wins 3 1
+play-delta-water-pacts hybrid 1408 matched 6/6 wins 2 0
+play-sensor model 6 matched 6/6 wins 3 3
+OK: 2 byte-identical archives, 1 model fixture, negative checks passed
+OK: precharge, invalid, interruption, conflict, one override, exhaustion, independent seal, guards
+setL.json 12 calls 318.4 s
+L Counter({('won', 'won'): 33, ('lost', 'won'): 27, ('lost', 'lost'): 4})
+setK.json 9 calls 261.6 s
+K Counter({('won', 'won'): 42, ('lost', 'lost'): 12, ('lost', 'won'): 10})
+setA.json 11 calls 294.5 s
+A Counter({('won', 'won'): 39, ('lost', 'won'): 19, ('lost', 'lost'): 6})
+A play-rivet-shuttle [3, 3] 6/6 matched
+K play-shadow-stands [2, 2] 6/6 matched
+L play-gutter-tabs [3, 3] 6/6 matched
+A0.json 8 calls 248.8 s
+A1.json 10 calls 250.9 s
+A2.json 8 calls 511.3 s
+A3.json 10 calls 539.0 s
+K0.json 9 calls 316.7 s
+K1.json 8 calls 264.0 s
+K2.json 8 calls 663.0 s
+K3.json 7 calls 305.5 s
+L0.json 8 calls 416.1 s
+L1.json 8 calls 386.4 s
+L2.json 10 calls 647.5 s
+L3.json 9 calls 767.5 s
+panelA.json 7 calls 158.9 s
+panelK.json 9 calls 183.4 s
+panelL.json 7 calls 137.7 s
+616 confirmation episodes
+replayed {'witnesses': 157, 'episodes': 1240, 'steps': 12390, 'entry_errors': 1, 'missing': 1, 'probes': 844}
+branches {'lost': 896, 'won': 204} triggers 68
+A 22 22 22 ['117/20', '21', '0', '10']
+K 20 20 20 ['13/5', '17', '0', '3/2']
+L 26 26 23 ['7/2', '0', '0', '6']
+* 68 68 65 ['239/20', '38', '0', '35/2']
+A 19 16 15 42 380 21/10
+K 10 6 5 8 200 2/5
+L 27 14 13 33 265 17/5
+* 56 36 33 83 845 59/10
+Counter({('L', 2): 8, ('K', 2): 4, ('L', 3): 4, ('dev', 2): 3, ('A', 2): 3, ('L', 5): 1})
+A0 C 20 8 8 6 4 4 4 1 1 1 C m2
+A1 B 20 8 8 5 4 4 3 1 1 1 D m1
+A2 B 20 7 7 6 6 6 4 1 1 1 B m1
+A3 C 20 8 8 5 4 4 3 1 1 1 A m1
+K0 B 20 7 7 4 6 6 4 1 1 1 A m1
+K1 C 20 8 8 6 4 4 3 1 1 1 D m1
+K2 C 20 7 7 6 6 6 4 1 1 1 C m2
+K3 B 20 8 8 4 4 4 4 1 1 1 B m1
+L0 B 20 8 8 6 4 4 4 1 1 1 C m2
+L1 C 20 7 7 6 6 6 5 0 0 None None None
+L2 B 20 7 7 7 6 6 5 1 1 1 A m1
+L3 C 20 7 7 7 6 6 5 1 1 1 B m1
+contrast {'missing': 1, 'missing_bounds': [-0.16666666666666666, 0], 'scenarios': [{'task': {'A': {'pairs': [0, 0], 'mean': 0}, 'K': {'pairs': [0, 0], 'mean': 0}, 'L': {'pairs': [-1, 0], 'mean': -0.5}}, 'mean': -0.16666666666666666, 'leave_one_task_out': {'A': -0.25, 'K': -0.25, 'L': 0}, 'missing': 0, 'missing_bounds': [-0.16666666666666666, -0.16666666666666666], 'null_sums': {-1: 32, 1: 32}, 'two_sided': 1.0, 'permutations': 64, 'assigned': {'L1': 0}}, {'task': {'A': {'pairs': [0, 0], 'mean': 0}, 'K': {'pairs': [0, 0], 'mean': 0}, 'L': {'pairs': [0, 0], 'mean': 0}}, 'mean': 0, 'leave_one_task_out': {'A': 0, 'K': 0, 'L': 0}, 'missing': 0, 'missing_bounds': [0, 0], 'null_sums': {0: 64}, 'two_sided': 1.0, 'permutations': 64, 'assigned': {'L1': 1}}], 'complete_pairs': 5, 'complete_differences': [0, 0, 0, 0, 0], 'complete_mean': 0}
+totals {'B': {'charged': 120, 'pairs': 45, 'legal': 45, 'episodes': 120, 'steps': 1200, 'triggers': 32, 'unsolvable': 0, 'single': 31, 'attempts': 30, 'resumed': 30, 'rescued': 24, 'rescued_inputs': 23, 'tested_claim': 9, 'tested_point': 8, 'successful_point': 7, 'claimed': 6, 'numeric': 6, 'stable': 6, 'excluded': 0, 'confirmed': 6, 'seconds': 2448.12, 'missing': 0, 'users': 6}, 'C': {'charged': 120, 'pairs': 45, 'legal': 45, 'episodes': 120, 'steps': 1199, 'triggers': 36, 'unsolvable': 0, 'single': 34, 'attempts': 30, 'resumed': 30, 'rescued': 24, 'rescued_inputs': 22, 'tested_claim': 7, 'tested_point': 6, 'successful_point': 5, 'claimed': 5, 'numeric': 5, 'stable': 5, 'excluded': 0, 'confirmed': 5, 'seconds': 2868.83, 'missing': 1, 'users': 6}}
+cost Counter({'confirmation_steps': 6160, 'screen_actions': 5757, 'screen_runs': 844, 'confirmation_episodes': 616})
+A F 8 8 8 8
+A H 8 7 0 7
+A X 8 1 0 0
+K F 8 7 7 4
+K H 8 6 0 6
+K X 8 2 3 0
+L F 6 2 5 6
+L H 6 0 0 6
+L X 6 0 0 0
+* F 22 17 20 18
+* H 22 13 0 19
+* X 22 3 3 0
+68 paired failures, all displayed trajectories verified
+1060 68 1100 OK
+390 68 1100 OK
+play-rivet-shuttle 13341 bytes 6 / 6 feasible, replays match
+play-shadow-stands 13008 bytes 4 / 6 feasible, replays match
+play-gutter-tabs 13583 bytes 6 / 6 feasible, replays match
+A play-rivet-shuttle [3, 3] 6/6 matched
+K play-shadow-stands [2, 2] 6/6 matched
+L play-gutter-tabs [3, 3] 6/6 matched
+Three packages, receipts and all six release replays byte-identical

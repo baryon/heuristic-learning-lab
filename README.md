@@ -11,9 +11,15 @@
 | 给 Codex 一道新题 | `用 $develop-executable-skill 研究这个任务，交付可离线运行的 Skill 和复核证据。` 当前工具接受可信的本地 RGB 任务包。 |
 | 运行已经解决的题 | [纯代码的双馆巡签](.agents/skills/play-twin-halls/SKILL.md) · [带 1,408 个学习参数的供水程序](.agents/skills/play-delta-water-pacts/SKILL.md) |
 | 核验三个打包路径 | 在仓库根目录运行 `python3 -ISB experiments/skill-delivery/verify.py`。已验证的 18 次配对均与源码行为相同，含失败局。 |
-| 继续当前研究 | **[T46 首次分歧与反例发现](docs/51-divergence.zh-CN.md)** · [陌生任务验证设计](experiments/divergence/transfer.md) · [状态](STATUS.md) · [研究日志](docs/research-log.zh-CN.md) |
+| 继续当前研究 | **[T47 单步干预](docs/52-rewind.zh-CN.md)** · [下一轮验证设计](experiments/rewind/transfer.md) · [状态](STATUS.md) · [研究日志](docs/research-log.zh-CN.md) |
 
 ## 当前要解决的问题
+
+**只改一个动作，再让程序自行继续，能救回多少失败？** [T47](docs/52-rewind.zh-CN.md)在装配、缓存和排版三道新题上检验这一方法。开发者定向构造的 68 个失败里，65 个有单步解。事后检查均匀预检中 56 个可解失败，只有 36 个有单步解。能否在有限预算内选到有效的干预位置，仍需陌生任务验证。
+
+两组各六位开发者都实际用了重放工具，五对完整开发全部打平，一份因连接中断缺失。11 份正式交件共确认六种不同机制。暂不强制使用重放。三个可下载的实验版均含启动脚本、冻结程序和配套任务。解压后可运行 `python3 -ISB run.py --episodes 3 --seed 0`。
+
+[1,100 个替换分支的交互回放](docs/rewind.html) · [复核命令与原始记录](experiments/rewind/README.md) · [三带铆接台 ZIP](experiments/rewind/offline/play-rivet-shuttle.zip) · [双架影戏 ZIP](experiments/rewind/offline/play-shadow-stands.zip) · [双栏中缝签 ZIP](experiments/rewind/offline/play-gutter-tabs.zip)
 
 **哪一步还来得及挽回？** [T46](docs/51-divergence.zh-CN.md)由两位作者分别设计分拣和排产新题，四位独立开发者提出 48 对测试。35 对触发失败，只有 17 对在第一次动作不同的那一步失去所有成功路径。回到失去机会前只改一步、再恢复原程序，34 对可以挽回。这个位置由完整搜索定位，复杂环境还需检验替代方法。
 
