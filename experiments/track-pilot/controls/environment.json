@@ -1,0 +1,60 @@
+{
+  "concurrency": 1,
+  "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+  "cpus": 32,
+  "cv2": "4.11.0",
+  "display": [
+    "xvfb-run",
+    "-a",
+    "-s",
+    "-screen 0 1280x800x24 -nolisten tcp"
+  ],
+  "distro": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"",
+  "executables": {
+    "Xvfb": "4adf27968d6f78f329f88beb71cbd3d181fa2018850a95ae3716afae2ae236c9",
+    "glxinfo.x86_64-linux-gnu": "1572a4d52f440f34134107cf5fde6c9c5309d470b4f5c47f2cf8009b520e70e9",
+    "python3.9": "84c920f304e265c53096e42d83309c6f7b829988f937a7dd15c24eebcb63f59a",
+    "webots": "d5a846c134dfdf9ff5984b4cf8a30c0aed8c943f022bf83f754ecb325cef86e6",
+    "webots-bin": "3870fb31ea19508e211a314b55603d4997e9c42b57e5ac4669114354869cb2bd"
+  },
+  "gl": [
+    "    Device: llvmpipe (LLVM 21.1.8, 256 bits) (0xffffffff)",
+    "    Accelerated: no",
+    "OpenGL vendor string: Mesa",
+    "OpenGL renderer string: llvmpipe (LLVM 21.1.8, 256 bits)",
+    "OpenGL core profile version string: 4.5 (Core Profile) Mesa 26.0.8-1ubuntu0.3",
+    "OpenGL core profile shading language version string: 4.50",
+    "OpenGL core profile context flags: (none)",
+    "OpenGL core profile profile mask: core profile",
+    "OpenGL version string: 4.5 (Compatibility Profile) Mesa 26.0.8-1ubuntu0.3",
+    "OpenGL shading language version string: 4.50",
+    "OpenGL context flags: (none)",
+    "OpenGL profile mask: compatibility profile",
+    "OpenGL ES profile version string: OpenGL ES 3.2 Mesa 26.0.8-1ubuntu0.3",
+    "OpenGL ES profile shading language version string: OpenGL ES GLSL ES 3.20"
+  ],
+  "kernel": "7.0.0-48-generic",
+  "numpy": "2.0.2",
+  "opencv": "4.11.0.86",
+  "python": "3.9.25 (main, Oct 31 2025, 23:00:23) \n[Clang 21.1.4 ]",
+  "scripts": {
+    "build.py": "a850af5902a3cd64a032e72856b66e95e7fa20c8f0a883e199fb8eaab53cd94f",
+    "guard.py": "bab89cbaee7a272387ef69a3193c3c3172b1a20297ee83af9ecca95585d33ff1",
+    "measure.py": "9aa5efb7cdccbf5b31fa62e209762cf550c9cda57eaba92c7f08e6f9dafa7269",
+    "pinned.sha256": "8aa8399dd981fa47e27c6e578bc06fa1b7b805c3909b735ea7857e1cb74b045d",
+    "protocol.md": "23b90d75cd23935a32284d7211704ab3ceda2dc7a967755c1f8754da06b22fd2"
+  },
+  "seed": 32005011,
+  "settings": {
+    "LANG": "C.UTF-8",
+    "LIBGL_ALWAYS_SOFTWARE": "1",
+    "LP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONNOUSERSITE": "1",
+    "QT_QPA_PLATFORM": "xcb"
+  },
+  "system": "x86_64",
+  "upstream": "a3221527030f01614720f0ba94da8bd1d80275fc",
+  "webots": "Webots version: R2027a",
+  "world_seed": 42
+}
