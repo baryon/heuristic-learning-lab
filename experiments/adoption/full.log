@@ -1,0 +1,123 @@
+0cfe0d1068a788fe93e8f4026f5c3854e912ef71
++ python3 -V
+Python 3.14.4
++ python3 -ISB experiments/adoption/test_adoption.py -v
+test_burst (__main__.TestAdoption.test_burst) ... ok
+test_competition (__main__.TestAdoption.test_competition) ... ok
+test_confirm_out_of_sample (__main__.TestAdoption.test_confirm_out_of_sample) ... ok
+test_failure (__main__.TestAdoption.test_failure) ... ok
+test_paired (__main__.TestAdoption.test_paired) ... ok
+test_same_stream (__main__.TestAdoption.test_same_stream) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.630s
+
+OK
++ python3 -ISB experiments/adoption/verify.py --full
+2037 eligible initial tables 400 new cases
+history-N-I 400 trials 0 errors
+history-E1-I 400 trials 0 errors
+history-E2-I 400 trials 0 errors
+history-K-I 400 trials 0 errors
+history-X-I 400 trials 0 errors
+new-N-I 400 trials 0 errors
+new-E1-I 400 trials 0 errors
+new-E2-I 400 trials 0 errors
+new-B-I 400 trials 0 errors
+new-K-I 400 trials 0 errors
+new-X-I 400 trials 0 errors
+history-N-V 400 trials 0 errors
+history-N-L 400 trials 0 errors
+history-N-D 400 trials 0 errors
+history-E1-V 400 trials 0 errors
+history-E1-L 400 trials 0 errors
+history-E1-D 400 trials 0 errors
+history-E2-V 400 trials 0 errors
+history-E2-L 400 trials 0 errors
+history-E2-D 400 trials 0 errors
+history-K-V 400 trials 0 errors
+history-K-L 400 trials 0 errors
+history-K-D 400 trials 0 errors
+history-X-V 400 trials 0 errors
+history-X-L 400 trials 0 errors
+history-X-D 400 trials 0 errors
+new-N-V 400 trials 0 errors
+new-N-L 400 trials 0 errors
+new-N-D 400 trials 0 errors
+new-E1-V 400 trials 0 errors
+new-E1-L 400 trials 0 errors
+new-E1-D 400 trials 0 errors
+new-E2-V 400 trials 0 errors
+new-E2-L 400 trials 0 errors
+new-E2-D 400 trials 0 errors
+new-B-V 400 trials 0 errors
+new-B-L 400 trials 0 errors
+new-B-D 400 trials 0 errors
+new-K-V 400 trials 0 errors
+new-K-L 400 trials 0 errors
+new-K-D 400 trials 0 errors
+new-X-V 400 trials 0 errors
+new-X-L 400 trials 0 errors
+new-X-D 400 trials 0 errors
+history N harm, mean delta, exact at 12 [('I', 0, 0, 400), ('V', 0, 0, 400), ('L', 0, 0, 400), ('D', 0, 0, 400)]
+history E1 harm, mean delta, exact at 12 [('I', 0, 0, 400), ('V', 0, 0, 400), ('L', 0, 0, 400), ('D', 0, 0, 400)]
+history E2 harm, mean delta, exact at 12 [('I', 362, -85.02, 400), ('V', 0, 0, 400), ('L', 29, -3.26, 400), ('D', 0, 0, 400)]
+history K harm, mean delta, exact at 12 [('I', 7, 547.68, 383), ('V', 0, 425.59, 356), ('L', 17, 79.79, 0), ('D', 1, 488.21, 379)]
+history X harm, mean delta, exact at 12 [('I', 157, 34.58, 153), ('V', 44, 12.53, 13), ('L', 15, 30.79, 3), ('D', 124, 13.69, 38)]
+new N harm, mean delta, exact at 12 [('I', 0, 0, 400), ('V', 0, 0, 400), ('L', 0, 0, 400), ('D', 0, 0, 400)]
+new E1 harm, mean delta, exact at 12 [('I', 0, 0, 400), ('V', 0, 0, 400), ('L', 0, 0, 400), ('D', 0, 0, 400)]
+new E2 harm, mean delta, exact at 12 [('I', 356, -78.29, 400), ('V', 0, 0, 400), ('L', 35, -3.94, 400), ('D', 0, 0, 400)]
+new B harm, mean delta, exact at 12 [('I', 391, -243.43, 195), ('V', 187, -34.34, 385), ('L', 120, -35.62, 195), ('D', 260, -82.51, 342)]
+new K harm, mean delta, exact at 12 [('I', 2, 533.68, 382), ('V', 0, 403.54, 346), ('L', 14, 89.17, 0), ('D', 0, 469.79, 374)]
+new X harm, mean delta, exact at 12 [('I', 129, 40.96, 135), ('V', 45, 15.04, 13), ('L', 17, 30.25, 0), ('D', 114, 20.41, 48)]
+primary {'prevented': 96, 'introduced': 12, 'risk_pp': 21.0, 'risk_ci': [16.5, 25.5], 'points': -25.915, 'points_ci': [-43.7975, -8.2375], 'improved': 126, 'worse': 164} recommend False
+history N audited 400 proofs 0 reversions 0
+history E1 audited 400 proofs 0 reversions 0
+history E2 audited 400 proofs 0 reversions 0
+history K audited 400 proofs 1698 reversions 23
+history X audited 400 proofs 276 reversions 110
+new N audited 400 proofs 0 reversions 0
+new E1 audited 400 proofs 0 reversions 0
+new E2 audited 400 proofs 0 reversions 0
+new B audited 400 proofs 329 reversions 175
+new K audited 400 proofs 1608 reversions 26
+new X audited 400 proofs 279 reversions 106
+OK code {'parameters': 0, 'bytes': 0}
+standard 3790214717274925774 10 wins 23953 bytes
+stress 1851916623107675111 7 wins 23953 bytes
+adoption.html 2228041
+T42 verified 17600 monitored episodes 510400 decisions 4400 static controls
++ python3 -ISB .agents/skills/play-paper-adoption/scripts/run.py --task experiments/adoption/task --episodes 10 --stress --seed 1851916623107675111 --out runs/adoption42
+paper-adoption 7/10  runs/adoption42/replay.html
++ python3 -ISB experiments/invalidation/verify.py
+N [('A', 0, 400, 400), ('R', 0, 400, 400), ('S', 0, 400, 400), ('I', 0, 400, 400), ('T', 0, 400, 400), ('F', 0, 400, 400)]
+E1 [('A', 0, 400, 400), ('R', 0, 400, 400), ('S', 0, 400, 400), ('I', 400, 400, 400), ('T', 0, 400, 400), ('F', 0, 400, 400)]
+E2 [('A', 400, 400, 400), ('R', 400, 400, 400), ('S', 400, 400, 400), ('I', 400, 400, 400), ('T', 0, 400, 400), ('F', 0, 400, 400)]
+K [('A', 394, 383, 391), ('R', 394, 354, 380), ('S', 394, 383, 391), ('I', 397, 387, 393), ('T', 394, 374, 391), ('F', 0, 0, 0)]
+X [('A', 332, 153, 258), ('R', 332, 68, 126), ('S', 332, 0, 0), ('I', 342, 188, 281), ('T', 319, 118, 234), ('F', 0, 0, 0)]
+OK code {'parameters': 0, 'bytes': 0}
+primary {'gain': 97, 'regression': 12, 'net': 85, 'pp': 21.25, 'ci': [16.5, 25.75]}
+A on X {'suspicion': 303, 'alarm': 297, 'change': 297, 'unfit': 247, 'rejected': 242, 'profile': 247, 'loss_improved': 149, 'loss_delta': -13831, 'errors_improved': 196, 'errors_delta': -16953, 'unresolved': 94, 'restored': 153, 'loss_tie': 94, 'loss_worse': 157, 'errors_worse': 136, 'old_still_fits': 50, 'errors_tie': 68, 'no_signal': 97, 'pending': 6}
+standard 4055248122083487853 10 wins 21580 bytes
+stress 4180322780427454930 10 wins 21580 bytes
+invalidation.html 793604
+T41 verified 10000 monitored episodes 2000 static controls
++ python3 -ISB experiments/adaptivity/verify.py
+2400 new devices from 4848 eligible
+stress 2 [664, 542, 181, 272] {'better': 219, 'worse': 97, 'net': 122, 'pp': 10.166666666666666, 'ci': [7.333333333333333, 13.0], 'halves': [52, 70]}
+stress 3 [1104, 900, 232, 452] {'better': 237, 'worse': 33, 'net': 204, 'pp': 17.0, 'ci': [14.416666666666666, 19.5], 'halves': [96, 108]}
+stress 4 [1192, 1079, 278, 615] {'better': 117, 'worse': 4, 'net': 113, 'pp': 9.416666666666666, 'ci': [7.75, 11.166666666666666], 'halves': [54, 59]}
+standard 2 [647, 532, 219, 292] {'better': 208, 'worse': 93, 'net': 115, 'pp': 9.583333333333334, 'ci': [6.833333333333333, 12.416666666666666], 'halves': [63, 52]}
+standard 3 [1083, 878, 274, 464] {'better': 246, 'worse': 41, 'net': 205, 'pp': 17.083333333333332, 'ci': [14.583333333333334, 19.583333333333332], 'halves': [96, 109]}
+standard 4 [1190, 1086, 320, 626] {'better': 108, 'worse': 4, 'net': 104, 'pp': 8.666666666666666, 'ci': [7.083333333333333, 10.333333333333334], 'halves': [46, 58]}
+174528 {'2': {'A': 95996, 'perfect_adaptive_decoder': 109285, 'unique': 70274, 'preplanned_ceiling': 100586}, '3': {'A': 160574, 'perfect_adaptive_decoder': 164297, 'unique': 155132, 'preplanned_ceiling': 150027}, '4': {'A': 173191, 'perfect_adaptive_decoder': 173635, 'unique': 172749, 'preplanned_ceiling': 168417}}
+adaptivity.html 781225
+T40 verified 9600 trials 28800 budget outcomes
++ python3 -ISB experiments/induction/verify.py
+verified 1 5400 {'A': 'A1', 'B': 'B1', 'C': 'C0'}
+verified 2 6000 {'A': 'A1', 'B': 'B1', 'C': 'C1'}
+{'exact': 27.833333333333336, 'unseen': 6.329166666666667, 'wins': 4.333333333333333}
+explicit 6 matched of 6
+natural 6 matched of 6
+induction.html 3947581 504504
+T39 11400 episodes 1640 distinct evaluation devices
