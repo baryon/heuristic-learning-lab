@@ -1,0 +1,29 @@
+b3c2726d412d28f1a6a0ff86df0011b3ddfd9ec2
++ python3 -V
+Python 3.14.4
++ python3 -ISB experiments/probe-timing/test44.py -v
+test_calibration (__main__.TimingTests.test_calibration) ... ok
+test_controlled (__main__.TimingTests.test_controlled) ... ok
+test_exchange (__main__.TimingTests.test_exchange) ... ok
+test_history (__main__.TimingTests.test_history) ... ok
+test_whole_timing (__main__.TimingTests.test_whole_timing) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.244s
+
+OK
++ python3 -ISB experiments/probe-timing/verify.py --full
+1226 eligible 400 new 20 acceptance
+N-V 400 errors 0
+N-I 400 errors 0
+N-T 400 errors 0
+E1-V 400 errors 0
+E1-I 400 errors 0
+E1-T 400 errors 0
+E2-V 400 errors 0
+E2-I 400 errors 0
+E2-T 400 errors 0
+B-V 400 errors 0
+B-I 400 errors 0
+B-T 400 errors 0
+K-V 400 errors 0

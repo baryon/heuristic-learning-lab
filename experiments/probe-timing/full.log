@@ -1,0 +1,183 @@
+b3c2726d412d28f1a6a0ff86df0011b3ddfd9ec2
++ python3 -V
+Python 3.14.4
++ python3 -ISB experiments/probe-timing/test44.py -v
+test_calibration (__main__.TimingTests.test_calibration) ... ok
+test_controlled (__main__.TimingTests.test_controlled) ... ok
+test_exchange (__main__.TimingTests.test_exchange) ... ok
+test_history (__main__.TimingTests.test_history) ... ok
+test_whole_timing (__main__.TimingTests.test_whole_timing) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.200s
+
+OK
++ python3 -ISB experiments/probe-timing/verify.py --full
+1226 eligible 400 new 20 acceptance
+N-V 400 errors 0
+N-I 400 errors 0
+N-T 400 errors 0
+E1-V 400 errors 0
+E1-I 400 errors 0
+E1-T 400 errors 0
+E2-V 400 errors 0
+E2-I 400 errors 0
+E2-T 400 errors 0
+B-V 400 errors 0
+B-I 400 errors 0
+B-T 400 errors 0
+K-V 400 errors 0
+K-I 400 errors 0
+K-T 400 errors 0
+X-V 400 errors 0
+X-I 400 errors 0
+X-T 400 errors 0
+N-S 400 errors 0
+N-W 400 errors 0
+E1-S 400 errors 0
+E1-W 400 errors 0
+E2-S 400 errors 0
+E2-W 400 errors 0
+B-S 400 errors 0
+B-W 400 errors 0
+K-S 400 errors 0
+K-W 400 errors 0
+X-S 400 errors 0
+X-W 400 errors 0
+N alternatives 0 errors 0
+E1 alternatives 0 errors 0
+E2 alternatives 0 errors 0
+B alternatives 1501 errors 0
+K alternatives 382 errors 0
+X alternatives 2512 errors 0
+N 0 [('I', 1600, 400, 400), ('V', 1600, 400, 400), ('T', 1600, 400, 400), ('S', 1600, 400, 400), ('W', 1600, 400, 400)]
+E1 0 [('I', 1600, 400, 400), ('V', 1600, 400, 400), ('T', 1600, 400, 400), ('S', 1600, 400, 400), ('W', 1600, 400, 400)]
+E2 0 [('I', 1518.178, 400, 400), ('V', 1600, 400, 400), ('T', 1600, 400, 400), ('S', 1600, 400, 400), ('W', 1600, 400, 400)]
+B 1501 [('I', 1368.233, 234, 234), ('V', 1570.517, 393, 234), ('T', 1568.54, 390, 276), ('S', 1570.372, 392, 329), ('W', 1568.875, 387, 315)]
+K 382 [('I', 1431.05, 396, 396), ('V', 1292.898, 373, 396), ('T', 1330.733, 387, 396), ('S', 1313.372, 385, 396), ('W', 1310.852, 385, 396)]
+X 2512 [('I', 1336.818, 263, 263), ('V', 1310.947, 37, 263), ('T', 1330.852, 128, 255), ('S', 1327.902, 155, 256), ('W', 1328.085, 142, 252)]
+S-T {'points': -2.95, 'ci': [-6.53, 0.56], 'better': 54, 'lower': 91, 'tied': 255, 'harm_added': 2, 'harm_removed': 8, 'correct16_added': 43, 'correct16_removed': 16, 'proposal16_added': 4, 'proposal16_removed': 3} S-E(W) {'points': -1.7968433088885667, 'ci': [-3.7742240468517094, 0.3496470755237809], 'better': 79, 'lower': 112, 'tied': 209} replace False
+N verified 400 pairs, S-T before 0 after 0
+E1 verified 400 pairs, S-T before 0 after 0
+E2 verified 400 pairs, S-T before 0 after 0
+B verified 400 pairs, S-T before 551 after 182
+K verified 400 pairs, S-T before -7274 after 330
+X verified 400 pairs, S-T before -4137 after 2957
+OK code {'parameters': 0, 'bytes': 0}
+standard 1255790956121936019 10 wins 25140 bytes
+stress 842223725000649424 10 wins 25140 bytes
+probe-timing.html 1830695
+T44 verified 12000 runs 4395 alternatives 475455 decisions 2400 static
++ python3 -ISB .agents/skills/play-paper-timing/scripts/run.py --task experiments/probe-timing/task --episodes 10 --stress --seed 842223725000649424 --out runs/timing44
+paper-timing 10/10  runs/timing44/replay.html
++ python3 -ISB experiments/probe/verify.py
+1635 eligible 400 new 20 acceptance
+N 0 0 [('I', 1600, 0, 400), ('V', 1600, 0, 400), ('T', 1600, 0, 400), ('R', 1600, 0, 400)]
+E1 0 0 [('I', 1600, 0, 400), ('V', 1600, 0, 400), ('T', 1600, 0, 400), ('R', 1600, 0, 400)]
+E2 0 0 [('I', 1517.36, 365, 400), ('V', 1600, 0, 400), ('T', 1600, 0, 400), ('R', 1600, 0, 400)]
+B 193 193 [('I', 1360.825, 384, 204), ('V', 1568.07, 176, 391), ('T', 1569.713, 174, 387), ('R', 1571.118, 176, 393)]
+K 103 99 [('I', 1414.58, 6, 385), ('V', 1289.01, 1, 372), ('T', 1314.915, 2, 377), ('R', 1296.885, 1, 374)]
+X 316 275 [('I', 1354, 160, 265), ('V', 1335.438, 52, 29), ('T', 1356.783, 47, 113), ('R', 1339.688, 47, 47)]
+OK code {'parameters': 0, 'bytes': 0}
+primary {'points': 21.345, 'ci': [14.665, 28.5475], 'better': 98, 'lower': 28, 'tied': 274, 'harm_prevented': 18, 'harm_added': 13, 'correct16_gained': 86, 'correct16_lost': 2, 'proposal16_gained': 6, 'proposal16_lost': 17} T minus uniform {'points': 17.354597021382585, 'ci': [11.679038152490532, 23.494221794433788], 'better': 139, 'lower': 46, 'tied': 215} replace True
+N checks 400 first-step 0 later 0
+E1 checks 400 first-step 0 later 0
+E2 checks 400 first-step 0 later 0
+B checks 400 first-step -424 later 1081
+K checks 400 first-step 4069 later 6293
+X checks 400 first-step 2159 later 6379
+standard 3613853066637892214 10 wins 24684 bytes
+stress 1134373133306546752 6 wins 24684 bytes
+probe.html 1397570
+T43 verified 9600 runs 11983 forks 625907 decisions 2400 static
++ python3 -ISB experiments/adoption/verify.py
+2037 eligible initial tables 400 new cases
+history N harm, mean delta, exact at 12 [('I', 0, 0, 400), ('V', 0, 0, 400), ('L', 0, 0, 400), ('D', 0, 0, 400)]
+history E1 harm, mean delta, exact at 12 [('I', 0, 0, 400), ('V', 0, 0, 400), ('L', 0, 0, 400), ('D', 0, 0, 400)]
+history E2 harm, mean delta, exact at 12 [('I', 362, -85.02, 400), ('V', 0, 0, 400), ('L', 29, -3.26, 400), ('D', 0, 0, 400)]
+history K harm, mean delta, exact at 12 [('I', 7, 547.68, 383), ('V', 0, 425.59, 356), ('L', 17, 79.79, 0), ('D', 1, 488.21, 379)]
+history X harm, mean delta, exact at 12 [('I', 157, 34.58, 153), ('V', 44, 12.53, 13), ('L', 15, 30.79, 3), ('D', 124, 13.69, 38)]
+new N harm, mean delta, exact at 12 [('I', 0, 0, 400), ('V', 0, 0, 400), ('L', 0, 0, 400), ('D', 0, 0, 400)]
+new E1 harm, mean delta, exact at 12 [('I', 0, 0, 400), ('V', 0, 0, 400), ('L', 0, 0, 400), ('D', 0, 0, 400)]
+new E2 harm, mean delta, exact at 12 [('I', 356, -78.29, 400), ('V', 0, 0, 400), ('L', 35, -3.94, 400), ('D', 0, 0, 400)]
+new B harm, mean delta, exact at 12 [('I', 391, -243.43, 195), ('V', 187, -34.34, 385), ('L', 120, -35.62, 195), ('D', 260, -82.51, 342)]
+new K harm, mean delta, exact at 12 [('I', 2, 533.68, 382), ('V', 0, 403.54, 346), ('L', 14, 89.17, 0), ('D', 0, 469.79, 374)]
+new X harm, mean delta, exact at 12 [('I', 129, 40.96, 135), ('V', 45, 15.04, 13), ('L', 17, 30.25, 0), ('D', 114, 20.41, 48)]
+primary {'prevented': 96, 'introduced': 12, 'risk_pp': 21.0, 'risk_ci': [16.5, 25.5], 'points': -25.915, 'points_ci': [-43.7975, -8.2375], 'improved': 126, 'worse': 164} recommend False
+history N audited 400 proofs 0 reversions 0
+history E1 audited 400 proofs 0 reversions 0
+history E2 audited 400 proofs 0 reversions 0
+history K audited 400 proofs 1698 reversions 23
+history X audited 400 proofs 276 reversions 110
+new N audited 400 proofs 0 reversions 0
+new E1 audited 400 proofs 0 reversions 0
+new E2 audited 400 proofs 0 reversions 0
+new B audited 400 proofs 329 reversions 175
+new K audited 400 proofs 1608 reversions 26
+new X audited 400 proofs 279 reversions 106
+OK code {'parameters': 0, 'bytes': 0}
+standard 3790214717274925774 10 wins 23953 bytes
+stress 1851916623107675111 7 wins 23953 bytes
+adoption.html 2228041
+T42 verified 17600 monitored episodes 510400 decisions 4400 static controls
++ python3 -ISB experiments/invalidation/verify.py
+N [('A', 0, 400, 400), ('R', 0, 400, 400), ('S', 0, 400, 400), ('I', 0, 400, 400), ('T', 0, 400, 400), ('F', 0, 400, 400)]
+E1 [('A', 0, 400, 400), ('R', 0, 400, 400), ('S', 0, 400, 400), ('I', 400, 400, 400), ('T', 0, 400, 400), ('F', 0, 400, 400)]
+E2 [('A', 400, 400, 400), ('R', 400, 400, 400), ('S', 400, 400, 400), ('I', 400, 400, 400), ('T', 0, 400, 400), ('F', 0, 400, 400)]
+K [('A', 394, 383, 391), ('R', 394, 354, 380), ('S', 394, 383, 391), ('I', 397, 387, 393), ('T', 394, 374, 391), ('F', 0, 0, 0)]
+X [('A', 332, 153, 258), ('R', 332, 68, 126), ('S', 332, 0, 0), ('I', 342, 188, 281), ('T', 319, 118, 234), ('F', 0, 0, 0)]
+OK code {'parameters': 0, 'bytes': 0}
+primary {'gain': 97, 'regression': 12, 'net': 85, 'pp': 21.25, 'ci': [16.5, 25.75]}
+A on X {'suspicion': 303, 'alarm': 297, 'change': 297, 'unfit': 247, 'rejected': 242, 'profile': 247, 'loss_improved': 149, 'loss_delta': -13831, 'errors_improved': 196, 'errors_delta': -16953, 'unresolved': 94, 'restored': 153, 'loss_tie': 94, 'loss_worse': 157, 'errors_worse': 136, 'old_still_fits': 50, 'errors_tie': 68, 'no_signal': 97, 'pending': 6}
+standard 4055248122083487853 10 wins 21580 bytes
+stress 4180322780427454930 10 wins 21580 bytes
+invalidation.html 793604
+T41 verified 10000 monitored episodes 2000 static controls
++ python3 -ISB experiments/adaptivity/verify.py
+2400 new devices from 4848 eligible
+stress 2 [664, 542, 181, 272] {'better': 219, 'worse': 97, 'net': 122, 'pp': 10.166666666666666, 'ci': [7.333333333333333, 13.0], 'halves': [52, 70]}
+stress 3 [1104, 900, 232, 452] {'better': 237, 'worse': 33, 'net': 204, 'pp': 17.0, 'ci': [14.416666666666666, 19.5], 'halves': [96, 108]}
+stress 4 [1192, 1079, 278, 615] {'better': 117, 'worse': 4, 'net': 113, 'pp': 9.416666666666666, 'ci': [7.75, 11.166666666666666], 'halves': [54, 59]}
+standard 2 [647, 532, 219, 292] {'better': 208, 'worse': 93, 'net': 115, 'pp': 9.583333333333334, 'ci': [6.833333333333333, 12.416666666666666], 'halves': [63, 52]}
+standard 3 [1083, 878, 274, 464] {'better': 246, 'worse': 41, 'net': 205, 'pp': 17.083333333333332, 'ci': [14.583333333333334, 19.583333333333332], 'halves': [96, 109]}
+standard 4 [1190, 1086, 320, 626] {'better': 108, 'worse': 4, 'net': 104, 'pp': 8.666666666666666, 'ci': [7.083333333333333, 10.333333333333334], 'halves': [46, 58]}
+174528 {'2': {'A': 95996, 'perfect_adaptive_decoder': 109285, 'unique': 70274, 'preplanned_ceiling': 100586}, '3': {'A': 160574, 'perfect_adaptive_decoder': 164297, 'unique': 155132, 'preplanned_ceiling': 150027}, '4': {'A': 173191, 'perfect_adaptive_decoder': 173635, 'unique': 172749, 'preplanned_ceiling': 168417}}
+adaptivity.html 781225
+T40 verified 9600 trials 28800 budget outcomes
++ python3 -ISB experiments/induction/verify.py
+verified 1 5400 {'A': 'A1', 'B': 'B1', 'C': 'C0'}
+verified 2 6000 {'A': 'A1', 'B': 'B1', 'C': 'C1'}
+{'exact': 27.833333333333336, 'unseen': 6.329166666666667, 'wins': 4.333333333333333}
+explicit 6 matched of 6
+natural 6 matched of 6
+induction.html 3947581 504504
+T39 11400 episodes 1640 distinct evaluation devices
++ python3 -ISB experiments/timing/test_timing.py -v
+test_driver (__main__.Checks.test_driver) ... ok
+test_masks (__main__.Checks.test_masks) ... ok
+test_paired (__main__.Checks.test_paired) ... ok
+test_trials (__main__.Checks.test_trials) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.042s
+
+OK
++ python3 -ISB experiments/timing/score.py
+B_full auto 91.2023437 vs. {'yoked': {'total': 0, 'delta': 0.0, 'ci95': [0.0, 0.0]}, 'none': {'total': 0, 'delta': 0.0, 'ci95': [0.0, 0.0]}, 'fixed': {'total': 2221, 'delta': 1.7351562, 'ci95': [1.6914062, 1.7765625]}}
+B_sparse auto 85.7960937 vs. {'yoked': {'total': 312, 'delta': 0.24375, 'ci95': [0.0765625, 0.415625]}, 'none': {'total': -562, 'delta': -0.4390625, 'ci95': [-0.609375, -0.2671875]}, 'fixed': {'total': -119, 'delta': -0.0929688, 'ci95': [-0.28125, 0.0953125]}}
+C_full auto 91.209375 vs. {'yoked': {'total': 6, 'delta': 0.0046875, 'ci95': [0.0, 0.0101563]}, 'none': {'total': -3, 'delta': -0.0023437, 'ci95': [-0.0054687, 0.0]}, 'fixed': {'total': 2223, 'delta': 1.7367188, 'ci95': [1.69375, 1.7773438]}}
+C_sparse auto 86.36875 vs. {'yoked': {'total': 633, 'delta': 0.4945312, 'ci95': [0.35, 0.6421875]}, 'none': {'total': 242, 'delta': 0.1890625, 'ci95': [0.0148437, 0.3679688]}, 'fixed': {'total': 812, 'delta': 0.634375, 'ci95': [0.5015625, 0.7640625]}}
+streams 20480 errors 0
++ python3 -ISB experiments/timing/four.py
+B_full 87.6289062 0 errors
+B_sparse 84.753125 0 errors
+C_full 87.6460938 0 errors
+C_sparse 84.5539062 0 errors
++ python3 -ISB experiments/timing/recovery.py
+B before {'steps': 11108, 'queries': 299, 'auto': 10468, 'none': 10760, 'net': -292}
+B fault {'steps': 6429, 'queries': 199, 'auto': 5364, 'none': 5114, 'net': 250}
+B after {'steps': 13183, 'queries': 114, 'auto': 11324, 'none': 11846, 'net': -522}
+C before {'steps': 11108, 'queries': 129, 'auto': 10638, 'none': 10763, 'net': -125}
+C fault {'steps': 6429, 'queries': 229, 'auto': 5354, 'none': 5119, 'net': 235}
+C after {'steps': 13183, 'queries': 248, 'auto': 11840, 'none': 11872, 'net': -32}
++ python3 -ISB experiments/timing/viewer.py --check
