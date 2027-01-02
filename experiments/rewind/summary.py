@@ -33,7 +33,7 @@ def trial(name,arm,d,g,verdict,unseen,branches):
     hits=[r for r in dev if trigger(r)]
     calls=[v for k,v in sorted(d.items()) if k.startswith("call-")]
     start=calls[0]["time"]
-    claim=d["receipt.json"]["body"]["claim"]
+    claim=d.get("receipt.json",{}).get("body",{}).get("claim")
     claim_id=claim.get("id") if type(claim) is dict else None
     b=[r for r in branches if r["name"]==name]
     assert len(hits)==len(b)
@@ -54,10 +54,33 @@ def trial(name,arm,d,g,verdict,unseen,branches):
         possible_at_point=(claim["t"] in selected["steps"]) if selected and "t" in claim else None,
         claimed=int(claim is not None),claim_id=claim_id,gate=g["state"],numeric=int(g["numeric"]),
         stable=int(verdict.get("status")=="stable"),excluded=int(verdict.get("status")=="stable" and not unseen),
-        confirmed=int(verdict.get("status")=="stable" and unseen),review=verdict)
+        confirmed=None if g["state"]=="missing" else int(verdict.get("status")=="stable" and unseen),review=verdict)
 
 
 def contrast(rows):
+    missing=[n for n,r in rows.items() if r["confirmed"] is None]
+    if not missing:
+        return complete(rows)
+    bounds=[]
+    for values in product((0,1),repeat=len(missing)):
+        filled={n:dict(r) for n,r in rows.items()}
+        for n,i in zip(missing,values):
+            filled[n]["confirmed"]=i
+        stats=complete(filled)
+        stats.update(assigned=dict(zip(missing,values)))
+        bounds.append(stats)
+    observed=[]
+    for k in KEYS:
+        for j in (0,2):
+            values={rows[k+str(i)]["arm"]:rows[k+str(i)]["confirmed"] for i in (j,j+1)}
+            if None not in values.values():
+                observed.append(values["C"]-values["B"])
+    means=[r["mean"] for r in bounds]
+    return dict(missing=len(missing),missing_bounds=[min(means),max(means)],scenarios=bounds,
+                complete_pairs=len(observed),complete_differences=observed,complete_mean=mean(observed) if observed else None)
+
+
+def complete(rows):
     by_task={}
     differences=[]
     for k in KEYS:
@@ -78,8 +101,9 @@ def contrast(rows):
 
 def counts(rows):
     fields="charged pairs legal episodes steps triggers unsolvable single attempts resumed rescued rescued_inputs tested_claim tested_point successful_point claimed numeric stable excluded confirmed".split()
-    return {a:dict(**{f:sum(v[f] for v in rows.values() if v["arm"]==a) for f in fields},
+    return {a:dict(**{f:sum(v[f] for v in rows.values() if v["arm"]==a and v[f] is not None) for f in fields},
         seconds=round(sum(v["seconds"] for v in rows.values() if v["arm"]==a),2),
+        missing=sum(v["confirmed"] is None for v in rows.values() if v["arm"]==a),
         users=sum(v["resumed"]>0 for v in rows.values() if v["arm"]==a)) for a in "BC"}
 
 

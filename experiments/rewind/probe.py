@@ -38,7 +38,7 @@ def scan(create=False,replay=False):
     for name in accounts():
         k=name[0]
         d=dossier(name)
-        claim=d["receipt.json"]["body"]["claim"]
+        claim=d.get("receipt.json",{}).get("body",{}).get("claim")
         records=sorted(d["ledger.json"].values(),key=lambda r:r["sequence"])
         for r in records:
             if not trigger(r):

@@ -101,7 +101,15 @@ def account(path, kind, packet):
             assert c["reply"] == {"receipt": d["closed"]}
     if kind == "dev":
         assert sent == d["ledger.json"] and sum(r["charge"] for r in sent.values())<=lab.N
-        assert "seal.json" in calls[-1]["commands"]
+        if "receipt.json" in d:
+            assert "seal.json" in calls[-1]["commands"]
+        else:
+            assert "closed" not in d
+            proof=read(path.with_suffix(""))
+            assert proof["state"]=="missing" and proof["reason"]=="deadline"
+            assert proof["journal"]==digest(raw) and proof["start"]==start
+            assert proof["observed"]>max(end,start+seconds+180)
+            COUNTS["missing"]+=1
     else:
         assert calls[-1]["log"].strip() == "SEAL" and d["closed"] == digest(state)
     print(path.stem, len(calls), "calls", round(end-start, 1), "s")
@@ -155,7 +163,8 @@ def developers(enabled):
         packet = lab.packet(k,arm)
         account(HERE/f"developers/{name}.json.gz","dev",packet)
         d = lab.dossier(name)
-        assert d["receipt.json"]["body"] == read(HERE/f"developers/{name}.json")
+        if "receipt.json" in d:
+            assert d["receipt.json"]["body"] == read(HERE/f"developers/{name}.json")
         for row in d["ledger.json"].values():
             m = row["body"]
             if row["charge"] == 2:
@@ -177,7 +186,10 @@ def confirmation(enabled):
     assert set(draw["decks"]) == set(lab.accounts())
     for name,stamp in draw["decks"].items():
         d = lab.dossier(name)
-        assert d["closed"] == stamp and d["receipt.json"]["time"] < draw["time"]
+        if stamp is None:
+            assert "receipt.json" not in d and read(HERE/f"developers/{name}.json")["observed"]<draw["time"]
+        else:
+            assert d["closed"] == stamp and d["receipt.json"]["time"] < draw["time"]
     table = confirm.sample(replay=enabled)
     end = draw["time"]
     expected = set()

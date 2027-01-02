@@ -36,7 +36,7 @@ def draw():
         git("ls-files","--error-unmatch","developers/"+name+".json.gz")
     OUT.mkdir()
     persist(OUT/"draw.json",dict(commit=git("rev-parse","HEAD"),seed=secrets.randbits(63),
-            time=time.time(),decks={name:dossier(name)["closed"] for name in accounts()}))
+            time=time.time(),decks={name:dossier(name).get("closed") for name in accounts()}))
 
 
 def old(k):
@@ -53,6 +53,8 @@ def old(k):
 
 def extract(name,check):
     d=dossier(name)
+    if "receipt.json" not in d:
+        return dict(state="missing")
     c=d["receipt.json"]["body"]["claim"]
     if c is None:
         return dict(state="empty")
