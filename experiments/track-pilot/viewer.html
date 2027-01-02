@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webots 预试 · 画面怎样变成动作</title>
+<style>
+*{box-sizing:border-box}
+body{background:#eef2f3;color:#142f38;font:15px/1.65 system-ui,sans-serif;margin:0}
+main{max-width:980px;margin:auto;padding:30px 20px}h1{margin:2px 0 16px;font-size:clamp(22px,4vw,31px)}
+small,.note{color:#476170}small{font-weight:600;letter-spacing:.04em}
+header,nav,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+button,select{font:inherit;padding:6px 12px;color:inherit;background:white;border:1px solid #c7d3da;border-radius:7px;cursor:pointer}
+button:hover{border-color:#14645e}#play{background:#105d55;color:white}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+section{padding:18px 24px;background:white;border-radius:13px;border:1px solid #d9e1e3}
+canvas{width:100%;display:block;image-rendering:pixelated;border-radius:5px;margin:12px 0 8px}
+.badge{font-weight:600;color:#0c6860}.bad{color:#b24929}#index{font-weight:700;color:#155a6c}
+.strip{margin:0 0 12px;border-radius:3px}.number{font-variant-numeric:tabular-nums}
+nav{margin-top:16px}input{flex:1;min-width:90px;accent-color:#105d55}#head{margin-bottom:16px;font-size:14px}
+p{margin:.4em 0}#jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.note{font-size:14px;margin-top:16px}
+@media(max-width:660px){main{padding:15px 10px}#grid{gap:8px}section{padding:9px;font-size:12px}.line{gap:3px;flex-direction:column;align-items:flex-start}button,select{font-size:13px;padding:5px 8px}nav{gap:4px}#index{width:100%}}
+</style>
+<main>
+<header><div><small>WEBOTS　/　03　·　配对预试</small><h1>看见变化，何时转向？</h1></div><select id="choose" aria-label="配对"></select></header>
+<div id="head"></div>
+<div id="grid"></div>
+<nav><button id="play">播放</button><button id="prev">−1</button><button id="next">+1</button>
+<input id="seek" type="range" min="0" value="0" aria-label="同步控制帧"><span id="index" class="number"></span></nav>
+<div id="jump"></div>
+<div class="note"><p>同步显示两侧下发动作前的原始 RGB。下方窄带放大驾驶器读取的第 55 行（从零计），绿色标出被选中的亮点。缺少任一侧时，程序保持上次转向。图像与轮速按各自局内时钟对齐，分歧后两车的位置也可能不同。</p>
+<p>图中采用提交原对。未交反例的斜门题显示实测最近桩距最小的一对。仅供事后诊断，未用于挑选复核输入。</p></div>
+</main>
+<script>
+const pairs=__DATA__,el=id=>document.getElementById(id),bar=el("seek"),sel=el("choose")
+let timer=null,p,imgs=[new Image(),new Image()]
+pairs.forEach((v,i)=>sel.add(new Option(v.key+" · "+(v.tier==="core"?"核心":"扩展"),i)))
+sel.selectedIndex=pairs.length-1
+const label=t=>t===null?"无":t
+for(const [j,s] of ['对照','变例'].entries()){
+ el('grid').insertAdjacentHTML('beforeend','<section><div class="line"><b>'+s+'</b><span id="tag'+j+'" class="badge"></span></div><canvas width="160" height="120" id="im'+j+'"></canvas><canvas width="160" height="7" class="strip" id="strip'+j+'"></canvas><div id="value'+j+'" class="number"></div></section>')
+}
+function draw(){
+ const n=+bar.value
+ el("index").textContent="帧 "+n+"　"+(n/10).toFixed(1)+" s"
+ for(const [j,tape] of [p.a,p.b].entries()){
+  const img=imgs[j],i=Math.min(tape.rows.length-1,n),[l,r,x,y]=tape.rows[i],done=n!==i
+  const a=el("im"+j).getContext("2d"),b=el("strip"+j).getContext("2d")
+  if(img.complete&&img.naturalWidth){
+   a.drawImage(img,160*(i%10),120*Math.floor(i/10),160,120,0,0,160,120)
+   b.imageSmoothingEnabled=false;b.drawImage(a.canvas,0,55,160,1,0,0,160,7)
+   b.fillStyle="#00ebb3";for(const col of [l,r])if(col!==null)b.fillRect(col,0,1,7)
+  }
+  el("value"+j).innerHTML=(done?"已结束，保留末帧":l===null||r===null?"缺边，沿用上次指令":"已更新转向")+"<br>亮点列　"+label(l)+" / "+label(r)+"<br>轮速　"+x.toFixed(2)+" / "+y.toFixed(2)+" rad/s<br>最长连续缺边　"+tape.longest+" 帧"
+ }
+}
+function stop(){clearInterval(timer);timer=null;el("play").textContent="播放"}
+function go(i){stop();bar.value=i;draw()}
+function load(){
+ stop();p=pairs[+sel.value];bar.max=Math.max(p.a.rows.length,p.b.rows.length)-1;bar.value=0
+ const names={pass:"完赛",outside:"出界",contact:"接触",timeout:"超时",order:"越序"}
+ for(const [j,tape] of [p.a,p.b].entries()){
+  imgs[j].onload=draw;imgs[j].src=tape.image
+  el("tag"+j).textContent=names[tape.status]+" · "+(tape.step*.02).toFixed(2)+" s"
+  el("tag"+j).classList.toggle("bad",tape.status!=="pass")
+ }
+ el("head").textContent="共同 "+p.common+" 帧中，"+p.counts.image+" 帧画面不同，"+p.counts.wheels+" 帧轮速不同。"
+ el("jump").replaceChildren()
+ for(const [name,i] of [["首帧",0],["首次亮点分歧",p.first.edges],["首次轮速分歧",p.first.wheels],["变例最长缺边起点",p.b.longest?p.b.start:null],["变例末帧",p.b.rows.length-1]]){
+  if(i===null)continue
+  const btn=document.createElement("button");btn.textContent=name+" · "+i;btn.onclick=()=>go(i);el("jump").append(btn)
+ }
+ draw()
+}
+sel.onchange=load;bar.oninput=()=>go(+bar.value);el("prev").onclick=()=>go(+bar.value-1);el("next").onclick=()=>go(+bar.value+1)
+el("play").onclick=()=>{if(timer)return stop();if(bar.value===bar.max)go(0);el("play").textContent="暂停";timer=setInterval(()=>{bar.value=+bar.value+1;draw();if(bar.value===bar.max)stop()},100)}
+load()
+</script></html>
