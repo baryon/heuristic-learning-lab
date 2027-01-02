@@ -32,13 +32,15 @@ python3 -ISB verify47.py --replay
 python3 -ISB probe.py --replay
 python3 -ISB summary.py
 python3 -ISB once.py
+python3 -ISB preflight_followup.py --replay
+python3 -ISB edits.py
 python3 -ISB features.py
 python3 -ISB viewer.py
 python3 -ISB export.py
 python3 -ISB delivery.py --new "$(mktemp -d)/kit"
 ```
 
-- 省略两个 `--replay` 会跳过大批策略和筛选前缀的重跑。verify47.py 仍检查角色账本、材料与封存、工作预算、抽样、门槛、裁决、预检的独立可行性和 18 局打包结果。重放比较图像、动作、解释和终局，耗时按原账本保留。程序验证评审输入和计数，成因解释需结合正文和轨迹复查。
+- 省略三个 `--replay` 会跳过大批策略和筛选前缀的重跑。verify47.py 仍检查角色账本、材料与封存、工作预算、抽样、门槛、裁决、预检的独立可行性和 18 局打包结果。重放比较图像、动作、解释和终局，耗时按原账本保留。程序验证评审输入和计数，成因解释需结合正文和轨迹复查。
 - probe.py 比较交件后的全量干预及开发时同一输入的实际结果。once.py 从同一批干预读出固定选点规则的表现，未用额外回放。features.py 按原裁判重建指定时刻各备选动作的排序依据。viewer.py 用原裁判生成每步状态并核对网页。已安装 Playwright 与 Chromium 时可另用相应解释器运行 `python -IB browser.py` 遍历两个宽度下的每个可选动作。
 - export.py 在空目录解压检查三个 ZIP 的文件、运行结果及可行性。delivery.py 使用冻结摘要在新目录打包并与原始程序核对。研究工具不会写入默认 Skill。
 - 创建类命令用于实验当时，勿在归档目录运行创建、抽样或写入模式。另开目录，重新独立设题后才能测新的开放发现。
@@ -49,4 +51,5 @@ python3 -ISB delivery.py --new "$(mktemp -d)/kit"
 2. [作者](authors/)、[开发](developers/)与[评审](review/)档案按 gzip 压缩 JSON 原样保留。内部每个文件为原文字符串。call-xx.json 含代码、日志和继承工作，ledger.json 含编号、预测、场景、计费和实际反馈。调试脚本只作档案阅读。开发者的精确交件另存同名 .json。举例读取 A0 账本可用 `gzip -dc developers/A0.json.gz | python3 -c 'import json,sys;print(json.load(sys.stdin)["ledger.json"])'`。
 3. [后抽种子与交件摘要](confirmation/draw.json)、[分层抽取](confirmation/sample.json)、[逐对门槛](confirmation/gates.json)。各身份的 -pool.json.gz 记录 81 个候选及停止时的前缀。jobs 文件名依次为身份、配对编号、a 对照或 b 变例、b 基线或 r 参考、冷启动编号。配对 0 为原对。后续按 F、H、X 排列，各层最多两对。评审目录内每题 .json 记录代号映射，-decisions.json 为裁决，.md 为原文去除行末空格。正式计数后置执行[来源排除](sources.md)。
 4. [可解性程序](oracle.py)、[所有开发触发的单步结果](probe.json)、[逐分支执行记录](branches/)、[一次尝试的独立约定](one-shot.md)。每份分支文件按开发身份与场景对编号索引。替换步 t 和实际动作 u 从 0 计，tape 保存原建议，actual 为实际执行。能找到完整成功路径、只换一步后能成功、成因能否迁移是三项独立结论。
-5. [运行环境与自测](history/)保留虚拟机与 Python 版本信息。客体仅接收本角色材料，平台工具、外层记忆和实际模型资源不能完全审计。只作为公开探索，全部输入及近似变体归入回归。
+5. 开发结果已知后，另对预检中全部可解失败运行[同样的单步穷举](preflight-followup/summary.json)。[最少干预](edits.json)只查单步全败的 23 个例子。以原裁判和重建的动作排序做迭代加深，按当前新状态下的原策略建议计替换次数。每一步 path 为建议与实际动作。方案在独立工作进程中逐步核对。两项均为事后探索，不改原裁决。
+6. [运行环境与自测](history/)保留虚拟机与 Python 版本信息。客体仅接收本角色材料，平台工具、外层记忆和实际模型资源不能完全审计。只作为公开探索，全部输入及近似变体归入回归。[因连接中断产生的缺失](history/interruption.md)由 retention.py 直接封存，不替开发者生成主张。

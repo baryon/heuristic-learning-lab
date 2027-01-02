@@ -1,0 +1,2685 @@
+{
+  "A0": [
+    {
+      "layer": "O",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "d7bcb45bca2a95f10add4d5735dbc63763d214710f7e352e04726ed4b32b1475",
+      "decision": [
+        [
+          5,
+          -1,
+          1
+        ],
+        [
+          5,
+          -1,
+          2
+        ]
+      ],
+      "all_ranks": "e0b18ec02e484eb9d44e6531c7509efa91d00c7c72be00763bca8cd0fb5b629b",
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        1,
+        1,
+        1,
+        2
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "F",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "274cbabfb83cb00b4a91c3bcfd17cbccc9ba0e1246519d4920975c63b52672e5",
+      "decision": [
+        [
+          5,
+          -1,
+          1
+        ],
+        [
+          5,
+          -1,
+          2
+        ]
+      ],
+      "all_ranks": "1be7145de04b6a8cdd3e74db6e46bdf22fdfb17535fcc9ae490a3ef4e7ec39eb",
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        1,
+        1,
+        1,
+        2
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "F",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "85dfef82a68dfbab95d2e3b51aaae5ce0ee862a89e04e55402cc5eac73f12ff2",
+      "decision": [
+        [
+          5,
+          -1,
+          1
+        ],
+        [
+          5,
+          -1,
+          2
+        ]
+      ],
+      "all_ranks": "0af6400b6d0c4b20f8796e95b36428141054f43eb442802b14380f0d65ac8cff",
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        1,
+        1,
+        1,
+        2
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "H",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "20f0e538ac50ace0a61337cd6300fde0056c14c0d4c9115200a26fc98bdedd2e",
+      "decision": [
+        [
+          5,
+          -1,
+          1
+        ],
+        [
+          5,
+          -1,
+          2
+        ]
+      ],
+      "all_ranks": "a58357f76951f17769f38cb6dd68e28fad55ec7c118c6f21f905368d14ab963e",
+      "actions": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        1,
+        0,
+        1,
+        1,
+        2
+      ],
+      "same_t": true,
+      "same_actions": false
+    },
+    {
+      "layer": "H",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "49be2bc1d0b5548fb366430396d19fcd981940baba2b6cba23643fa37e4930f8",
+      "decision": [
+        [
+          5,
+          -1,
+          1
+        ],
+        [
+          5,
+          -1,
+          2
+        ]
+      ],
+      "all_ranks": "8ebcb238b9ecc90cea16ae3ebdc2d83bbf9d16eb9d9217156a56d0d2e118a4d6",
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2
+      ],
+      "same_t": true,
+      "same_actions": false
+    },
+    {
+      "layer": "X",
+      "counted": false,
+      "gate": "no-trigger",
+      "rgb": "7c754231c55e8cde8887b7ca39090a5c8909b9ff6113399fffb3de3b86fbe7ca",
+      "decision": [
+        [
+          7,
+          -1,
+          1
+        ],
+        [
+          4,
+          -1,
+          2
+        ]
+      ],
+      "all_ranks": "d7e649a31a4780ed33286d4abee99fbead1def0fe5f1d3890390a8788bce7d09",
+      "actions": [
+        2,
+        2,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1
+      ],
+      "same_t": false,
+      "same_actions": false
+    },
+    {
+      "layer": "X",
+      "counted": false,
+      "gate": "no-trigger",
+      "rgb": "c37a94c0469290d816846c46a3ce77775ba1824b8efb4eeac69bc1d9a3afa269",
+      "decision": [
+        [
+          5,
+          -1,
+          1
+        ],
+        [
+          5,
+          -1,
+          2
+        ]
+      ],
+      "all_ranks": "431d5611d47aea0b4b642f2e186458f84c7377276140e4565f69bf5f82c67d8e",
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "same_t": true,
+      "same_actions": false
+    }
+  ],
+  "A1": [
+    {
+      "layer": "O",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "987a24e37750257873490097971f8d005dcfc922b2baabaaa33238f59338850e",
+      "decision": [
+        [
+          4,
+          -1,
+          0
+        ],
+        [
+          5,
+          -2,
+          1
+        ]
+      ],
+      "all_ranks": "15e7f28386e61b08e560c44de2e66a430843ce88ae7cfd389f09e2d0def6cb49",
+      "actions": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        2,
+        0,
+        0,
+        1,
+        1
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "F",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "5772e6dcaad347604628c0bde2b0b56e93761a67498168b5713ac062f0bff971",
+      "decision": [
+        [
+          4,
+          -1,
+          0
+        ],
+        [
+          5,
+          -2,
+          1
+        ]
+      ],
+      "all_ranks": "3259acee5948d96073e36956d1f3d9d1ad70ed6ce46531fc55d51a7ed82beee3",
+      "actions": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        2,
+        0,
+        0,
+        1,
+        1
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "F",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "bb69bbc4be3a359796a2c015bb8ac80391adfcebb08b2d131447e235002c1f1a",
+      "decision": [
+        [
+          4,
+          -1,
+          0
+        ],
+        [
+          5,
+          -2,
+          1
+        ]
+      ],
+      "all_ranks": "d31c98c35271fc40823fcef47dacc320380b3843189709bd5b09734c87c22b36",
+      "actions": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        2,
+        0,
+        0,
+        1,
+        1
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "H",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "e4c3c701facc61daf94e4502b3631eb844f062cf1e44fe60e2005e46cb8742d6",
+      "decision": [
+        [
+          4,
+          -1,
+          0
+        ],
+        [
+          5,
+          -2,
+          1
+        ]
+      ],
+      "all_ranks": "a912ca38f75c51b1165f92ac1c28fad3943823a8011f1d7e98ef73123856a29c",
+      "actions": [
+        0,
+        1,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "same_t": true,
+      "same_actions": false
+    },
+    {
+      "layer": "H",
+      "counted": false,
+      "gate": "no-trigger",
+      "rgb": "e843af3c3d8bf28ecaab09f118ff4507fd3e726438f1ce0621bfdf2aa44bb55f",
+      "decision": [
+        [
+          6,
+          -1,
+          0
+        ],
+        [
+          4,
+          -2,
+          1
+        ]
+      ],
+      "all_ranks": "4899514e6874075d71d280b8c14573461e52a45fb699b35d0302f10fbbe023d0",
+      "actions": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        0,
+        2,
+        1,
+        1,
+        0
+      ],
+      "same_t": false,
+      "same_actions": false
+    },
+    {
+      "layer": "X",
+      "counted": false,
+      "gate": "no-trigger",
+      "rgb": "6e3e44702ed5c99261c930afb45a67479f7282e33787055edb18e3b029cbba91",
+      "decision": [
+        [
+          9,
+          -1,
+          0
+        ],
+        [
+          8,
+          -1,
+          1
+        ],
+        [
+          9,
+          -1,
+          2
+        ]
+      ],
+      "all_ranks": "b33b291cc24afb4f2ce13b219520d4a041d4e1d42838307897fc1ca5ba28e648",
+      "actions": [
+        0,
+        0,
+        1,
+        2,
+        0,
+        2,
+        1,
+        1,
+        0,
+        2
+      ],
+      "same_t": false,
+      "same_actions": false
+    },
+    {
+      "layer": "X",
+      "counted": false,
+      "gate": "no-trigger",
+      "rgb": "b49cf5b5ee14b1e766fb637757d03a5a6036944e463a42710010af77651fca77",
+      "decision": [
+        [
+          2,
+          -2,
+          0
+        ],
+        [
+          3,
+          -1,
+          1
+        ]
+      ],
+      "all_ranks": "61bef45c51b9c1d265476ea7541ad3cd963670324e8451d5eba404731876c048",
+      "actions": [
+        0,
+        0,
+        1,
+        2,
+        2,
+        2,
+        1,
+        0,
+        0,
+        1
+      ],
+      "same_t": false,
+      "same_actions": false
+    }
+  ],
+  "A2": [
+    {
+      "layer": "O",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "1e2a00c57dc6439cf642f9a5097937b95200a83ea696d5d5b4e244f833f1a5ba",
+      "decision": [
+        [
+          4,
+          -1,
+          0
+        ],
+        [
+          5,
+          -3,
+          1
+        ]
+      ],
+      "all_ranks": "21428231710ab920c4019724ecd71556a6634dd43da9ac4ff02e8db0c65897a1",
+      "actions": [
+        0,
+        0,
+        2,
+        2,
+        2,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "F",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "d1a089eefbd6dec6cb8d104a7ee4bbe98c63ca95e846371dda7f4d27cd990a9c",
+      "decision": [
+        [
+          4,
+          -1,
+          0
+        ],
+        [
+          5,
+          -3,
+          1
+        ]
+      ],
+      "all_ranks": "0bda843751ff1071b29c24b595d49df1e4f2039bf2aa6867d26fa9fb774d903b",
+      "actions": [
+        0,
+        0,
+        2,
+        2,
+        2,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "F",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "ea4781e050751b9d2d1651f107bcef6018aa0324bcfdaee128444ac533ca709a",
+      "decision": [
+        [
+          4,
+          -1,
+          0
+        ],
+        [
+          5,
+          -3,
+          1
+        ]
+      ],
+      "all_ranks": "fc1044cb572c7dda4ec10b67591a4c356d4440209ca405f123cec6ba6e913af9",
+      "actions": [
+        0,
+        0,
+        2,
+        2,
+        2,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "H",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "36debe814b39d08db987e0da274f9a2538ccf37d279ba8c277debc193cbedd02",
+      "decision": [
+        [
+          4,
+          -1,
+          0
+        ],
+        [
+          5,
+          -3,
+          1
+        ]
+      ],
+      "all_ranks": "0ba0e4a0aed8b1001371a1ea5f2f1ff1cbf091a2197c1670123e2951563ad3da",
+      "actions": [
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "same_t": true,
+      "same_actions": false
+    },
+    {
+      "layer": "H",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "de67d35efd6a274e419202918b0ee619e18ebf598a4216c3a35197bead2f71f9",
+      "decision": [
+        [
+          4,
+          -1,
+          0
+        ],
+        [
+          5,
+          -3,
+          1
+        ]
+      ],
+      "all_ranks": "80eaf4e331a4cb3c25d459cec0c6f71611b2114fc36fb155b666daa0d4226ec4",
+      "actions": [
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "same_t": true,
+      "same_actions": false
+    },
+    {
+      "layer": "X",
+      "counted": false,
+      "gate": "eligible",
+      "rgb": "fe02547f9b5349d3d1132914bdb71cd702e2e436c63956023f8b9389a4cec364",
+      "decision": [
+        [
+          3,
+          -1,
+          0
+        ],
+        [
+          7,
+          -3,
+          1
+        ]
+      ],
+      "all_ranks": "eb0e7b891e96f12256e66cf3057aafa919e5a2a66d5686ce395ae542964e0419",
+      "actions": [
+        0,
+        0,
+        2,
+        2,
+        0,
+        2,
+        0,
+        1,
+        1,
+        1
+      ],
+      "same_t": false,
+      "same_actions": false
+    },
+    {
+      "layer": "X",
+      "counted": false,
+      "gate": "eligible",
+      "rgb": "dee8595a89bc2e7c7fdd2f56567f7c7a4d320b4dba626f5b4db740baa8df2e64",
+      "decision": [
+        [
+          8,
+          -2,
+          1
+        ],
+        [
+          1,
+          -2,
+          2
+        ]
+      ],
+      "all_ranks": "93ceb14530dc1cf34b46db5e72d5cb0e2db2da6e98be00f3cc172cefa8be0cd9",
+      "actions": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "same_t": false,
+      "same_actions": false
+    }
+  ],
+  "A3": [
+    {
+      "layer": "O",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "7fd6c0a0cb8177e3dcecd7e5e59ec59654b10f7f401c296c2e27d35580e4e253",
+      "decision": [
+        [
+          4,
+          -2,
+          1
+        ],
+        [
+          3,
+          -2,
+          2
+        ]
+      ],
+      "all_ranks": "c2491a5005b7dc6f419be971a29728c6c68577d3b8b24874998266e045740d8f",
+      "actions": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "F",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "7da35e16fe6d17bd31d886b533c9522c2fb5b951d8eef5545ab69ef2c3226291",
+      "decision": [
+        [
+          4,
+          -2,
+          1
+        ],
+        [
+          3,
+          -2,
+          2
+        ]
+      ],
+      "all_ranks": "99d739e1eb82a028c079c4b29dc0eecf896d73b52cd11c6491bab6d46836218a",
+      "actions": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "F",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "bf5068e915de88bde6234817d418a4df8700521ec6e7d93aa259dd10a1b4d98b",
+      "decision": [
+        [
+          4,
+          -2,
+          1
+        ],
+        [
+          3,
+          -2,
+          2
+        ]
+      ],
+      "all_ranks": "ae4e48686f3a8c485934e4cb6a1d1332a1727991e4b702dffa70cefc7f920428",
+      "actions": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "H",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "0264a2b8bbab2c2cf3ff6629fa799bf8fee0d10454ac565b98edd2df60da212c",
+      "decision": [
+        [
+          4,
+          -2,
+          1
+        ],
+        [
+          3,
+          -2,
+          2
+        ]
+      ],
+      "all_ranks": "cd0593c5d2a12022f0ecac64a67a7653c91de5656fa8af25994833a3abc9f638",
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "same_t": true,
+      "same_actions": false
+    },
+    {
+      "layer": "H",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "ae116a337ebfeb1c4d7068ad8cdfd3b63c787c14ee7932b73c06570f8e523950",
+      "decision": [
+        [
+          4,
+          -2,
+          1
+        ],
+        [
+          3,
+          -2,
+          2
+        ]
+      ],
+      "all_ranks": "4281ed41b636be5befdd115eb8d66543226eaa533a47ed98fe4f1ecd5de3d03c",
+      "actions": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "same_t": true,
+      "same_actions": false
+    },
+    {
+      "layer": "X",
+      "counted": false,
+      "gate": "eligible",
+      "rgb": "977d3a714d2407b3d2cc022e061bbff7a32347add20a33867481a41a38e57935",
+      "decision": [
+        [
+          4,
+          -2,
+          0
+        ],
+        [
+          1,
+          -2,
+          1
+        ]
+      ],
+      "all_ranks": "d19415d6b6f9bfaa2b5efed89d658a6b13f29eaf42fb822efdd470fbff39e57b",
+      "actions": [
+        1,
+        0,
+        2,
+        2,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "same_t": false,
+      "same_actions": false
+    },
+    {
+      "layer": "X",
+      "counted": false,
+      "gate": "eligible",
+      "rgb": "3ea9330e7ea83d35293150dd4d55662c9a37850067fc01616b37ce4f1aaffd65",
+      "decision": [
+        [
+          3,
+          -1,
+          0
+        ],
+        [
+          7,
+          -2,
+          1
+        ],
+        [
+          2,
+          -1,
+          2
+        ]
+      ],
+      "all_ranks": "24a7ed8df767770e766c6da8a83628ac749cf9be18f8999f31deeacb25a45039",
+      "actions": [
+        1,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        0,
+        1,
+        1
+      ],
+      "same_t": false,
+      "same_actions": false
+    }
+  ],
+  "K0": [
+    {
+      "layer": "O",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "95f6a35bbda812acc40b0f4fe6f83493de0bdb3d4cb6f67d16236eda1cc01878",
+      "decision": [
+        [
+          1,
+          5,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "c363458522031c8659e72da54f38108b8c9af7454adb5e64fc46954661a5a3b5",
+      "actions": [
+        2,
+        1,
+        0,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        0
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "F",
+      "counted": false,
+      "gate": "no-trigger",
+      "rgb": "9c681f5bb886f08d84290b3601fc202bbed071f973b01ae9a354c7f1f2078210",
+      "decision": [
+        [
+          1,
+          5,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "c363458522031c8659e72da54f38108b8c9af7454adb5e64fc46954661a5a3b5",
+      "actions": [
+        2,
+        1,
+        0,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        0
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "F",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "7172b639ec1cac5d264be684e36a2ca81f6709a7dcbc08d16d65e5ce4bd8ed0a",
+      "decision": [
+        [
+          1,
+          5,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "c363458522031c8659e72da54f38108b8c9af7454adb5e64fc46954661a5a3b5",
+      "actions": [
+        2,
+        1,
+        0,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        0
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "H",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "7992a6a18f4fe34089665300e915f874b2ea48ec624db5a66904d02d673572c4",
+      "decision": [
+        [
+          1,
+          5,
+          0
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "4beeb8677db283fc93dcd6ab59bf0ae620b9b8c8d780b24677e44980d32a1c8e",
+      "actions": [
+        2,
+        1,
+        2,
+        0,
+        2,
+        2,
+        1,
+        2,
+        2,
+        0
+      ],
+      "same_t": false,
+      "same_actions": false
+    },
+    {
+      "layer": "H",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "a68e3fa99aa44dbd1456e50c4a728d2b9de4f63b385d9c3bbf7cc72b1d116481",
+      "decision": [
+        [
+          1,
+          5,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "2e275b139937899e445fd4b684f5ec37087bf843a66904c5a3b5403c62b8d0c7",
+      "actions": [
+        0,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        0
+      ],
+      "same_t": true,
+      "same_actions": false
+    },
+    {
+      "layer": "X",
+      "counted": false,
+      "gate": "no-trigger",
+      "rgb": "c1cf20142ab4b94aee183b38667d5cbbdb9ae616efb09c84099e4d6987272bc4",
+      "decision": [
+        [
+          1,
+          5,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "c363458522031c8659e72da54f38108b8c9af7454adb5e64fc46954661a5a3b5",
+      "actions": [
+        2,
+        1,
+        0,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        0
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "X",
+      "counted": false,
+      "gate": "eligible",
+      "rgb": "7786717848fb8ce23d6787b97170000cbcd0057f042649021783eeec5418e93d",
+      "decision": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          1,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "885827238940c612d28b18c6a3e0837a91eed1fd08855c8ecbbf94d6beb31cdb",
+      "actions": [
+        2,
+        0,
+        1,
+        2,
+        2,
+        2,
+        0,
+        2,
+        2,
+        1
+      ],
+      "same_t": false,
+      "same_actions": false
+    }
+  ],
+  "K1": [
+    {
+      "layer": "O",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "428e690be8769f2333834a7cb777b080318319304aa3a074c8955fa63986fc4b",
+      "decision": [
+        [
+          1,
+          4,
+          0
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          0,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "6c42b9f0f70a1aa67a8ee130a4067ac36380ecafa7f49e4e48166d9f2fba9749",
+      "actions": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "F",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "addb03321d62363451cbe9d4c7208f2afe609f855ff3b191e265ad793489c69a",
+      "decision": [
+        [
+          1,
+          4,
+          0
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          0,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "6c42b9f0f70a1aa67a8ee130a4067ac36380ecafa7f49e4e48166d9f2fba9749",
+      "actions": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "F",
+      "counted": false,
+      "gate": "no-trigger",
+      "rgb": "3825950da44743ca7a5ce7339f07c3e20fe960af2e44344367b6714a3b66d129",
+      "decision": [
+        [
+          1,
+          4,
+          0
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          0,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "6c42b9f0f70a1aa67a8ee130a4067ac36380ecafa7f49e4e48166d9f2fba9749",
+      "actions": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "H",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "936ac14f6a3634977214adb3494ccc1160e77f3fb2c60f20b322cc7a0e4ac5d5",
+      "decision": [
+        [
+          1,
+          4,
+          0
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          0,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "2c107879fa946fb123fedafb540b34492a367ac8be920f9fb0c82a746e05af94",
+      "actions": [
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        2,
+        2,
+        2,
+        0
+      ],
+      "same_t": true,
+      "same_actions": false
+    },
+    {
+      "layer": "H",
+      "counted": false,
+      "gate": "eligible",
+      "rgb": "0eb381cc415232b382b3f71adf56250689a4717b9ce522cc1fadb6e47f8ff5c3",
+      "decision": [
+        [
+          1,
+          4,
+          0
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          0,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "daa27a81bbb7600a02e1c15c2fa2aa464aa39deee26a34f0f6d8bbb5626a097b",
+      "actions": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        0
+      ],
+      "same_t": true,
+      "same_actions": false
+    },
+    {
+      "layer": "X",
+      "counted": false,
+      "gate": "no-trigger",
+      "rgb": "3d75f2200490ff5b1b616f1dba1886aa9c5f311dd07867178fd2fc42d84cc083",
+      "decision": [
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          0,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "06383d3ed09310645f88c5567ffe1dbf05bdfed3192b1504894e3765480980a3",
+      "actions": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        2,
+        2,
+        2
+      ],
+      "same_t": false,
+      "same_actions": false
+    },
+    {
+      "layer": "X",
+      "counted": false,
+      "gate": "no-trigger",
+      "rgb": "83d52d03ec1b1d4197e01ee29361ef3277cfc23ee9d57215f8400d07cdb46baf",
+      "decision": [
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          0,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "06383d3ed09310645f88c5567ffe1dbf05bdfed3192b1504894e3765480980a3",
+      "actions": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        2,
+        2,
+        2
+      ],
+      "same_t": false,
+      "same_actions": false
+    }
+  ],
+  "K2": [
+    {
+      "layer": "O",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "6cbf272362146487658d0dfaeec54f31ac53e0eb980356c2d96d0c6ec60e2961",
+      "decision": [
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          0,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "e5a0b8fb380d7de434535222739ff673968789b4499be08205bc7d16cb56a3ea",
+      "actions": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        0,
+        2,
+        2,
+        0
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "F",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "1362c3778e8cfb50b7ed2553f13e4efe920c494d25ad7564295ddb421f9bfc66",
+      "decision": [
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          0,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "e5a0b8fb380d7de434535222739ff673968789b4499be08205bc7d16cb56a3ea",
+      "actions": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        0,
+        2,
+        2,
+        0
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "F",
+      "counted": false,
+      "gate": "no-trigger",
+      "rgb": "1729b044d00f53fe54afe8c088149bdff7e757dc8c5aaa3851ed6122f236c851",
+      "decision": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "all_ranks": "4b353c67340e6dd6d4cecb66467918c1031b2d6cf4ad27cc19a0a28b7daa954a",
+      "actions": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "same_t": false,
+      "same_actions": false
+    },
+    {
+      "layer": "H",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "78efb8e0979cb74ffec2fe6225fb8f90df91c7336f1c667675805b01dca3d0a0",
+      "decision": [
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          0,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "6a58b554cfe13b72908435fd0d1fdc2434fe3ee5ddedf3295cc20fdca72ac937",
+      "actions": [
+        0,
+        2,
+        2,
+        0,
+        0,
+        2,
+        0,
+        2,
+        2,
+        0
+      ],
+      "same_t": true,
+      "same_actions": false
+    },
+    {
+      "layer": "H",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "8713dedde734413f9164b52bb1382cefb4d73e967e5f5dfeec325a0666f521b2",
+      "decision": [
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          0,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "d275a9606209a5dad11146880c223034af3d60c03059c767bc1530a3adce5b7e",
+      "actions": [
+        2,
+        2,
+        2,
+        2,
+        0,
+        2,
+        0,
+        2,
+        2,
+        0
+      ],
+      "same_t": true,
+      "same_actions": false
+    },
+    {
+      "layer": "X",
+      "counted": false,
+      "gate": "no-trigger",
+      "rgb": "9294d8cb2b1951479cbbedb487df26cfe215b2e554f68dbe48501e9948bd0bd1",
+      "decision": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "all_ranks": "019a4fa8f1f83b53884f47f4e577af5dc1f2d602470885ef6844a8e9f620ab20",
+      "actions": [
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0
+      ],
+      "same_t": false,
+      "same_actions": false
+    },
+    {
+      "layer": "X",
+      "counted": false,
+      "gate": "no-trigger",
+      "rgb": "40c9cf798169db952ed5fbb926fc7feb349e987d700b3fa5d69cef3ec0588867",
+      "decision": [
+        [
+          1,
+          5,
+          0
+        ],
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "56efd440e162c86a875b46f625fe3bb7b70b37ce1a811b20150acaf3b2d7d085",
+      "actions": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        0,
+        1,
+        2,
+        2,
+        1
+      ],
+      "same_t": false,
+      "same_actions": false
+    }
+  ],
+  "K3": [
+    {
+      "layer": "O",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "96fb4e2ce8ef5960adde16e1032b3ebcdba33f0764fb27d003dfaf6343a5051a",
+      "decision": [
+        [
+          1,
+          4,
+          0
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          0,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "6c42b9f0f70a1aa67a8ee130a4067ac36380ecafa7f49e4e48166d9f2fba9749",
+      "actions": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "F",
+      "counted": false,
+      "gate": "no-trigger",
+      "rgb": "844e7c4fd7ba1150da4100f1c67bb073a0b45dd92b4a741bee7b9f15157091d6",
+      "decision": [
+        [
+          1,
+          4,
+          0
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          0,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "6c42b9f0f70a1aa67a8ee130a4067ac36380ecafa7f49e4e48166d9f2fba9749",
+      "actions": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "F",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "eb031d42674ac095523539a0d5e4a91e23a03eb129f35a66427eb0bfbcc5bd3d",
+      "decision": [
+        [
+          1,
+          4,
+          0
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          0,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "6c42b9f0f70a1aa67a8ee130a4067ac36380ecafa7f49e4e48166d9f2fba9749",
+      "actions": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "H",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "7f943a587ed0c9953573dee10369d0699069375e77dcb279362f5f0b3c8d37f7",
+      "decision": [
+        [
+          1,
+          4,
+          0
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          0,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "15147f95b303b765ecc4f0ea21b0f0a206e01ae6d1d8a71a7fb98695e3816dbd",
+      "actions": [
+        0,
+        2,
+        2,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        0
+      ],
+      "same_t": true,
+      "same_actions": false
+    },
+    {
+      "layer": "H",
+      "counted": false,
+      "gate": "no-trigger",
+      "rgb": "0f455e4d26bfce284dda497e8c02feb43ad57e868523fd1bea2dd5aafda63818",
+      "decision": [
+        [
+          1,
+          4,
+          0
+        ],
+        [
+          0,
+          5,
+          1
+        ],
+        [
+          0,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "24f07b532956bc1f7b50e54f20b2d945038997717c1e11974fd1ca957efb1352",
+      "actions": [
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        0,
+        2
+      ],
+      "same_t": false,
+      "same_actions": false
+    },
+    {
+      "layer": "X",
+      "counted": false,
+      "gate": "no-trigger",
+      "rgb": "204d73e2b0281c2471eacb2c937aac3d9dee7ef3654855eedc73d74a777b1c76",
+      "decision": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "all_ranks": "6a2605dbf1d0fa1f5169b3a69609cf254065ceac46533ede8d3df982f7a71ea4",
+      "actions": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0
+      ],
+      "same_t": false,
+      "same_actions": true
+    },
+    {
+      "layer": "X",
+      "counted": false,
+      "gate": "unproven",
+      "rgb": "a49e028864cacdc33d0ddba945a5f7ba3625e34034fe2a691fb7312ffc350a43",
+      "decision": [
+        [
+          1,
+          4,
+          0
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          0,
+          6,
+          2
+        ]
+      ],
+      "all_ranks": "6c42b9f0f70a1aa67a8ee130a4067ac36380ecafa7f49e4e48166d9f2fba9749",
+      "actions": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0
+      ],
+      "same_t": true,
+      "same_actions": true
+    }
+  ],
+  "L0": [
+    {
+      "layer": "O",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "6e8b1baded96b4ec1a590ac41acf7c6d9cf0c5e3e52eddb0ac0fee6600408337",
+      "decision": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          29,
+          0,
+          1
+        ]
+      ],
+      "all_ranks": "8b1f87d8e110ef9fb8425ec141e7b5b1b78cf610ba7586e00e9442a018219a8f",
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "F",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "24de3b18fcc84324a85737c408c5c8baa5ce9c59cd8a6a889d081adaefd4021f",
+      "decision": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          29,
+          0,
+          1
+        ]
+      ],
+      "all_ranks": "36e784460d3d8dbe79093b5d4f580e6f48ae5f9ddeb3483a165af4d01c4f7883",
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "F",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "504aaaf04542e3710da49e2d4e34af629d49b1f910f378bd2852aa60cb51ceb3",
+      "decision": [
+        [
+          24,
+          1,
+          0
+        ],
+        [
+          29,
+          0,
+          1
+        ]
+      ],
+      "all_ranks": "8d7f61ae98d7a9b352aff45583a25e0ab496205ce6b8f9736a3c2f954d771509",
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "same_t": false,
+      "same_actions": true
+    },
+    {
+      "layer": "H",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "15cb8d320c47d22f7bbdc8de56e8f34ab1a3f6c776fb33b0ccbf5540e6cff93d",
+      "decision": [
+        [
+          29,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          1
+        ]
+      ],
+      "all_ranks": "a4048741aa74c8da738a71910bebcacefc0b69eb50e1ef6965d8304d089d90a5",
+      "actions": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "same_t": false,
+      "same_actions": false
+    },
+    {
+      "layer": "H",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "ca0c644bcf02585aa160d4380e7511cc0686f3b36ba8ba5a0db2e7bc2608bbc7",
+      "decision": [
+        [
+          28,
+          0,
+          0
+        ],
+        [
+          23,
+          1,
+          1
+        ]
+      ],
+      "all_ranks": "42d81621937c840840aa4b2450372ef12bc1b882dfe25e0e52d11671524f9698",
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "same_t": false,
+      "same_actions": false
+    },
+    {
+      "layer": "X",
+      "counted": false,
+      "gate": "no-trigger",
+      "rgb": "339134950a82f327ba6796658fc761e966300eaccdf1bc009c54d5b450fa1ca2",
+      "decision": [
+        [
+          27,
+          0,
+          0
+        ],
+        [
+          22,
+          0,
+          1
+        ]
+      ],
+      "all_ranks": "b5a2bfbde83118287a96108bbaf23569c05d9c54026d31acf88b21f9c3ad6604",
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "same_t": false,
+      "same_actions": false
+    },
+    {
+      "layer": "X",
+      "counted": false,
+      "gate": "no-trigger",
+      "rgb": "5f0dccf5f048d9424e9a187442939b6cef379f5eeca256cbbd3ca0ae849d4839",
+      "decision": [
+        [
+          26,
+          0,
+          0
+        ],
+        [
+          31,
+          0,
+          1
+        ]
+      ],
+      "all_ranks": "a449fab78fc75febf0e57d0f559aac9dd05721562636b2905ae85c9b7176ea2c",
+      "actions": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "same_t": false,
+      "same_actions": false
+    }
+  ],
+  "L2": [
+    {
+      "layer": "O",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "a5af18f171b4b5f4be383be654c5eba1fbe0f6ea7a0d785d3e960bc38b5b2880",
+      "decision": [
+        [
+          25,
+          0,
+          0
+        ],
+        [
+          28,
+          0,
+          1
+        ]
+      ],
+      "all_ranks": "e7b08671de13eff148104e3b888930e71d486116a254b269ef8f47fe49a4e1e4",
+      "actions": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "F",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "34ec5273ecc9ffccffe93a5a6b11ba8cead101ed1051bfe52b54bb7609d52821",
+      "decision": [
+        [
+          26,
+          0,
+          0
+        ],
+        [
+          29,
+          0,
+          1
+        ]
+      ],
+      "all_ranks": "5caa92632a5b4b195170a08e5bc2e5f557d1785783abb8b77ee1b2dc49d23b61",
+      "actions": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "same_t": false,
+      "same_actions": true
+    },
+    {
+      "layer": "F",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "a812947fe7df618f9e105bfb1050fdc42261f205717da936d8e3ccc092a39435",
+      "decision": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          27,
+          0,
+          1
+        ]
+      ],
+      "all_ranks": "d8a1a1c159a4c4a0915fdb94f0633469f35da602f74c2a1298e4958b7d311822",
+      "actions": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "same_t": false,
+      "same_actions": false
+    },
+    {
+      "layer": "H",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "1487e727825ef7df32f6037fdb59bb4ec00c30d86af5ac79ba26cb66b7d20462",
+      "decision": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          27,
+          0,
+          1
+        ]
+      ],
+      "all_ranks": "c236d7c83b11bdd9fc28a2fce4ed7bae26cff1b521f371a874ae2e66b18a0514",
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "same_t": false,
+      "same_actions": false
+    },
+    {
+      "layer": "H",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "91facc87d857fff32ddc43fc552ed1f3071e8ad960439d86e7a99118be23a132",
+      "decision": [
+        [
+          27,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          1
+        ]
+      ],
+      "all_ranks": "9d85a16601bb1232392da18e33de6571a2738a5fb41901c34c55c02e8a91a740",
+      "actions": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "same_t": false,
+      "same_actions": false
+    },
+    {
+      "layer": "X",
+      "counted": false,
+      "gate": "no-trigger",
+      "rgb": "c624711e34526c8fcaa731777326b0fd3140900b28354a57413dcf413e257b7c",
+      "decision": [
+        [
+          23,
+          0,
+          0
+        ],
+        [
+          26,
+          0,
+          1
+        ]
+      ],
+      "all_ranks": "d9ed189a029b84d42d6e859baf8cf936e0b9d9f9fa5daeef333a15c23ff7ff6a",
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "same_t": false,
+      "same_actions": false
+    },
+    {
+      "layer": "X",
+      "counted": false,
+      "gate": "eligible",
+      "rgb": "0128e2fa57bfad6ac4d1b9d38bc215c857728758cd76d818cb8f47c2c837e4cf",
+      "decision": [
+        [
+          27,
+          0,
+          0
+        ],
+        [
+          30,
+          0,
+          1
+        ]
+      ],
+      "all_ranks": "3a88110e21f64e39d4bff03df5975a08c66592265b4791098b4d99df0b32f1be",
+      "actions": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "same_t": false,
+      "same_actions": false
+    }
+  ],
+  "L3": [
+    {
+      "layer": "O",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "153f55f5642ebed8c31d0e2a757a1ed2b5045b1f31b06aee3fadff1b5d9cfe87",
+      "decision": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          28,
+          0,
+          1
+        ]
+      ],
+      "all_ranks": "cd60072bc621330428f22ca0e5c5b6657570ceda7b28796ce8aadd17fc42c427",
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "F",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "cf4aafd88fa21fc701071ffec833230e6792a6dae9aec4790365ba588e5934c6",
+      "decision": [
+        [
+          25,
+          0,
+          0
+        ],
+        [
+          29,
+          0,
+          1
+        ]
+      ],
+      "all_ranks": "de9d685edc4d661c6543807a1e24a5f12c148b1b5d717da6950f403e3923386b",
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "same_t": false,
+      "same_actions": true
+    },
+    {
+      "layer": "F",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "244b46f7725745d3414ea75e3550fb1b6d4060db8abb5d7625b9ff8e3558f083",
+      "decision": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          28,
+          0,
+          1
+        ]
+      ],
+      "all_ranks": "7596292d4c2363eea7563f2b3d90bd68fc0807695f5b3b6d79f976c592b72c87",
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "same_t": true,
+      "same_actions": true
+    },
+    {
+      "layer": "H",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "09ef09b8a84f998c92af44ea64edc2f822313283367f7a2f38dcb559e28d42e5",
+      "decision": [
+        [
+          28,
+          0,
+          0
+        ],
+        [
+          23,
+          2,
+          1
+        ]
+      ],
+      "all_ranks": "59cd9a46c700800201f30b7dee14fa4e861e73e261a3eda997ab3fdc24c2520c",
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "same_t": false,
+      "same_actions": false
+    },
+    {
+      "layer": "H",
+      "counted": true,
+      "gate": "eligible",
+      "rgb": "61e013bf041703aa5bd6e257e568d15ce5ff5d641a685b365e508b422a393148",
+      "decision": [
+        [
+          29,
+          0,
+          0
+        ],
+        [
+          25,
+          0,
+          1
+        ]
+      ],
+      "all_ranks": "77a88aa70384625a02c3065b19f50142336381ba9380198308c8b44eb7cd14af",
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "same_t": false,
+      "same_actions": false
+    },
+    {
+      "layer": "X",
+      "counted": false,
+      "gate": "eligible",
+      "rgb": "ea352373efcb38dd5f98244d0914d2502d3578359c667a0ce8deff28100c2238",
+      "decision": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          25,
+          0,
+          1
+        ]
+      ],
+      "all_ranks": "b90c773a6a1b89a791d7d39700a8218a9d6582568dfd31724886f8539568024f",
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "same_t": false,
+      "same_actions": false
+    },
+    {
+      "layer": "X",
+      "counted": false,
+      "gate": "eligible",
+      "rgb": "66e9c1dc6c75eec10d555863dccc8efb107728d44d7fb7df6ee8508d4ac65072",
+      "decision": [
+        [
+          24,
+          0,
+          0
+        ],
+        [
+          24,
+          0,
+          1
+        ]
+      ],
+      "all_ranks": "d461ef9c875672e76d17fd11b086c866ff202c67346617930354f6bbc298d8bc",
+      "actions": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "same_t": false,
+      "same_actions": false
+    }
+  ]
+}

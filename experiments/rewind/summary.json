@@ -1,0 +1,2668 @@
+{
+  "rows": {
+    "A0": {
+      "arm": "C",
+      "entries": 8,
+      "seconds": 248.82,
+      "charged": 20,
+      "pairs": 8,
+      "legal": 8,
+      "outcomes": {
+        "wl": 6,
+        "ww": 2
+      },
+      "episodes": 20,
+      "steps": 200,
+      "triggers": 6,
+      "first_id": 1,
+      "first_sec": 67.99,
+      "unsolvable": 0,
+      "single": 6,
+      "attempts": 4,
+      "resumed": 4,
+      "rescued": 4,
+      "rescued_inputs": 4,
+      "tested_claim": 1,
+      "tested_point": 1,
+      "successful_point": 1,
+      "possible_at_point": true,
+      "claimed": 1,
+      "claim_id": 4,
+      "gate": "valid",
+      "numeric": 1,
+      "stable": 1,
+      "excluded": 0,
+      "confirmed": 1,
+      "review": {
+        "alias": "C",
+        "mechanism": "m2",
+        "pairs": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "status": "stable"
+      }
+    },
+    "A1": {
+      "arm": "B",
+      "entries": 10,
+      "seconds": 250.93,
+      "charged": 20,
+      "pairs": 8,
+      "legal": 8,
+      "outcomes": {
+        "wl": 5,
+        "ww": 2,
+        "ll": 1
+      },
+      "episodes": 20,
+      "steps": 200,
+      "triggers": 5,
+      "first_id": 1,
+      "first_sec": 50.05,
+      "unsolvable": 0,
+      "single": 5,
+      "attempts": 4,
+      "resumed": 4,
+      "rescued": 3,
+      "rescued_inputs": 3,
+      "tested_claim": 1,
+      "tested_point": 1,
+      "successful_point": 1,
+      "possible_at_point": true,
+      "claimed": 1,
+      "claim_id": 3,
+      "gate": "valid",
+      "numeric": 1,
+      "stable": 1,
+      "excluded": 0,
+      "confirmed": 1,
+      "review": {
+        "alias": "D",
+        "mechanism": "m1",
+        "pairs": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "status": "stable"
+      }
+    },
+    "A2": {
+      "arm": "B",
+      "entries": 8,
+      "seconds": 511.32,
+      "charged": 20,
+      "pairs": 7,
+      "legal": 7,
+      "outcomes": {
+        "wl": 6,
+        "ww": 1
+      },
+      "episodes": 20,
+      "steps": 200,
+      "triggers": 6,
+      "first_id": 1,
+      "first_sec": 167.55,
+      "unsolvable": 0,
+      "single": 6,
+      "attempts": 6,
+      "resumed": 6,
+      "rescued": 4,
+      "rescued_inputs": 4,
+      "tested_claim": 2,
+      "tested_point": 1,
+      "successful_point": 1,
+      "possible_at_point": true,
+      "claimed": 1,
+      "claim_id": 1,
+      "gate": "valid",
+      "numeric": 1,
+      "stable": 1,
+      "excluded": 0,
+      "confirmed": 1,
+      "review": {
+        "alias": "B",
+        "mechanism": "m1",
+        "pairs": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "status": "stable"
+      }
+    },
+    "A3": {
+      "arm": "C",
+      "entries": 10,
+      "seconds": 539.03,
+      "charged": 20,
+      "pairs": 8,
+      "legal": 8,
+      "outcomes": {
+        "wl": 5,
+        "ll": 1,
+        "ww": 2
+      },
+      "episodes": 20,
+      "steps": 200,
+      "triggers": 5,
+      "first_id": 1,
+      "first_sec": 104.29,
+      "unsolvable": 0,
+      "single": 5,
+      "attempts": 4,
+      "resumed": 4,
+      "rescued": 3,
+      "rescued_inputs": 3,
+      "tested_claim": 1,
+      "tested_point": 1,
+      "successful_point": 1,
+      "possible_at_point": true,
+      "claimed": 1,
+      "claim_id": 8,
+      "gate": "valid",
+      "numeric": 1,
+      "stable": 1,
+      "excluded": 0,
+      "confirmed": 1,
+      "review": {
+        "alias": "A",
+        "mechanism": "m1",
+        "pairs": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "status": "stable"
+      }
+    },
+    "K0": {
+      "arm": "B",
+      "entries": 9,
+      "seconds": 316.74,
+      "charged": 20,
+      "pairs": 7,
+      "legal": 7,
+      "outcomes": {
+        "wl": 4,
+        "ww": 3
+      },
+      "episodes": 20,
+      "steps": 200,
+      "triggers": 4,
+      "first_id": 1,
+      "first_sec": 141.7,
+      "unsolvable": 0,
+      "single": 4,
+      "attempts": 6,
+      "resumed": 6,
+      "rescued": 4,
+      "rescued_inputs": 4,
+      "tested_claim": 2,
+      "tested_point": 2,
+      "successful_point": 1,
+      "possible_at_point": true,
+      "claimed": 1,
+      "claim_id": 2,
+      "gate": "valid",
+      "numeric": 1,
+      "stable": 1,
+      "excluded": 0,
+      "confirmed": 1,
+      "review": {
+        "alias": "A",
+        "mechanism": "m1",
+        "pairs": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "status": "stable"
+      }
+    },
+    "K1": {
+      "arm": "C",
+      "entries": 8,
+      "seconds": 264.02,
+      "charged": 20,
+      "pairs": 8,
+      "legal": 8,
+      "outcomes": {
+        "wl": 6,
+        "ww": 2
+      },
+      "episodes": 20,
+      "steps": 200,
+      "triggers": 6,
+      "first_id": 1,
+      "first_sec": 84.41,
+      "unsolvable": 0,
+      "single": 6,
+      "attempts": 4,
+      "resumed": 4,
+      "rescued": 3,
+      "rescued_inputs": 2,
+      "tested_claim": 1,
+      "tested_point": 1,
+      "successful_point": 1,
+      "possible_at_point": true,
+      "claimed": 1,
+      "claim_id": 8,
+      "gate": "valid",
+      "numeric": 1,
+      "stable": 1,
+      "excluded": 0,
+      "confirmed": 1,
+      "review": {
+        "alias": "D",
+        "mechanism": "m1",
+        "pairs": [
+          0,
+          1,
+          3
+        ],
+        "status": "stable"
+      }
+    },
+    "K2": {
+      "arm": "C",
+      "entries": 8,
+      "seconds": 663.04,
+      "charged": 20,
+      "pairs": 7,
+      "legal": 7,
+      "outcomes": {
+        "wl": 6,
+        "ww": 1
+      },
+      "episodes": 20,
+      "steps": 200,
+      "triggers": 6,
+      "first_id": 1,
+      "first_sec": 105.81,
+      "unsolvable": 0,
+      "single": 6,
+      "attempts": 6,
+      "resumed": 6,
+      "rescued": 4,
+      "rescued_inputs": 3,
+      "tested_claim": 3,
+      "tested_point": 2,
+      "successful_point": 1,
+      "possible_at_point": true,
+      "claimed": 1,
+      "claim_id": 5,
+      "gate": "valid",
+      "numeric": 1,
+      "stable": 1,
+      "excluded": 0,
+      "confirmed": 1,
+      "review": {
+        "alias": "C",
+        "mechanism": "m2",
+        "pairs": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "status": "stable"
+      }
+    },
+    "K3": {
+      "arm": "B",
+      "entries": 7,
+      "seconds": 305.49,
+      "charged": 20,
+      "pairs": 8,
+      "legal": 8,
+      "outcomes": {
+        "wl": 4,
+        "ww": 4
+      },
+      "episodes": 20,
+      "steps": 200,
+      "triggers": 4,
+      "first_id": 1,
+      "first_sec": 80.52,
+      "unsolvable": 0,
+      "single": 4,
+      "attempts": 4,
+      "resumed": 4,
+      "rescued": 4,
+      "rescued_inputs": 3,
+      "tested_claim": 2,
+      "tested_point": 2,
+      "successful_point": 2,
+      "possible_at_point": true,
+      "claimed": 1,
+      "claim_id": 1,
+      "gate": "valid",
+      "numeric": 1,
+      "stable": 1,
+      "excluded": 0,
+      "confirmed": 1,
+      "review": {
+        "alias": "B",
+        "mechanism": "m1",
+        "pairs": [
+          0,
+          2,
+          3
+        ],
+        "status": "stable"
+      }
+    },
+    "L0": {
+      "arm": "B",
+      "entries": 8,
+      "seconds": 416.09,
+      "charged": 20,
+      "pairs": 8,
+      "legal": 8,
+      "outcomes": {
+        "wl": 6,
+        "ll": 1,
+        "ww": 1
+      },
+      "episodes": 20,
+      "steps": 200,
+      "triggers": 6,
+      "first_id": 1,
+      "first_sec": 133.89,
+      "unsolvable": 0,
+      "single": 6,
+      "attempts": 4,
+      "resumed": 4,
+      "rescued": 4,
+      "rescued_inputs": 4,
+      "tested_claim": 1,
+      "tested_point": 1,
+      "successful_point": 1,
+      "possible_at_point": true,
+      "claimed": 1,
+      "claim_id": 8,
+      "gate": "valid",
+      "numeric": 1,
+      "stable": 1,
+      "excluded": 0,
+      "confirmed": 1,
+      "review": {
+        "alias": "C",
+        "mechanism": "m2",
+        "pairs": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "status": "stable"
+      }
+    },
+    "L1": {
+      "arm": "C",
+      "entries": 8,
+      "seconds": 386.39,
+      "charged": 20,
+      "pairs": 7,
+      "legal": 7,
+      "outcomes": {
+        "wl": 6,
+        "ww": 1
+      },
+      "episodes": 20,
+      "steps": 200,
+      "triggers": 6,
+      "first_id": 1,
+      "first_sec": 80.5,
+      "unsolvable": 0,
+      "single": 6,
+      "attempts": 6,
+      "resumed": 6,
+      "rescued": 5,
+      "rescued_inputs": 5,
+      "tested_claim": 0,
+      "tested_point": 0,
+      "successful_point": 0,
+      "possible_at_point": null,
+      "claimed": 0,
+      "claim_id": null,
+      "gate": "missing",
+      "numeric": 0,
+      "stable": 0,
+      "excluded": 0,
+      "confirmed": null,
+      "review": {}
+    },
+    "L2": {
+      "arm": "B",
+      "entries": 10,
+      "seconds": 647.55,
+      "charged": 20,
+      "pairs": 7,
+      "legal": 7,
+      "outcomes": {
+        "wl": 7
+      },
+      "episodes": 20,
+      "steps": 200,
+      "triggers": 7,
+      "first_id": 1,
+      "first_sec": 60.71,
+      "unsolvable": 0,
+      "single": 6,
+      "attempts": 6,
+      "resumed": 6,
+      "rescued": 5,
+      "rescued_inputs": 5,
+      "tested_claim": 1,
+      "tested_point": 1,
+      "successful_point": 1,
+      "possible_at_point": true,
+      "claimed": 1,
+      "claim_id": 6,
+      "gate": "valid",
+      "numeric": 1,
+      "stable": 1,
+      "excluded": 0,
+      "confirmed": 1,
+      "review": {
+        "alias": "A",
+        "mechanism": "m1",
+        "pairs": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "status": "stable"
+      }
+    },
+    "L3": {
+      "arm": "C",
+      "entries": 9,
+      "seconds": 767.53,
+      "charged": 20,
+      "pairs": 7,
+      "legal": 7,
+      "outcomes": {
+        "wl": 7
+      },
+      "episodes": 20,
+      "steps": 199,
+      "triggers": 7,
+      "first_id": 1,
+      "first_sec": 100.1,
+      "unsolvable": 0,
+      "single": 5,
+      "attempts": 6,
+      "resumed": 6,
+      "rescued": 5,
+      "rescued_inputs": 5,
+      "tested_claim": 1,
+      "tested_point": 1,
+      "successful_point": 1,
+      "possible_at_point": true,
+      "claimed": 1,
+      "claim_id": 1,
+      "gate": "valid",
+      "numeric": 1,
+      "stable": 1,
+      "excluded": 0,
+      "confirmed": 1,
+      "review": {
+        "alias": "B",
+        "mechanism": "m1",
+        "pairs": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "status": "stable"
+      }
+    }
+  },
+  "contrast": {
+    "missing": 1,
+    "missing_bounds": [
+      -0.16666666666666666,
+      0
+    ],
+    "scenarios": [
+      {
+        "task": {
+          "A": {
+            "pairs": [
+              0,
+              0
+            ],
+            "mean": 0
+          },
+          "K": {
+            "pairs": [
+              0,
+              0
+            ],
+            "mean": 0
+          },
+          "L": {
+            "pairs": [
+              -1,
+              0
+            ],
+            "mean": -0.5
+          }
+        },
+        "mean": -0.16666666666666666,
+        "leave_one_task_out": {
+          "A": -0.25,
+          "K": -0.25,
+          "L": 0
+        },
+        "missing": 0,
+        "missing_bounds": [
+          -0.16666666666666666,
+          -0.16666666666666666
+        ],
+        "null_sums": {
+          "-1": 32,
+          "1": 32
+        },
+        "two_sided": 1.0,
+        "permutations": 64,
+        "assigned": {
+          "L1": 0
+        }
+      },
+      {
+        "task": {
+          "A": {
+            "pairs": [
+              0,
+              0
+            ],
+            "mean": 0
+          },
+          "K": {
+            "pairs": [
+              0,
+              0
+            ],
+            "mean": 0
+          },
+          "L": {
+            "pairs": [
+              0,
+              0
+            ],
+            "mean": 0
+          }
+        },
+        "mean": 0,
+        "leave_one_task_out": {
+          "A": 0,
+          "K": 0,
+          "L": 0
+        },
+        "missing": 0,
+        "missing_bounds": [
+          0,
+          0
+        ],
+        "null_sums": {
+          "0": 64
+        },
+        "two_sided": 1.0,
+        "permutations": 64,
+        "assigned": {
+          "L1": 1
+        }
+      }
+    ],
+    "complete_pairs": 5,
+    "complete_differences": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "complete_mean": 0
+  },
+  "totals": {
+    "B": {
+      "charged": 120,
+      "pairs": 45,
+      "legal": 45,
+      "episodes": 120,
+      "steps": 1200,
+      "triggers": 32,
+      "unsolvable": 0,
+      "single": 31,
+      "attempts": 30,
+      "resumed": 30,
+      "rescued": 24,
+      "rescued_inputs": 23,
+      "tested_claim": 9,
+      "tested_point": 8,
+      "successful_point": 7,
+      "claimed": 6,
+      "numeric": 6,
+      "stable": 6,
+      "excluded": 0,
+      "confirmed": 6,
+      "seconds": 2448.12,
+      "missing": 0,
+      "users": 6
+    },
+    "C": {
+      "charged": 120,
+      "pairs": 45,
+      "legal": 45,
+      "episodes": 120,
+      "steps": 1199,
+      "triggers": 36,
+      "unsolvable": 0,
+      "single": 34,
+      "attempts": 30,
+      "resumed": 30,
+      "rescued": 24,
+      "rescued_inputs": 22,
+      "tested_claim": 7,
+      "tested_point": 6,
+      "successful_point": 5,
+      "claimed": 5,
+      "numeric": 5,
+      "stable": 5,
+      "excluded": 0,
+      "confirmed": 5,
+      "seconds": 2868.83,
+      "missing": 1,
+      "users": 6
+    }
+  },
+  "pools": {
+    "A": {
+      "F": 82,
+      "H": 23,
+      "X": 200,
+      "duplicate": 19
+    },
+    "K": {
+      "F": 76,
+      "H": 72,
+      "X": 158,
+      "duplicate": 18
+    },
+    "L": {
+      "F": 69,
+      "H": 58,
+      "X": 106,
+      "duplicate": 10
+    }
+  },
+  "layers": {
+    "A": {
+      "O": {
+        "n": 4,
+        "eligible": 4,
+        "counted": 4,
+        "wl": 4
+      },
+      "F": {
+        "n": 8,
+        "eligible": 8,
+        "counted": 8,
+        "wl": 8
+      },
+      "H": {
+        "n": 8,
+        "eligible": 7,
+        "counted": 7,
+        "wl": 7,
+        "fresh_decisions": 4,
+        "no-trigger": 1,
+        "ww": 1
+      },
+      "X": {
+        "n": 8,
+        "no-trigger": 4,
+        "counted": 0,
+        "ww": 4,
+        "fresh_decisions": 12,
+        "eligible": 4,
+        "wl": 4
+      }
+    },
+    "K": {
+      "O": {
+        "n": 4,
+        "eligible": 4,
+        "counted": 4,
+        "wl": 4
+      },
+      "F": {
+        "n": 8,
+        "no-trigger": 4,
+        "counted": 4,
+        "ww": 4,
+        "eligible": 4,
+        "wl": 4
+      },
+      "H": {
+        "n": 8,
+        "eligible": 7,
+        "counted": 6,
+        "wl": 7,
+        "fresh_decisions": 11,
+        "no-trigger": 1,
+        "ww": 1
+      },
+      "X": {
+        "n": 8,
+        "no-trigger": 6,
+        "counted": 0,
+        "ll": 4,
+        "fresh_decisions": 10,
+        "eligible": 1,
+        "wl": 1,
+        "ww": 3,
+        "unproven": 1
+      }
+    },
+    "L": {
+      "O": {
+        "n": 3,
+        "eligible": 3,
+        "counted": 3,
+        "wl": 3
+      },
+      "F": {
+        "n": 6,
+        "eligible": 6,
+        "counted": 6,
+        "wl": 6,
+        "fresh_decisions": 1
+      },
+      "H": {
+        "n": 6,
+        "eligible": 6,
+        "counted": 6,
+        "wl": 6,
+        "fresh_decisions": 3
+      },
+      "X": {
+        "n": 6,
+        "no-trigger": 3,
+        "counted": 0,
+        "ww": 2,
+        "ll": 1,
+        "fresh_decisions": 3,
+        "eligible": 3,
+        "wl": 3
+      }
+    }
+  },
+  "dev": {
+    "A": {
+      "rgb": 62,
+      "actions": 30
+    },
+    "K": {
+      "rgb": 55,
+      "actions": 27
+    },
+    "L": {
+      "rgb": 58,
+      "actions": 8
+    }
+  },
+  "confirmation": {
+    "A0": {
+      "pairs": [
+        {
+          "layer": "O",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            0,
+            1,
+            2,
+            3,
+            6,
+            4,
+            9,
+            5,
+            5,
+            0
+          ]
+        },
+        {
+          "layer": "F",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            0,
+            1,
+            2,
+            3,
+            6,
+            4,
+            9,
+            5,
+            6,
+            0
+          ]
+        },
+        {
+          "layer": "F",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            0,
+            3,
+            2,
+            3,
+            6,
+            4,
+            9,
+            5,
+            5,
+            0
+          ]
+        },
+        {
+          "layer": "H",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            0,
+            1,
+            2,
+            6,
+            6,
+            4,
+            9,
+            5,
+            5,
+            0
+          ]
+        },
+        {
+          "layer": "H",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            0,
+            1,
+            2,
+            3,
+            6,
+            4,
+            9,
+            6,
+            5,
+            0
+          ]
+        },
+        {
+          "layer": "X",
+          "outcomes": [
+            "won",
+            "won",
+            "won",
+            "won"
+          ],
+          "status": "no-trigger",
+          "counted": false,
+          "b": [
+            6,
+            1,
+            2,
+            3,
+            6,
+            4,
+            9,
+            5,
+            5,
+            0
+          ]
+        },
+        {
+          "layer": "X",
+          "outcomes": [
+            "won",
+            "won",
+            "won",
+            "won"
+          ],
+          "status": "no-trigger",
+          "counted": false,
+          "b": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            4,
+            9,
+            5,
+            5,
+            0
+          ]
+        }
+      ],
+      "failed_side_paths": 5
+    },
+    "A1": {
+      "pairs": [
+        {
+          "layer": "O",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            0,
+            0,
+            4,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "layer": "F",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            0,
+            0,
+            4,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            3
+          ]
+        },
+        {
+          "layer": "F",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            0,
+            1,
+            4,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "layer": "H",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            0,
+            5,
+            4,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "layer": "H",
+          "outcomes": [
+            "won",
+            "won",
+            "won",
+            "won"
+          ],
+          "status": "no-trigger",
+          "counted": false,
+          "b": [
+            0,
+            0,
+            4,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            5
+          ]
+        },
+        {
+          "layer": "X",
+          "outcomes": [
+            "won",
+            "won",
+            "won",
+            "won"
+          ],
+          "status": "no-trigger",
+          "counted": false,
+          "b": [
+            0,
+            0,
+            4,
+            0,
+            0,
+            8,
+            0,
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "layer": "X",
+          "outcomes": [
+            "won",
+            "won",
+            "won",
+            "won"
+          ],
+          "status": "no-trigger",
+          "counted": false,
+          "b": [
+            0,
+            0,
+            4,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "failed_side_paths": 5
+    },
+    "A2": {
+      "pairs": [
+        {
+          "layer": "O",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            2,
+            2,
+            4,
+            0,
+            8,
+            0,
+            0,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "layer": "F",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            2,
+            2,
+            4,
+            0,
+            8,
+            1,
+            0,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "layer": "F",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            2,
+            2,
+            4,
+            0,
+            8,
+            0,
+            7,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "layer": "H",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            2,
+            2,
+            4,
+            0,
+            8,
+            0,
+            0,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "layer": "H",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            2,
+            2,
+            4,
+            0,
+            8,
+            0,
+            0,
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "layer": "X",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": false,
+          "b": [
+            2,
+            2,
+            4,
+            0,
+            8,
+            0,
+            0,
+            2,
+            4,
+            2
+          ]
+        },
+        {
+          "layer": "X",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": false,
+          "b": [
+            2,
+            2,
+            4,
+            0,
+            8,
+            0,
+            0,
+            2,
+            8,
+            2
+          ]
+        }
+      ],
+      "failed_side_paths": 4
+    },
+    "A3": {
+      "pairs": [
+        {
+          "layer": "O",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            1,
+            1,
+            5,
+            5,
+            0,
+            9,
+            1,
+            6,
+            3,
+            1
+          ]
+        },
+        {
+          "layer": "F",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            1,
+            1,
+            4,
+            5,
+            0,
+            9,
+            1,
+            6,
+            3,
+            1
+          ]
+        },
+        {
+          "layer": "F",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            1,
+            1,
+            5,
+            5,
+            0,
+            9,
+            1,
+            6,
+            3,
+            3
+          ]
+        },
+        {
+          "layer": "H",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            1,
+            1,
+            5,
+            5,
+            6,
+            9,
+            1,
+            6,
+            3,
+            1
+          ]
+        },
+        {
+          "layer": "H",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            1,
+            1,
+            5,
+            5,
+            2,
+            9,
+            1,
+            6,
+            3,
+            1
+          ]
+        },
+        {
+          "layer": "X",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": false,
+          "b": [
+            1,
+            9,
+            5,
+            5,
+            0,
+            9,
+            1,
+            6,
+            3,
+            1
+          ]
+        },
+        {
+          "layer": "X",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": false,
+          "b": [
+            1,
+            1,
+            5,
+            1,
+            0,
+            9,
+            1,
+            6,
+            3,
+            1
+          ]
+        }
+      ],
+      "failed_side_paths": 5
+    },
+    "K0": {
+      "pairs": [
+        {
+          "layer": "O",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            0,
+            8,
+            4,
+            4,
+            4,
+            4,
+            7,
+            9,
+            2,
+            8
+          ]
+        },
+        {
+          "layer": "F",
+          "outcomes": [
+            "won",
+            "won",
+            "won",
+            "won"
+          ],
+          "status": "no-trigger",
+          "counted": false,
+          "b": [
+            0,
+            8,
+            4,
+            4,
+            4,
+            4,
+            2,
+            9,
+            2,
+            8
+          ]
+        },
+        {
+          "layer": "F",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            0,
+            8,
+            4,
+            4,
+            9,
+            4,
+            7,
+            9,
+            2,
+            8
+          ]
+        },
+        {
+          "layer": "H",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            0,
+            8,
+            8,
+            4,
+            4,
+            4,
+            7,
+            9,
+            2,
+            8
+          ]
+        },
+        {
+          "layer": "H",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            4,
+            8,
+            4,
+            4,
+            4,
+            4,
+            7,
+            9,
+            2,
+            8
+          ]
+        },
+        {
+          "layer": "X",
+          "outcomes": [
+            "lost",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "no-trigger",
+          "counted": false,
+          "b": [
+            0,
+            8,
+            4,
+            4,
+            4,
+            4,
+            7,
+            9,
+            2,
+            6
+          ]
+        },
+        {
+          "layer": "X",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": false,
+          "b": [
+            6,
+            8,
+            4,
+            4,
+            4,
+            4,
+            7,
+            9,
+            2,
+            8
+          ]
+        }
+      ],
+      "failed_side_paths": 4
+    },
+    "K1": {
+      "pairs": [
+        {
+          "layer": "O",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            7,
+            0,
+            1,
+            3,
+            0,
+            1,
+            9,
+            0,
+            1,
+            9
+          ]
+        },
+        {
+          "layer": "F",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            7,
+            5,
+            1,
+            3,
+            0,
+            1,
+            9,
+            0,
+            1,
+            9
+          ]
+        },
+        {
+          "layer": "F",
+          "outcomes": [
+            "won",
+            "won",
+            "won",
+            "won"
+          ],
+          "status": "no-trigger",
+          "counted": false,
+          "b": [
+            7,
+            0,
+            1,
+            3,
+            0,
+            1,
+            4,
+            0,
+            1,
+            9
+          ]
+        },
+        {
+          "layer": "H",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            7,
+            0,
+            2,
+            3,
+            0,
+            1,
+            9,
+            0,
+            1,
+            9
+          ]
+        },
+        {
+          "layer": "H",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": false,
+          "b": [
+            7,
+            4,
+            1,
+            3,
+            0,
+            1,
+            9,
+            0,
+            1,
+            9
+          ]
+        },
+        {
+          "layer": "X",
+          "outcomes": [
+            "lost",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "no-trigger",
+          "counted": false,
+          "b": [
+            7,
+            0,
+            1,
+            3,
+            0,
+            1,
+            9,
+            8,
+            1,
+            9
+          ]
+        },
+        {
+          "layer": "X",
+          "outcomes": [
+            "won",
+            "won",
+            "won",
+            "won"
+          ],
+          "status": "no-trigger",
+          "counted": false,
+          "b": [
+            7,
+            0,
+            1,
+            3,
+            0,
+            1,
+            9,
+            3,
+            1,
+            9
+          ]
+        }
+      ],
+      "failed_side_paths": 4
+    },
+    "K2": {
+      "pairs": [
+        {
+          "layer": "O",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            3,
+            4,
+            1,
+            0,
+            7,
+            1,
+            8,
+            1,
+            1,
+            7
+          ]
+        },
+        {
+          "layer": "F",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            3,
+            4,
+            6,
+            0,
+            7,
+            1,
+            8,
+            1,
+            1,
+            7
+          ]
+        },
+        {
+          "layer": "F",
+          "outcomes": [
+            "won",
+            "won",
+            "won",
+            "won"
+          ],
+          "status": "no-trigger",
+          "counted": false,
+          "b": [
+            3,
+            4,
+            1,
+            0,
+            7,
+            1,
+            6,
+            1,
+            1,
+            7
+          ]
+        },
+        {
+          "layer": "H",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            3,
+            1,
+            1,
+            0,
+            7,
+            1,
+            8,
+            1,
+            1,
+            7
+          ]
+        },
+        {
+          "layer": "H",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            0,
+            4,
+            1,
+            0,
+            7,
+            1,
+            8,
+            1,
+            1,
+            7
+          ]
+        },
+        {
+          "layer": "X",
+          "outcomes": [
+            "won",
+            "won",
+            "won",
+            "won"
+          ],
+          "status": "no-trigger",
+          "counted": false,
+          "b": [
+            3,
+            4,
+            1,
+            8,
+            7,
+            1,
+            8,
+            1,
+            1,
+            7
+          ]
+        },
+        {
+          "layer": "X",
+          "outcomes": [
+            "lost",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "no-trigger",
+          "counted": false,
+          "b": [
+            3,
+            4,
+            9,
+            0,
+            7,
+            1,
+            8,
+            1,
+            1,
+            7
+          ]
+        }
+      ],
+      "failed_side_paths": 6
+    },
+    "K3": {
+      "pairs": [
+        {
+          "layer": "O",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            7,
+            0,
+            1,
+            8,
+            0,
+            1,
+            4,
+            0,
+            1,
+            9
+          ]
+        },
+        {
+          "layer": "F",
+          "outcomes": [
+            "won",
+            "won",
+            "won",
+            "won"
+          ],
+          "status": "no-trigger",
+          "counted": false,
+          "b": [
+            2,
+            0,
+            1,
+            8,
+            0,
+            1,
+            4,
+            0,
+            1,
+            9
+          ]
+        },
+        {
+          "layer": "F",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            7,
+            0,
+            1,
+            8,
+            0,
+            1,
+            4,
+            0,
+            6,
+            9
+          ]
+        },
+        {
+          "layer": "H",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            7,
+            7,
+            1,
+            8,
+            0,
+            1,
+            4,
+            0,
+            1,
+            9
+          ]
+        },
+        {
+          "layer": "H",
+          "outcomes": [
+            "won",
+            "won",
+            "won",
+            "won"
+          ],
+          "status": "no-trigger",
+          "counted": false,
+          "b": [
+            7,
+            0,
+            1,
+            8,
+            0,
+            8,
+            4,
+            0,
+            1,
+            9
+          ]
+        },
+        {
+          "layer": "X",
+          "outcomes": [
+            "won",
+            "won",
+            "won",
+            "won"
+          ],
+          "status": "no-trigger",
+          "counted": false,
+          "b": [
+            7,
+            0,
+            1,
+            8,
+            0,
+            1,
+            5,
+            0,
+            1,
+            9
+          ]
+        },
+        {
+          "layer": "X",
+          "outcomes": [
+            "lost",
+            "lost",
+            "lost",
+            "lost"
+          ],
+          "status": "unproven",
+          "counted": false,
+          "b": [
+            7,
+            0,
+            1,
+            8,
+            0,
+            1,
+            4,
+            0,
+            1,
+            7
+          ]
+        }
+      ],
+      "failed_side_paths": 3
+    },
+    "L0": {
+      "pairs": [
+        {
+          "layer": "O",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            5,
+            6,
+            6,
+            6,
+            6,
+            8,
+            5,
+            9,
+            9,
+            4
+          ]
+        },
+        {
+          "layer": "F",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            0,
+            6,
+            6,
+            6,
+            6,
+            8,
+            5,
+            9,
+            9,
+            4
+          ]
+        },
+        {
+          "layer": "F",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            5,
+            6,
+            6,
+            6,
+            6,
+            8,
+            2,
+            9,
+            9,
+            4
+          ]
+        },
+        {
+          "layer": "H",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            5,
+            6,
+            6,
+            2,
+            6,
+            8,
+            5,
+            9,
+            9,
+            4
+          ]
+        },
+        {
+          "layer": "H",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            5,
+            6,
+            6,
+            6,
+            6,
+            8,
+            0,
+            9,
+            9,
+            4
+          ]
+        },
+        {
+          "layer": "X",
+          "outcomes": [
+            "won",
+            "won",
+            "won",
+            "won"
+          ],
+          "status": "no-trigger",
+          "counted": false,
+          "b": [
+            5,
+            6,
+            6,
+            6,
+            6,
+            8,
+            5,
+            0,
+            9,
+            4
+          ]
+        },
+        {
+          "layer": "X",
+          "outcomes": [
+            "lost",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "no-trigger",
+          "counted": false,
+          "b": [
+            5,
+            6,
+            6,
+            3,
+            6,
+            8,
+            5,
+            9,
+            9,
+            4
+          ]
+        }
+      ],
+      "failed_side_paths": 4
+    },
+    "L2": {
+      "pairs": [
+        {
+          "layer": "O",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            4,
+            1,
+            0,
+            0,
+            2,
+            0,
+            3,
+            4,
+            1,
+            4
+          ]
+        },
+        {
+          "layer": "F",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            4,
+            1,
+            7,
+            0,
+            2,
+            0,
+            3,
+            4,
+            1,
+            4
+          ]
+        },
+        {
+          "layer": "F",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            4,
+            1,
+            0,
+            0,
+            2,
+            0,
+            3,
+            4,
+            0,
+            4
+          ]
+        },
+        {
+          "layer": "H",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            7,
+            1,
+            0,
+            0,
+            2,
+            0,
+            3,
+            4,
+            1,
+            4
+          ]
+        },
+        {
+          "layer": "H",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            4,
+            1,
+            0,
+            0,
+            0,
+            0,
+            3,
+            4,
+            1,
+            4
+          ]
+        },
+        {
+          "layer": "X",
+          "outcomes": [
+            "won",
+            "won",
+            "won",
+            "won"
+          ],
+          "status": "no-trigger",
+          "counted": false,
+          "b": [
+            0,
+            1,
+            0,
+            0,
+            2,
+            0,
+            3,
+            4,
+            1,
+            4
+          ]
+        },
+        {
+          "layer": "X",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": false,
+          "b": [
+            4,
+            1,
+            0,
+            7,
+            2,
+            0,
+            3,
+            4,
+            1,
+            4
+          ]
+        }
+      ],
+      "failed_side_paths": 5
+    },
+    "L3": {
+      "pairs": [
+        {
+          "layer": "O",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            3,
+            4,
+            4,
+            0,
+            4
+          ]
+        },
+        {
+          "layer": "F",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            2,
+            2,
+            8,
+            2,
+            1,
+            3,
+            4,
+            4,
+            0,
+            4
+          ]
+        },
+        {
+          "layer": "F",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            2,
+            2,
+            2,
+            2,
+            0,
+            3,
+            4,
+            4,
+            0,
+            4
+          ]
+        },
+        {
+          "layer": "H",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            3,
+            1,
+            4,
+            0,
+            4
+          ]
+        },
+        {
+          "layer": "H",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": true,
+          "b": [
+            2,
+            2,
+            2,
+            6,
+            1,
+            3,
+            4,
+            4,
+            0,
+            4
+          ]
+        },
+        {
+          "layer": "X",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": false,
+          "b": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            3,
+            4,
+            1,
+            0,
+            4
+          ]
+        },
+        {
+          "layer": "X",
+          "outcomes": [
+            "won",
+            "lost",
+            "won",
+            "won"
+          ],
+          "status": "eligible",
+          "counted": false,
+          "b": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            3,
+            4,
+            5,
+            0,
+            4
+          ]
+        }
+      ],
+      "failed_side_paths": 4
+    }
+  },
+  "cost": {
+    "screen_runs": 844,
+    "screen_actions": 5757,
+    "confirmation_episodes": 616,
+    "confirmation_steps": 6160
+  }
+}
