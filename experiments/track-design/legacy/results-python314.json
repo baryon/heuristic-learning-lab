@@ -1,0 +1,488 @@
+{
+  "controls": {
+    "controls-v0": {
+      "clear": [
+        "pass",
+        849
+      ],
+      "barrier": [
+        "contact",
+        142
+      ],
+      "veer": [
+        "outside",
+        102
+      ],
+      "wait": [
+        "timeout",
+        3000
+      ]
+    },
+    "controls": {
+      "clear": [
+        "pass",
+        849
+      ],
+      "barrier": [
+        "contact",
+        142
+      ],
+      "veer": [
+        "outside",
+        102
+      ],
+      "wait": [
+        "timeout",
+        3000
+      ]
+    }
+  },
+  "public": {
+    "G0": {
+      "scope": "core",
+      "candidate": {
+        "outcomes": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "steps": [
+          1000,
+          1000,
+          1000
+        ],
+        "distinct_commands": 1,
+        "max_xy_m": 9.937779876656633e-14,
+        "delta_ms": 0,
+        "stable": true,
+        "distinct_rgb": 1,
+        "distinct_poses": 2,
+        "nearest_mm": 108.7253
+      },
+      "witness": {
+        "outcomes": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "steps": [
+          1204,
+          1204,
+          1204
+        ],
+        "distinct_commands": 1,
+        "max_xy_m": 0.0,
+        "delta_ms": 0,
+        "stable": true,
+        "distinct_rgb": 1,
+        "distinct_poses": 1,
+        "nearest_mm": 108.9693
+      }
+    },
+    "G1": {
+      "scope": "core",
+      "candidate": {
+        "outcomes": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "steps": [
+          1207,
+          1207,
+          1207
+        ],
+        "distinct_commands": 1,
+        "max_xy_m": 0.0,
+        "delta_ms": 0,
+        "stable": true,
+        "distinct_rgb": 1,
+        "distinct_poses": 1,
+        "nearest_mm": 82.0801
+      },
+      "witness": {
+        "outcomes": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "steps": [
+          1451,
+          1451,
+          1451
+        ],
+        "distinct_commands": 1,
+        "max_xy_m": 3.8909317787439016e-14,
+        "delta_ms": 0,
+        "stable": true,
+        "distinct_rgb": 1,
+        "distinct_poses": 2,
+        "nearest_mm": 85.105
+      }
+    },
+    "G2": {
+      "scope": "extra",
+      "candidate": {
+        "outcomes": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "steps": [
+          951,
+          951,
+          951
+        ],
+        "distinct_commands": 1,
+        "max_xy_m": 0.0,
+        "delta_ms": 0,
+        "stable": true,
+        "distinct_rgb": 1,
+        "distinct_poses": 1,
+        "nearest_mm": 74.7943
+      },
+      "witness": {
+        "outcomes": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "steps": [
+          1137,
+          1137,
+          1137
+        ],
+        "distinct_commands": 1,
+        "max_xy_m": 0.0,
+        "delta_ms": 0,
+        "stable": true,
+        "distinct_rgb": 1,
+        "distinct_poses": 1,
+        "nearest_mm": 56.3048
+      }
+    },
+    "G53": {
+      "scope": "core",
+      "candidate": {
+        "outcomes": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "steps": [
+          1173,
+          1173,
+          1173
+        ],
+        "distinct_commands": 1,
+        "max_xy_m": 0.0,
+        "delta_ms": 0,
+        "stable": true,
+        "distinct_rgb": 1,
+        "distinct_poses": 1,
+        "nearest_mm": 83.2126
+      },
+      "witness": {
+        "outcomes": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "steps": [
+          1409,
+          1409,
+          1409
+        ],
+        "distinct_commands": 1,
+        "max_xy_m": 0.0,
+        "delta_ms": 0,
+        "stable": true,
+        "distinct_rgb": 1,
+        "distinct_poses": 1,
+        "nearest_mm": 84.9509
+      }
+    },
+    "G97": {
+      "scope": "extra",
+      "candidate": {
+        "outcomes": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "steps": [
+          961,
+          961,
+          961
+        ],
+        "distinct_commands": 1,
+        "max_xy_m": 0.0,
+        "delta_ms": 0,
+        "stable": true,
+        "distinct_rgb": 1,
+        "distinct_poses": 1,
+        "nearest_mm": 59.1276
+      },
+      "witness": {
+        "outcomes": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "steps": [
+          1165,
+          1165,
+          1165
+        ],
+        "distinct_commands": 1,
+        "max_xy_m": 0.0,
+        "delta_ms": 0,
+        "stable": true,
+        "distinct_rgb": 1,
+        "distinct_poses": 1,
+        "nearest_mm": 58.553
+      }
+    },
+    "V0": {
+      "scope": "core",
+      "candidate": {
+        "outcomes": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "steps": [
+          1223,
+          1223,
+          1223
+        ],
+        "distinct_commands": 1,
+        "max_xy_m": 0.0,
+        "delta_ms": 0,
+        "stable": true,
+        "distinct_rgb": 1,
+        "distinct_poses": 1,
+        "nearest_mm": null
+      },
+      "witness": {
+        "outcomes": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "steps": [
+          1445,
+          1445,
+          1445
+        ],
+        "distinct_commands": 1,
+        "max_xy_m": 2.3349088262831477e-14,
+        "delta_ms": 0,
+        "stable": true,
+        "distinct_rgb": 1,
+        "distinct_poses": 2,
+        "nearest_mm": null
+      }
+    },
+    "V1": {
+      "scope": "core",
+      "candidate": {
+        "outcomes": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "steps": [
+          1163,
+          1163,
+          1163
+        ],
+        "distinct_commands": 1,
+        "max_xy_m": 9.748160651163996e-13,
+        "delta_ms": 0,
+        "stable": true,
+        "distinct_rgb": 1,
+        "distinct_poses": 2,
+        "nearest_mm": null
+      },
+      "witness": {
+        "outcomes": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "steps": [
+          1368,
+          1368,
+          1368
+        ],
+        "distinct_commands": 1,
+        "max_xy_m": 0.0,
+        "delta_ms": 0,
+        "stable": true,
+        "distinct_rgb": 1,
+        "distinct_poses": 1,
+        "nearest_mm": null
+      }
+    },
+    "V2": {
+      "scope": "extra",
+      "candidate": {
+        "outcomes": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "steps": [
+          1244,
+          1244,
+          1244
+        ],
+        "distinct_commands": 1,
+        "max_xy_m": 0.0,
+        "delta_ms": 0,
+        "stable": true,
+        "distinct_rgb": 1,
+        "distinct_poses": 1,
+        "nearest_mm": null
+      },
+      "witness": {
+        "outcomes": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "steps": [
+          1470,
+          1470,
+          1470
+        ],
+        "distinct_commands": 1,
+        "max_xy_m": 0.0,
+        "delta_ms": 0,
+        "stable": true,
+        "distinct_rgb": 1,
+        "distinct_poses": 1,
+        "nearest_mm": null
+      }
+    },
+    "V53": {
+      "scope": "core",
+      "candidate": {
+        "outcomes": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "steps": [
+          1205,
+          1205,
+          1205
+        ],
+        "distinct_commands": 1,
+        "max_xy_m": 0.0,
+        "delta_ms": 0,
+        "stable": true,
+        "distinct_rgb": 1,
+        "distinct_poses": 1,
+        "nearest_mm": null
+      },
+      "witness": {
+        "outcomes": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "steps": [
+          1442,
+          1442,
+          1442
+        ],
+        "distinct_commands": 1,
+        "max_xy_m": 0.0,
+        "delta_ms": 0,
+        "stable": true,
+        "distinct_rgb": 1,
+        "distinct_poses": 1,
+        "nearest_mm": null
+      }
+    },
+    "V97": {
+      "scope": "extra",
+      "candidate": {
+        "outcomes": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "steps": [
+          1264,
+          1264,
+          1264
+        ],
+        "distinct_commands": 1,
+        "max_xy_m": 0.0,
+        "delta_ms": 0,
+        "stable": true,
+        "distinct_rgb": 1,
+        "distinct_poses": 1,
+        "nearest_mm": null
+      },
+      "witness": {
+        "outcomes": [
+          "pass",
+          "pass",
+          "pass"
+        ],
+        "steps": [
+          1497,
+          1497,
+          1497
+        ],
+        "distinct_commands": 1,
+        "max_xy_m": 0.0,
+        "delta_ms": 0,
+        "stable": true,
+        "distinct_rgb": 1,
+        "distinct_poses": 1,
+        "nearest_mm": null
+      }
+    }
+  },
+  "summary": {
+    "records": 60,
+    "outcomes": {
+      "pass": 60
+    },
+    "frames": 15009,
+    "steps": 74937,
+    "bytes": 11695227,
+    "seconds": 115.11967873945832,
+    "stats": {
+      "wall_s": [
+        1.913046,
+        2.053657
+      ],
+      "raw": [
+        14234413.5,
+        17189239
+      ],
+      "compressed": [
+        505645.0,
+        758683
+      ],
+      "setup_s": [
+        0.013241,
+        0.017266
+      ],
+      "archive_s": [
+        0.012652,
+        0.118409
+      ]
+    },
+    "frame_stats": [
+      243.5,
+      294
+    ]
+  }
+}

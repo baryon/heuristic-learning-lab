@@ -52,7 +52,7 @@
           1000
         ],
         "distinct_commands": 1,
-        "max_xy_m": 9.937779876656631e-14,
+        "max_xy_m": 9.93777987666e-14,
         "delta_ms": 0,
         "stable": true,
         "distinct_rgb": 1,
@@ -112,7 +112,7 @@
           1451
         ],
         "distinct_commands": 1,
-        "max_xy_m": 3.8909317787439016e-14,
+        "max_xy_m": 3.89093177874e-14,
         "delta_ms": 0,
         "stable": true,
         "distinct_rgb": 1,
@@ -276,7 +276,7 @@
           1445
         ],
         "distinct_commands": 1,
-        "max_xy_m": 2.3349088262831477e-14,
+        "max_xy_m": 2.33490882628e-14,
         "delta_ms": 0,
         "stable": true,
         "distinct_rgb": 1,
@@ -298,7 +298,7 @@
           1163
         ],
         "distinct_commands": 1,
-        "max_xy_m": 9.748160651163996e-13,
+        "max_xy_m": 9.74816065116e-13,
         "delta_ms": 0,
         "stable": true,
         "distinct_rgb": 1,

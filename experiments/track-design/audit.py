@@ -164,7 +164,7 @@ def batch(project,template,public):
                 commands={tuple(tuple(json.loads(line)[2:4]) for line in t["actions.jsonl"].splitlines())
                           for t in tapes}
                 gap=group[0]["gap"]
-                row[driver]=dict(outcomes=outcomes,steps=steps,distinct_commands=len(commands),max_xy_m=drift,
+                row[driver]=dict(outcomes=outcomes,steps=steps,distinct_commands=len(commands),max_xy_m=float(format(drift,".12g")),
                     delta_ms=20*(max(steps)-min(steps)),stable=len(set(outcomes))==1 and max(steps)-min(steps)<=5,
                     distinct_rgb=len({g["files"]["rgb.raw"] for g in group}),
                     distinct_poses=len({g["files"]["ticks.jsonl"] for g in group}),
