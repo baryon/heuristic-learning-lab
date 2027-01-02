@@ -1,0 +1,16 @@
+2350 scored Webots runs in HL05 and HL06
+HL01   colours, finish /72         24  72
+HL02   stripes, finish /48         36  48
+HL03   counter, robust /80         48  80
+HL03   past, robust /348           348  345
+HL04–5 history, robust /572        569  572
+Recovered: N13A, N13B, N13C
+HL06   frames in replay log        207932
+HL06   stock, finish & robust /24  24  24
+HL06   narrow, finish & robust /24 24  24
+HL06   camera, finish & robust /24 24  11
+HL05   one post, finish /24        0
+HL06   one post, finish /24        24
+HL06   two posts, finish /8        0
+Z00    block  pass     8.00189 m
+Z00    double contact  6.47549 m
