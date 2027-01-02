@@ -4,7 +4,13 @@
 
 [T45 主持人任务书](../prompts/Codex_T45.md) · [T38–T44 审计](audits/T38-T44/README.md) · [T38 原始任务书](../prompts/Codex_T38.md) · [T36–T37 审计与复核](audits/T36-T37/README.md) · [T36 原始任务书](../prompts/Codex_Adaptive_Skill.md) · [T30–T35 审计](audits/T30-T35/heuristic-learning-review-T30-T35.md)
 
-## T45 先检验开发者会不会自己造测试
+## 当前交付设计
+
+[两层 Skill](executable-skills.zh-CN.md) 将开发方式和运行依赖分别记录。运行时有纯代码、模型决策、混合三种路线。小模型也可仅在开发时帮助筛选候选，交付时移除。若执行程序仍使用拟合权重，依旧登记学习参数。当前已复核三条打包路径，辅助预测器的开发收益仍需专门比较。
+
+[开发入口](../.agents/skills/develop-executable-skill/SKILL.md) · [验收方法](../experiments/skill-delivery/README.md) · [最新审计](audits/T45-Webots/README.md) · [Webots 第三阶段](../prompts/Codex_Webots_Stage3.md)
+
+## T45 已完成 · 开发者会不会自己造测试？
 
 在开发阶段，Codex 能改写程序，也能改进用来检验程序的测试。若开发者始终只看现成失败，某条没有执行过的路径就可能一直没有反馈。T45 先固定程序，把设计新测试本身作为可检验的能力。
 
@@ -16,7 +22,7 @@
 
 A 先封存发现，再允许修复。公开失败转入回归集，修复收益另用未见样本检验。开发者仍可选择纯代码、小参数模型或混合实现，运行时不得调用大模型。若没有触发新失败，报告实际尝试范围，不能推断所有有效输入都已覆盖。
 
-下文保留 T36–T38 的选型研究设计。新轮次的顺序、对照和验收以 [T45 任务书](../prompts/Codex_T45.md) 为准。
+下文保留 T36–T38 的选型研究设计。T45 的顺序、对照和验收见 [原始任务书](../prompts/Codex_T45.md) 和 [实际结果](47-fieldtests.zh-CN.md)。
 
 ## 如何区分选型和反馈的效果？
 
