@@ -1,0 +1,32 @@
+{
+  "purpose": "public packaging checks only",
+  "package": "play-rivet-shuttle",
+  "policy_sha256": "de19ffd74a053386df7d0a3f23788affe9f6947dd9a32f2638af2d2244b62a40",
+  "version": "t47-reference",
+  "route": "code",
+  "weights": {
+    "parameters": 0,
+    "bytes": 0
+  },
+  "task": {
+    "task.json": "270467411aa110d9378473a497b095baa31893c5f29e743e7d48bb7bfc1c4661",
+    "judge.py": "f8685831972d28307a242954f7590196ca097c8300678e077ac6e3b5c6367d6e"
+  },
+  "development_predictor_report_sha256": null,
+  "seed": 0,
+  "manifest_sha256": "c2ee755382e88a13f76b4cde95b051a5ac7a1048ea1df05aa936fec7f663da85",
+  "standard": {
+    "matched": 3,
+    "wins": 3,
+    "worker_modes": [
+      "seccomp"
+    ]
+  },
+  "stress": {
+    "matched": 3,
+    "wins": 3,
+    "worker_modes": [
+      "seccomp"
+    ]
+  }
+}

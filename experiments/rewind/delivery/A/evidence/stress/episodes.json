@@ -1,0 +1,69 @@
+{
+  "variant": "stress",
+  "policy": "de19ffd74a053386df7d0a3f23788affe9f6947dd9a32f2638af2d2244b62a40",
+  "results": [
+    {
+      "seed": 0,
+      "case": "6902435187",
+      "status": "won",
+      "score": 11,
+      "steps": 10,
+      "trace": "12613cfadd09791ed2c9ccab16659573492add4c18fdd1021a36710b453db523",
+      "mode": "seccomp",
+      "latency_us": [
+        197,
+        108,
+        81,
+        50,
+        39,
+        28,
+        23,
+        20,
+        19,
+        18
+      ]
+    },
+    {
+      "seed": 1,
+      "case": "2140357986",
+      "status": "won",
+      "score": 16,
+      "steps": 10,
+      "trace": "2e664f8b0b322df50b194c54ba6ea332bdd38193b1f8c7354d60876190b3aee2",
+      "mode": "seccomp",
+      "latency_us": [
+        205,
+        111,
+        81,
+        59,
+        32,
+        22,
+        20,
+        17,
+        16,
+        15
+      ]
+    },
+    {
+      "seed": 2,
+      "case": "0182764395",
+      "status": "won",
+      "score": 15,
+      "steps": 10,
+      "trace": "df627d7dae7fee1fc0bdabab2df3891d777c93b8ed1211189393f14d39a16dac",
+      "mode": "seccomp",
+      "latency_us": [
+        173,
+        101,
+        68,
+        52,
+        38,
+        25,
+        25,
+        21,
+        17,
+        16
+      ]
+    }
+  ]
+}

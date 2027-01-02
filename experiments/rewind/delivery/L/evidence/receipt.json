@@ -1,0 +1,32 @@
+{
+  "purpose": "public packaging checks only",
+  "package": "play-gutter-tabs",
+  "policy_sha256": "931487aa7aceefbbff177b83d261e6857f01df4d454248f48acc399c1a49419b",
+  "version": "t47-reference",
+  "route": "code",
+  "weights": {
+    "parameters": 0,
+    "bytes": 0
+  },
+  "task": {
+    "task.json": "8d823754ae7810712712f0d73139afc42074e1ab2fe05c7bb2367b3e5c730a54",
+    "judge.py": "07d783ec344adbd6579c187190359ef0270afd87013a1ebd12efbd5b288a350d"
+  },
+  "development_predictor_report_sha256": null,
+  "seed": 0,
+  "manifest_sha256": "baf4fdf81bf5381485b7fa220a5aa105e12dedfc6be655c26ba78750fdf876c0",
+  "standard": {
+    "matched": 3,
+    "wins": 3,
+    "worker_modes": [
+      "seccomp"
+    ]
+  },
+  "stress": {
+    "matched": 3,
+    "wins": 3,
+    "worker_modes": [
+      "seccomp"
+    ]
+  }
+}

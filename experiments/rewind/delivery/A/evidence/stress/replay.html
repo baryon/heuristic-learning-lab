@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>回放 · 观测与行动</title>
+<style>
+*{box-sizing:border-box}body{margin:4vh auto;padding:0 4vw;max-width:1250px;background:#101d29;color:#f3f6f6;font:16px/1.6 system-ui,sans-serif}
+main,nav{display:flex;gap:14px;flex-wrap:wrap}article{flex:1 1 250px;background:#1c2c3c;padding:18px;border-radius:14px}
+h1{font-size:26px}h2{font-size:17px;margin:0 0 10px}p{color:#c6d5df;margin:.6em 0}
+button,select{padding:7px 14px;border:none;background:#2e4358;color:white;font:inherit;border-radius:7px;cursor:pointer}
+#toggle{background:#8ce6c4;color:#102a32}canvas{width:100%;image-rendering:pixelated;border-radius:5px}
+input{width:100%;accent-color:#8ce6c4;margin:18px 0}strong{color:#8ce6c4;overflow-wrap:anywhere}#diff{color:#ffd785}
+</style>
+<h1 id="title"></h1><p id="legend"></p>
+<nav><select id="episode" aria-label="选择开局"></select><button id="prev">上一步</button><button id="toggle">播放</button><button id="next">下一步</button>
+<select id="speed" aria-label="速度"><option value="900">1×</option><option value="450">2×</option><option value="180">5×</option></select>
+<span id="count"></span><span id="diff"></span></nav>
+<input type="range" id="step" min="0" value="0" aria-label="步数">
+<main></main>
+<script>
+const [info,episodes]=[{"id": "rivet-shuttle", "title": "\u4e09\u5e26\u94c6\u63a5\u53f0", "width": 4, "height": 3, "limit": 10, "rules": "\u6bcf\u62cd\u9009\u4e00\u5e26\uff0c\u6309\u4ece\u5de6\u5230\u53f3\u7684\u987a\u5e8f\u94c6\u4e00\u4ef6\u3002\u94c6\u5934\u4ece0\u53f7\u6a21\u4f4d\u5f00\u59cb\uff0c\u6309\u6a21\u4f4d\u8ddd\u79bb\u8017\u80fd\uff0c\u6362\u5e26\u53e6\u80171\uff0c\u9009\u7a7a\u5e26\u53ea\u8017\u62cd\u3002\u7b2c10\u62cd\u7ed3\u675f\u81ea\u52a8\u79fb\u52309\u53f7\u6a21\u4f4d\u3002\u88c5\u9f50\u5341\u4ef6\u4e14\u603b\u8017\u80fd\u4e0d\u8d85\u8fc732\u5373\u80dc\u3002", "legend": "\u524d\u4e09\u6392\u5206\u522b\u4e3a0\u30011\u30012\u53f7\u6599\u5e26\uff0c\u957f\u5ea64\u30013\u30013\u3002\u5de5\u4ef6\u4e3a(25\u00d7\u6a21\u4f4d,160,255)\uff0c\u7a7a\u4f4d\u4e3a\u9ed1\u3002\u7b2c2\u6392\u672b\u683c\u4e3a(25\u00d7\u5934\u4f4d,80\u00d7\u5e26\u7801,25\u00d7\u62cd\u6570)\uff0c\u5e26\u7801\u4e3a\u4e0a\u6b21\u7528\u5e26\u7f16\u53f7\u52a01\uff0c\u672a\u7528\u5e26\u4e3a0\u3002\u7b2c3\u6392\u672b\u683c\u4e3a(2\u00d7\u8017\u80fd,25\u00d7\u4ef6\u6570,\u72b6\u6001\u7801)\uff0c\u8fdb\u884c\u3001\u80dc\u3001\u8d1f\u4f9d\u6b21\u4e3a80\u3001255\u30010\u3002"}, [{"t47-reference": [{"seed": 0, "case": "6902435187", "status": "won", "score": 11, "steps": 10, "trace": "12613cfadd09791ed2c9ccab16659573492add4c18fdd1021a36710b453db523", "mode": "seccomp"}, [["lqD/4aD/AKD/MqD/ZKD/S6D/faD/AAAAGaD/yKD/r6D/AABQ", 2, "\u5148\u90092\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1132\u70b9"], ["lqD/4aD/AKD/MqD/ZKD/S6D/faD/GfAZAAAAyKD/r6D/AhlQ", 0, "\u5148\u90090\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1131\u70b9"], ["AAAA4aD/AKD/MqD/ZKD/S6D/faD/llAyAAAAyKD/r6D/DjJQ", 0, "\u5148\u90090\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1125\u70b9"], ["AAAAAAAAAKD/MqD/ZKD/S6D/faD/4VBLAAAAyKD/r6D/FEtQ", 2, "\u5148\u90092\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1122\u70b9"], ["AAAAAAAAAKD/MqD/ZKD/S6D/faD/yPBkAAAAAAAAr6D/GGRQ", 2, "\u5148\u90092\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1120\u70b9"], ["AAAAAAAAAKD/MqD/ZKD/S6D/faD/r/B9AAAAAAAAAAAAGn1Q", 1, "\u5148\u90091\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1119\u70b9"], ["AAAAAAAAAKD/MqD/AAAAS6D/faD/ZKCWAAAAAAAAAAAAIpZQ", 0, "\u5148\u90090\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1115\u70b9"], ["AAAAAAAAAAAAMqD/AAAAS6D/faD/AFCvAAAAAAAAAAAALK9Q", 0, "\u5148\u90090\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1110\u70b9"], ["AAAAAAAAAAAAAAAAAAAAS6D/faD/MlDIAAAAAAAAAAAAMMhQ", 1, "\u5148\u90091\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c118\u70b9"], ["AAAAAAAAAAAAAAAAAAAAAAAAfaD/S6DhAAAAAAAAAAAANOFQ", 1, "\u5148\u90091\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c116\u70b9"]]]}, {"t47-reference": [{"seed": 1, "case": "2140357986", "status": "won", "score": 16, "steps": 10, "trace": "2e664f8b0b322df50b194c54ba6ea332bdd38193b1f8c7354d60876190b3aee2", "mode": "seccomp"}, [["MqD/GaD/ZKD/AKD/S6D/faD/r6D/AAAA4aD/yKD/lqD/AABQ", 0, "\u5148\u90090\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1127\u70b9"], ["AAAAGaD/ZKD/AKD/S6D/faD/r6D/MlAZ4aD/yKD/lqD/BBlQ", 0, "\u5148\u90090\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1125\u70b9"], ["AAAAAAAAZKD/AKD/S6D/faD/r6D/GVAy4aD/yKD/lqD/BjJQ", 0, "\u5148\u90090\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1124\u70b9"], ["AAAAAAAAAAAAAKD/S6D/faD/r6D/ZFBL4aD/yKD/lqD/DEtQ", 0, "\u5148\u90090\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1121\u70b9"], ["AAAAAAAAAAAAAAAAS6D/faD/r6D/AFBk4aD/yKD/lqD/FGRQ", 1, "\u5148\u90091\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1117\u70b9"], ["AAAAAAAAAAAAAAAAAAAAfaD/r6D/S6B94aD/yKD/lqD/HH1Q", 1, "\u5148\u90091\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1113\u70b9"], ["AAAAAAAAAAAAAAAAAAAAAAAAr6D/faCW4aD/yKD/lqD/IJZQ", 1, "\u5148\u90091\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1111\u70b9"], ["AAAAAAAAAAAAAAAAAAAAAAAAAAAAr6Cv4aD/yKD/lqD/JK9Q", 2, "\u5148\u90092\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c119\u70b9"], ["AAAAAAAAAAAAAAAAAAAAAAAAAAAA4fDIAAAAyKD/lqD/KshQ", 2, "\u5148\u90092\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c116\u70b9"], ["AAAAAAAAAAAAAAAAAAAAAAAAAAAAyPDhAAAAAAAAlqD/LOFQ", 2, "\u5148\u90092\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c115\u70b9"]]]}, {"t47-reference": [{"seed": 2, "case": "0182764395", "status": "won", "score": 15, "steps": 10, "trace": "df627d7dae7fee1fc0bdabab2df3891d777c93b8ed1211189393f14d39a16dac", "mode": "seccomp"}, [["AKD/GaD/yKD/MqD/r6D/lqD/ZKD/AAAAS6D/4aD/faD/AABQ", 0, "\u5148\u90090\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1128\u70b9"], ["AAAAGaD/yKD/MqD/r6D/lqD/ZKD/AFAZS6D/4aD/faD/ABlQ", 0, "\u5148\u90090\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1128\u70b9"], ["AAAAAAAAyKD/MqD/r6D/lqD/ZKD/GVAyS6D/4aD/faD/AjJQ", 2, "\u5148\u90092\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1127\u70b9"], ["AAAAAAAAyKD/MqD/r6D/lqD/ZKD/S/BLAAAA4aD/faD/CEtQ", 2, "\u5148\u90092\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1124\u70b9"], ["AAAAAAAAyKD/MqD/r6D/lqD/ZKD/4fBkAAAAAAAAfaD/FGRQ", 0, "\u5148\u90090\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1118\u70b9"], ["AAAAAAAAAAAAMqD/r6D/lqD/ZKD/yFB9AAAAAAAAfaD/GH1Q", 1, "\u5148\u90091\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1116\u70b9"], ["AAAAAAAAAAAAMqD/AAAAlqD/ZKD/r6CWAAAAAAAAfaD/HJZQ", 1, "\u5148\u90091\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1114\u70b9"], ["AAAAAAAAAAAAMqD/AAAAAAAAZKD/lqCvAAAAAAAAfaD/Hq9Q", 1, "\u5148\u90091\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1113\u70b9"], ["AAAAAAAAAAAAMqD/AAAAAAAAAAAAZKDIAAAAAAAAfaD/IshQ", 0, "\u5148\u90090\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c1111\u70b9"], ["AAAAAAAAAAAAAAAAAAAAAAAAAAAAMlDhAAAAAAAAfaD/KOFQ", 2, "\u5148\u90092\u53f7\u5e26\uff0c\u88c5\u9f50\u5e76\u79fb\u5230\u51fa\u53e3\u8fd8\u9700\u6700\u5c118\u70b9"]]]}]];
+const $=id=>document.getElementById(id);
+$('title').textContent=info.title+' · 行动前画面';
+$('legend').textContent=info.legend;
+episodes.forEach((_,i)=>$('episode').add(new Option('第 '+(i+1)+' 局',i)));
+let timer, series;
+function render(){
+  const t=+$('step').value;
+  $('count').textContent=(t+1)+' / '+(1+Number($('step').max));
+  const main=document.querySelector('main');
+  main.replaceChildren();
+  for(const [name,[result,frames]] of Object.entries(series)){
+    const box=document.createElement('article');
+    main.append(box);
+    function line(tag,text){
+      const node=document.createElement(tag);
+      node.textContent=text;
+      box.append(node);
+    }
+    line('h2',name+' · '+result.status+' · '+result.score+' 分 · '+result.steps+' 步');
+    const [data,action,why]=frames[Math.min(t,frames.length-1)]||[null,null,'无有效观测'];
+    if(data){
+      const canvas=document.createElement('canvas');
+      canvas.width=info.width;
+      canvas.height=info.height;
+      const ctx=canvas.getContext('2d'), image=ctx.createImageData(info.width,info.height);
+      const raw=atob(data);
+      for(let i=0,j=0;i<raw.length;i+=3,j+=4)
+        image.data.set([raw.charCodeAt(i),raw.charCodeAt(i+1),raw.charCodeAt(i+2),255],j);
+      ctx.putImageData(image,0,0);
+      box.append(canvas);
+    }
+    line('strong',t>=frames.length?'已结束 · 最后一帧':'动作 '+JSON.stringify(action));
+    line('p',why);
+  }
+}
+function stop(){clearInterval(timer);timer=null;$('toggle').textContent='播放'}
+function move(n){$('step').value=+$('step').value+n;render();if($('step').value===$('step').max)stop()}
+function select(){
+  stop();
+  series=episodes[$('episode').value];
+  const paths=Object.values(series).map(pair=>pair[1]);
+  $('step').max=Math.max(1,...paths.map(p=>p.length))-1;
+  $('step').value=0;
+  $('diff').textContent='';
+  if(paths.length>1){
+    const index=paths[0].findIndex((f,i)=>paths.some(p=>JSON.stringify(p[i]?.[1])!==JSON.stringify(f[1])));
+    $('diff').textContent=index<0?'动作一致':'首次分歧在第 '+(index+1)+' 步';
+  }
+  render();
+}
+$('episode').onchange=select;
+$('step').oninput=render;
+$('prev').onclick=()=>move(-1);
+$('next').onclick=()=>move(1);
+$('toggle').onclick=()=>{
+  if(timer)return stop();
+  if($('step').value===$('step').max)$('step').value=0;
+  render();$('toggle').textContent='暂停';
+  timer=setInterval(()=>move(1),+$('speed').value);
+};
+$('speed').onchange=()=>{if(timer){stop();$('toggle').click()}};
+select();
+</script>
+</html>

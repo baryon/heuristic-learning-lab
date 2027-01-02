@@ -1,0 +1,69 @@
+{
+  "variant": "stress",
+  "policy": "931487aa7aceefbbff177b83d261e6857f01df4d454248f48acc399c1a49419b",
+  "results": [
+    {
+      "seed": 0,
+      "case": "gutter-tabs-0566677844",
+      "status": "won",
+      "score": 10,
+      "steps": 10,
+      "trace": "cd6c6b912f9c6217013e3102c8e02ffc576f71ee904c1511783a113c61b1167c",
+      "mode": "seccomp",
+      "latency_us": [
+        68,
+        35,
+        23,
+        17,
+        15,
+        14,
+        13,
+        13,
+        13,
+        13
+      ]
+    },
+    {
+      "seed": 1,
+      "case": "gutter-tabs-1162777394",
+      "status": "won",
+      "score": 10,
+      "steps": 10,
+      "trace": "a4c4e1970bfedb3ca0c446a1fc44665d6064b00c2f51d9fae9e1115c664efbf5",
+      "mode": "seccomp",
+      "latency_us": [
+        107,
+        70,
+        76,
+        35,
+        20,
+        19,
+        17,
+        16,
+        17,
+        16
+      ]
+    },
+    {
+      "seed": 2,
+      "case": "gutter-tabs-0511234499",
+      "status": "won",
+      "score": 10,
+      "steps": 10,
+      "trace": "84ca586af33c9ce2f6376290408cde891302ae0f2bcb6793e5289cf136fdfcd1",
+      "mode": "seccomp",
+      "latency_us": [
+        73,
+        38,
+        27,
+        22,
+        21,
+        17,
+        16,
+        14,
+        13,
+        13
+      ]
+    }
+  ]
+}

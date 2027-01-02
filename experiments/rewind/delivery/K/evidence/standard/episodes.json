@@ -1,0 +1,69 @@
+{
+  "variant": "standard",
+  "policy": "798fe38d146a7af84b9f40359fa6ac45cc51b83b9137642e0390963412d1033e",
+  "results": [
+    {
+      "seed": 0,
+      "case": "shadow-stands-6604876475",
+      "status": "lost",
+      "score": 13,
+      "steps": 10,
+      "trace": "c38ebcd4df13e43caca33dfc4fae90fb12d16bb40693b365d0324eb27ea5d604",
+      "mode": "seccomp",
+      "latency_us": [
+        97,
+        52,
+        50,
+        91,
+        43,
+        25,
+        17,
+        19,
+        30,
+        18
+      ]
+    },
+    {
+      "seed": 1,
+      "case": "shadow-stands-2914177763",
+      "status": "won",
+      "score": 14,
+      "steps": 10,
+      "trace": "30a3be0c6ba08667115e17886b8c61e45250f675148b71035f5898a7836c814a",
+      "mode": "seccomp",
+      "latency_us": [
+        142,
+        78,
+        22,
+        30,
+        17,
+        16,
+        15,
+        13,
+        13,
+        17
+      ]
+    },
+    {
+      "seed": 2,
+      "case": "shadow-stands-0115244939",
+      "status": "won",
+      "score": 13,
+      "steps": 10,
+      "trace": "a453bcac2028e8805cb201379cb9101f635fc6063c089586aac53add333af869",
+      "mode": "seccomp",
+      "latency_us": [
+        40,
+        19,
+        13,
+        9,
+        43,
+        17,
+        9,
+        9,
+        12,
+        10
+      ]
+    }
+  ]
+}

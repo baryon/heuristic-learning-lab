@@ -1,0 +1,69 @@
+{
+  "variant": "stress",
+  "policy": "798fe38d146a7af84b9f40359fa6ac45cc51b83b9137642e0390963412d1033e",
+  "results": [
+    {
+      "seed": 0,
+      "case": "shadow-stands-6806975964",
+      "status": "lost",
+      "score": 14,
+      "steps": 10,
+      "trace": "3bedb329825a11467b246d3ce05f0262bf64c08101b1bb3b59f66311ccbab35f",
+      "mode": "seccomp",
+      "latency_us": [
+        71,
+        265,
+        79,
+        25,
+        100,
+        36,
+        23,
+        18,
+        15,
+        14
+      ]
+    },
+    {
+      "seed": 1,
+      "case": "shadow-stands-2152989741",
+      "status": "won",
+      "score": 11,
+      "steps": 10,
+      "trace": "8d89f813d2d77d966468e12fe567073d8b212712863ac9d9bc69868f1d7b4048",
+      "mode": "seccomp",
+      "latency_us": [
+        167,
+        99,
+        40,
+        17,
+        35,
+        20,
+        11,
+        11,
+        11,
+        14
+      ]
+    },
+    {
+      "seed": 2,
+      "case": "shadow-stands-0217356403",
+      "status": "won",
+      "score": 9,
+      "steps": 10,
+      "trace": "4b37d0890cc1061df1f86cd79a0eecc887215652ad1110ac011dbfffa1c521db",
+      "mode": "seccomp",
+      "latency_us": [
+        80,
+        103,
+        22,
+        18,
+        39,
+        26,
+        18,
+        19,
+        14,
+        25
+      ]
+    }
+  ]
+}

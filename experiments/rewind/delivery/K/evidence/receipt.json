@@ -1,0 +1,32 @@
+{
+  "purpose": "public packaging checks only",
+  "package": "play-shadow-stands",
+  "policy_sha256": "798fe38d146a7af84b9f40359fa6ac45cc51b83b9137642e0390963412d1033e",
+  "version": "t47-reference",
+  "route": "code",
+  "weights": {
+    "parameters": 0,
+    "bytes": 0
+  },
+  "task": {
+    "task.json": "5ab4180353f18b886138f8c1b223b358fe08fa8baf6f011d0f0f51f502af8791",
+    "judge.py": "d9f4a732a5c6c8a0bca43c55cbead198d60cf1e94fbbffde6f742ef9609f8686"
+  },
+  "development_predictor_report_sha256": null,
+  "seed": 0,
+  "manifest_sha256": "85a1ba7af858562728e9c807e7e13285ab1de1215c386d02dce7639fcc88c833",
+  "standard": {
+    "matched": 3,
+    "wins": 2,
+    "worker_modes": [
+      "seccomp"
+    ]
+  },
+  "stress": {
+    "matched": 3,
+    "wins": 2,
+    "worker_modes": [
+      "seccomp"
+    ]
+  }
+}

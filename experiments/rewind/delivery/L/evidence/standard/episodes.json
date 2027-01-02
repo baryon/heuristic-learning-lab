@@ -1,0 +1,69 @@
+{
+  "variant": "standard",
+  "policy": "931487aa7aceefbbff177b83d261e6857f01df4d454248f48acc399c1a49419b",
+  "results": [
+    {
+      "seed": 0,
+      "case": "gutter-tabs-6604876475",
+      "status": "won",
+      "score": 10,
+      "steps": 10,
+      "trace": "343cf218940e0bd02868e647a1830ead611fd37a42bcf8bbf4890b0e425f24fd",
+      "mode": "seccomp",
+      "latency_us": [
+        98,
+        75,
+        47,
+        20,
+        18,
+        16,
+        15,
+        14,
+        13,
+        13
+      ]
+    },
+    {
+      "seed": 1,
+      "case": "gutter-tabs-2914177763",
+      "status": "won",
+      "score": 10,
+      "steps": 10,
+      "trace": "1b3bc80013b6c3fa264d30abf1ae11845b5f82a94b6ce0e0b1b56bb2a600c907",
+      "mode": "seccomp",
+      "latency_us": [
+        144,
+        93,
+        58,
+        27,
+        22,
+        17,
+        16,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "seed": 2,
+      "case": "gutter-tabs-0115244939",
+      "status": "won",
+      "score": 10,
+      "steps": 10,
+      "trace": "0fc1e26438aedc48da1ad4f1accce4235942d4ce932eb8c4668fd9f6cfa7eb18",
+      "mode": "seccomp",
+      "latency_us": [
+        121,
+        50,
+        34,
+        28,
+        21,
+        18,
+        18,
+        16,
+        16,
+        16
+      ]
+    }
+  ]
+}
