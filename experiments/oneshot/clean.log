@@ -1,0 +1,48 @@
+Source b666a23061131cf5fd12345f6eca3a07c051f2d7
+Python 3.14.4
+play-twin-halls code 0 matched 6/6 wins 3 1
+play-delta-water-pacts hybrid 1408 matched 6/6 wins 2 0
+play-sensor model 6 matched 6/6 wins 3 3
+OK: 2 byte-identical archives, 1 model fixture, negative checks passed
+Fixture OK: distinct scenes, controls, fallback, early termination, invalid returns, seccomp
+Paired-score fixtures OK: unequal tasks, exact signs, resampling, controls and missing values
+setP 10 entries 299.4 s
+setQ 11 entries 299.2 s
+setW 14 entries 456.3 s
+P failures 27
+Q failures 24
+W failures 29
+P 27 18 13 540 reference disagreements 0
+Q 24 12 11 240 reference disagreements 0
+W 29 10 10 214 reference disagreements 0
+P0 10 entries 414.0 s
+P1 10 entries 547.3 s
+Q0 9 entries 529.6 s
+Q1 8 entries 507.6 s
+W0 10 entries 468.0 s
+W1 10 entries 470.9 s
+predictions 240 invalid 0
+P {'B': 13, 'C': 13, 'D': 5}
+Q {'B': 11, 'C': 11, 'D': 2}
+W {'B': 10, 'C': 10, 'D': 4}
+replayed {'guest': 92, 'examples': 60, 'main': 144, 'neighbors': 319, 'failures': 80}
+P minimum {1: 13, 2: 4, inf: 9, 4: 1} states 5323 distinct scenes 161 no overlap with generator seeds 0..3999 in either variant
+Q minimum {inf: 12, 1: 11, 2: 1} states 3825 distinct scenes 167 no overlap with generator seeds 0..3999 in either variant
+W minimum {inf: 19, 1: 10} states 755 distinct scenes 195 no overlap with generator seeds 0..3999 in either variant
+P 27 18 13 {'B': 13, 'C': 13, 'D': 5} 1.5
+Q 24 12 11 {'B': 11, 'C': 11, 'D': 2} 1.9
+W 29 10 10 {'B': 10, 'C': 10, 'D': 4} 1.819
+all 80 40 34 {'B': 34, 'C': 34, 'D': 11} 5.219
+C-D 0.5981481481481481
+C-B 0.0
+C-D_expected 0.6231481481481481
+80 cases 994 branches verified
+1060 80 [994, 40, 240, [80, 34, 6, 40, 27, 23]] OK
+390 80 [994, 40, 240, [80, 34, 6, 40, 27, 23]] OK
+play-tidal-windows 13508 bytes 3 / 6 feasible, replays match
+play-summit-lift 13479 bytes 2 / 6 feasible, replays match
+play-greenhouse-canal 13998 bytes 3 / 6 feasible, replays match
+P play-tidal-windows [2, 1] 6/6 matched
+Q play-summit-lift [1, 1] 6/6 matched
+W play-greenhouse-canal [1, 2] 6/6 matched
+Three packages, receipts and all six release replays byte-identical

@@ -1,0 +1,994 @@
+{
+  "groups": {
+    "P": {
+      "different": [
+        "P06",
+        "P07",
+        "P11",
+        "P15",
+        "P17",
+        "P25",
+        "P26",
+        "P31",
+        "P32",
+        "P36",
+        "P40",
+        "P46"
+      ],
+      "different_one": [
+        "P15"
+      ],
+      "below_half_wins": {
+        "B": [
+          "P04",
+          "P15",
+          "P19"
+        ],
+        "C": [
+          "P04",
+          "P15"
+        ]
+      },
+      "only_one_winning_option": [
+        "P04",
+        "P29"
+      ],
+      "D_time_right_action_wrong": [
+        "P12"
+      ],
+      "misses": []
+    },
+    "Q": {
+      "different": [
+        "Q09",
+        "Q11"
+      ],
+      "different_one": [],
+      "below_half_wins": {
+        "B": [],
+        "C": [
+          "Q12"
+        ]
+      },
+      "only_one_winning_option": [
+        "Q08",
+        "Q12",
+        "Q24",
+        "Q31",
+        "Q38",
+        "Q43"
+      ],
+      "D_time_right_action_wrong": [],
+      "misses": []
+    },
+    "W": {
+      "different": [
+        "W02",
+        "W04",
+        "W12",
+        "W15",
+        "W19",
+        "W20",
+        "W22",
+        "W25",
+        "W26",
+        "W32",
+        "W38",
+        "W43",
+        "W44"
+      ],
+      "different_one": [
+        "W15",
+        "W19"
+      ],
+      "below_half_wins": {
+        "B": [
+          "W05",
+          "W10",
+          "W42"
+        ],
+        "C": []
+      },
+      "only_one_winning_option": [
+        "W05",
+        "W10",
+        "W30",
+        "W42",
+        "W45"
+      ],
+      "D_time_right_action_wrong": [],
+      "misses": [
+        "W31"
+      ]
+    },
+    "all": {
+      "different": [
+        "P06",
+        "P07",
+        "P11",
+        "P15",
+        "P17",
+        "P25",
+        "P26",
+        "P31",
+        "P32",
+        "P36",
+        "P40",
+        "P46",
+        "Q09",
+        "Q11",
+        "W02",
+        "W04",
+        "W12",
+        "W15",
+        "W19",
+        "W20",
+        "W22",
+        "W25",
+        "W26",
+        "W32",
+        "W38",
+        "W43",
+        "W44"
+      ],
+      "different_one": [
+        "P15",
+        "W15",
+        "W19"
+      ],
+      "below_half_wins": {
+        "B": [
+          "P04",
+          "P15",
+          "P19",
+          "W05",
+          "W10",
+          "W42"
+        ],
+        "C": [
+          "P04",
+          "P15",
+          "Q12"
+        ]
+      },
+      "only_one_winning_option": [
+        "P04",
+        "P29",
+        "Q08",
+        "Q12",
+        "Q24",
+        "Q31",
+        "Q38",
+        "Q43",
+        "W05",
+        "W10",
+        "W30",
+        "W42",
+        "W45"
+      ],
+      "D_time_right_action_wrong": [
+        "P12"
+      ],
+      "misses": [
+        "W31"
+      ]
+    }
+  },
+  "development": {
+    "P0": {
+      "versions": {
+        "855206afc9ca59afe319df45e16d0f2b17c815ae96a410ffb57b77c6d80d8f53": "call-04.json",
+        "6a827e5132eaf9fa42d2b9e1587e758e8a4476243aa4c591167e0dca512c683d": "call-07.json",
+        "514304219ba73a1f65db9522462bdc6da92a8bb1fd3dbcf72ee4e34a80d8c49e": "call-08.json"
+      },
+      "exceptions": []
+    },
+    "P1": {
+      "versions": {
+        "848c567d6bbf9d621a0527e9657cd3725d48f09106f865eb880c0b54a8f8acaf": "call-03.json",
+        "0d323297a04814edb7f5cb51e2d6d3424d90e36782b5b7e72fa63d282f325621": "call-05.json",
+        "774e5fc339e4aa4da8d9fe709ab83930507132d8c77f5036086f216d25843e12": "call-06.json",
+        "dd81e68a0c7b8541c13f470fd5d34f94b105942a3baedb300e4c96569da7add9": "call-07.json"
+      },
+      "exceptions": []
+    },
+    "Q0": {
+      "versions": {
+        "fbc69cc32892e6bacebcacb6455c52ca2e2ccbe42575d419630076875166c530": "call-03.json",
+        "ccfb3d97467767a93195a688cc28fb63e2c1f9b6c373e39f442f6cd67a9d2f1a": "call-05.json",
+        "f6407bca797530e4285f0707d4f8f25d796748f6e1f7846206394679818fcbfd": "call-07.json"
+      },
+      "exceptions": []
+    },
+    "Q1": {
+      "versions": {
+        "67a7d868b71e3cf70bcc8c8ca51d71e43f772168da6335a343fad4a6f56a7e70": "call-04.json",
+        "9b14d2648cdcc87b49342f10824f820631b45c1505152cb73befe1366155d855": "call-05.json",
+        "ab6348bb5e4bef6ecedba2290f23165de065c16d8415f0b5317faa45a2da79f4": "call-06.json"
+      },
+      "exceptions": []
+    },
+    "W0": {
+      "versions": {
+        "e6a101f7f83c6ea174dd66396d678a74d97924893652dc40deb954fb6ddb0b61": "call-03.json",
+        "508719340e654323cda865d51656de5e55ccc4ccabb771dedebaef09d050682a": "call-05.json",
+        "4e080a143b0cc3982651926191f6a2fc677746f3d92d0c5f6a5667f7971dab4d": "call-06.json",
+        "0d808fb86b2dc60a2617c48c51b168cf6ede57decf141012163e241b99979353": "call-07.json"
+      },
+      "exceptions": []
+    },
+    "W1": {
+      "versions": {
+        "9ff822108cd4ed4262a2d53ac0316ddde12e69d8b5dd2eb406837c31d9017da7": "call-04.json",
+        "2b6d1d8e3da67b91115af1eb33970e93f0eda7a10014f783500cbd7868095697": "call-06.json"
+      },
+      "exceptions": []
+    }
+  },
+  "water": {
+    "W31": {
+      "nodes": 46,
+      "days": [
+        {
+          "day": 1,
+          "flow": 6,
+          "demand": [
+            1,
+            1,
+            4
+          ],
+          "attempts": [
+            {
+              "prefix": "",
+              "water": [
+                9,
+                2,
+                2
+              ],
+              "choice": 0,
+              "after": [
+                9,
+                1,
+                0
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "",
+              "water": [
+                9,
+                2,
+                2
+              ],
+              "choice": 1,
+              "after": [
+                8,
+                7,
+                0
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "",
+              "water": [
+                9,
+                2,
+                2
+              ],
+              "choice": 2,
+              "after": [
+                8,
+                1,
+                4
+              ],
+              "status": "playing"
+            }
+          ],
+          "remaining": 1
+        },
+        {
+          "day": 2,
+          "flow": 8,
+          "demand": [
+            1,
+            1,
+            4
+          ],
+          "attempts": [
+            {
+              "prefix": "2",
+              "water": [
+                8,
+                1,
+                4
+              ],
+              "choice": 0,
+              "after": [
+                9,
+                0,
+                0
+              ],
+              "status": "playing"
+            },
+            {
+              "prefix": "2",
+              "water": [
+                8,
+                1,
+                4
+              ],
+              "choice": 1,
+              "after": [
+                7,
+                8,
+                0
+              ],
+              "status": "playing"
+            },
+            {
+              "prefix": "2",
+              "water": [
+                8,
+                1,
+                4
+              ],
+              "choice": 2,
+              "after": [
+                7,
+                0,
+                6
+              ],
+              "status": "playing"
+            }
+          ],
+          "remaining": 3
+        },
+        {
+          "day": 3,
+          "flow": 2,
+          "demand": [
+            1,
+            4,
+            1
+          ],
+          "attempts": [
+            {
+              "prefix": "20",
+              "water": [
+                9,
+                0,
+                0
+              ],
+              "choice": 0,
+              "after": [
+                9,
+                0,
+                0
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "20",
+              "water": [
+                9,
+                0,
+                0
+              ],
+              "choice": 1,
+              "after": [
+                8,
+                0,
+                0
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "20",
+              "water": [
+                9,
+                0,
+                0
+              ],
+              "choice": 2,
+              "after": [
+                8,
+                0,
+                1
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "21",
+              "water": [
+                7,
+                8,
+                0
+              ],
+              "choice": 0,
+              "after": [
+                8,
+                4,
+                0
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "21",
+              "water": [
+                7,
+                8,
+                0
+              ],
+              "choice": 1,
+              "after": [
+                6,
+                6,
+                0
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "21",
+              "water": [
+                7,
+                8,
+                0
+              ],
+              "choice": 2,
+              "after": [
+                6,
+                4,
+                1
+              ],
+              "status": "playing"
+            },
+            {
+              "prefix": "22",
+              "water": [
+                7,
+                0,
+                6
+              ],
+              "choice": 0,
+              "after": [
+                8,
+                0,
+                5
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "22",
+              "water": [
+                7,
+                0,
+                6
+              ],
+              "choice": 1,
+              "after": [
+                6,
+                0,
+                5
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "22",
+              "water": [
+                7,
+                0,
+                6
+              ],
+              "choice": 2,
+              "after": [
+                6,
+                0,
+                7
+              ],
+              "status": "lost"
+            }
+          ],
+          "remaining": 1
+        },
+        {
+          "day": 4,
+          "flow": 2,
+          "demand": [
+            4,
+            1,
+            1
+          ],
+          "attempts": [
+            {
+              "prefix": "212",
+              "water": [
+                6,
+                4,
+                1
+              ],
+              "choice": 0,
+              "after": [
+                4,
+                3,
+                0
+              ],
+              "status": "playing"
+            },
+            {
+              "prefix": "212",
+              "water": [
+                6,
+                4,
+                1
+              ],
+              "choice": 1,
+              "after": [
+                2,
+                5,
+                0
+              ],
+              "status": "playing"
+            },
+            {
+              "prefix": "212",
+              "water": [
+                6,
+                4,
+                1
+              ],
+              "choice": 2,
+              "after": [
+                2,
+                3,
+                2
+              ],
+              "status": "playing"
+            }
+          ],
+          "remaining": 3
+        },
+        {
+          "day": 5,
+          "flow": 5,
+          "demand": [
+            1,
+            4,
+            1
+          ],
+          "attempts": [
+            {
+              "prefix": "2120",
+              "water": [
+                4,
+                3,
+                0
+              ],
+              "choice": 0,
+              "after": [
+                8,
+                0,
+                0
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "2120",
+              "water": [
+                4,
+                3,
+                0
+              ],
+              "choice": 1,
+              "after": [
+                3,
+                4,
+                0
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "2120",
+              "water": [
+                4,
+                3,
+                0
+              ],
+              "choice": 2,
+              "after": [
+                3,
+                0,
+                4
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "2121",
+              "water": [
+                2,
+                5,
+                0
+              ],
+              "choice": 0,
+              "after": [
+                6,
+                1,
+                0
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "2121",
+              "water": [
+                2,
+                5,
+                0
+              ],
+              "choice": 1,
+              "after": [
+                1,
+                6,
+                0
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "2121",
+              "water": [
+                2,
+                5,
+                0
+              ],
+              "choice": 2,
+              "after": [
+                1,
+                1,
+                4
+              ],
+              "status": "playing"
+            },
+            {
+              "prefix": "2122",
+              "water": [
+                2,
+                3,
+                2
+              ],
+              "choice": 0,
+              "after": [
+                6,
+                0,
+                1
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "2122",
+              "water": [
+                2,
+                3,
+                2
+              ],
+              "choice": 1,
+              "after": [
+                1,
+                4,
+                1
+              ],
+              "status": "playing"
+            },
+            {
+              "prefix": "2122",
+              "water": [
+                2,
+                3,
+                2
+              ],
+              "choice": 2,
+              "after": [
+                1,
+                0,
+                6
+              ],
+              "status": "lost"
+            }
+          ],
+          "remaining": 2
+        },
+        {
+          "day": 6,
+          "flow": 10,
+          "demand": [
+            1,
+            1,
+            4
+          ],
+          "attempts": [
+            {
+              "prefix": "21212",
+              "water": [
+                1,
+                1,
+                4
+              ],
+              "choice": 0,
+              "after": [
+                9,
+                0,
+                0
+              ],
+              "status": "playing"
+            },
+            {
+              "prefix": "21212",
+              "water": [
+                1,
+                1,
+                4
+              ],
+              "choice": 1,
+              "after": [
+                0,
+                9,
+                0
+              ],
+              "status": "playing"
+            },
+            {
+              "prefix": "21212",
+              "water": [
+                1,
+                1,
+                4
+              ],
+              "choice": 2,
+              "after": [
+                0,
+                0,
+                6
+              ],
+              "status": "playing"
+            },
+            {
+              "prefix": "21221",
+              "water": [
+                1,
+                4,
+                1
+              ],
+              "choice": 0,
+              "after": [
+                9,
+                3,
+                0
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "21221",
+              "water": [
+                1,
+                4,
+                1
+              ],
+              "choice": 1,
+              "after": [
+                0,
+                9,
+                0
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "21221",
+              "water": [
+                1,
+                4,
+                1
+              ],
+              "choice": 2,
+              "after": [
+                0,
+                3,
+                6
+              ],
+              "status": "playing"
+            }
+          ],
+          "remaining": 4
+        },
+        {
+          "day": 7,
+          "flow": 4,
+          "demand": [
+            1,
+            4,
+            1
+          ],
+          "attempts": [
+            {
+              "prefix": "212120",
+              "water": [
+                9,
+                0,
+                0
+              ],
+              "choice": 0,
+              "after": [
+                9,
+                0,
+                0
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "212120",
+              "water": [
+                9,
+                0,
+                0
+              ],
+              "choice": 1,
+              "after": [
+                8,
+                0,
+                0
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "212120",
+              "water": [
+                9,
+                0,
+                0
+              ],
+              "choice": 2,
+              "after": [
+                8,
+                0,
+                3
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "212121",
+              "water": [
+                0,
+                9,
+                0
+              ],
+              "choice": 0,
+              "after": [
+                3,
+                5,
+                0
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "212121",
+              "water": [
+                0,
+                9,
+                0
+              ],
+              "choice": 1,
+              "after": [
+                0,
+                6,
+                0
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "212121",
+              "water": [
+                0,
+                9,
+                0
+              ],
+              "choice": 2,
+              "after": [
+                0,
+                5,
+                3
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "212122",
+              "water": [
+                0,
+                0,
+                6
+              ],
+              "choice": 0,
+              "after": [
+                3,
+                0,
+                5
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "212122",
+              "water": [
+                0,
+                0,
+                6
+              ],
+              "choice": 1,
+              "after": [
+                0,
+                0,
+                5
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "212122",
+              "water": [
+                0,
+                0,
+                6
+              ],
+              "choice": 2,
+              "after": [
+                0,
+                0,
+                9
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "212212",
+              "water": [
+                0,
+                3,
+                6
+              ],
+              "choice": 0,
+              "after": [
+                3,
+                0,
+                5
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "212212",
+              "water": [
+                0,
+                3,
+                6
+              ],
+              "choice": 1,
+              "after": [
+                0,
+                3,
+                5
+              ],
+              "status": "lost"
+            },
+            {
+              "prefix": "212212",
+              "water": [
+                0,
+                3,
+                6
+              ],
+              "choice": 2,
+              "after": [
+                0,
+                0,
+                9
+              ],
+              "status": "lost"
+            }
+          ],
+          "remaining": 0
+        }
+      ]
+    }
+  }
+}
