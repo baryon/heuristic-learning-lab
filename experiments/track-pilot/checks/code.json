@@ -1,0 +1,32 @@
+{
+  "purpose": "public packaging checks only",
+  "package": "play-twin-halls",
+  "policy_sha256": "c54acd403a7a29d85ad92c10fbd2b49b8335716a6059118aaae006494c333d35",
+  "version": "Bv0",
+  "route": "code",
+  "weights": {
+    "parameters": 0,
+    "bytes": 0
+  },
+  "task": {
+    "task.json": "18ec05a910f9862866410ed075a9956563d5ec9085d3515ee8ef712bbe249f8a",
+    "judge.py": "08f63324fac8d4d54a05ad4c303c63d497f9323b2880d00dabf243139df5d756"
+  },
+  "development_predictor_report_sha256": null,
+  "seed": 0,
+  "manifest_sha256": "8e12b45aecc36e948052c2dfba460f9c2a41434186bf31809098063b2412426c",
+  "standard": {
+    "matched": 3,
+    "wins": 3,
+    "worker_modes": [
+      "seccomp"
+    ]
+  },
+  "stress": {
+    "matched": 3,
+    "wins": 1,
+    "worker_modes": [
+      "seccomp"
+    ]
+  }
+}

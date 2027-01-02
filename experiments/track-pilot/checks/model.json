@@ -1,0 +1,35 @@
+{
+  "purpose": "public packaging checks only",
+  "package": "play-sensor",
+  "policy_sha256": "437ad2e8c857cf92169ed18c012492c48b20428265641bb6d88298c847b150ce",
+  "version": "fixture",
+  "route": "model",
+  "weights": {
+    "symbol": "CENTERS",
+    "parameters": 6,
+    "bytes": 42,
+    "sha256": "5091155d9c481e81a24d898334284394d49e236051301d4fef0a828bb345d9fb",
+    "storage": "Python literal"
+  },
+  "task": {
+    "task.json": "2c9187420ff2ea9a29fb9340c1ffaa2bc069e1186a0ceee06b5023d8a3ccaeaf",
+    "judge.py": "7f6305392fa0f6002a030f04b3eb009f8f48113c1acf167836f1bbb4e8367293"
+  },
+  "development_predictor_report_sha256": null,
+  "seed": 0,
+  "manifest_sha256": "ec235a755ad6ac845df15991c6f7ab49db9803d1768f307e9ee2096c23fc5d19",
+  "standard": {
+    "matched": 3,
+    "wins": 3,
+    "worker_modes": [
+      "seccomp"
+    ]
+  },
+  "stress": {
+    "matched": 3,
+    "wins": 3,
+    "worker_modes": [
+      "seccomp"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "purpose": "public packaging checks only",
+  "package": "play-delta-water-pacts",
+  "policy_sha256": "55adaf4828d3bf9f0ae046e4c6dba59f0a71602c907e9a92fce89678d36fffe0",
+  "version": "v0",
+  "route": "hybrid",
+  "weights": {
+    "symbol": "COEFFICIENTS",
+    "parameters": 1408,
+    "bytes": 25677,
+    "sha256": "d1dc7ecf0ef63c9e256d6b594b6bf3b07ca34e173d2e8b18b1133149e5f622bd",
+    "storage": "Python literal"
+  },
+  "task": {
+    "task.json": "2c757ee0221e4ce15c944d6d48e46bc35dcd7c6f8431d56ce0f04b2ff74ed4d9",
+    "judge.py": "8f2446035fc35405d6f3bbad9fbb1b6dea2256b828978fe900d3fcee9316d0a9"
+  },
+  "development_predictor_report_sha256": null,
+  "seed": 0,
+  "manifest_sha256": "5482ee4fa00e3848512a433e1ca1c25c64d66cc7c128aa1adf0955ea1a6ba903",
+  "standard": {
+    "matched": 3,
+    "wins": 2,
+    "worker_modes": [
+      "seccomp"
+    ]
+  },
+  "stress": {
+    "matched": 3,
+    "wins": 0,
+    "worker_modes": [
+      "seccomp"
+    ]
+  }
+}

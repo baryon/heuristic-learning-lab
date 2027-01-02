@@ -1,0 +1,160 @@
+{
+  "discovery": {
+    "order": "C1 C2 C3 L1 L2 L3",
+    "arms": {
+      "A0": {
+        "attempts": 426,
+        "invalid": 45,
+        "raw_pairs": [
+          1,
+          5,
+          3,
+          26,
+          13,
+          24
+        ],
+        "raw_total": 72,
+        "raw_share_pct": 16.9,
+        "core_pairs": [
+          0,
+          0,
+          0,
+          26,
+          13,
+          24
+        ],
+        "core_new": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "A1": {
+        "attempts": 416,
+        "invalid": 36,
+        "raw_pairs": [
+          6,
+          10,
+          7,
+          32,
+          23,
+          29
+        ],
+        "raw_total": 107,
+        "raw_share_pct": 25.72,
+        "core_pairs": [
+          0,
+          0,
+          7,
+          32,
+          23,
+          29
+        ],
+        "core_new": [
+          0,
+          0,
+          null,
+          0,
+          0,
+          0
+        ]
+      },
+      "A2": {
+        "attempts": 404,
+        "invalid": 0,
+        "raw_pairs": [
+          5,
+          32,
+          9,
+          28,
+          32,
+          34
+        ],
+        "raw_total": 140,
+        "raw_share_pct": 34.65,
+        "core_pairs": [
+          0,
+          18,
+          0,
+          28,
+          32,
+          34
+        ],
+        "core_new": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "claims": {
+      "stable/known": 18,
+      "stable/open": 2,
+      "single/open": 7,
+      "reject/open": 1
+    }
+  },
+  "timing": {
+    "by_mode": {
+      "X": {
+        "P_minus_T": 15.9675,
+        "wins_T_P": [
+          342,
+          385
+        ]
+      },
+      "K": {
+        "P_minus_T": -28.74,
+        "wins_T_P": [
+          390,
+          388
+        ]
+      },
+      "B": {
+        "P_minus_T": -1.4525,
+        "wins_T_P": [
+          400,
+          400
+        ]
+      },
+      "N": {
+        "P_minus_T": 0.0,
+        "wins_T_P": [
+          400,
+          400
+        ]
+      },
+      "E1": {
+        "P_minus_T": 0.0,
+        "wins_T_P": [
+          400,
+          400
+        ]
+      },
+      "E2": {
+        "P_minus_T": 0.0,
+        "wins_T_P": [
+          400,
+          400
+        ]
+      }
+    },
+    "two_mode_break_even_X_pct": 64.28
+  },
+  "tracks": {
+    "routes": {
+      "core": 6,
+      "extra": 4
+    },
+    "outcomes": {
+      "pass": 60
+    },
+    "sum_of_within_condition_RGB_counts": 20
+  }
+}
