@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T42 · 何时采用新标定？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1e9;color:#152f39;font:15px/1.55 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1060px;margin:auto;padding:30px 24px 48px}
+header,nav,.row,.title,.seek{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:18px}
+h1,h2,p{margin:0}h1{font:700 clamp(28px,4vw,44px)/1.3 serif;letter-spacing:.08em}
+small,footer,.minor{font-size:13px;color:#486068}.cap{font:600 12px monospace;letter-spacing:.13em;color:#136961}
+button,select,input{font:inherit;color:inherit;min-width:0;accent-color:#006960}
+select,button{background:#fffdf7;border:1px solid #b9c6be;border-radius:7px;padding:7px 10px;cursor:pointer}
+button:hover,button:focus-visible{background:#e0f1e5;border-color:#006960}
+#desk{background:#fffdf7;border:1px solid #d9dad0;border-radius:14px;padding:16px 20px}
+nav{gap:8px}#case{max-width:150px}.seek{border-top:1px solid #e7e5dc;margin-top:14px;padding-top:14px}
+#example{margin-left:auto;color:#0e625c;font-size:14px}#play{background:#106960;color:white;border:none;min-width:75px}#step{flex:1;min-width:90px}#stepLabel{font-weight:650}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:15px 0}
+article{min-width:0;padding:20px;border:1px solid #d9dad0;border-radius:14px;background:#fffdf7}
+.title{justify-content:space-between}h2{font-size:19px}
+b{color:#006960}.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(118px,.54fr);gap:14px;margin:14px 0}
+.map{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;align-self:center}
+.cell{display:grid;place-items:center;aspect-ratio:1;border-radius:4px;position:relative;font-size:16px;line-height:1}
+.seen:before{position:absolute;content:"";width:5px;height:5px;border-radius:50%;top:3px;left:3px;background:currentColor}
+.next{outline:3px solid #be4c25;z-index:1}.wrong:after{content:"";position:absolute;border:4px solid transparent;border-right-color:#e44c30;border-bottom-color:#e44c30;bottom:0;right:0}
+.info{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:6px 0}
+strong{display:block;font-size:26px;line-height:1.2}aside{border-top:1px solid #dcded8;padding-top:10px;font-size:14px}
+.track{display:flex;gap:3px;margin:6px 0 10px}
+.track button{flex:1;font:12px monospace;padding:6px 0;background:#efeee6;border:0}
+.track .now{background:#106960;color:white}.track .later{color:#778989;background:#f6f5ef}
+footer{max-width:900px}footer p{margin:.4em 0}#truth{width:16px;height:16px;vertical-align:middle}
+@media(max-width:860px){#grid{grid-template-columns:1fr}.cards{grid-template-columns:minmax(0,300px) minmax(96px,1fr)}}
+@media(max-width:510px){main{padding:18px 10px}article,#desk{padding:12px}.cards{gap:9px}.cell{font-size:14px}nav{gap:5px}select,button{font-size:14px;padding:7px}#step{order:4;flex-basis:100%}.track button{font-size:11px}.info{gap:6px}.row{gap:5px}strong{font-size:21px}}
+#quick{margin:16px 0 10px}
+#quick button{font-size:14px;color:#0c6056}
+#detail{font-size:14px;margin-top:7px;color:#476064}
+.state{color:#006960;font-weight:650}
+.state.changing{color:#ad411e}
+h2{font-size:18px}
+.track{align-items:flex-end;height:47px;gap:2px;margin-top:6px}
+.track button{background:#87bbb0;padding:0;border:0;border-radius:2px;color:transparent}
+.track button.err{background:#dd926a}.track button.current{outline:2px solid #163849;outline-offset:1px}
+.track button.mark{border-bottom:4px solid #153947}
+#desk{padding:14px 18px}aside{min-height:52px}.info strong{font-size:22px}
+@media(max-width:520px){#quick button{padding:5px 7px}.info strong{font-size:18px}.seek{gap:7px}#desk{padding:10px}.track{gap:3px}.track button{min-width:0}}
+#reading{margin-top:12px;font-size:14px;line-height:1.9}
+#reading em{white-space:nowrap;background:#e3efe7;padding:4px 7px;border-radius:4px;font-style:normal;color:#165344}
+#reading em.bad{background:#f9e0cb;color:#90341c}
+#stepLabel{font-size:14px}
+.track button{height:34px}.track button.err{background:#e09a70}
+.track button:not(.in){background:#dfdfd6}.track button:not(.in).err{background:#eed3c3}
+#quick .active{background:#106960;color:white}
+#caption{padding:0 0 12px;color:#425b60;font-size:14px}
+@media(max-width:510px){#filter{max-width:100%}h2{font-size:16px}.cards{grid-template-columns:minmax(0,1fr) 102px}}
+</style>
+<main>
+<header><div><div class="cap">T42　 /　 纸镇夜灯</div><h1>何时采用新标定？</h1></div><div>
+<p>同一份提案 · 四种采用规则</p><small>400 台新灯与 400 台历史设备，逐步配对回放</small></div></header>
+<nav id="quick">
+<button data-example="0">避免损失</button><button data-example="1">新增损失</button>
+<button data-example="2">错过正确提案</button><button data-example="3">错报通过验证</button>
+</nav>
+<p id="caption"></p>
+<section id="desk">
+<nav>
+<select id="phase" aria-label="样本"><option value="new">确认组</option><option value="history">历史组</option></select>
+<select id="mode" aria-label="情形"><option value="X">X　新形状</option><option value="K">K　光带平移</option><option value="B">B　间歇错报</option><option value="E2">E2　错报两次</option><option value="E1">E1　错报一次</option><option value="N">N　设备正常</option></select>
+<select id="arm" aria-label="与立即采用对照"><option value="V">V　异位验证</option><option value="L">L　局部修改</option><option value="D">D　动态选择</option></select>
+<select id="filter" aria-label="按相对旧表的得分筛选"></select>
+<select id="case" aria-label="设备"></select>
+<button id="prev" aria-label="上一台">←</button><button id="next" aria-label="下一台">→</button>
+</nav>
+<div id="detail"></div>
+<div class="seek">
+<button id="play">播放</button><button id="less" aria-label="上一步">−</button>
+<input id="step" type="range" min="0" max="28" step="1" value="0" aria-label="测量进度">
+<button id="more" aria-label="下一步">+</button><span id="stepLabel"></span>
+<button data-jump="0">起点</button><button data-jump="11">第 12 次</button><button data-jump="15">第 16 次</button>
+</div>
+<div id="reading"></div>
+</section>
+<section id="grid"></section>
+<footer>
+<p>格子显示实际采用的亮度。橙框为当前测点，圆点为已测位置。右下角的橙色三角标出与当时真值不符的格。指向格子可看旧值、真值和提案值。行与列从 1 开始，控制刻度从 0 开始。</p>
+<p>下方 28 根柱依次对应每次测量，越高表示错格越多，浅色在计分窗外。点柱可跳转。累计分差只计起点起 16 次，与始终沿用旧表相比。负分表示受损。未收到异常的正常设备也用同一时间窗。</p>
+<p>右侧使用同一批读数和提案。异位验证只核准前一步的版本。动态选择显示近期预测分差。起点、真值和得分由裁判在事后补入，程序运行时看不到。</p>
+</footer>
+</main>
+<script>
+const packed="/*DATA*/"
+const $=id=>document.getElementById(id)
+const names={I:"I　立即采用",V:"V　异位验证",L:"L　局部修改",D:"D　动态选择"}
+const events={old:"原标定",now:"采用当前提案",wait:"等待异位验证",validated:"验证通过",revoke:"矛盾，撤回",keep:"保留已验证版",patch:"仅改已测格","prefer-old":"选择旧表","prefer-new":"选择新提案"}
+const tasks={confirm:"复测",test:"区分提案",watch:"巡检",recheck:"回查",end:"结束"}
+const examples=[
+ ["X",3,15,"#003　立即采用曾错换整表。尽管后来修正，仍比旧表少 175 分。验证组在窗内保留旧表。"],
+ ["X",17,5,"#017　先验证通过的提案在此时被撤销。正确版本稍后出现，却没再通过验证。计分窗内两组分别比旧表多 310 分、少 30 分。"],
+ ["X",18,10,"#018　当前提案已全表正确。窗内后续读数没有区分新旧表，验证组错过了 384 分的收益。"],
+ ["B",31,6,"#031　上一版恰好预测中了第二段错报。这次异位验证通过后，仍有 17 格与真实标定不符。"]
+]
+let data,group,mode,arm,t=0,timer
+const current=()=>group[+$("case").value-1]
+const truth=(d,n)=>n>=d.start && (mode==="X"||mode==="K")?d[mode]:d.old
+const position=j=>(Math.floor(j/7)+1)+" 行 "+(j%7+1)+" 列"
+const signed=v=>(v>0?"+":"")+v
+const label=id=>"#"+String(id).padStart(3,"0")
+function category(d){
+ const r=d.runs[mode],i=r.I[28][5]<0,v=r[arm][28][5]<0
+ return i?(v?3:1):(v?2:4)
+}
+function setup(){
+ group=data[$("phase").value]
+ const b=$("mode").querySelector('[value=B]')
+ b.disabled=$("phase").value==="history"
+ if(b.disabled&&$("mode").value==="B")$("mode").value="X"
+ mode=$("mode").value;arm=$("arm").value
+ $("filter").innerHTML=["全部","避免受损","新增受损","都受损","都未受损"].map((s,k)=>{
+  const n=group.filter(d=>!k||category(d)===k).length
+  return '<option value="'+k+'" '+(n?'':'disabled')+'>'+s+' · '+n+'</option>'
+ }).join("")
+ pick()
+}
+function pick(){
+ const k=+$("filter").value
+ $("case").innerHTML=group.filter(d=>!k||category(d)===k).map(d=>'<option value="'+d.id+'">'+label(d.id)+'</option>').join("")
+ selectCase()
+}
+function move(n){
+ const e=$("case")
+ e.selectedIndex=(e.selectedIndex+n+e.length)%e.length
+ selectCase()
+}
+function selectCase(){
+ stop()
+ const d=current(),r=d.runs[mode]
+ const k=examples.findIndex(([m,id])=>d.id===id&&mode===m&&arm==="V"&&$("phase").value==="new")
+ document.querySelectorAll("[data-example]").forEach((b,i)=>b.classList.toggle("active",i===k))
+ $("caption").textContent=k<0?"选择任意设备，比较同一提案在两种规则下的控制效果。":examples[k][3]
+ const what=mode==="X"?(d.kind==="echo"?"叠加第二峰":"局部缺口"):mode==="B"?"错报、恢复、再错报各 "+d.burst.join(" / ")+" 次":$("mode").selectedOptions[0].textContent
+ $("detail").textContent=what+"　 ·　计分窗 "+d.start+"–"+(d.start+15)+"　 ·　16 次总分差　I "+signed(r.I[28][5])+"　"+arm+" "+signed(r[arm][28][5])
+ seek(d.start+15)
+}
+function example(k){
+ const [m,id,u]=examples[k]
+ $("phase").value="new";$("mode").value=m;$("arm").value="V";setup()
+ $("case").value=id;selectCase();seek(current().start+u)
+}
+function count(d,n,a){
+ const table=d.runs[mode][a][n][0],tr=truth(d,n)
+ return [...table].filter((v,j)=>v!==tr[j]).length
+}
+function card(d,a){
+ const r=d.runs[mode],tr=truth(d,t),[p,event,stamp,margin,points,delta,y]=r[a][t],k=r.obs[t][0]
+ const seen=new Set(r.obs.slice(1,t+1).map(x=>x[0]))
+ const cells=[...p].map((z,j)=>{
+  const hint=position(j)+"　原 "+d.old[j]+"　真 "+tr[j]+"　提案 "+r.I[t][0][j]
+  return '<span class="cell '+(j===k?'next ':'')+(seen.has(j)?'seen ':'')+(z===tr[j]?'':'wrong')+'" title="'+hint+'" style="background:hsl(172 36% '+(95-7.2*z)+'%);color:'+(z>6?'white':'#102f36')+'">'+z+'</span>'
+ }).join("")
+ const track=r[a].slice(1).map((v,i)=>{
+  const n=i+1,e=count(d,n,a)
+  return '<button class="'+(e?'err ':'')+(t===n?'current ':'')+(n>=d.start&&n<d.start+16?'in':'')+'" style="height:'+(e?10+e*.75:6)+'px" data-t="'+n+'" title="第 '+n+' 步 · '+e+' 错格" aria-label="第 '+n+' 步"></button>'
+ }).join("")
+ return '<article><div class="title"><h2>'+names[a]+'</h2><span class="state '+(event==="revoke"?'changing':'')+'">'+events[event]+'</span></div>'+
+ '<div class="cards"><div class="map">'+cells+'</div><div class="info"><small>累计分差<strong style="color:'+(delta<0?'#ae4020':'#086258')+'">'+signed(delta)+'</strong></small><small>预测正确<strong>'+(49-count(d,t,a))+' / 49</strong></small><small>本步得分<strong>'+points+'</strong></small></div></div>'+
+ '<aside>'+(stamp?'来自第 '+stamp+' 步'+(a==="L"?'的局部修补':'的提案'):'采用原标定')+(a==="D"?'　 ·　近期分差 '+margin.toFixed(3):'')+'<br>控制刻度　'+[...y].join("　")+'</aside>'+
+ '<div class="track">'+track+'</div><small>每步错格数　 ·　深色区域计分</small></article>'
+}
+function seek(n){
+ t=Math.max(0,Math.min(28,n));$("step").value=t
+ const d=current(),r=d.runs[mode],u=t-d.start+1,[k,z,s,req,j]=r.obs[t]
+ $("stepLabel").textContent=t+" / 28　"+(u<1?"起点前":u>16?"计分结束":"窗内第 "+u+" 次")
+ $("reading").innerHTML=(t?position(k)+'　 ·　旧表 '+d.old[k]+'　 ·　上一步提案 '+r.I[t-1][0][k]+'　 ·　<em class="'+(+truth(d,t)[k]===z?'':'bad')+'">读数 '+z+'　真值 '+truth(d,t)[k]+'</em>':"初始标定，49 格全部可见")+
+ "　 ·　"+["巡检中","待确认","已报警"][s]+(j<0?"　 ·　结束":"　 ·　下步"+tasks[req]+" "+position(j))
+ $("grid").innerHTML=card(d,"I")+card(d,arm)
+}
+function stop(){clearInterval(timer);timer=null;$("play").textContent="播放"}
+function manual(n){stop();seek(n)}
+async function init(){
+ const bytes=Uint8Array.from(atob(packed),c=>c.charCodeAt(0))
+ data=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"))).json()
+ for(const x of ["phase","mode","arm"])$(x).onchange=setup
+ $("case").onchange=selectCase;$("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1)
+ $("filter").onchange=pick;$("step").oninput=()=>manual(+$("step").value)
+ $("less").onclick=()=>manual(t-1);$("more").onclick=()=>manual(t+1)
+ document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>manual(current().start+Number(b.dataset.jump)))
+ document.querySelectorAll("[data-example]").forEach(b=>b.onclick=()=>example(Number(b.dataset.example)))
+ $("grid").onclick=e=>{if(e.target.dataset.t)manual(+e.target.dataset.t)}
+ $("play").onclick=()=>{
+  if(timer)return stop()
+  if(t===28)seek(0)
+  $("play").textContent="暂停"
+  timer=setInterval(()=>{seek(t+1);if(t===28)stop()},730)
+ }
+ example(2)
+}
+init().catch(e=>{$("caption").textContent="解压失败，请用支持 DecompressionStream 的浏览器打开。";console.error(e)})
+</script>
+</html>
