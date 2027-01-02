@@ -1,0 +1,1503 @@
+[
+  {
+    "who": "M0",
+    "id": 1,
+    "trigger": true,
+    "first": 6,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 6,
+      "chosen": 0,
+      "winning": [
+        1
+      ],
+      "alternative": [
+        5,
+        6,
+        1,
+        1,
+        2,
+        3,
+        1,
+        4,
+        4,
+        5,
+        6,
+        0,
+        0,
+        3,
+        0,
+        2
+      ]
+    },
+    "relation": "coincides"
+  },
+  {
+    "who": "M0",
+    "id": 2,
+    "trigger": true,
+    "first": 2,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 2,
+      "chosen": 0,
+      "winning": [
+        1
+      ],
+      "alternative": [
+        1,
+        2,
+        1,
+        1,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        0,
+        0,
+        3,
+        0,
+        2
+      ]
+    },
+    "relation": "coincides"
+  },
+  {
+    "who": "M0",
+    "id": 3,
+    "trigger": true,
+    "first": 6,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 6,
+      "chosen": 0,
+      "winning": [
+        1
+      ],
+      "alternative": [
+        5,
+        6,
+        1,
+        1,
+        2,
+        3,
+        1,
+        4,
+        4,
+        5,
+        6,
+        0,
+        0,
+        3,
+        0,
+        2
+      ]
+    },
+    "relation": "coincides"
+  },
+  {
+    "who": "M0",
+    "id": 4,
+    "trigger": false,
+    "first": 2,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": null
+    }
+  },
+  {
+    "who": "M0",
+    "id": 5,
+    "trigger": true,
+    "first": 6,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 6,
+      "chosen": 0,
+      "winning": [
+        1
+      ],
+      "alternative": [
+        5,
+        6,
+        1,
+        1,
+        3,
+        4,
+        1,
+        2,
+        2,
+        5,
+        6,
+        0,
+        0,
+        3,
+        0,
+        4
+      ]
+    },
+    "relation": "coincides"
+  },
+  {
+    "who": "M0",
+    "id": 6,
+    "trigger": false,
+    "first": 7,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": null
+    }
+  },
+  {
+    "who": "M0",
+    "id": 7,
+    "trigger": true,
+    "first": 6,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 6,
+      "chosen": 0,
+      "winning": [
+        1
+      ],
+      "alternative": [
+        5,
+        6,
+        1,
+        1,
+        2,
+        3,
+        1,
+        3,
+        4,
+        4,
+        5,
+        6,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    "relation": "coincides"
+  },
+  {
+    "who": "M0",
+    "id": 8,
+    "trigger": true,
+    "first": 2,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 2,
+      "chosen": 0,
+      "winning": [
+        1
+      ],
+      "alternative": [
+        1,
+        6,
+        1,
+        1,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        0,
+        0,
+        2,
+        0,
+        6
+      ]
+    },
+    "relation": "coincides"
+  },
+  {
+    "who": "M0",
+    "id": 9,
+    "trigger": true,
+    "first": 15,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 2,
+      "chosen": 0,
+      "winning": [
+        1
+      ],
+      "alternative": [
+        1,
+        2,
+        1,
+        1,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        0,
+        0,
+        3,
+        0,
+        2
+      ]
+    },
+    "relation": "after"
+  },
+  {
+    "who": "M0",
+    "id": 10,
+    "trigger": false,
+    "first": 7,
+    "a": {
+      "solvable": true,
+      "loss": 6,
+      "chosen": 0,
+      "winning": [
+        1
+      ],
+      "alternative": [
+        6,
+        1,
+        1,
+        2,
+        3,
+        5,
+        1,
+        3,
+        4,
+        4,
+        6,
+        0,
+        0,
+        5,
+        0,
+        2
+      ]
+    },
+    "b": {
+      "solvable": true,
+      "loss": 6,
+      "chosen": 0,
+      "winning": [
+        1
+      ],
+      "alternative": [
+        6,
+        1,
+        1,
+        2,
+        3,
+        5,
+        1,
+        4,
+        4,
+        6,
+        0,
+        0,
+        3,
+        5,
+        0,
+        2
+      ]
+    }
+  },
+  {
+    "who": "M0",
+    "id": 11,
+    "trigger": true,
+    "first": 2,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 2,
+      "chosen": 0,
+      "winning": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "alternative": [
+        1,
+        2,
+        1,
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        0,
+        0,
+        3
+      ]
+    },
+    "relation": "coincides"
+  },
+  {
+    "who": "M0",
+    "id": 12,
+    "trigger": true,
+    "first": 2,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 2,
+      "chosen": 0,
+      "winning": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "alternative": [
+        1,
+        2,
+        1,
+        1,
+        2,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        0,
+        0,
+        3,
+        1,
+        6
+      ]
+    },
+    "relation": "coincides"
+  },
+  {
+    "who": "M1",
+    "id": 1,
+    "trigger": true,
+    "first": 2,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 2,
+      "chosen": 0,
+      "winning": [
+        1
+      ],
+      "alternative": [
+        1,
+        2,
+        1,
+        1,
+        3,
+        4,
+        4,
+        5,
+        6,
+        0,
+        5,
+        0,
+        6,
+        0,
+        2,
+        3
+      ]
+    },
+    "relation": "coincides"
+  },
+  {
+    "who": "M1",
+    "id": 2,
+    "trigger": true,
+    "first": 3,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 3,
+      "chosen": 0,
+      "winning": [
+        1
+      ],
+      "alternative": [
+        1,
+        1,
+        2,
+        1,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        0,
+        0,
+        2,
+        6,
+        0,
+        3
+      ]
+    },
+    "relation": "coincides"
+  },
+  {
+    "who": "M1",
+    "id": 3,
+    "trigger": true,
+    "first": 8,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 8,
+      "chosen": 0,
+      "winning": [
+        1
+      ],
+      "alternative": [
+        3,
+        3,
+        4,
+        5,
+        1,
+        1,
+        4,
+        6,
+        1,
+        2,
+        5,
+        0,
+        0,
+        0,
+        2,
+        6
+      ]
+    },
+    "relation": "coincides"
+  },
+  {
+    "who": "M1",
+    "id": 4,
+    "trigger": true,
+    "first": 7,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 7,
+      "chosen": 0,
+      "winning": [
+        1
+      ],
+      "alternative": [
+        3,
+        3,
+        4,
+        4,
+        5,
+        1,
+        6,
+        1,
+        1,
+        2,
+        5,
+        0,
+        0,
+        0,
+        2,
+        6
+      ]
+    },
+    "relation": "coincides"
+  },
+  {
+    "who": "M1",
+    "id": 5,
+    "trigger": true,
+    "first": 15,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 2,
+      "chosen": 0,
+      "winning": [
+        1
+      ],
+      "alternative": [
+        1,
+        2,
+        1,
+        1,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        0,
+        0,
+        3,
+        0,
+        2
+      ]
+    },
+    "relation": "after"
+  },
+  {
+    "who": "M1",
+    "id": 6,
+    "trigger": true,
+    "first": 15,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 3,
+      "chosen": 0,
+      "winning": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "alternative": [
+        1,
+        1,
+        2,
+        1,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        0,
+        0,
+        2,
+        3
+      ]
+    },
+    "relation": "after"
+  },
+  {
+    "who": "M1",
+    "id": 7,
+    "trigger": false,
+    "first": null,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": null
+    }
+  },
+  {
+    "who": "M1",
+    "id": 8,
+    "trigger": false,
+    "first": null,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": null
+    }
+  },
+  {
+    "who": "M1",
+    "id": 9,
+    "trigger": true,
+    "first": 4,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 4,
+      "chosen": 0,
+      "winning": [
+        1
+      ],
+      "alternative": [
+        6,
+        6,
+        1,
+        4,
+        1,
+        1,
+        2,
+        3,
+        3,
+        4,
+        5,
+        0,
+        0,
+        0,
+        2,
+        5
+      ]
+    },
+    "relation": "coincides"
+  },
+  {
+    "who": "M1",
+    "id": 10,
+    "trigger": true,
+    "first": 5,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 5,
+      "chosen": 0,
+      "winning": [
+        1
+      ],
+      "alternative": [
+        6,
+        6,
+        1,
+        1,
+        4,
+        1,
+        2,
+        3,
+        3,
+        4,
+        5,
+        0,
+        0,
+        0,
+        2,
+        5
+      ]
+    },
+    "relation": "coincides"
+  },
+  {
+    "who": "M1",
+    "id": 11,
+    "trigger": true,
+    "first": 11,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 6,
+      "chosen": 0,
+      "winning": [
+        1
+      ],
+      "alternative": [
+        5,
+        5,
+        6,
+        6,
+        1,
+        2,
+        1,
+        1,
+        4,
+        4,
+        0,
+        3,
+        0,
+        3,
+        0,
+        2
+      ]
+    },
+    "relation": "after"
+  },
+  {
+    "who": "M1",
+    "id": 12,
+    "trigger": true,
+    "first": 8,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 8,
+      "chosen": 0,
+      "winning": [
+        1
+      ],
+      "alternative": [
+        5,
+        5,
+        6,
+        6,
+        1,
+        1,
+        2,
+        3,
+        1,
+        4,
+        4,
+        0,
+        0,
+        0,
+        2,
+        3
+      ]
+    },
+    "relation": "coincides"
+  },
+  {
+    "who": "S0",
+    "id": 1,
+    "trigger": true,
+    "first": 1,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 7,
+      "chosen": 1,
+      "winning": [
+        0
+      ],
+      "alternative": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "relation": "before"
+  },
+  {
+    "who": "S0",
+    "id": 2,
+    "trigger": true,
+    "first": 1,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 7,
+      "chosen": 1,
+      "winning": [
+        0
+      ],
+      "alternative": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ]
+    },
+    "relation": "before"
+  },
+  {
+    "who": "S0",
+    "id": 3,
+    "trigger": false,
+    "first": 9,
+    "a": {
+      "solvable": true,
+      "loss": 7,
+      "chosen": 1,
+      "winning": [
+        0
+      ],
+      "alternative": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "b": {
+      "solvable": true,
+      "loss": 7,
+      "chosen": 1,
+      "winning": [
+        0
+      ],
+      "alternative": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "who": "S0",
+    "id": 4,
+    "trigger": true,
+    "first": 2,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 6,
+      "chosen": 1,
+      "winning": [
+        0
+      ],
+      "alternative": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2
+      ]
+    },
+    "relation": "before"
+  },
+  {
+    "who": "S0",
+    "id": 5,
+    "trigger": false,
+    "first": null,
+    "a": {
+      "solvable": true,
+      "loss": 6,
+      "chosen": 1,
+      "winning": [
+        0
+      ],
+      "alternative": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2
+      ]
+    },
+    "b": {
+      "solvable": true,
+      "loss": 6,
+      "chosen": 1,
+      "winning": [
+        0
+      ],
+      "alternative": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "who": "S0",
+    "id": 6,
+    "trigger": true,
+    "first": 2,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 6,
+      "chosen": 1,
+      "winning": [
+        0
+      ],
+      "alternative": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        2
+      ]
+    },
+    "relation": "before"
+  },
+  {
+    "who": "S0",
+    "id": 7,
+    "trigger": true,
+    "first": 4,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 7,
+      "chosen": 1,
+      "winning": [
+        0
+      ],
+      "alternative": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "relation": "before"
+  },
+  {
+    "who": "S0",
+    "id": 8,
+    "trigger": true,
+    "first": 7,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 7,
+      "chosen": 1,
+      "winning": [
+        0
+      ],
+      "alternative": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2
+      ]
+    },
+    "relation": "coincides"
+  },
+  {
+    "who": "S0",
+    "id": 9,
+    "trigger": true,
+    "first": 0,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 7,
+      "chosen": 0,
+      "winning": [
+        1
+      ],
+      "alternative": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "relation": "before"
+  },
+  {
+    "who": "S0",
+    "id": 10,
+    "trigger": true,
+    "first": 6,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 6,
+      "chosen": 1,
+      "winning": [
+        0
+      ],
+      "alternative": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2
+      ]
+    },
+    "relation": "coincides"
+  },
+  {
+    "who": "S0",
+    "id": 11,
+    "trigger": true,
+    "first": 2,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 5,
+      "chosen": 0,
+      "winning": [
+        1
+      ],
+      "alternative": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2
+      ]
+    },
+    "relation": "before"
+  },
+  {
+    "who": "S0",
+    "id": 12,
+    "trigger": true,
+    "first": 1,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 4,
+      "chosen": 1,
+      "winning": [
+        0
+      ],
+      "alternative": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        2
+      ]
+    },
+    "relation": "before"
+  },
+  {
+    "who": "S1",
+    "id": 2,
+    "trigger": false,
+    "first": 6,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": null
+    }
+  },
+  {
+    "who": "S1",
+    "id": 5,
+    "trigger": false,
+    "first": 9,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": null
+    }
+  },
+  {
+    "who": "S1",
+    "id": 6,
+    "trigger": false,
+    "first": null,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": null
+    }
+  },
+  {
+    "who": "S1",
+    "id": 7,
+    "trigger": true,
+    "first": 9,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 4,
+      "chosen": 1,
+      "winning": [
+        0,
+        2
+      ],
+      "alternative": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    "relation": "after"
+  },
+  {
+    "who": "S1",
+    "id": 8,
+    "trigger": true,
+    "first": null,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 4,
+      "chosen": 1,
+      "winning": [
+        0
+      ],
+      "alternative": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "relation": "same-actions"
+  },
+  {
+    "who": "S1",
+    "id": 9,
+    "trigger": true,
+    "first": null,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 6,
+      "chosen": 2,
+      "winning": [
+        1
+      ],
+      "alternative": [
+        2,
+        2,
+        2,
+        2,
+        0,
+        1,
+        1,
+        2,
+        0,
+        2,
+        1,
+        1
+      ]
+    },
+    "relation": "same-actions"
+  },
+  {
+    "who": "S1",
+    "id": 10,
+    "trigger": true,
+    "first": null,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 4,
+      "chosen": 0,
+      "winning": [
+        2
+      ],
+      "alternative": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        1,
+        0,
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    "relation": "same-actions"
+  },
+  {
+    "who": "S1",
+    "id": 11,
+    "trigger": true,
+    "first": 0,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 5,
+      "chosen": 2,
+      "winning": [
+        1
+      ],
+      "alternative": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        0,
+        2,
+        0,
+        1,
+        1
+      ]
+    },
+    "relation": "before"
+  },
+  {
+    "who": "S1",
+    "id": 12,
+    "trigger": true,
+    "first": 0,
+    "a": {
+      "solvable": true,
+      "loss": null
+    },
+    "b": {
+      "solvable": true,
+      "loss": 4,
+      "chosen": 1,
+      "winning": [
+        0
+      ],
+      "alternative": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        2,
+        0,
+        0,
+        2
+      ]
+    },
+    "relation": "before"
+  }
+]
