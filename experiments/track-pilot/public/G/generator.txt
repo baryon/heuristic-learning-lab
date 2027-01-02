@@ -1,0 +1,50 @@
+import random
+import copy
+
+def regenerate(i,seed,a,b):
+    rng=random.Random(seed)
+    u=rng.uniform
+    if i==21:
+        width=.84
+        front=u(.817,.836)
+        length=u(.66,.72)
+        rate=u(.407,.42)
+        first=1.1
+        shift=u(.222,.243)
+        near=u(.218,.2198)
+        second_r=u(.093,.095)
+        second_gap=u(.145,.15)
+        yaw=u(.078,.08)
+    elif i==22:
+        width=u(1.172,1.2)
+        front=u(.60,.616)
+        length=u(1.39,1.64)
+        rate=u(.41,.42)
+        first=u(1.10,1.12)
+        shift=u(.185,.23)
+        near=u(.145,.148)
+        second_r=u(.087,.095)
+        second_gap=u(.145,.157)
+        yaw=u(.075,.08)
+    else:
+        raise ValueError(i)
+    arc2=u(1.70,1.99)
+    segments=[[front,0.0],[length,length*rate],[arc2,-u(.33,.405)*arc2]]
+    segments.append([u(6.15,6.8)-sum(t[0] for t in segments),0.0])
+    later=[]
+    for m,loc in enumerate([u(2.53,2.69),u(2.98,3.07),u(4.12,4.31),u(4.51,4.77)]):
+        radius=u(.05,.073)
+        later.append([loc,(-1,1,1,-1)[m]*(radius+u(.194,.238)),radius])
+    road=[u(.12,.19) for _ in range(3)]
+    verge=[u(.29,.41) for _ in range(3)]
+    edge=[u(.86,.97) for _ in range(3)]
+    sun=u(1.44,1.68)
+    result=[]
+    for old in (a,b):
+        s=copy.deepcopy(old)
+        r=s["posts"][0][2]
+        posts=[[first,near+r,r],[first+shift,-second_gap-second_r,second_r]]+later
+        s.update(width=width,yaw=yaw,segments=segments,posts=posts,
+                 road=road,verge=verge,edge=edge,sun=sun)
+        result.append(copy.deepcopy(s))
+    return result

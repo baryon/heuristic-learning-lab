@@ -1,0 +1,44 @@
+{
+  "archive_s": 0.07991340500302613,
+  "code": 0,
+  "compressed": 498490,
+  "driver": "candidate",
+  "files": {
+    "actions.jsonl": "ce9a59e16337b20ccfb95180f4ee2b5f42de8dc6a9160ddcba65c4c7d4d30d96",
+    "driver.log": "c6658cb675de1e8aee7470033cddeb3eab62b182dc5fdb865ae04d03c45c1b21",
+    "rgb.raw": "7b577848ece984b18d966528a011116fc474d688c2ec615f1a681d2e8c85defe",
+    "scene.json": "b55d76765bd35ace0bd0f8c708fcea256a3f25b35a8ad8c93429b787e58a4272",
+    "score.json": "9341129027f2735cee4a60261a95fd6ff181bbc81e406eaf4371c4f2d48f4578",
+    "ticks.jsonl": "7d68c097d6c5e497cbd0767cbeaf495e1acc05bf2a402e179132f34885645b4f",
+    "webots.log": "e52c36d464216b22e093819c41263d447c0ba3d8e153020b131860ee3575dd48"
+  },
+  "inputs": {
+    "bench.py": "714b2a8c333a8f309d068b1824c7d6641513b30bb691751447c8d471e0c45217",
+    "private/driver.py": "bf265d2c9be2598108e961998bf8355ed488fb70a27cae7dec0a0cb0de5cca89",
+    "private/execute.py": "66650f4314ac2a00f6a71d373aa44793393923e06a770f9177882bd0fdd9ead4",
+    "road.py": "463e5e14dbbdcbcb9d3a3b8981bd2d414311a3ad38eae5b1ad167b04adc139ed",
+    "runtime.ini": "de0e07793e30f940616eeeefc4c60a0932367727fe840cc1ba39b774b7c796c9",
+    "scene.json": "b55d76765bd35ace0bd0f8c708fcea256a3f25b35a8ad8c93429b787e58a4272"
+  },
+  "raw": 11106903,
+  "score": {
+    "floor": 8,
+    "frames": 190,
+    "gates": 3,
+    "post": {
+      "71": 0,
+      "76": 1,
+      "81": 2,
+      "86": 3,
+      "91": 4,
+      "96": 5
+    },
+    "status": "pass",
+    "step": 950
+  },
+  "setup_s": 0.009127355180680752,
+  "tag": "G17b",
+  "utc": "2027-01-02T09:02:44.070566+00:00",
+  "wall_s": 1.8464712749700993,
+  "world": "560e1e63c0e9b5e56820f5990526f9a3be7740b9ddb65b2242d3727acd08b4b6"
+}

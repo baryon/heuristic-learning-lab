@@ -1,0 +1,26 @@
+import copy
+import random
+
+def regenerate(i,seed,a,b):
+    # Mirror the entire drive, keeping the same relation between road and markings.
+    # A longer runout avoids truncating the last feedback epoch of case 2.
+    if i not in (2,18):
+        raise ValueError(i)
+    rng=random.Random(seed)
+    finish=rng.uniform(1.16,1.30)
+    materials={key:[rng.uniform(lo,hi) for _ in range(3)]
+               for key,lo,hi in (("road",.112,.187),("edge",.87,.97),("verge",.31,.43))}
+    sun=rng.uniform(1.42,1.66)
+    def make(original):
+        s=copy.deepcopy(original)
+        for segment in s["segments"]:
+            segment[1]=-segment[1]
+        for mark in s["paint"]:
+            mark[2]=-mark[2]
+        s["offset"]=-s["offset"]
+        s["yaw"]=-s["yaw"]
+        s["segments"][-1][0]=finish
+        s.update(copy.deepcopy(materials))
+        s["sun"]=sun
+        return s
+    return make(a),make(b)
