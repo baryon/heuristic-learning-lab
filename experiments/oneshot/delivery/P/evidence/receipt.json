@@ -1,0 +1,32 @@
+{
+  "purpose": "public packaging checks only",
+  "package": "play-tidal-windows",
+  "policy_sha256": "8672890ba6a2bd3e75eff87f8b3694832cdef2d7fae5a97c8a4419a5e42324a5",
+  "version": "t48-reference",
+  "route": "code",
+  "weights": {
+    "parameters": 0,
+    "bytes": 0
+  },
+  "task": {
+    "task.json": "828967e64ad662e2821a8f93a0d824b46104ba18e8af72bac56edce0bf95edfc",
+    "judge.py": "388fdcb735b504548c3c9328dff10f04e9afdfe898c3f899910dab5b94bf1b33"
+  },
+  "development_predictor_report_sha256": null,
+  "seed": 0,
+  "manifest_sha256": "0479909720c859546e4ba41dbb4cc786df4e7295e3d3943b3bba4025a4613e2b",
+  "standard": {
+    "matched": 3,
+    "wins": 2,
+    "worker_modes": [
+      "seccomp"
+    ]
+  },
+  "stress": {
+    "matched": 3,
+    "wins": 1,
+    "worker_modes": [
+      "seccomp"
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "variant": "standard",
+  "policy": "bac190227ef9fe66192d99482c33a87e39f1bda237ed9beb0369c9dc39896138",
+  "results": [
+    {
+      "seed": 0,
+      "case": "6604876475",
+      "status": "lost",
+      "score": 15,
+      "steps": 10,
+      "trace": "d35d70e3a0e0dcbfafbecd5374e478bf0468da85ea965c9d623bc3ea41ddb9e1",
+      "mode": "seccomp",
+      "latency_us": [
+        267,
+        107,
+        138,
+        58,
+        27,
+        28,
+        16,
+        22,
+        14,
+        22
+      ]
+    },
+    {
+      "seed": 1,
+      "case": "2914177763",
+      "status": "lost",
+      "score": 15,
+      "steps": 10,
+      "trace": "5657cd17e3a7e4ea0f06ed9185d8b8cf3c4c7430ee308f8fc65c634f42b1d43d",
+      "mode": "seccomp",
+      "latency_us": [
+        236,
+        68,
+        88,
+        57,
+        29,
+        29,
+        11,
+        18,
+        11,
+        19
+      ]
+    },
+    {
+      "seed": 2,
+      "case": "0115244939",
+      "status": "won",
+      "score": 13,
+      "steps": 10,
+      "trace": "41a414cce0f0faebbcefc8dd2a946b57689fb8f2b8fc1cf39605a689ccc38b5f",
+      "mode": "seccomp",
+      "latency_us": [
+        95,
+        80,
+        34,
+        37,
+        18,
+        24,
+        14,
+        21,
+        14,
+        18
+      ]
+    }
+  ]
+}

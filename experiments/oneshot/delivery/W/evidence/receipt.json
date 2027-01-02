@@ -1,0 +1,32 @@
+{
+  "purpose": "public packaging checks only",
+  "package": "play-greenhouse-canal",
+  "policy_sha256": "7ead81d8cdbb4734f29757e645a52704bc2dadb74aa3f08654d78116b2179819",
+  "version": "t48-reference",
+  "route": "code",
+  "weights": {
+    "parameters": 0,
+    "bytes": 0
+  },
+  "task": {
+    "task.json": "a740ea377490a0dab841c19a964a71e698e2bcfebb03096adf839c987813949d",
+    "judge.py": "63e4818f4925508de23b0bb386d9c49fb8cb80a26745a9b45994800ae717f26f"
+  },
+  "development_predictor_report_sha256": null,
+  "seed": 0,
+  "manifest_sha256": "d843fb48973908d5ac994cadd0f28d3d2351ad819f3a3820f70f1c45c6c30e62",
+  "standard": {
+    "matched": 3,
+    "wins": 1,
+    "worker_modes": [
+      "seccomp"
+    ]
+  },
+  "stress": {
+    "matched": 3,
+    "wins": 2,
+    "worker_modes": [
+      "seccomp"
+    ]
+  }
+}

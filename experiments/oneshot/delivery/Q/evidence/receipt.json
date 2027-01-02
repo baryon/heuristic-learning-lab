@@ -1,0 +1,32 @@
+{
+  "purpose": "public packaging checks only",
+  "package": "play-summit-lift",
+  "policy_sha256": "bac190227ef9fe66192d99482c33a87e39f1bda237ed9beb0369c9dc39896138",
+  "version": "t48-reference",
+  "route": "code",
+  "weights": {
+    "parameters": 0,
+    "bytes": 0
+  },
+  "task": {
+    "task.json": "7b1d3258f023fffe3741fad2826443a211563eceda59c635679e3b5d8eaa3c51",
+    "judge.py": "33d8c763ba67405b5440fdefb448e9ad1a7516f5b570542f1c57649429a25fa7"
+  },
+  "development_predictor_report_sha256": null,
+  "seed": 0,
+  "manifest_sha256": "4bcdd4808829bfa909550d2341ade5bf97ba13b28239c9b43900eadb906b4e69",
+  "standard": {
+    "matched": 3,
+    "wins": 1,
+    "worker_modes": [
+      "seccomp"
+    ]
+  },
+  "stress": {
+    "matched": 3,
+    "wins": 1,
+    "worker_modes": [
+      "seccomp"
+    ]
+  }
+}
