@@ -1,0 +1,110 @@
+[
+  {
+    "name": "u580",
+    "task": "C",
+    "rep": 2,
+    "arm": 0
+  },
+  {
+    "name": "u985",
+    "task": "C",
+    "rep": 3,
+    "arm": 2
+  },
+  {
+    "name": "u914",
+    "task": "L",
+    "rep": 1,
+    "arm": 2
+  },
+  {
+    "name": "u919",
+    "task": "C",
+    "rep": 1,
+    "arm": 0
+  },
+  {
+    "name": "u456",
+    "task": "C",
+    "rep": 2,
+    "arm": 2
+  },
+  {
+    "name": "u570",
+    "task": "L",
+    "rep": 2,
+    "arm": 0
+  },
+  {
+    "name": "u874",
+    "task": "C",
+    "rep": 3,
+    "arm": 1
+  },
+  {
+    "name": "u261",
+    "task": "L",
+    "rep": 3,
+    "arm": 0
+  },
+  {
+    "name": "u172",
+    "task": "C",
+    "rep": 3,
+    "arm": 0
+  },
+  {
+    "name": "u748",
+    "task": "L",
+    "rep": 1,
+    "arm": 0
+  },
+  {
+    "name": "u500",
+    "task": "L",
+    "rep": 3,
+    "arm": 2
+  },
+  {
+    "name": "u614",
+    "task": "C",
+    "rep": 2,
+    "arm": 1
+  },
+  {
+    "name": "u517",
+    "task": "C",
+    "rep": 1,
+    "arm": 1
+  },
+  {
+    "name": "u460",
+    "task": "L",
+    "rep": 2,
+    "arm": 1
+  },
+  {
+    "name": "u394",
+    "task": "C",
+    "rep": 1,
+    "arm": 2
+  },
+  {
+    "name": "u610",
+    "task": "L",
+    "rep": 2,
+    "arm": 2
+  },
+  {
+    "name": "u457",
+    "task": "L",
+    "rep": 1,
+    "arm": 1
+  },
+  {
+    "name": "u503",
+    "task": "L",
+    "rep": 3,
+    "arm": 1
+  }
+]
