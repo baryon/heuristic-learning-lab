@@ -1,0 +1,75 @@
+{
+  "variant": "standard",
+  "policy": "fd1bd8ef3c2b3085a24242cfc866253e82c1409f14e962e687d3e9613f7c8c5e",
+  "results": [
+    {
+      "seed": 0,
+      "case": "6604876475",
+      "status": "won",
+      "score": 10,
+      "steps": 12,
+      "trace": "43967e6ed3cecaefd924f707ff63272c5fff5a7d4e01f48d19930e651cd00c53",
+      "mode": "seccomp",
+      "latency_us": [
+        74,
+        41,
+        30,
+        25,
+        24,
+        19,
+        15,
+        14,
+        13,
+        12,
+        12,
+        11
+      ]
+    },
+    {
+      "seed": 1,
+      "case": "2914177763",
+      "status": "won",
+      "score": 10,
+      "steps": 12,
+      "trace": "5b3a99e555de573324c5b615dc0a2a4b9cbaf93b18062da8ffa70926f983ca7f",
+      "mode": "seccomp",
+      "latency_us": [
+        89,
+        47,
+        35,
+        26,
+        23,
+        22,
+        21,
+        20,
+        20,
+        13,
+        13,
+        11
+      ]
+    },
+    {
+      "seed": 2,
+      "case": "0115244939",
+      "status": "won",
+      "score": 10,
+      "steps": 12,
+      "trace": "abb722c1c731103aee76c2f058b7f6b4c47af6372f2fbbbd51a8406cb7456ec9",
+      "mode": "seccomp",
+      "latency_us": [
+        61,
+        31,
+        21,
+        18,
+        16,
+        16,
+        14,
+        13,
+        12,
+        12,
+        11,
+        11
+      ]
+    }
+  ]
+}

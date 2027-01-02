@@ -1,0 +1,32 @@
+{
+  "purpose": "public packaging checks only",
+  "package": "play-shuttle-sort",
+  "policy_sha256": "621167a449453b374027e571888ec7106e7aa9e4b4c2cc9cd52048780850f818",
+  "version": "t46-reference",
+  "route": "code",
+  "weights": {
+    "parameters": 0,
+    "bytes": 0
+  },
+  "task": {
+    "task.json": "7f28b7f5c040b087a14306dfc4c0f49e4b175557ec2d1d571b1dd898682d143d",
+    "judge.py": "be71bf65ea5624d567954db9f79597fda4492426e19871f711e3475126ffb4b2"
+  },
+  "development_predictor_report_sha256": null,
+  "seed": 0,
+  "manifest_sha256": "e0ef525fe4ecc9004edb9e8863fc4aa62fc4a2b8e486b5333c75948644ac49a4",
+  "standard": {
+    "matched": 3,
+    "wins": 3,
+    "worker_modes": [
+      "seccomp"
+    ]
+  },
+  "stress": {
+    "matched": 3,
+    "wins": 3,
+    "worker_modes": [
+      "seccomp"
+    ]
+  }
+}

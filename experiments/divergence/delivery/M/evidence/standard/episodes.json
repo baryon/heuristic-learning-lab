@@ -1,0 +1,77 @@
+{
+  "variant": "standard",
+  "policy": "621167a449453b374027e571888ec7106e7aa9e4b4c2cc9cd52048780850f818",
+  "results": [
+    {
+      "seed": 0,
+      "case": "shuttle-sort-6604876475",
+      "status": "won",
+      "score": 14,
+      "steps": 12,
+      "trace": "c552bd1ff6568dc27ea03ad7b0439c1e68e8568c27fa284edc6c8a181b6474a7",
+      "mode": "seccomp",
+      "latency_us": [
+        48,
+        101,
+        28,
+        18,
+        36,
+        26,
+        25,
+        26,
+        25,
+        15,
+        15,
+        16
+      ]
+    },
+    {
+      "seed": 1,
+      "case": "shuttle-sort-2914177763",
+      "status": "won",
+      "score": 13,
+      "steps": 13,
+      "trace": "c436a6f94089123d2d8f784472013320a68768d83275e42b890bd71e32bb061a",
+      "mode": "seccomp",
+      "latency_us": [
+        45,
+        24,
+        15,
+        32,
+        12,
+        11,
+        15,
+        10,
+        10,
+        10,
+        12,
+        9,
+        10
+      ]
+    },
+    {
+      "seed": 2,
+      "case": "shuttle-sort-0115244939",
+      "status": "won",
+      "score": 13,
+      "steps": 13,
+      "trace": "a36156976eb1c1521fe98a65885d9417541c7abf0dfdb1348ba88c78fa73914b",
+      "mode": "seccomp",
+      "latency_us": [
+        38,
+        21,
+        13,
+        11,
+        10,
+        27,
+        13,
+        20,
+        8,
+        13,
+        10,
+        9,
+        9
+      ]
+    }
+  ]
+}

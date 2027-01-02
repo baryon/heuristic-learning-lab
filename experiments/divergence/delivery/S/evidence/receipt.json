@@ -1,0 +1,32 @@
+{
+  "purpose": "public packaging checks only",
+  "package": "play-bead-shift",
+  "policy_sha256": "fd1bd8ef3c2b3085a24242cfc866253e82c1409f14e962e687d3e9613f7c8c5e",
+  "version": "t46-reference",
+  "route": "code",
+  "weights": {
+    "parameters": 0,
+    "bytes": 0
+  },
+  "task": {
+    "task.json": "3156cd25768a767d88acc778ee4d656de377fc79d390057e605af6e783b17b92",
+    "judge.py": "00f368b638944ad8c27135207de905cd7f69bc2fc9466c0afb14e981b7a7a1c9"
+  },
+  "development_predictor_report_sha256": null,
+  "seed": 0,
+  "manifest_sha256": "f136cf36f0a4b4e9abb6921d0d80ea7bdfe5d3b2fbf0aa17c999a7af6706f212",
+  "standard": {
+    "matched": 3,
+    "wins": 3,
+    "worker_modes": [
+      "seccomp"
+    ]
+  },
+  "stress": {
+    "matched": 3,
+    "wins": 3,
+    "worker_modes": [
+      "seccomp"
+    ]
+  }
+}

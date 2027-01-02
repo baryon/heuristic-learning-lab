@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>回放 · 观测与行动</title>
+<style>
+*{box-sizing:border-box}body{margin:4vh auto;padding:0 4vw;max-width:1250px;background:#101d29;color:#f3f6f6;font:16px/1.6 system-ui,sans-serif}
+main,nav{display:flex;gap:14px;flex-wrap:wrap}article{flex:1 1 250px;background:#1c2c3c;padding:18px;border-radius:14px}
+h1{font-size:26px}h2{font-size:17px;margin:0 0 10px}p{color:#c6d5df;margin:.6em 0}
+button,select{padding:7px 14px;border:none;background:#2e4358;color:white;font:inherit;border-radius:7px;cursor:pointer}
+#toggle{background:#8ce6c4;color:#102a32}canvas{width:100%;image-rendering:pixelated;border-radius:5px}
+input{width:100%;accent-color:#8ce6c4;margin:18px 0}strong{color:#8ce6c4;overflow-wrap:anywhere}#diff{color:#ffd785}
+</style>
+<h1 id="title"></h1><p id="legend"></p>
+<nav><select id="episode" aria-label="选择开局"></select><button id="prev">上一步</button><button id="toggle">播放</button><button id="next">下一步</button>
+<select id="speed" aria-label="速度"><option value="900">1×</option><option value="450">2×</option><option value="180">5×</option></select>
+<span id="count"></span><span id="diff"></span></nav>
+<input type="range" id="step" min="0" value="0" aria-label="步数">
+<main></main>
+<script>
+const [info,episodes]=[{"id": "shuttle-sort", "title": "\u4e94\u5323\u5206\u62e3\u53f0", "width": 5, "height": 5, "limit": 16, "rules": "\u6ed1\u53f0\u4ece\u6700\u5de6\u51fa\u53e3\u8d77\u6b65\u3002\u6bcf\u62cd\u5de6\u79fb\u6216\u53f3\u79fb\u4e00\u683c\uff0c\u6216\u4ece\u4e00\u4e2a\u6599\u5323\u9001\u51fa\u6700\u524d\u4ef6\u3002\u51fa\u53e3\u987b\u5339\u914d\u8be5\u4ef6\u7684\u4efb\u4e00\u8272\u6807\u300216 \u62cd\u5185\u6e05\u7a7a\u4e94\u5323\u5373\u80dc\uff0c\u8d8a\u65e9\u5b8c\u6210\u5206\u8d8a\u9ad8\u3002", "legend": "\u524d\u56db\u884c\u6bcf\u5217\u4e00\u5323\uff0c\u524d\u4e24\u884c\u548c\u540e\u4e24\u884c\u5206\u522b\u663e\u793a\u524d\u4ef6\u548c\u540e\u4ef6\u7684\u4e24\u4e2a\u8272\u6807\uff0c\u7a7a\u4f4d\u4e3a\u9ed1\u3002\u672b\u884c\u524d\u56db\u683c\u4f9d\u6b21\u4e3a\u7ea2\u7eff\u84dd\u9ec4\u51fa\u53e3\uff0c\u4eae\u683c\u4e3a\u6ed1\u53f0\u3002\u53f3\u4e0b\u50cf\u7d20\u7f16\u7801\u5269\u4f59\u62cd\u6570\u3001\u72b6\u6001\u3001\u5f97\u5206\u3002"}, [{"t46-reference": [{"seed": 0, "case": "shuttle-sort-9399470408", "status": "won", "score": 13, "steps": 13, "trace": "0663b5c2dcc8a383b5cae347d8fa906806794bb6a12e91dd122f652aa2cbb3d7", "mode": "seccomp"}, [["//8A//8AAP8A/wAA/wAA//8A//8AAP8A/wAA/wAA/wAA//8AAAD/AP8AAAD///8A//8AAAD/AP8A//8A/wAAAAAAAAAAAAAA8AAA", 5, "\u539f\u5730\u9001\u51fa 3 \u53f7\u5323\u7684\u524d\u4ef6"], ["//8A//8AAP8AAP8A/wAA//8A//8AAP8AAP8A/wAA/wAA//8AAAD/AAAAAAD///8A//8AAAD/AAAA//8A/wAAAAAAAAAAAAAA4QAP", 6, "\u539f\u5730\u9001\u51fa 4 \u53f7\u5323\u7684\u524d\u4ef6"], ["//8A//8AAP8AAP8AAAD///8A//8AAP8AAP8A//8A/wAA//8AAAD/AAAAAAAA//8A//8AAAD/AAAAAAAA/wAAAAAAAAAAAAAA0gAe", 1, "\u6cbf\u6700\u77ed\u6e05\u7a7a\u8def\u7ebf\u5411\u53f3\u79fb\u4e00\u683c"], ["//8A//8AAP8AAP8AAAD///8A//8AAP8AAP8A//8A/wAA//8AAAD/AAAAAAAA//8A//8AAAD/AAAAAAAAAAAAAP8AAAAAAAAAwwAe", 4, "\u539f\u5730\u9001\u51fa 2 \u53f7\u5323\u7684\u524d\u4ef6"], ["//8A//8AAAD/AP8AAAD///8A//8AAAD/AP8A//8A/wAA//8AAAAAAAAAAAAA//8A//8AAAAAAAAAAAAAAAAAAP8AAAAAAAAAtAAt", 5, "\u539f\u5730\u9001\u51fa 3 \u53f7\u5323\u7684\u524d\u4ef6"], ["//8A//8AAAD/AAAAAAD///8A//8AAAD/AAAA//8A/wAA//8AAAAAAAAAAAAA//8A//8AAAAAAAAAAAAAAAAAAP8AAAAAAAAApQA8", 1, "\u6cbf\u6700\u77ed\u6e05\u7a7a\u8def\u7ebf\u5411\u53f3\u79fb\u4e00\u683c"], ["//8A//8AAAD/AAAAAAD///8A//8AAAD/AAAA//8A/wAA//8AAAAAAAAAAAAA//8A//8AAAAAAAAAAAAAAAAAAAAAAAD/AAAAlgA8", 4, "\u539f\u5730\u9001\u51fa 2 \u53f7\u5323\u7684\u524d\u4ef6"], ["//8A//8AAAAAAAAAAAD///8A//8AAAAAAAAA//8A/wAA//8AAAAAAAAAAAAA//8A//8AAAAAAAAAAAAAAAAAAAAAAAD/AAAAhwBL", 6, "\u539f\u5730\u9001\u51fa 4 \u53f7\u5323\u7684\u524d\u4ef6"], ["//8A//8AAAAAAAAAAAAA//8A//8AAAAAAAAAAAAA/wAA//8AAAAAAAAAAAAA//8A//8AAAAAAAAAAAAAAAAAAAAAAAD/AAAAeABa", 1, "\u6cbf\u6700\u77ed\u6e05\u7a7a\u8def\u7ebf\u5411\u53f3\u79fb\u4e00\u683c"], ["//8A//8AAAAAAAAAAAAA//8A//8AAAAAAAAAAAAA/wAA//8AAAAAAAAAAAAA//8A//8AAAAAAAAAAAAAAAAAAAAAAAAA//8AaQBa", 2, "\u539f\u5730\u9001\u51fa 0 \u53f7\u5323\u7684\u524d\u4ef6"], ["/wAA//8AAAAAAAAAAAAA//8A//8AAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAAAAAAAA//8AWgBp", 2, "\u539f\u5730\u9001\u51fa 0 \u53f7\u5323\u7684\u524d\u4ef6"], ["AAAA//8AAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAAAAAAAA//8ASwB4", 3, "\u539f\u5730\u9001\u51fa 1 \u53f7\u5323\u7684\u524d\u4ef6"], ["AAAA//8AAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//8APACH", 3, "\u539f\u5730\u9001\u51fa 1 \u53f7\u5323\u7684\u524d\u4ef6"]]]}, {"t46-reference": [{"seed": 1, "case": "shuttle-sort-0099009870", "status": "won", "score": 10, "steps": 16, "trace": "087dde18f33483637b840be8271fff0cab8b233913e190ad9d7b4591f7107213", "mode": "seccomp"}, [["/wAA//8A/wAA//8AAAD//wAA//8A/wAA//8AAAD//wAA//8A/wAAAAD//wAA/wAA//8A/wAA//8A/wAA/wAAAAAAAAAAAAAA8AAA", 2, "\u539f\u5730\u9001\u51fa 0 \u53f7\u5323\u7684\u524d\u4ef6"], ["/wAA//8A/wAA//8AAAD//wAA//8A/wAA//8AAAD/AAAA//8A/wAAAAD//wAAAAAA//8A/wAA//8A/wAA/wAAAAAAAAAAAAAA4QAP", 2, "\u539f\u5730\u9001\u51fa 0 \u53f7\u5323\u7684\u524d\u4ef6"], ["AAAA//8A/wAA//8AAAD/AAAA//8A/wAA//8AAAD/AAAA//8A/wAAAAD//wAAAAAA//8A/wAA//8A/wAA/wAAAAAAAAAAAAAA0gAe", 4, "\u539f\u5730\u9001\u51fa 2 \u53f7\u5323\u7684\u524d\u4ef6"], ["AAAA//8A/wAA//8AAAD/AAAA//8A/wAA//8AAAD/AAAA//8AAAAAAAD//wAAAAAA//8AAAAA//8A/wAA/wAAAAAAAAAAAAAAwwAt", 4, "\u539f\u5730\u9001\u51fa 2 \u53f7\u5323\u7684\u524d\u4ef6"], ["AAAA//8AAAAA//8AAAD/AAAA//8AAAAA//8AAAD/AAAA//8AAAAAAAD//wAAAAAA//8AAAAA//8A/wAA/wAAAAAAAAAAAAAAtAA8", 1, "\u6cbf\u6700\u77ed\u6e05\u7a7a\u8def\u7ebf\u5411\u53f3\u79fb\u4e00\u683c"], ["AAAA//8AAAAA//8AAAD/AAAA//8AAAAA//8AAAD/AAAA//8AAAAAAAD//wAAAAAA//8AAAAA//8A/wAAAAAAAP8AAAAAAAAApQA8", 1, "\u6cbf\u6700\u77ed\u6e05\u7a7a\u8def\u7ebf\u5411\u53f3\u79fb\u4e00\u683c"], ["AAAA//8AAAAA//8AAAD/AAAA//8AAAAA//8AAAD/AAAA//8AAAAAAAD//wAAAAAA//8AAAAA//8A/wAAAAAAAAAAAAD/AAAAlgA8", 6, "\u539f\u5730\u9001\u51fa 4 \u53f7\u5323\u7684\u524d\u4ef6"], ["AAAA//8AAAAA//8A/wAAAAAA//8AAAAA//8A/wAAAAAA//8AAAAAAAD/AAAAAAAA//8AAAAA//8AAAAAAAAAAAAAAAD/AAAAhwBL", 1, "\u6cbf\u6700\u77ed\u6e05\u7a7a\u8def\u7ebf\u5411\u53f3\u79fb\u4e00\u683c"], ["AAAA//8AAAAA//8A/wAAAAAA//8AAAAA//8A/wAAAAAA//8AAAAAAAD/AAAAAAAA//8AAAAA//8AAAAAAAAAAAAAAAAA//8AeABL", 3, "\u539f\u5730\u9001\u51fa 1 \u53f7\u5323\u7684\u524d\u4ef6"], ["AAAA//8AAAAA//8A/wAAAAAA//8AAAAA//8A/wAAAAAAAAAAAAAAAAD/AAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAA//8AaQBa", 3, "\u539f\u5730\u9001\u51fa 1 \u53f7\u5323\u7684\u524d\u4ef6"], ["AAAAAAAAAAAA//8A/wAAAAAAAAAAAAAA//8A/wAAAAAAAAAAAAAAAAD/AAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAA//8AWgBp", 5, "\u539f\u5730\u9001\u51fa 3 \u53f7\u5323\u7684\u524d\u4ef6"], ["AAAAAAAAAAAAAAD//wAAAAAAAAAAAAAA//8A/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//8ASwB4", 5, "\u539f\u5730\u9001\u51fa 3 \u53f7\u5323\u7684\u524d\u4ef6"], ["AAAAAAAAAAAAAAAA/wAAAAAAAAAAAAAAAAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//8APACH", 0, "\u6cbf\u6700\u77ed\u6e05\u7a7a\u8def\u7ebf\u5411\u5de6\u79fb\u4e00\u683c"], ["AAAAAAAAAAAAAAAA/wAAAAAAAAAAAAAAAAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAALQCH", 0, "\u6cbf\u6700\u77ed\u6e05\u7a7a\u8def\u7ebf\u5411\u5de6\u79fb\u4e00\u683c"], ["AAAAAAAAAAAAAAAA/wAAAAAAAAAAAAAAAAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAHgCH", 0, "\u6cbf\u6700\u77ed\u6e05\u7a7a\u8def\u7ebf\u5411\u5de6\u79fb\u4e00\u683c"], ["AAAAAAAAAAAAAAAA/wAAAAAAAAAAAAAAAAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/wAAAAAAAAAAAAAADwCH", 6, "\u539f\u5730\u9001\u51fa 4 \u53f7\u5323\u7684\u524d\u4ef6"]]]}, {"t46-reference": [{"seed": 2, "case": "shuttle-sort-1374697719", "status": "won", "score": 11, "steps": 15, "trace": "4e38d45a6176bd1e2fcb8c65cb315d979a9209a8581b137901d34088ec38c2cb", "mode": "seccomp"}, [["/wAAAAD/AP8AAAD//wAAAP8AAAD///8AAAD/AP8A/wAAAP8A//8AAAD///8A//8AAP8A//8AAAD///8A/wAAAAAAAAAAAAAA8AAA", 2, "\u539f\u5730\u9001\u51fa 0 \u53f7\u5323\u7684\u524d\u4ef6"], ["/wAAAAD/AP8AAAD//wAA//8AAAD///8AAAD/AP8AAAAAAP8A//8AAAD///8AAAAAAP8A//8AAAD///8A/wAAAAAAAAAAAAAA4QAP", 2, "\u539f\u5730\u9001\u51fa 0 \u53f7\u5323\u7684\u524d\u4ef6"], ["AAAAAAD/AP8AAAD//wAAAAAAAAD///8AAAD/AP8AAAAAAP8A//8AAAD///8AAAAAAP8A//8AAAD///8A/wAAAAAAAAAAAAAA0gAe", 6, "\u539f\u5730\u9001\u51fa 4 \u53f7\u5323\u7684\u524d\u4ef6"], ["AAAAAAD/AP8AAAD///8AAAAAAAD///8AAAD///8AAAAAAP8A//8AAAD/AAAAAAAAAP8A//8AAAD/AAAA/wAAAAAAAAAAAAAAwwAt", 1, "\u6cbf\u6700\u77ed\u6e05\u7a7a\u8def\u7ebf\u5411\u53f3\u79fb\u4e00\u683c"], ["AAAAAAD/AP8AAAD///8AAAAAAAD///8AAAD///8AAAAAAP8A//8AAAD/AAAAAAAAAP8A//8AAAD/AAAAAAAAAP8AAAAAAAAAtAAt", 4, "\u539f\u5730\u9001\u51fa 2 \u53f7\u5323\u7684\u524d\u4ef6"], ["AAAAAAD///8AAAD///8AAAAAAAD///8AAAD///8AAAAAAP8AAAAAAAD/AAAAAAAAAP8AAAAAAAD/AAAAAAAAAP8AAAAAAAAApQA8", 1, "\u6cbf\u6700\u77ed\u6e05\u7a7a\u8def\u7ebf\u5411\u53f3\u79fb\u4e00\u683c"], ["AAAAAAD///8AAAD///8AAAAAAAD///8AAAD///8AAAAAAP8AAAAAAAD/AAAAAAAAAP8AAAAAAAD/AAAAAAAAAAAAAAD/AAAAlgA8", 3, "\u539f\u5730\u9001\u51fa 1 \u53f7\u5323\u7684\u524d\u4ef6"], ["AAAAAP8A//8AAAD///8AAAAAAP8A//8AAAD///8AAAAAAAAAAAAAAAD/AAAAAAAAAAAAAAAAAAD/AAAAAAAAAAAAAAD/AAAAhwBL", 5, "\u539f\u5730\u9001\u51fa 3 \u53f7\u5323\u7684\u524d\u4ef6"], ["AAAAAP8A//8AAAD///8AAAAAAP8A//8AAAD///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAAeABa", 5, "\u539f\u5730\u9001\u51fa 3 \u53f7\u5323\u7684\u524d\u4ef6"], ["AAAAAP8A//8AAAAA//8AAAAAAP8A//8AAAAA//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAAaQBp", 0, "\u6cbf\u6700\u77ed\u6e05\u7a7a\u8def\u7ebf\u5411\u5de6\u79fb\u4e00\u683c"], ["AAAAAP8A//8AAAAA//8AAAAAAP8A//8AAAAA//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAWgBp", 3, "\u539f\u5730\u9001\u51fa 1 \u53f7\u5323\u7684\u524d\u4ef6"], ["AAAAAAAA//8AAAAA//8AAAAAAAAA//8AAAAA//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAASwB4", 1, "\u6cbf\u6700\u77ed\u6e05\u7a7a\u8def\u7ebf\u5411\u53f3\u79fb\u4e00\u683c"], ["AAAAAAAA//8AAAAA//8AAAAAAAAA//8AAAAA//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/AAAAPAB4", 1, "\u6cbf\u6700\u77ed\u6e05\u7a7a\u8def\u7ebf\u5411\u53f3\u79fb\u4e00\u683c"], ["AAAAAAAA//8AAAAA//8AAAAAAAAA//8AAAAA//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//8ALQB4", 4, "\u539f\u5730\u9001\u51fa 2 \u53f7\u5323\u7684\u524d\u4ef6"], ["AAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAA//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//8AHgCH", 6, "\u539f\u5730\u9001\u51fa 4 \u53f7\u5323\u7684\u524d\u4ef6"]]]}]];
+const $=id=>document.getElementById(id);
+$('title').textContent=info.title+' · 行动前画面';
+$('legend').textContent=info.legend;
+episodes.forEach((_,i)=>$('episode').add(new Option('第 '+(i+1)+' 局',i)));
+let timer, series;
+function render(){
+  const t=+$('step').value;
+  $('count').textContent=(t+1)+' / '+(1+Number($('step').max));
+  const main=document.querySelector('main');
+  main.replaceChildren();
+  for(const [name,[result,frames]] of Object.entries(series)){
+    const box=document.createElement('article');
+    main.append(box);
+    function line(tag,text){
+      const node=document.createElement(tag);
+      node.textContent=text;
+      box.append(node);
+    }
+    line('h2',name+' · '+result.status+' · '+result.score+' 分 · '+result.steps+' 步');
+    const [data,action,why]=frames[Math.min(t,frames.length-1)]||[null,null,'无有效观测'];
+    if(data){
+      const canvas=document.createElement('canvas');
+      canvas.width=info.width;
+      canvas.height=info.height;
+      const ctx=canvas.getContext('2d'), image=ctx.createImageData(info.width,info.height);
+      const raw=atob(data);
+      for(let i=0,j=0;i<raw.length;i+=3,j+=4)
+        image.data.set([raw.charCodeAt(i),raw.charCodeAt(i+1),raw.charCodeAt(i+2),255],j);
+      ctx.putImageData(image,0,0);
+      box.append(canvas);
+    }
+    line('strong',t>=frames.length?'已结束 · 最后一帧':'动作 '+JSON.stringify(action));
+    line('p',why);
+  }
+}
+function stop(){clearInterval(timer);timer=null;$('toggle').textContent='播放'}
+function move(n){$('step').value=+$('step').value+n;render();if($('step').value===$('step').max)stop()}
+function select(){
+  stop();
+  series=episodes[$('episode').value];
+  const paths=Object.values(series).map(pair=>pair[1]);
+  $('step').max=Math.max(1,...paths.map(p=>p.length))-1;
+  $('step').value=0;
+  $('diff').textContent='';
+  if(paths.length>1){
+    const index=paths[0].findIndex((f,i)=>paths.some(p=>JSON.stringify(p[i]?.[1])!==JSON.stringify(f[1])));
+    $('diff').textContent=index<0?'动作一致':'首次分歧在第 '+(index+1)+' 步';
+  }
+  render();
+}
+$('episode').onchange=select;
+$('step').oninput=render;
+$('prev').onclick=()=>move(-1);
+$('next').onclick=()=>move(1);
+$('toggle').onclick=()=>{
+  if(timer)return stop();
+  if($('step').value===$('step').max)$('step').value=0;
+  render();$('toggle').textContent='暂停';
+  timer=setInterval(()=>move(1),+$('speed').value);
+};
+$('speed').onchange=()=>{if(timer){stop();$('toggle').click()}};
+select();
+</script>
+</html>
