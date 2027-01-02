@@ -1,0 +1,1 @@
+{"version":"codex-cli 0.180.0","name":"play-paper-adoption","scope":"repo","enabled":true,"path":".agents/skills/play-paper-adoption/SKILL.md","methods":["initialize","initialized","skills/list"]}
