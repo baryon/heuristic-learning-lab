@@ -1,0 +1,29 @@
+play-twin-halls code 0 matched 6/6 wins 3 1
+play-delta-water-pacts hybrid 1408 matched 6/6 wins 2 0
+play-sensor model 6 matched 6/6 wins 3 3
+OK: 2 byte-identical archives, 1 model fixture, negative checks passed
+OK 3 VM records, 2 packets, mirrored run, 10 rejections, receipt and failure
+Stage two and local T45 audit OK
+Paired entries, traces, timing, evidence and confirmation gates OK
+{
+  "G": {
+    "archive": "c4c9d6cd085a214e1d74a8571f62f8e70307e236a8b98471e7aff596aa7d6817",
+    "calls": 9,
+    "seconds": 132.1
+  },
+  "V": {
+    "archive": "15d940f99f26ab793e1108eb046658b58387b3315ac1b89e96b1f267dbb6045e",
+    "calls": 8,
+    "seconds": 122.54
+  },
+  "match": {
+    "archive": "202a82e01cac934d88e3f044d2385e32e1dda84199e8010782605af0d8829c09",
+    "calls": 6,
+    "seconds": 139.81
+  }
+}
+Controls and pilot isolated driver replay OK
+Repeat isolated driver replay OK
+../../docs/webots-pilot.html: OK
+1060 OK
+390 OK

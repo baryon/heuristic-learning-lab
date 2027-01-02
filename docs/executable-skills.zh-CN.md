@@ -4,7 +4,7 @@
 
 用户提出新问题时，Codex 读外层 Skill，设计实验、写程序，必要时训练小模型。使用已经解决的问题时，Codex 可以只负责启动程序和解读结果。局内每一步交给内层程序。若部署端只有 Python 和匹配的任务环境，也能直接从命令行运行。
 
-[外层入口](../.agents/skills/develop-executable-skill/SKILL.md) · [三个可运行示例](../experiments/skill-delivery/README.md) · [研究证据与反例](audits/T45-Webots/README.md) · [下一轮任务书](../prompts/Codex_Webots_Stage3.md)
+[外层入口](../.agents/skills/develop-executable-skill/SKILL.md) · [三个可运行示例](../experiments/skill-delivery/README.md) · [研究证据与反例](audits/T45-Webots/README.md) · [第三阶段验收](50-track-pilot.zh-CN.md)
 
 ## 一句话怎么用
 
@@ -93,4 +93,8 @@ python3 -ISB .agents/skills/play-twin-halls/scripts/run.py --task experiments/cr
 - **已经可用。** 统一入口复用旧工具，并增加成品与选中源码的配对运行检查。[交付测试](../experiments/skill-delivery/README.md)覆盖已有纯代码、已有混合成品和一个小模型测试样例。已验证导出的程序保留原有行为，输掉的局也要一致。
 - **需要 Codex 完成。** 外层是一套研究指令和工具。读题、建立适配器、提出假设、选型、编程与训练仍由智能体负责。打包脚本只接收选定的源码。已有的默认生成器和历史结论均保留。
 - **尚未验证。** 新入口没有在全新题上证明比旧流程有效。自动接管任意桌面、网页、实体设备以及真实世界的泛化都没有得到这里的运行检查支持。Webots 用单独的相机和轮速协议，暂不能直接作为这个 RGB 打包器的任务包。
-- **下一步。** [Webots 第三阶段](../prompts/Codex_Webots_Stage3.md)先验证评测能否发现有意义的差异。正式比较后，只有在独立新任务上表现可靠的通用步骤才值得纳入外层稳定版。单题技巧留在内层程序和对应实验目录。
+- **下一步。** [Webots 第三阶段](50-track-pilot.zh-CN.md)发现四项失败都能重复，但只有两项同时得到成功见证和行为解释。正式比较暂缓。下一轮应在不同的新任务上以同等资源逐项检验外层方法。单题技巧留在内层程序和对应实验目录。
+
+## 每轮怎样推进 Meta-HL？
+
+每轮报告分别写清可跨任务复用的方法、是否值得纳入外层 Skill 和在陌生任务上怎样检验。把能立即核查证据质量的步骤与尚未证明能提高开发成绩的假设分开。例如，记录首次动作分歧可以复核因果主张。用快速模型筛选候选是否降低总成本，则需随机回查被过滤的输入，并在独立新任务上同预算比较。[本轮的纳入建议和反证设计](../experiments/track-pilot/transfer.md)单独归档，未修改冻结的生成或控制程序。

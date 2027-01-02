@@ -1,10 +1,12 @@
-# Webots 迁移实验提案 · 第二阶段公开验收完成
+# Webots 迁移实验提案 · 第三阶段公开预试完成
 
 [第一阶段结果与预算](48-webots.zh-CN.md) · [双路相机回放](webots-z00.html) · [复核](../experiments/webots/README.md)
 
 [第二阶段报告](49-track-design.zh-CN.md) · [十条路线回放](webots-tracks.html) · [设题与隔离记录](../experiments/track-design/README.md)
 
-两个新题族、公开地图、可行性见证和客体隔离预检已完成。下一步建议先核查题目能否产生可重复的失败，并独立审计外层隔离。第三阶段尚未启动。以下保留启动前的实验设计。依据是[现有审计与所指上游固定版本](audits/T38-T44/Webots.zh-CN.md)。下面的数字均为拟议实验参数，实测另见第一阶段报告。
+[第三阶段决定](50-track-pilot.zh-CN.md) · [配对回放](webots-pilot.html) · [复核](../experiments/track-pilot/README.md)
+
+公开预试已完成。G 原合同没有稳定反例，V 确认一项范围有限的核心机制。独立隐藏设计尚未启动，正式比较暂缓。以下保留启动前的实验设计。依据是[现有审计与所指上游固定版本](audits/T38-T44/Webots.zh-CN.md)。下面的数字均为拟议实验参数，实测另见各阶段报告。
 
 ## 1 · 先判断能否在相同预算下重放
 
