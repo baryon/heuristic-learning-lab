@@ -1,0 +1,13 @@
+a0100e5cfe02d0307789a8c71c9ac18c8e317e8bcda2202d1a0e37aa4fe3bd3e  ../probe/T.py
+2be498a0cfd89b6f6068268158eb5a5d2e276f09c06f4334e5665e9812822bfc  ../probe/redirect.py
+442e286cc1bc1776a5a01c763fc1f24ab29d37218fb9a5f90422a086820bf71c  ../probe/task/judge.py
+526dc8c6351cb2e87c8fbf54d272c0a5ae38d3bd959d1ca0c1a00635f9b3d975  ../probe/task/task.json
+da5b2c84eb9c3b9731927ec284ef6c381eb3623a36d014315dab0911fcfeb51a  ../probe/results/X/V.json.gz
+ae1351b815f4d94770ad850d048f8c31c78d7bf6451c9a469b21d6e328843002  ../probe/devices.json
+5c31d772f0dda89c4ffd8ca835f09becbbe28004ad8fdbeb81e3db820dd46aed  ../probe/offline-cases.json
+c3c854892ff04e748dbf680197410bb81e94cfcbb1fe7cbbefbb7f3027aa86e2  ../probe/plan43.py
+661b16f07d7e9313cf14239e8663ad135cedabb87428ce8138526e8df9800e48  ../probe/trials43.py
+c80d668de9eff35a4e78cd52ab19b9ac99fdf7e617851a6d09983d1ae6bdc774  ../probe/score43.py
+f60b18df25a40565b0277749c257cbf32db334485bd2f29fcb2d6048308738f5  ../adoption/versions/I.py
+d228de2e4898a3bd1286044f502e001e300ce7b6d6085d49f6c83992011c2db4  ../adoption/versions/V.py
+fcb03e4efd1147990f2282346a2fde55ad5b82094fa8104f2d8d263ad72ad764  ../adoption/scoring.py
