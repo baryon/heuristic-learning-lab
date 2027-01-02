@@ -1,0 +1,46 @@
+Source 6924f69e30862f9440dfef3608a73335fb0a177e
+Python 3.14.4
+play-twin-halls code 0 matched 6/6 wins 3 1
+play-delta-water-pacts hybrid 1408 matched 6/6 wins 2 0
+play-sensor model 6 matched 6/6 wins 3 3
+OK: 2 byte-identical archives, 1 model fixture, negative checks passed
+OK: bound RGB runtime, precharge, half-pair, validation, conflict, receipt after 12 charges
+setS.json 14 calls 398.2 s
+S Counter({('won', 'won'): 48, ('lost', 'won'): 16})
+setM.json 11 calls 393.8 s
+M Counter({('won', 'won'): 60, ('lost', 'won'): 4})
+S play-bead-shift [3, 3] 6/6 matched
+M play-shuttle-sort [3, 3] 6/6 matched
+M0.json 8 calls 161.4 s
+M1.json 8 calls 155.8 s
+S0.json 7 calls 312.0 s
+S1.json 8 calls 258.3 s
+panelS.json 9 calls 155.1 s
+panelM.json 8 calls 141.5 s
+replayed {'witnesses': 73, 'episodes': 602, 'steps': 8057}
+{'won': 48, 'lost': 144}
+S Counter({'before': 10, 'same-actions': 3, 'coincides': 2, 'after': 1})
+at_first 12 / 13
+copy_control 11 / 13
+at_loss 16 / 16
+M Counter({'coincides': 15, 'after': 4})
+at_first 15 / 19
+copy_control 8 / 19
+at_loss 18 / 19
+paired {"S": -2, "M": 0, "mean": -1.0, "signs": [-1.0, -1.0, 1.0, 1.0], "two_sided": 1.0, "missing_developments": 0, "missing_bound": [-1.0, -1.0]}
+{'M0-1': ('won', 6, True), 'M0-2': ('won', 2, True), 'M1-1': ('won', 2, True), 'M1-2': ('won', 3, False), 'S0-1': ('won', 7, False), 'S0-2': ('won', 2, True), 'S1-1': ('won', 0, None), 'S1-2': ('won', 0, None)}
+M0-1 [6, 6, 7, 7] [0, 1, 2, 3]
+M0-2 [2, 2, 2, 2] [0, 1, 2, 3]
+M1-1 [2, 2, 2, 2] [0, 1, 2, 3]
+M1-2 [3, 3, 3, 3] [0, 1, 2, 3]
+S0-1 [7, 7, 6, 7] [0, 1, 3]
+S0-2 [6, 6, 6, 6] [0, 1, 2, 3]
+S1-1 [4, 7, None, 2] []
+S1-2 [4, None, None, None] []
+timeline verified 35
+1060 35 OK
+390 35 OK
+S play-bead-shift [3, 3] 6/6 matched
+M play-shuttle-sort [3, 3] 6/6 matched
+Both packages, receipts and all four release replays byte-identical
+Preflight cost table OK

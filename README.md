@@ -11,9 +11,15 @@
 | 给 Codex 一道新题 | `用 $develop-executable-skill 研究这个任务，交付可离线运行的 Skill 和复核证据。` 当前工具接受可信的本地 RGB 任务包。 |
 | 运行已经解决的题 | [纯代码的双馆巡签](.agents/skills/play-twin-halls/SKILL.md) · [带 1,408 个学习参数的供水程序](.agents/skills/play-delta-water-pacts/SKILL.md) |
 | 核验三个打包路径 | 在仓库根目录运行 `python3 -ISB experiments/skill-delivery/verify.py`。已验证的 18 次配对均与源码行为相同，含失败局。 |
-| 继续当前研究 | **[Webots 第三阶段开测决定](docs/50-track-pilot.zh-CN.md)** · [跨任务验证方案](experiments/track-pilot/transfer.md) · [状态](STATUS.md) · [研究日志](docs/research-log.zh-CN.md) |
+| 继续当前研究 | **[T46 首次分歧与反例发现](docs/51-divergence.zh-CN.md)** · [陌生任务验证设计](experiments/divergence/transfer.md) · [状态](STATUS.md) · [研究日志](docs/research-log.zh-CN.md) |
 
 ## 当前要解决的问题
+
+**哪一步还来得及挽回？** [T46](docs/51-divergence.zh-CN.md)由两位作者分别设计分拣和排产新题，四位独立开发者提出 48 对测试。35 对触发失败，只有 17 对在第一次动作不同的那一步失去所有成功路径。回到失去机会前只改一步、再恢复原程序，34 对可以挽回。这个位置由完整搜索定位，复杂环境还需检验替代方法。
+
+**暂不增加硬性报告要求。** 常规组与额外要求写首次动作分歧、共同历史及局部干预的组，在分拣题各确认 2 种稳定机制，排产题分别为 2 和 0。每题只有一次配对开发，尚不能推断一般收益。两份参考策略都已交付离线实验版，原有生成器和默认程序保持冻结。
+
+[35 对逐步回放](docs/divergence.html) · [原始账本、复算与启动方法](experiments/divergence/README.md) · [三色珠工坊](experiments/divergence/delivery/S/play-bead-shift/) · [五匣分拣台](experiments/divergence/delivery/M/play-shuttle-sort/)
 
 **程序从未遇到过的失败，谁来发现？** [T45 与 Webots 详细审计](docs/audits/T45-Webots/README.md)对照翁家翌的真机汇总，复算了我们 1,246 次测试尝试。主动找反例组在 404 次尝试中触发 140 对失败，常规组在 426 次尝试中触发 72 对。两组在原任务范围内确认的新失效机制均为零。触发更多失败和解释一个此前未知的问题，仍需分开衡量。
 
