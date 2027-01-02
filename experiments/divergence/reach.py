@@ -19,12 +19,12 @@ def problem(k,p):
         start=((2,2,2),-1)
         def step(state,t,u):
             stocks,last=state
-            want=ORDERS[p[t-1]] if t else (0,0,0)
+            want=ORDERS[p[t-2]] if t>=2 else (0,0,0)
             after=tuple(min(6,n+(4 if last==u else 2)*(u==i))-want[i] for i,n in enumerate(stocks))
             return (after,u) if min(after)>=0 else None
         def done(state,t):
-            return t==11
-        return start,step,done,range(3),11
+            return t==12
+        return start,step,done,range(3),12
     start=(0,(0,)*5)
     def step(state,t,u):
         loc,depth=state
