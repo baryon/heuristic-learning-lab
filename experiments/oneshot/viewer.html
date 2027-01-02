@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T48 · 改一步，还来得及吗？</title>
+<style>
+*{box-sizing:border-box}body{--ink:#172e38;--sub:#52676d;--line:#d7dedb;--blue:#184caa;--teal:#016254;margin:0;background:#f5f6f1;color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+main,header>div{max-width:1080px;margin:auto;padding:20px 28px}
+header{background:#13363c;color:#fff}header>div{display:flex;gap:16px;align-items:center;justify-content:space-between}
+header b{color:#a7eac8;font:700 13px ui-monospace,monospace;letter-spacing:2px}header p{color:#deedea;margin:0}
+h1{margin:4px 0 0;font-size:clamp(22px,4vw,32px)}h2{font-size:18px;margin:0}p{margin:7px 0}
+button,select{border:1px solid var(--line);padding:8px 12px;border-radius:8px;color:inherit;font:inherit;background:white;cursor:pointer;min-height:40px;max-width:100%}
+button:hover,button:focus-visible,select:focus-visible{border-color:var(--blue);outline:2px solid #579cff}
+button:disabled{cursor:default;opacity:.45}button.active{outline:3px solid var(--blue);outline-offset:0}
+nav,.line{display:flex;align-items:center;gap:9px;flex-wrap:wrap}nav select{font-size:16px;font-weight:650}#choose{flex:1;min-width:170px}
+#facts{font-family:ui-monospace,monospace;color:var(--sub);margin:12px 0}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 20px}
+.cards button{padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:5px;font-size:14px}
+.cards strong{font-size:16px}.good{color:var(--teal)}.bad{color:#943f27}small,footer,.note{color:var(--sub);font-size:13px}
+section{border:1px solid var(--line);background:white;border-radius:12px;padding:17px 18px;margin:12px 0}
+#grid{display:grid;text-align:center;align-items:center;gap:6px;margin:10px 0}
+#grid button,#grid span{padding:4px 0;min-width:0;font-weight:650;font-variant-numeric:tabular-nums}
+#grid button{border:1px solid transparent;background:#f6ebe7;color:#863e2c}
+#grid .win{background:#c7f0dd;color:#004635}#grid .fixed{background:#e9edef;color:#586a6f;border-radius:6px}
+#plan{margin-left:auto}#outcome{font-weight:700}input{accent-color:var(--blue);min-width:85px;flex:1}
+article{border-top:1px solid var(--line);display:grid;grid-template-columns:104px minmax(0,1fr);padding:11px 0;align-items:start}
+article span{font-family:ui-monospace,monospace;letter-spacing:3px}
+article p{margin:0}mark{background:#ffe5a2;color:#172e38}
+footer{margin-bottom:20px}
+@media(max-width:680px){
+main,header>div{padding:15px 12px}header>div{display:block}header p{font-size:13px;margin-top:6px}
+.cards{grid-template-columns:1fr;gap:8px}.cards button{padding:9px;gap:2px}
+#filter{width:100%}nav{gap:6px}button,select{padding:7px}
+#grid{gap:4px;font-size:12px}section{padding:12px 9px}
+article{grid-template-columns:58px minmax(0,1fr);font-size:14px}
+#plan{margin-left:0}#facts{font-size:13px}
+}
+</style>
+<header><div><div><b>META-HL　/　T48</b><h1>改一步，还来得及吗？</h1></div><p>80 个原始失败　·　994 个单步替换<br>选一个时刻改动作，再交还原程序</p></div></header>
+<main>
+<nav><select id="filter" aria-label="按可解性筛选"><option value="*">全部失败</option><option value="one">可单步挽回</option><option value="many">至少需要两步</option><option value="none">无解</option><option value="split">B 与 C 胜负不同</option></select>
+<button id="prev" aria-label="上一局">←</button><select id="choose" aria-label="选择失败样本"></select><button id="next" aria-label="下一局">→</button></nav>
+<div id="facts"></div>
+<h2>三种方法各自选了哪一步？</h2>
+<div class="cards" id="cards"></div>
+<section>
+<h2 id="heading"></h2>
+<p id="rule" class="note"></p>
+<div id="grid"></div>
+<div class="line"><small>列为步号，从 0 起。点选任一替换查看后果。</small><button id="plan">查看最少修改路径</button></div>
+</section>
+<section>
+<div class="line"><h2>轨迹对照</h2><span id="outcome" aria-live="polite"></span></div>
+<p class="note">黄色标出当前步。拖动查看动作前的状态及策略理由。走到末尾可看最终状态。</p>
+<div class="line"><button id="back" aria-label="前一步">−</button><input type="range" aria-label="当前步" min="0" id="bar"><button id="ahead" aria-label="后一步">＋</button><b id="step"></b></div>
+<div id="tracks"></div>
+</section>
+<footer>全部取自归档的实际执行。成功邻例只改了一个输入字段，不能代替在原开局重放。最少修改按新画面下与原程序建议不同的动作数计算。D 的 50% 为固定占位值。三道题仅用于公开预试。</footer>
+</main>
+<script>
+"use strict";
+const data=/*DATA*/;
+const el=s=>document.getElementById(s);
+const choose=el("choose"),bar=el("bar");
+const make=(tag,parent,s,cls="")=>{
+ const n=document.createElement(tag);n.textContent=s;n.className=cls;parent.append(n);return n;
+};
+const label=d=>d.minimum===null?"无解":d.minimum===1?"可单步挽回":"至少改 "+d.minimum+" 步";
+let entry,trial,active;
+function options(){
+ choose.replaceChildren();
+ const f=el("filter").value;
+ data.forEach((d,i)=>{
+  if(f==="one"&&d.minimum!==1||f==="many"&&!(d.minimum>1)||f==="none"&&d.minimum!==null||
+     f==="split"&&d.picks.B.won===d.picks.C.won)return;
+  choose.add(new Option(d.id+" · "+d.title+" · "+label(d),i));
+ });
+ show();
+}
+function show(){
+ entry=data[+choose.value];
+ el("prev").disabled=choose.selectedIndex<=0;el("next").disabled=choose.selectedIndex>=choose.length-1;
+ const e=entry,c=e.neighbor;
+ const desc=c?"邻例 "+c.p.join("")+"（字段 "+c.p.findIndex((v,i)=>v!==e.p[i])+" 改变）":"六次内无成功邻例";
+ el("facts").textContent="开局 "+e.p.join("")+"　"+desc+(e.group==="same"?"　共同步无分歧":"");
+ const cards=el("cards");cards.replaceChildren();
+ for(const a of "BCD"){
+  const v=e.picks[a],b=make("button",cards,"");b.dataset.arm=a;
+  make("strong",b,a+" · "+({B:"自主选点",C:"未来约束提示",D:e.group==="different"?"首次动作分歧":"均匀回退"})[a]);
+  if(v.error){make("span",b,"执行异常");b.disabled=true;continue;}
+  make("b",b,"第 "+v.t+" 步 → "+v.u+"　"+(v.won?"成功":"失败"),v.won?"good":"bad");
+  make("small",b,"预测胜率 "+Number((v.prob*100).toFixed(1))+"%　判断"+(v.solvable?"有解":"无解"));
+  make("span",b,v.why);
+  b.onclick=()=>select(e.branches.find(j=>j.t===v.t&&j.u===v.u));
+ }
+ const grid=el("grid"),n=e.base.actions.length;
+ grid.replaceChildren();grid.style.gridTemplateColumns="3em repeat("+n+",minmax(0,1fr))";
+ el("heading").textContent="全部单步替换　"+e.branches.filter(v=>v.won).length+" / "+e.branches.length+" 成功";
+ el("rule").textContent=({P:"选模式并行推进潮报，十拍交齐十份。",Q:"0 等待，1 请求发车。十拍送走至少八成预约人数。",W:"选一块田接水，三块田都要撑过七天。"})[e.k];
+ make("small",grid,"动作");for(let t=0;t<n;t++)make("span",grid,t);
+ for(let u=0;u<e.n;u++){
+  make("b",grid,u);
+  e.base.actions.forEach((a,t)=>{
+   if(a===u){make("span",grid,"原","fixed");return;}
+   const v=e.branches.find(j=>j.t===t&&j.u===u), b=make("button",grid,v.won?"胜":"负",v.won?"win":"");
+   b.setAttribute("aria-label","第 "+t+" 步改为 "+u+" "+b.textContent);
+   b.dataset.key=t+"-"+u;b.onclick=()=>select(v);
+  });
+ }
+ el("plan").disabled=!e.plan;
+ el("plan").textContent=e.plan?"查看最少修改路径 · "+e.minimum+" 步":"已穷举，无解";
+ const v=e.picks.C;
+ select(e.branches.find(j=>j.t===v.t&&j.u===v.u)||e.branches[0]);
+}
+function select(v){
+ trial=v;
+ const full=v===entry.plan;
+ active=full?"full":v.t+"-"+v.u;
+ for(const b of document.querySelectorAll("#grid button"))b.classList.toggle("active",b.dataset.key===active);
+ for(const b of document.querySelectorAll("#cards button")){
+  const p=entry.picks[b.dataset.arm];
+  b.classList.toggle("active",!full&&p.t===v.t&&p.u===v.u);
+ }
+ el("plan").classList.toggle("active",full);
+ let title=full?"修改 "+entry.edits.map(([t,u])=>t+"→"+u).join("、"):"第 "+v.t+" 步改为 "+v.u;
+ el("outcome").textContent=title+"　"+(v.won?"成功":"失败");
+ el("outcome").className=v.won?"good":"bad";
+ bar.max=Math.max(entry.base.actions.length,v.actions.length,entry.neighbor?.actions.length??0);
+ bar.value=full?entry.edits[0][0]:v.t;
+ display();
+}
+function display(){
+ const t=+bar.value;
+ el("back").disabled=t===0;el("ahead").disabled=t===+bar.max;
+ el("step").textContent=t+" / "+bar.max;
+ const area=el("tracks");area.replaceChildren();
+ for(const [name,path] of [["原局",entry.base],["改后",trial],["邻例",entry.neighbor]]){
+  if(!path)continue;
+  const line=make("article",area,""),n=path.actions.length;
+  make("b",line,name+" · "+(path.won?"胜":"负"),path.won?"good":"bad");
+  const box=make("div",line,""),seq=make("span",box,"");
+  path.actions.forEach((u,i)=>make(i===t?"mark":"span",seq,u+" "));
+  make("p",box,path.frames[Math.min(n,t)]+(t>=n?"　已结束":""));
+  if(t<n)make("small",box,(path.actions[t]!==path.proposed[t]?"覆盖为 "+path.actions[t]+"　":"")+"建议 "+path.proposed[t]+"　"+path.why[t]);
+ }
+}
+el("prev").onclick=()=>{choose.selectedIndex--;show();};
+el("next").onclick=()=>{choose.selectedIndex++;show();};
+el("back").onclick=()=>{bar.value--;display();};
+el("ahead").onclick=()=>{bar.value++;display();};
+el("plan").onclick=()=>select(entry.plan);
+bar.oninput=display;choose.onchange=show;el("filter").onchange=options;options();
+</script></html>
