@@ -11,9 +11,17 @@
 | 给 Codex 一道新题 | `用 $develop-executable-skill 研究这个任务，交付可离线运行的 Skill 和复核证据。` 当前工具接受可信的本地 RGB 任务包。 |
 | 运行已经解决的题 | [纯代码的双馆巡签](.agents/skills/play-twin-halls/SKILL.md) · [带 1,408 个学习参数的供水程序](.agents/skills/play-delta-water-pacts/SKILL.md) |
 | 核验三个打包路径 | 在仓库根目录运行 `python3 -ISB experiments/skill-delivery/verify.py`。已验证的 18 次配对均与源码行为相同，含失败局。 |
-| 继续当前研究 | **[T47 单步干预](docs/52-rewind.zh-CN.md)** · [下一轮验证设计](experiments/rewind/transfer.md) · [状态](STATUS.md) · [研究日志](docs/research-log.zh-CN.md) |
+| 继续当前研究 | **[T48 一次选点](docs/53-oneshot.zh-CN.md)** · [下一轮验证设计](experiments/oneshot/transfer.md) · [状态](STATUS.md) · [研究日志](docs/research-log.zh-CN.md) |
 
 ## 当前要解决的问题
+
+**只有一次机会，怎样选对时刻和动作？** [T48](docs/53-oneshot.zh-CN.md)在潮报合批、升降笼调度和温室灌溉三道新题中连续抽取 144 个开局。80 个失败中有 40 个可解，其中 34 个可一步挽回。自主选点与增加未来约束提示的两组各救回全部 34 个，首次分歧加随机回退救回 11 个。两组同时误判无解开局 W31。保留“未证”状态有助于避免把通过必要条件当成可行性证明。
+
+本轮为公开预试，维持外层默认入口。下一步建议检验干预证据能否帮助 Codex 在规则变化后自行修订程序，并控制原胜局退步。三份实验版来自开发前锁定的参考程序。解压后运行 `python3 -ISB run.py --episodes 3 --seed 0 --out demo`。
+
+[994 个单步分支的交互回放](docs/oneshot.html) · [完整记录与复核](experiments/oneshot/README.md) · [潮窗联算 ZIP](experiments/oneshot/offline/play-tidal-windows.zip) · [山顶升降笼 ZIP](experiments/oneshot/offline/play-summit-lift.zip) · [温室灌溉 ZIP](experiments/oneshot/offline/play-greenhouse-canal.zip)
+
+## 此前的干预研究
 
 **只改一个动作，再让程序自行继续，能救回多少失败？** [T47](docs/52-rewind.zh-CN.md)在装配、缓存和排版三道新题上检验这一方法。开发者定向构造的 68 个失败里，65 个有单步解。事后检查均匀预检中 56 个可解失败，只有 36 个有单步解。能否在有限预算内选到有效的干预位置，仍需陌生任务验证。
 

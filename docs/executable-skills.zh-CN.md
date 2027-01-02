@@ -101,6 +101,12 @@ python3 -ISB .agents/skills/play-twin-halls/scripts/run.py --task experiments/cr
 
 [三份可独立解压的实验版](../experiments/rewind/README.md)采用预先锁定的纯代码参考程序。18 局与源码行为一致，包含两个无解开局。内层运行时无需外部推理，交付验收不能用来评价外层反例发现能力。[下一轮建议](../experiments/rewind/transfer.md)单独检验自动选点与跨任务修订。
 
+## 只有一次干预机会时怎样记录证据？
+
+[T48](53-oneshot.zh-CN.md)中，先把任务目标倒推成必须完成的工作和资源下界，再用原失败轨迹选择干预，两组都找到了全部 34 个单步可救局。额外提示未显示增益。两组同时误判了无解的温室开局 W31。通过静态必要条件时仍应区分“已证可行”和“未证”。需要在同一开局保留可复查的成功路径或无解证明，另记只换一步并交还原程序的实际结果。
+
+[三份离线参考 Skill](../experiments/oneshot/README.md)与源码逐局一致，含 10 个无解开局。[待检验方案](../experiments/oneshot/transfer.md)将干预证据和程序修订分开，考察未见开局净增胜、失效发现和退步。保持当前开发入口。
+
 ## 每轮怎样推进 Meta-HL？
 
 每轮报告分别写清可跨任务复用的方法、是否值得纳入外层 Skill 和在陌生任务上怎样检验。把能立即核查证据质量的步骤与尚未证明能提高开发成绩的假设分开。例如，记录首次动作分歧可以复核因果主张。用快速模型筛选候选是否降低总成本，则需随机回查被过滤的输入，并在独立新任务上同预算比较。[Webots 建议](../experiments/track-pilot/transfer.md)与 [T46 的后续反证设计](../experiments/divergence/transfer.md)单独归档，未修改冻结的生成或控制程序。
