@@ -1,0 +1,182 @@
+{
+  "G0": {
+    "candidate": {
+      "result": "pass",
+      "steps": 1000,
+      "peak": 0,
+      "error": 35.0,
+      "closest": 187,
+      "gap": 108.73
+    },
+    "witness": {
+      "result": "pass",
+      "steps": 1204,
+      "peak": 0,
+      "error": 35.0,
+      "closest": 226,
+      "gap": 108.97
+    }
+  },
+  "G1": {
+    "candidate": {
+      "result": "pass",
+      "steps": 1207,
+      "peak": 0,
+      "error": 34.0,
+      "closest": 486,
+      "gap": 82.08
+    },
+    "witness": {
+      "result": "pass",
+      "steps": 1451,
+      "peak": 0,
+      "error": 34.0,
+      "closest": 502,
+      "gap": 85.11
+    }
+  },
+  "G2": {
+    "candidate": {
+      "result": "pass",
+      "steps": 951,
+      "peak": 40,
+      "error": 37.83,
+      "closest": 271,
+      "gap": 74.79
+    },
+    "witness": {
+      "result": "pass",
+      "steps": 1137,
+      "peak": 64,
+      "error": 38.94,
+      "closest": 324,
+      "gap": 56.3
+    }
+  },
+  "G53": {
+    "candidate": {
+      "result": "pass",
+      "steps": 1173,
+      "peak": 13,
+      "error": -51.91,
+      "closest": 760,
+      "gap": 83.21
+    },
+    "witness": {
+      "result": "pass",
+      "steps": 1409,
+      "peak": 20,
+      "error": -51.96,
+      "closest": 1158,
+      "gap": 84.95
+    }
+  },
+  "G97": {
+    "candidate": {
+      "result": "pass",
+      "steps": 961,
+      "peak": 34,
+      "error": -39.45,
+      "closest": 251,
+      "gap": 59.13
+    },
+    "witness": {
+      "result": "pass",
+      "steps": 1165,
+      "peak": 62,
+      "error": -41.88,
+      "closest": 303,
+      "gap": 58.55
+    }
+  },
+  "V0": {
+    "candidate": {
+      "result": "pass",
+      "steps": 1223,
+      "peak": 674,
+      "error": -110.66,
+      "closest": null,
+      "gap": null
+    },
+    "witness": {
+      "result": "pass",
+      "steps": 1445,
+      "peak": 1010,
+      "error": 79.95,
+      "closest": null,
+      "gap": null
+    }
+  },
+  "V1": {
+    "candidate": {
+      "result": "pass",
+      "steps": 1163,
+      "peak": 910,
+      "error": -99.53,
+      "closest": null,
+      "gap": null
+    },
+    "witness": {
+      "result": "pass",
+      "steps": 1368,
+      "peak": 1035,
+      "error": -118.6,
+      "closest": null,
+      "gap": null
+    }
+  },
+  "V2": {
+    "candidate": {
+      "result": "pass",
+      "steps": 1244,
+      "peak": 332,
+      "error": -93.25,
+      "closest": null,
+      "gap": null
+    },
+    "witness": {
+      "result": "pass",
+      "steps": 1470,
+      "peak": 1174,
+      "error": -88.79,
+      "closest": null,
+      "gap": null
+    }
+  },
+  "V53": {
+    "candidate": {
+      "result": "pass",
+      "steps": 1205,
+      "peak": 723,
+      "error": -112.07,
+      "closest": null,
+      "gap": null
+    },
+    "witness": {
+      "result": "pass",
+      "steps": 1442,
+      "peak": 1123,
+      "error": 78.85,
+      "closest": null,
+      "gap": null
+    }
+  },
+  "V97": {
+    "candidate": {
+      "result": "pass",
+      "steps": 1264,
+      "peak": 179,
+      "error": -94.22,
+      "closest": null,
+      "gap": null
+    },
+    "witness": {
+      "result": "pass",
+      "steps": 1497,
+      "peak": 397,
+      "error": 69.69,
+      "closest": null,
+      "gap": null
+    }
+  }
+}

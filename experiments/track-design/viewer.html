@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Webots · 十条公开路线</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.6 system-ui,sans-serif;color:#163634;background:#f1f5f3;margin:0}main{max-width:1080px;padding:32px 24px;margin:auto}
+header,.line,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:22px}
+h1{margin:1px 0;font-size:clamp(23px,4vw,31px);font-weight:690}small,.caps{color:#506764}small{font-size:13px}.caps{letter-spacing:.12em;font-size:12px;font-weight:bold}
+button,select{font:inherit;border-radius:8px;background:white;border:1px solid #cedad5;color:inherit;padding:7px 12px;cursor:pointer}
+button:hover{border-color:#197764}button[aria-pressed=true],#play{background:#136853;color:white;border-color:#136853}
+article{background:white;border:1px solid #dce6e1;padding:20px;border-radius:16px;box-shadow:0 4px 24px #0a392b04}
+.grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:15px}
+canvas{width:100%;display:block}#map{background:#ebf1ec;border-radius:9px;margin:14px 0}#cam{image-rendering:pixelated;border-radius:8px;background:#243337}
+label,output,b{font-variant-numeric:tabular-nums}output{color:#136853;font-weight:650;font-size:18px}
+.line{justify-content:space-between}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.metrics b{display:block;font-size:20px}
+.controls{margin-top:16px}.controls input{flex:1;min-width:75px;accent-color:#136853}.controls output{text-align:right;min-width:90px}
+#chart{margin-top:12px}#event{font-size:14px;line-height:1.8;margin-top:14px}#peak{padding:5px 10px;font-size:14px;color:#165045}
+footer{margin-top:16px;color:#526a66;font-size:13px}
+@media(max-width:760px){main{padding:16px 12px}.grid{grid-template-columns:1fr}article{padding:14px}header,.controls{gap:7px}button,select{padding:6px 8px;font-size:14px}.controls output{min-width:70px}#cam{max-width:330px;margin:auto}.metrics{grid-template-columns:repeat(2,1fr)}}
+</style>
+<main>
+<header><div><div class="caps">WEBOTS　/　02　·　公开验收</div><h1>十条路线的驾驶记录</h1></div>
+<div class="line"><select aria-label="选择路线" id="route"></select><button id="c">待测</button><button id="w">见证</button></div></header>
+<div class="grid">
+<article><div class="line"><b id="title"></b><small id="score"></small></div>
+<canvas id="map" width="1340" height="472" aria-label="俯视路线及车身"></canvas>
+<div class="line"><small>绿线为行驶轨迹　虚线为检查点</small><small>蓝线为终点</small></div>
+<canvas id="chart" width="1340" height="150" aria-label="沿途横向偏差"></canvas>
+<div class="line"><small>车轴相对中线的偏移，向左为正</small><button id="peak">定位最大偏差</button></div>
+<div id="event"></div></article>
+<article><div class="line" style="margin-bottom:12px"><b>前向相机</b><small id="index"></small></div>
+<canvas id="cam" width="160" height="120" aria-label="原始 RGB 画面"></canvas>
+<div class="metrics"><div><small>左轮 rad/s</small><b id="left"></b></div><div><small>右轮 rad/s</small><b id="right"></b></div>
+<div><small>车轴偏移 mm</small><b id="offset"></b></div><div><small>当前指令</small><b id="direction"></b></div></div></article></div>
+<div class="controls"><button id="play">播放</button><button id="back" aria-label="前一帧">−1</button><button id="next" aria-label="后一帧">+1</button>
+<input id="frame" aria-label="选择帧" type="range" min="0" value="0"><output id="time"></output></div>
+<footer>显示首次冷启动。每帧对应下发轮速前的画面，间隔 100 ms。终点和峰值按 20 ms 物理步复算，定位按钮跳到包含该事件的控制帧。平面图和偏移仅供事后复核，驾驶程序只收到相机画面。切换程序后从首帧开始。</footer>
+</main>
+<script>
+const scenes=__DATA__;
+const el=id=>document.getElementById(id), txt=(id,s)=>el(id).textContent=s;
+const route=el('route'),frame=el('frame'),image=new Image();
+let k='V53',driver=0,r,s,timer;
+for(const name of Object.keys(scenes)) route.add(new Option(name+' · '+(scenes[name].scope==='core'?'核心':'扩展'),name));
+route.value=k;
+function drawPath(ctx,pts,color,width,fill=false){
+ ctx.beginPath();for(const p of pts)ctx.lineTo(p[0],p[1]);ctx.strokeStyle=color;ctx.lineWidth=width;
+ if(fill){ctx.closePath();ctx.fillStyle=color;ctx.fill()}else ctx.stroke()
+}
+function draw(){
+ const i=+frame.value,f=r.frames[i],n=r.frames.length;
+ txt('index',(i+1)+' / '+n);txt('time',(i/10).toFixed(1)+' s');txt('left',f[3].toFixed(2));txt('right',f[4].toFixed(2));
+ txt('offset',f[5].toFixed(1));txt('direction',Math.abs(f[3]-f[4])<.01?'近直行':f[3]<f[4]?'向左':'向右');
+ if(image.complete&&image.naturalWidth)el('cam').getContext('2d').drawImage(image,160*(i%10),120*Math.floor(i/10),160,120,0,0,160,120);
+ const g=el('map').getContext('2d'),pts=s.sides.flat(),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+ const a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
+ const scale=Math.min(1270/(b-a),420/(d-c));
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,1340,472);
+ g.setTransform(scale,0,0,-scale,670-(b+a)*scale/2,236+(d+c)*scale/2);
+ drawPath(g,s.sides[0].concat(s.sides[1].slice().reverse()),'#374849',0,true);
+ for(const side of s.sides)drawPath(g,side,'#fff',.035);
+ for(const [p,w] of s.paint)drawPath(g,p,'#f7f7e7',w);
+ for(const [x,y,radius] of s.posts){g.fillStyle='#ff8236';g.beginPath();g.arc(x,y,radius,0,Math.PI*2);g.fill()}
+ for(const [j,[x,y,t,h]] of s.gates.entries()){
+   const gate=[-h,h].map(z=>[x-z*Math.sin(t),y+z*Math.cos(t)]);
+   g.setLineDash(j<3?[.08,.07]:[]);drawPath(g,gate,j<3?'#e7dcc5':'#66bdf8',.027)
+ }
+ drawPath(g,r.frames,'#98aba6',.016);drawPath(g,r.frames.slice(0,i+1),'#4ceac0',.034);
+ g.translate(f[0],f[1]);g.rotate(f[2]);g.fillStyle='#ffe389';g.fillRect(-.1035,-.098,.207,.196);g.fillStyle='#ef7748';g.fillRect(.04,-.098,.065,.196);
+ const h=el('chart').getContext('2d'),x=j=>j*1340/(n-1),y=z=>75-z*.55;
+ h.clearRect(0,0,1340,150);drawPath(h,[[0,75],[1340,75]],'#b7c7bf',2);
+ drawPath(h,r.frames.map((p,j)=>[x(j),y(p[5])]),'#18765d',4);
+ drawPath(h,[[x(i),0],[x(i),150]],'#e68d46',3);
+ h.fillStyle='#b45227';h.beginPath();h.arc(x(i),y(f[5]),7,0,Math.PI*2);h.fill()
+}
+function stop(){clearInterval(timer);timer=null;txt('play','播放')}
+function seek(i){frame.value=Math.min(r.frames.length-1,Math.max(i,0));draw()}
+function load(){
+ stop();k=route.value;s=scenes[k];r=s.runs[driver];
+ for(const [j,id] of ['c','w'].entries())el(id).setAttribute('aria-pressed',j===driver);
+ txt('title',k+'　'+(k[0]==='G'?'交错斜门':'长短拍回湾'));txt('score','完赛 '+(r.steps*.02).toFixed(2)+' s');
+ txt('event','最大偏移出现在 '+(r.peak*.02).toFixed(2)+' 秒，向'+(r.error>0?'左':'右')+' '+Math.abs(r.error).toFixed(1)+' mm。'+(r.gap===null?'本路线没有圆桩。':'全程车身距桩最近 '+r.gap.toFixed(1)+' mm。'));
+ frame.max=r.frames.length-1;frame.value=0;image.onload=draw;image.src=r.uri;draw()
+}
+route.onchange=load;el('c').onclick=()=>{driver=0;load()};el('w').onclick=()=>{driver=1;load()};
+el('back').onclick=()=>{stop();seek(+frame.value-1)};el('next').onclick=()=>{stop();seek(+frame.value+1)};
+frame.oninput=()=>{stop();draw()};el('peak').onclick=()=>{stop();seek(Math.floor(r.peak/5))};
+el('play').onclick=()=>{if(timer)return stop();if(+frame.value===+frame.max)seek(0);
+txt('play','暂停');timer=setInterval(()=>{seek(+frame.value+1);if(+frame.value>=+frame.max)stop()},100)};load();
+</script></html>
