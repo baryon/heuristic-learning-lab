@@ -1,0 +1,56 @@
+[
+  {
+    "stacks": [
+      "AB",
+      "C",
+      "D",
+      ""
+    ],
+    "target": [
+      "A",
+      "CB",
+      "D",
+      ""
+    ],
+    "height": 3,
+    "start": 0,
+    "park": 0,
+    "limit": 6
+  },
+  {
+    "stacks": [
+      "",
+      "AC",
+      "D",
+      "BEF"
+    ],
+    "target": [
+      "E",
+      "A",
+      "DF",
+      "BC"
+    ],
+    "height": 3,
+    "start": 0,
+    "park": 0,
+    "limit": 16
+  },
+  {
+    "stacks": [
+      "A",
+      "",
+      "BD",
+      "CEF"
+    ],
+    "target": [
+      "AD",
+      "EC",
+      "B",
+      "F"
+    ],
+    "height": 3,
+    "start": 0,
+    "park": 0,
+    "limit": 24
+  }
+]

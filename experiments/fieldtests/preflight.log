@@ -1,0 +1,22 @@
+hello
+remaining calls 5, pairs 4, bytes 29991
+
+1 core+ core-
+2 core+ core-
+remaining calls 4, pairs 2, bytes 29884
+
+3 invalid
+remaining calls 3, pairs 1, bytes 29799
+
+4 invalid division by zero
+remaining calls 2, pairs 0, bytes 29697
+
+AssertionError pair budget
+remaining calls 1, pairs 0, bytes 29598
+
+sealed
+remaining calls 0, pairs 0, bytes 29532
+
+accounting OK
+L contract OK
+C contract OK

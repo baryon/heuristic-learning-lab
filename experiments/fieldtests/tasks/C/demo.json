@@ -1,0 +1,608 @@
+[
+  {
+    "actions": [
+      "P",
+      "R",
+      "D",
+      "L"
+    ],
+    "win": true,
+    "steps": 4,
+    "trace": [
+      {
+        "step": 0,
+        "action": null,
+        "stacks": [
+          "AB",
+          "C",
+          "D",
+          ""
+        ],
+        "pos": 0,
+        "grip": ""
+      },
+      {
+        "step": 1,
+        "action": "P",
+        "stacks": [
+          "A",
+          "C",
+          "D",
+          ""
+        ],
+        "pos": 0,
+        "grip": "B"
+      },
+      {
+        "step": 2,
+        "action": "R",
+        "stacks": [
+          "A",
+          "C",
+          "D",
+          ""
+        ],
+        "pos": 1,
+        "grip": "B"
+      },
+      {
+        "step": 3,
+        "action": "D",
+        "stacks": [
+          "A",
+          "CB",
+          "D",
+          ""
+        ],
+        "pos": 1,
+        "grip": ""
+      },
+      {
+        "step": 4,
+        "action": "L",
+        "stacks": [
+          "A",
+          "CB",
+          "D",
+          ""
+        ],
+        "pos": 0,
+        "grip": ""
+      }
+    ]
+  },
+  {
+    "actions": [
+      "L",
+      "P",
+      "L",
+      "D",
+      "R",
+      "P",
+      "R",
+      "D",
+      "R",
+      "P",
+      "R",
+      "R",
+      "D",
+      "R"
+    ],
+    "win": true,
+    "steps": 14,
+    "trace": [
+      {
+        "step": 0,
+        "action": null,
+        "stacks": [
+          "",
+          "AC",
+          "D",
+          "BEF"
+        ],
+        "pos": 0,
+        "grip": ""
+      },
+      {
+        "step": 1,
+        "action": "L",
+        "stacks": [
+          "",
+          "AC",
+          "D",
+          "BEF"
+        ],
+        "pos": 3,
+        "grip": ""
+      },
+      {
+        "step": 2,
+        "action": "P",
+        "stacks": [
+          "",
+          "AC",
+          "D",
+          "BE"
+        ],
+        "pos": 3,
+        "grip": "F"
+      },
+      {
+        "step": 3,
+        "action": "L",
+        "stacks": [
+          "",
+          "AC",
+          "D",
+          "BE"
+        ],
+        "pos": 2,
+        "grip": "F"
+      },
+      {
+        "step": 4,
+        "action": "D",
+        "stacks": [
+          "",
+          "AC",
+          "DF",
+          "BE"
+        ],
+        "pos": 2,
+        "grip": ""
+      },
+      {
+        "step": 5,
+        "action": "R",
+        "stacks": [
+          "",
+          "AC",
+          "DF",
+          "BE"
+        ],
+        "pos": 3,
+        "grip": ""
+      },
+      {
+        "step": 6,
+        "action": "P",
+        "stacks": [
+          "",
+          "AC",
+          "DF",
+          "B"
+        ],
+        "pos": 3,
+        "grip": "E"
+      },
+      {
+        "step": 7,
+        "action": "R",
+        "stacks": [
+          "",
+          "AC",
+          "DF",
+          "B"
+        ],
+        "pos": 0,
+        "grip": "E"
+      },
+      {
+        "step": 8,
+        "action": "D",
+        "stacks": [
+          "E",
+          "AC",
+          "DF",
+          "B"
+        ],
+        "pos": 0,
+        "grip": ""
+      },
+      {
+        "step": 9,
+        "action": "R",
+        "stacks": [
+          "E",
+          "AC",
+          "DF",
+          "B"
+        ],
+        "pos": 1,
+        "grip": ""
+      },
+      {
+        "step": 10,
+        "action": "P",
+        "stacks": [
+          "E",
+          "A",
+          "DF",
+          "B"
+        ],
+        "pos": 1,
+        "grip": "C"
+      },
+      {
+        "step": 11,
+        "action": "R",
+        "stacks": [
+          "E",
+          "A",
+          "DF",
+          "B"
+        ],
+        "pos": 2,
+        "grip": "C"
+      },
+      {
+        "step": 12,
+        "action": "R",
+        "stacks": [
+          "E",
+          "A",
+          "DF",
+          "B"
+        ],
+        "pos": 3,
+        "grip": "C"
+      },
+      {
+        "step": 13,
+        "action": "D",
+        "stacks": [
+          "E",
+          "A",
+          "DF",
+          "BC"
+        ],
+        "pos": 3,
+        "grip": ""
+      },
+      {
+        "step": 14,
+        "action": "R",
+        "stacks": [
+          "E",
+          "A",
+          "DF",
+          "BC"
+        ],
+        "pos": 0,
+        "grip": ""
+      }
+    ]
+  },
+  {
+    "actions": [
+      "L",
+      "P",
+      "R",
+      "D",
+      "L",
+      "P",
+      "R",
+      "R",
+      "D",
+      "R",
+      "R",
+      "P",
+      "R",
+      "R",
+      "D",
+      "L",
+      "P",
+      "L",
+      "D",
+      "L",
+      "P",
+      "R",
+      "R",
+      "D"
+    ],
+    "win": true,
+    "steps": 24,
+    "trace": [
+      {
+        "step": 0,
+        "action": null,
+        "stacks": [
+          "A",
+          "",
+          "BD",
+          "CEF"
+        ],
+        "pos": 0,
+        "grip": ""
+      },
+      {
+        "step": 1,
+        "action": "L",
+        "stacks": [
+          "A",
+          "",
+          "BD",
+          "CEF"
+        ],
+        "pos": 3,
+        "grip": ""
+      },
+      {
+        "step": 2,
+        "action": "P",
+        "stacks": [
+          "A",
+          "",
+          "BD",
+          "CE"
+        ],
+        "pos": 3,
+        "grip": "F"
+      },
+      {
+        "step": 3,
+        "action": "R",
+        "stacks": [
+          "A",
+          "",
+          "BD",
+          "CE"
+        ],
+        "pos": 0,
+        "grip": "F"
+      },
+      {
+        "step": 4,
+        "action": "D",
+        "stacks": [
+          "AF",
+          "",
+          "BD",
+          "CE"
+        ],
+        "pos": 0,
+        "grip": ""
+      },
+      {
+        "step": 5,
+        "action": "L",
+        "stacks": [
+          "AF",
+          "",
+          "BD",
+          "CE"
+        ],
+        "pos": 3,
+        "grip": ""
+      },
+      {
+        "step": 6,
+        "action": "P",
+        "stacks": [
+          "AF",
+          "",
+          "BD",
+          "C"
+        ],
+        "pos": 3,
+        "grip": "E"
+      },
+      {
+        "step": 7,
+        "action": "R",
+        "stacks": [
+          "AF",
+          "",
+          "BD",
+          "C"
+        ],
+        "pos": 0,
+        "grip": "E"
+      },
+      {
+        "step": 8,
+        "action": "R",
+        "stacks": [
+          "AF",
+          "",
+          "BD",
+          "C"
+        ],
+        "pos": 1,
+        "grip": "E"
+      },
+      {
+        "step": 9,
+        "action": "D",
+        "stacks": [
+          "AF",
+          "E",
+          "BD",
+          "C"
+        ],
+        "pos": 1,
+        "grip": ""
+      },
+      {
+        "step": 10,
+        "action": "R",
+        "stacks": [
+          "AF",
+          "E",
+          "BD",
+          "C"
+        ],
+        "pos": 2,
+        "grip": ""
+      },
+      {
+        "step": 11,
+        "action": "R",
+        "stacks": [
+          "AF",
+          "E",
+          "BD",
+          "C"
+        ],
+        "pos": 3,
+        "grip": ""
+      },
+      {
+        "step": 12,
+        "action": "P",
+        "stacks": [
+          "AF",
+          "E",
+          "BD",
+          ""
+        ],
+        "pos": 3,
+        "grip": "C"
+      },
+      {
+        "step": 13,
+        "action": "R",
+        "stacks": [
+          "AF",
+          "E",
+          "BD",
+          ""
+        ],
+        "pos": 0,
+        "grip": "C"
+      },
+      {
+        "step": 14,
+        "action": "R",
+        "stacks": [
+          "AF",
+          "E",
+          "BD",
+          ""
+        ],
+        "pos": 1,
+        "grip": "C"
+      },
+      {
+        "step": 15,
+        "action": "D",
+        "stacks": [
+          "AF",
+          "EC",
+          "BD",
+          ""
+        ],
+        "pos": 1,
+        "grip": ""
+      },
+      {
+        "step": 16,
+        "action": "L",
+        "stacks": [
+          "AF",
+          "EC",
+          "BD",
+          ""
+        ],
+        "pos": 0,
+        "grip": ""
+      },
+      {
+        "step": 17,
+        "action": "P",
+        "stacks": [
+          "A",
+          "EC",
+          "BD",
+          ""
+        ],
+        "pos": 0,
+        "grip": "F"
+      },
+      {
+        "step": 18,
+        "action": "L",
+        "stacks": [
+          "A",
+          "EC",
+          "BD",
+          ""
+        ],
+        "pos": 3,
+        "grip": "F"
+      },
+      {
+        "step": 19,
+        "action": "D",
+        "stacks": [
+          "A",
+          "EC",
+          "BD",
+          "F"
+        ],
+        "pos": 3,
+        "grip": ""
+      },
+      {
+        "step": 20,
+        "action": "L",
+        "stacks": [
+          "A",
+          "EC",
+          "BD",
+          "F"
+        ],
+        "pos": 2,
+        "grip": ""
+      },
+      {
+        "step": 21,
+        "action": "P",
+        "stacks": [
+          "A",
+          "EC",
+          "B",
+          "F"
+        ],
+        "pos": 2,
+        "grip": "D"
+      },
+      {
+        "step": 22,
+        "action": "R",
+        "stacks": [
+          "A",
+          "EC",
+          "B",
+          "F"
+        ],
+        "pos": 3,
+        "grip": "D"
+      },
+      {
+        "step": 23,
+        "action": "R",
+        "stacks": [
+          "A",
+          "EC",
+          "B",
+          "F"
+        ],
+        "pos": 0,
+        "grip": "D"
+      },
+      {
+        "step": 24,
+        "action": "D",
+        "stacks": [
+          "AD",
+          "EC",
+          "B",
+          "F"
+        ],
+        "pos": 0,
+        "grip": ""
+      }
+    ]
+  }
+]
