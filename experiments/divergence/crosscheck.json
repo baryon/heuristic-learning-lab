@@ -1,0 +1,1041 @@
+{
+  "M0-1": [
+    {
+      "counted": true,
+      "gate": "eligible",
+      "divergence": 6,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 6,
+        "chosen": 0,
+        "winning": [
+          1
+        ],
+        "alternative": [
+          5,
+          6,
+          1,
+          1,
+          2,
+          3,
+          1,
+          4,
+          4,
+          5,
+          6,
+          0,
+          0,
+          3,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "counted": true,
+      "gate": "eligible",
+      "divergence": 6,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 6,
+        "chosen": 0,
+        "winning": [
+          1
+        ],
+        "alternative": [
+          1,
+          1,
+          2,
+          3,
+          4,
+          6,
+          1,
+          4,
+          5,
+          5,
+          6,
+          0,
+          0,
+          3,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "counted": true,
+      "gate": "eligible",
+      "divergence": 7,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 7,
+        "chosen": 0,
+        "winning": [
+          1
+        ],
+        "alternative": [
+          4,
+          5,
+          1,
+          6,
+          1,
+          2,
+          3,
+          1,
+          4,
+          5,
+          6,
+          0,
+          0,
+          3,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "counted": true,
+      "gate": "eligible",
+      "divergence": 7,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 7,
+        "chosen": 0,
+        "winning": [
+          1
+        ],
+        "alternative": [
+          4,
+          1,
+          6,
+          1,
+          2,
+          3,
+          5,
+          1,
+          4,
+          5,
+          6,
+          0,
+          0,
+          3,
+          0,
+          2
+        ]
+      }
+    }
+  ],
+  "M0-2": [
+    {
+      "counted": true,
+      "gate": "eligible",
+      "divergence": 2,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 2,
+        "chosen": 0,
+        "winning": [
+          1
+        ],
+        "alternative": [
+          1,
+          2,
+          1,
+          1,
+          3,
+          4,
+          4,
+          5,
+          5,
+          6,
+          6,
+          0,
+          0,
+          3,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "counted": true,
+      "gate": "eligible",
+      "divergence": 2,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 2,
+        "chosen": 0,
+        "winning": [
+          1
+        ],
+        "alternative": [
+          1,
+          2,
+          1,
+          1,
+          3,
+          4,
+          5,
+          6,
+          0,
+          0,
+          3,
+          4,
+          0,
+          2,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "counted": true,
+      "gate": "eligible",
+      "divergence": 2,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 2,
+        "chosen": 0,
+        "winning": [
+          1
+        ],
+        "alternative": [
+          1,
+          2,
+          1,
+          1,
+          3,
+          4,
+          5,
+          6,
+          0,
+          0,
+          3,
+          0,
+          2,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "counted": true,
+      "gate": "eligible",
+      "divergence": 2,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 2,
+        "chosen": 0,
+        "winning": [
+          1
+        ],
+        "alternative": [
+          1,
+          2,
+          1,
+          1,
+          3,
+          4,
+          5,
+          6,
+          0,
+          0,
+          3,
+          5,
+          0,
+          2,
+          4,
+          6
+        ]
+      }
+    }
+  ],
+  "M1-1": [
+    {
+      "counted": true,
+      "gate": "eligible",
+      "divergence": 2,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 2,
+        "chosen": 0,
+        "winning": [
+          1
+        ],
+        "alternative": [
+          1,
+          2,
+          1,
+          1,
+          3,
+          4,
+          4,
+          5,
+          6,
+          0,
+          5,
+          0,
+          6,
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "counted": true,
+      "gate": "eligible",
+      "divergence": 2,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 2,
+        "chosen": 0,
+        "winning": [
+          1
+        ],
+        "alternative": [
+          1,
+          2,
+          1,
+          1,
+          3,
+          4,
+          5,
+          6,
+          0,
+          0,
+          4,
+          5,
+          6,
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "counted": true,
+      "gate": "eligible",
+      "divergence": 2,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 2,
+        "chosen": 0,
+        "winning": [
+          1
+        ],
+        "alternative": [
+          1,
+          2,
+          1,
+          1,
+          3,
+          4,
+          5,
+          6,
+          0,
+          0,
+          0,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "counted": true,
+      "gate": "eligible",
+      "divergence": 2,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 2,
+        "chosen": 0,
+        "winning": [
+          1
+        ],
+        "alternative": [
+          1,
+          2,
+          1,
+          1,
+          3,
+          4,
+          4,
+          5,
+          6,
+          0,
+          0,
+          5,
+          0,
+          2,
+          3,
+          6
+        ]
+      }
+    }
+  ],
+  "M1-2": [
+    {
+      "counted": true,
+      "gate": "eligible",
+      "divergence": 3,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 3,
+        "chosen": 0,
+        "winning": [
+          1
+        ],
+        "alternative": [
+          1,
+          1,
+          2,
+          1,
+          3,
+          4,
+          4,
+          5,
+          5,
+          6,
+          0,
+          0,
+          2,
+          6,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "counted": true,
+      "gate": "eligible",
+      "divergence": 3,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 3,
+        "chosen": 0,
+        "winning": [
+          1
+        ],
+        "alternative": [
+          1,
+          1,
+          2,
+          1,
+          3,
+          4,
+          5,
+          6,
+          0,
+          4,
+          0,
+          2,
+          6,
+          0,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "counted": true,
+      "gate": "eligible",
+      "divergence": 3,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 3,
+        "chosen": 0,
+        "winning": [
+          1
+        ],
+        "alternative": [
+          1,
+          1,
+          2,
+          1,
+          3,
+          4,
+          5,
+          6,
+          0,
+          4,
+          5,
+          0,
+          0,
+          2,
+          3,
+          6
+        ]
+      }
+    },
+    {
+      "counted": true,
+      "gate": "eligible",
+      "divergence": 3,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 3,
+        "chosen": 0,
+        "winning": [
+          1
+        ],
+        "alternative": [
+          1,
+          1,
+          2,
+          1,
+          3,
+          4,
+          4,
+          5,
+          6,
+          0,
+          0,
+          0,
+          2,
+          3,
+          5,
+          6
+        ]
+      }
+    }
+  ],
+  "S0-1": [
+    {
+      "counted": true,
+      "gate": "eligible",
+      "divergence": 1,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 7,
+        "chosen": 1,
+        "winning": [
+          0
+        ],
+        "alternative": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "counted": true,
+      "gate": "eligible",
+      "divergence": 1,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 7,
+        "chosen": 1,
+        "winning": [
+          0
+        ],
+        "alternative": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "counted": false,
+      "gate": "eligible",
+      "divergence": 1,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 6,
+        "chosen": 0,
+        "winning": [
+          1
+        ],
+        "alternative": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          2,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "counted": true,
+      "gate": "eligible",
+      "divergence": 1,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 7,
+        "chosen": 1,
+        "winning": [
+          0
+        ],
+        "alternative": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "S0-2": [
+    {
+      "counted": true,
+      "gate": "eligible",
+      "divergence": 2,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 6,
+        "chosen": 1,
+        "winning": [
+          0
+        ],
+        "alternative": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "counted": true,
+      "gate": "eligible",
+      "divergence": 2,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 6,
+        "chosen": 1,
+        "winning": [
+          0
+        ],
+        "alternative": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "counted": true,
+      "gate": "eligible",
+      "divergence": 2,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 6,
+        "chosen": 1,
+        "winning": [
+          0
+        ],
+        "alternative": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "counted": true,
+      "gate": "eligible",
+      "divergence": 2,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 6,
+        "chosen": 1,
+        "winning": [
+          0
+        ],
+        "alternative": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "S1-1": [
+    {
+      "counted": false,
+      "gate": "eligible",
+      "divergence": 9,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 4,
+        "chosen": 1,
+        "winning": [
+          0,
+          2
+        ],
+        "alternative": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          1,
+          2,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "counted": false,
+      "gate": "eligible",
+      "divergence": 9,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 7,
+        "chosen": 0,
+        "winning": [
+          2
+        ],
+        "alternative": [
+          0,
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          2,
+          0,
+          1,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "counted": false,
+      "gate": "did-not-transfer",
+      "divergence": 8,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": null
+      }
+    },
+    {
+      "counted": false,
+      "gate": "did-not-transfer",
+      "divergence": null,
+      "a": {
+        "solvable": true,
+        "loss": 2,
+        "chosen": 0,
+        "winning": [
+          1,
+          2
+        ],
+        "alternative": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          2
+        ]
+      },
+      "b": {
+        "solvable": true,
+        "loss": 2,
+        "chosen": 0,
+        "winning": [
+          1,
+          2
+        ],
+        "alternative": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          2,
+          1,
+          2,
+          2,
+          1,
+          0
+        ]
+      }
+    }
+  ],
+  "S1-2": [
+    {
+      "counted": false,
+      "gate": "eligible",
+      "divergence": null,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": 4,
+        "chosen": 1,
+        "winning": [
+          0
+        ],
+        "alternative": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          1,
+          2,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "counted": false,
+      "gate": "did-not-transfer",
+      "divergence": 9,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": null
+      }
+    },
+    {
+      "counted": false,
+      "gate": "did-not-transfer",
+      "divergence": 9,
+      "a": {
+        "solvable": true,
+        "loss": 9,
+        "chosen": 1,
+        "winning": [
+          0
+        ],
+        "alternative": [
+          0,
+          2,
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "b": {
+        "solvable": true,
+        "loss": null
+      }
+    },
+    {
+      "counted": false,
+      "gate": "did-not-transfer",
+      "divergence": 9,
+      "a": {
+        "solvable": true,
+        "loss": null
+      },
+      "b": {
+        "solvable": true,
+        "loss": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "./examples.py", line 46, in <module>
+    data = check()
+  File "./examples.py", line 25, in check
+    target, = re.findall(r"(?<!\d)[0-6]{"+str(size)+r"}(?!\d)",s)
+    ^^^^^^^
+ValueError: too many values to unpack (expected 1, got 2)
