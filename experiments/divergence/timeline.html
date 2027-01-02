@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哪一步之后已经无法挽回？ · T46</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f3ec;color:#172e39;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1070px;padding:34px 24px;margin:auto}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(1.65rem,4vw,2.45rem);margin:8px 0;letter-spacing:-.035em}
+h2{font-size:1.1rem;margin:0}
+p{margin:.5em 0}
+small,.muted{color:#52646a;font-size:.88rem}
+b,button{font-weight:650}
+.kicker{color:#116454;letter-spacing:.12em;font-size:.85rem;font-weight:750}
+select,button{border:1px solid #bac6bf;background:white;border-radius:7px;font:inherit;color:inherit;padding:7px 10px;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:#116454}
+button:disabled{opacity:.5;cursor:default}
+#card{background:white;border:1px solid #dce1dc;margin:20px 0;border-radius:14px;padding:20px}
+#card p{margin-bottom:18px}
+#grid{display:grid;gap:4px;font:600 14px/1.4 system-ui;align-items:center;margin:16px 0 12px}
+.cell{text-align:center;border-radius:4px;padding:8px 0;background:#edf1f3;color:#203c49;border:0}
+.cell.cur{outline:2px solid #172e39;outline-offset:0}
+.first{background:#ffecbc;color:#785104}
+.loss{background:#ffe1d8;color:#9a351e}
+.good{background:#ddf4e6;color:#096048}
+#bar{flex:1;min-width:60px;accent-color:#116454}
+nav{flex-wrap:nowrap}
+#states{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
+article{background:white;border-radius:12px;padding:16px;border-top:4px solid #647889}
+article:nth-child(2){border-color:#c6502c}
+article:nth-child(3){border-color:#15745c}
+article div{white-space:pre-line;font-size:.92rem;margin:7px 0}
+#detail{padding:16px 0}
+@media(max-width:700px){main{padding:20px 10px}#states{grid-template-columns:1fr}#card{padding:12px}
+#grid{gap:2px;font-size:11px}nav{gap:7px}button{font-size:.86rem;padding:8px}article{padding:12px}.row{gap:7px}}
+</style>
+<main>
+<header><div class="kicker">META-HL　 /　 T46　 ·　 逐步复核</div><small id="total"></small></header>
+<h1>哪一步之后已经无法挽回？</h1>
+<div class="muted">上两行是冻结程序在两个场景下的动作。第三行沿用失败侧的动作，直到再走原来那一步就无解时，改走一条已验证的成功路径。</div>
+<section id="card">
+<div class="row"><select id="choose" aria-label="选择场景"></select><h2 id="change"></h2></div>
+<p id="finding"></p>
+<div class="row"><div class="row"><button class="first" id="toFirst"></button><button class="loss" id="toLoss"></button></div><small>步号从 0 起 · 点表格跳转</small></div>
+<div id="grid"></div>
+<nav><button id="prev">上一步</button><input type="range" id="bar" aria-label="当前步" min="0"><b id="step"></b><button id="next">下一步</button></nav>
+</section>
+<div id="states" aria-live="polite"></div>
+<div id="detail"></div>
+<div class="muted" id="legend"></div>
+<p class="muted">首次分歧只比较两局都有动作的步骤。失去机会指变例执行该动作后，即便重新规划，也没有能如期完成的路径。单步挽回只改当步，后续由原程序依新画面继续。图中包含所有开发触发，含未提交、未通过复核的样本。不能据此判定独立机制数。</p>
+</main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), bar=$('bar'), choose=$('choose');
+let r,short,names,limit;
+const titles=['对照 · 成功','变例 · 失败','变例改走 · 成功'];
+const desc={before:'第一次动作不同后，变例仍有机会完成。',after:'两边动作还一样时，变例就已失去机会。','same-actions':'两边在共同步数内动作完全一样，结果却不同。',coincides:'首次动作不同的这一步，变例失去了最后的成功机会。'};
+function draw(){
+  const t=+bar.value;
+  $('step').textContent=t+' / '+limit;
+  $('prev').disabled=t===0;$('next').disabled=t===limit;
+  const grid=$('grid'), states=$('states');
+  grid.replaceChildren(); states.replaceChildren();
+  grid.style.gridTemplateColumns='3.3em repeat('+(limit+1)+',minmax(0,1fr))';
+  ['步号','对照','变例','改走'].forEach((k,j)=>{
+    const lab=document.createElement('b');lab.textContent=k;grid.append(lab);
+    for(let i=0;i<=limit;i++){
+      const v=j?r.paths[j-1][i]:null, btn=document.createElement('button');
+      btn.className='cell'+(i===t?' cur':'')+(j===2&&i===r.loss?' loss':j===3&&i>=r.loss?' good':i===r.first&&j<3?' first':'');
+      btn.textContent=j?(v?short[v[0]]:'·'):i;
+      btn.ariaLabel=k+' 第 '+i+' 步 '+(v?names[v[0]]:'');
+      btn.onclick=()=>jump(i);grid.append(btn);
+    }
+    if(!j)return;
+    const article=document.createElement('article'),v=r.paths[j-1][t];
+    const head=document.createElement('small');head.textContent=titles[j-1];
+    const move=document.createElement('h2');move.textContent=v?names[v[0]]:'已结束';
+    const state=document.createElement('div');state.textContent=v?v[1]:'';
+    const remark=document.createElement('small');
+    remark.textContent=v?(v[2]||(t<r.loss?'沿用变例动作。':'已在原裁判上验证的可行后缀。')):'';
+    article.append(head,move,state,remark);states.append(article);
+  });
+}
+function jump(i){bar.value=i;draw()}
+function rescue(a){return a.length?'改为「'+a.map(x=>names[x]).join('」或「')+'」可以完成。':'换遍其他合法动作仍失败。'}
+function select(){
+  r=data[+choose.value];
+  const m=r.who[0]==='M';
+  short=m?['←','→','0','1','2','3','4']:['红','绿','蓝'];
+  names=m?['向左','向右',...[0,1,2,3,4].map(i=>'送出 '+i+' 号匣前件')]:['做红珠','做绿珠','做蓝珠'];
+  $('legend').textContent=m?'箭头为移动，数字表示送出该号匣的前件。16 拍内须送出 10 件货。':'格内是生产的颜色。前两轮备货，之后每轮补货再交一单，须全部按期交付。';
+  limit=Math.max(...r.paths.map(v=>v.length))-1;bar.max=limit;
+  $('change').textContent=r.change;
+  $('finding').textContent=desc[r.relation];
+  $('toFirst').disabled=r.first===null;
+  $('toFirst').textContent=r.first===null?'无动作分歧':'首次分歧 · '+r.first;
+  $('toLoss').textContent='失去机会 · '+r.loss;
+  $('detail').textContent='只换一个动作再恢复原程序。'+(r.first!==null&&r.first!==r.loss?'在第 '+r.first+' 步，'+rescue(r.at_first):'')+'在第 '+r.loss+' 步，'+rescue(r.at_loss);
+  jump(r.loss)
+}
+$('total').textContent=data.length+' 对触发 · 原始动作与可行后缀';
+data.forEach((e,i)=>choose.add(new Option((e.who[0]==='M'?'五匣分拣台':'三色珠工坊')+'　'+e.who+' / '+e.id,i)));
+choose.onchange=select;bar.oninput=draw;
+$('prev').onclick=()=>jump(+bar.value-1);$('next').onclick=()=>jump(+bar.value+1);
+$('toFirst').onclick=()=>jump(r.first);$('toLoss').onclick=()=>jump(r.loss);
+select();
+</script>
+</html>

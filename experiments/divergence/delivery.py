@@ -1,7 +1,7 @@
 """Build or verify a separate experimental installation from a preselected reference."""
 from pathlib import Path
 import argparse
-import json
+import tempfile
 import subprocess
 import sys
 
@@ -30,9 +30,28 @@ def check(out):
         manifest=runtime.check_package(package)
         assert manifest["files"]["scripts/policy.py"]==expected
         assert runtime.sha(package/"manifest.json")==receipt["manifest_sha256"]
+        assert receipt["task"] == manifest["task"] == runtime.task_files(HERE/"tasks"/k)
+        assert manifest["version"] == receipt["version"] == "t46-reference"
+        assert manifest["route"] == receipt["route"] == "code"
         for mode in ("standard","stress"):
             assert receipt[mode]["matched"]==3
             assert receipt[mode]["worker_modes"]==["seccomp"]
+            evidence = folder/"evidence"/mode
+            data = read(evidence/"episodes.json")
+            assert data["policy"] == expected and data["variant"] == mode
+            assert len(data["results"]) == 3
+            assert sum(r["status"]=="won" for r in data["results"]) == receipt[mode]["wins"]
+            task = runtime.load_task(HERE/"tasks"/k)
+            matches = []
+            for i, item in enumerate(data["results"]):
+                tape = []
+                row, _ = runtime.episode(task,package/"scripts/policy.py",receipt["seed"]+i,mode,tape)
+                assert row == {a:b for a,b in item.items() if a != "latency_us"}
+                matches.append({manifest["version"]:[row,tape]})
+            with tempfile.TemporaryDirectory() as d:
+                page = Path(d)/"replay.html"
+                runtime.replay(page,task.info,matches)
+                assert page.read_bytes() == (evidence/"replay.html").read_bytes()
         print(k,receipt["package"],[receipt[mode]["wins"] for mode in ("standard","stress")],
               "6/6 matched")
 
