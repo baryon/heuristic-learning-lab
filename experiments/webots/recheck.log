@@ -1,0 +1,42 @@
+2027-01-02T13:44:36+09:00
+test_bad_clock (__main__.Regression) ... ok
+test_duplicate_rgb (__main__.Regression) ... ok
+test_exit (__main__.Regression) ... ok
+test_missing_frame (__main__.Regression) ... ok
+test_missing_protection (__main__.Regression) ... ok
+test_post (__main__.Regression) ... ok
+test_swapped_wheels (__main__.Regression) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.049s
+
+OK
+Verified PNG frames 234 192
+0-block pass 234 1.971 298132 38567
+0-double contact 192 1.839 268247 33918
+1-block pass 234 1.957 13805689 462583
+1-double contact 192 1.843 11352469 413596
+2-double contact 192 1.898 11352469 413630
+2-block pass 234 1.892 13805689 462574
+3-block pass 234 1.933 13805689 462571
+3-double contact 192 1.851 11352469 413604
+4-double contact 192 1.888 11352469 413602
+4-block pass 234 1.895 13805689 462538
+5-block pass 234 1.936 13805689 462593
+5-double contact 192 1.837 11352469 413593
+block {'label': 'pass', 'post': None, 'steps': 1168, 'seconds': 23.36, 'x': 8.00188627, 'min_gap_m': [0.12221745611632005], 'identical_reference': True, 'offset_m': 0.0} {'000.png': 1, 'trajectory.csv': 1, 'rgb.raw': 1, 'ticks.jsonl': 1} 0 ms
+double {'label': 'contact', 'post': 2, 'steps': 956, 'seconds': 19.12, 'x': 6.475486258, 'min_gap_m': [0.12221745611632005, -0.000938703707385885], 'identical_reference': True, 'offset_m': 0.0} {'000.png': 1, 'trajectory.csv': 1, 'rgb.raw': 1, 'ticks.jsonl': 1} 0 ms
+2130 frames 10620 physics steps; RGB replay True
+0 block 234 pass OK
+0 double 192 contact OK
+1 block 234 pass OK
+1 double 192 contact OK
+2 double 192 contact OK
+2 block 234 pass OK
+3 block 234 pass OK
+3 double 192 contact OK
+4 double 192 contact OK
+4 block 234 pass OK
+5 block 234 pass OK
+5 double 192 contact OK
+2027-01-02T13:45:04+09:00

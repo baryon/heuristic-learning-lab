@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Webots · Z00 双路驾驶回放</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:3vh 3vw 5vh;max-width:1040px;color:#16342e;background:#f4f4ed;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,nav,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap}
+header,footer{font-size:.85rem;color:#44645c}
+header{border-bottom:1px solid #b6c9c1;padding-bottom:.6rem;letter-spacing:.07em}
+a{color:inherit}h1{font-size:clamp(25px,3.4vw,40px);line-height:1.2;margin:.65em 0 .3em;letter-spacing:-.04em}
+p{margin:.45em 0 1em}main{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+article{background:white;border:1px solid #d8dfd9;border-radius:12px;overflow:hidden;min-width:0}
+.line{padding:.65em 1em}.line span{color:#46605b;font-size:.88em}
+img{width:100%;display:block;image-rendering:pixelated}
+svg{display:block;width:100%;height:auto}footer{margin-top:1em}
+nav{justify-content:flex-start;margin:.6em 0 .8em}button{font:inherit;border:1px solid #b3c8bd;border-radius:6px;color:#24463c;background:#fff;padding:.38em .83em;cursor:pointer}
+button:hover{background:#e4eee9}#play{background:#105d51;border:1px solid #105d51;color:white;min-width:5em}
+output{margin-left:auto;font-weight:650}
+input{display:block;width:100%;accent-color:#105d51;margin:.8em 0}
+#note{margin-top:.6rem;font-size:.92em;min-height:2.55em}
+strong{color:#994224}
+@media(max-width:670px){main{gap:.4em}.line{padding:.45em .55em;gap:.2em;font-size:.86em}.line span{font-size:.93em}nav{font-size:.82em;gap:.3rem}button{padding:.4em .6em}header{font-size:.71em}output{margin-left:0}p{font-size:.9em}}
+</style>
+<header><b>WEBOTS　/　Z00　·　HL6</b><span>公开回归　　100 ms / 帧</span></header>
+<h1>多了一根柱子，车轮何时改变？</h1>
+<p>前 192 帧中，有 175 帧画面不同。两次驾驶的左右轮速指令直到第 190 帧才出现差异。</p>
+<main>
+<article><div class="line"><b>单柱</b><span id="tag0"></span></div><img id="pic0" width="160" height="120" alt="单柱路线的相机画面" style="height:auto"><svg id="map0" viewBox="0 0 900 105" role="img" aria-label="单柱俯视轨迹"></svg><div class="line" id="cmd0"></div><div class="line" id="pos0"></div></article>
+<article><div class="line"><b>双柱</b><span id="tag1"></span></div><img id="pic1" width="160" height="120" alt="双柱路线的相机画面" style="height:auto"><svg id="map1" viewBox="0 0 900 105" role="img" aria-label="双柱俯视轨迹"></svg><div class="line" id="cmd1"></div><div class="line" id="pos1"></div></article>
+</main>
+<input id="frame" type="range" min="1" max="234" value="172" aria-label="选择控制帧">
+<nav><button id="play">播放</button><button data-i="1">起点</button><button data-i="61">首柱</button><button data-i="172">第二柱</button><button data-i="190">指令分歧</button><button data-i="192">接触</button><button data-i="234">完赛</button><output id="clock"></output></nav>
+<div id="note" aria-live="polite"></div>
+<footer>原始 RGB 为动作前画面。位置、间距与俯视图取该帧最后一个物理步。双柱终止后保持末帧。<a href="48-webots.zh-CN.md">实验报告</a></footer>
+<script>
+const runs=/*DATA*/;
+const el=id=>document.getElementById(id),slider=el("frame");
+let timer=0;
+function map(k,i,pt){
+ const x=v=>45+v*100,y=v=>52-v*100;
+ const line=runs[k].slice(0,i+1).map(q=>x(q[4])+","+y(q[5])).join(" ");
+ const posts=[[2.4,.05],[6.65,-.05]].slice(0,k+1).map(q=>'<circle fill="#ff8656" cx="'+x(q[0])+'" cy="'+y(q[1])+'" r="7.2"/>').join("");
+ el("map"+k).innerHTML='<rect width="900" height="105" fill="#526453"/><rect y="8" width="900" height="88" fill="#363f44" stroke="white" stroke-width="3"/><path d="M845 8V96" stroke="white" stroke-width="3" stroke-dasharray="7 5"/><polyline points="'+line+'" fill="none" stroke="#86d4bc" stroke-width="3"/>'+posts+'<rect x="-10.35" y="-9.8" width="20.7" height="19.6" fill="#fadc65" transform="translate('+x(pt[4])+' '+y(pt[5])+') rotate('+(-pt[6]*180/Math.PI)+')"/>';
+}
+function show(n){
+ slider.value=n;
+ let here=[];
+ for(let k=0;k<2;k++){
+  const log=runs[k],j=Math.min(log.length,n)-1,q=log[j];here.push(q);
+  el("pic"+k).src="data:image/png;base64,"+q[0];
+  el("tag"+k).textContent=q[3].toFixed(2)+" s　"+(j+1===log.length?(k?"接触第二柱":"完赛"):"行驶中");
+  el("cmd"+k).innerHTML="<b>左 "+q[1].toFixed(4)+"</b><b>右 "+q[2].toFixed(4)+"</b><span>rad/s</span>";
+  el("pos"+k).innerHTML="<span>进度 "+q[4].toFixed(3)+" m</span><span>最近柱间距 "+(q[7]*100).toFixed(2)+" cm</span>";
+  map(k,j,q);
+ }
+ el("clock").textContent="第 "+n+" / 234 帧";
+ const [a,b]=here;
+ const same=a[1]===b[1]&&a[2]===b[2];
+ el("note").innerHTML=n>192?"双柱路线已在 19.12 秒结束。单柱路线继续行驶，在 23.36 秒越过终点。":
+   "画面"+(a[0]===b[0]?"相同":"不同")+"，"+(same?"两路轮速指令相同。":"<strong>两路轮速指令不同。</strong>")+
+   (n===192?"双柱路线在本帧第一个 20 ms 步接触第二柱。":"");
+}
+function stop(){clearInterval(timer);timer=0;el("play").textContent="播放"}
+slider.oninput=()=>{stop();show(+slider.value)};
+document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{stop();show(+b.dataset.i)});
+el("play").onclick=()=>{
+ if(timer){stop();return}
+ if(+slider.value===234)show(1);
+ el("play").textContent="暂停";
+ timer=setInterval(()=>{show(+slider.value+1);if(+slider.value===234)stop()},100);
+};
+show(172);
+</script>
+</html>
