@@ -1,0 +1,362 @@
+{
+  "A": {
+    "name": "play-rivet-shuttle",
+    "sha256": "39d16d5619ed524f7624b6bf7f656e0c976b331bfaab8461e713e26ca092193f",
+    "cases": [
+      {
+        "variant": "standard",
+        "seed": 0,
+        "scene": [
+          6,
+          6,
+          0,
+          4,
+          8,
+          7,
+          6,
+          4,
+          7,
+          5
+        ],
+        "score": 15,
+        "solvable": true,
+        "status": "won"
+      },
+      {
+        "variant": "standard",
+        "seed": 1,
+        "scene": [
+          2,
+          9,
+          1,
+          4,
+          1,
+          7,
+          7,
+          7,
+          6,
+          3
+        ],
+        "score": 14,
+        "solvable": true,
+        "status": "won"
+      },
+      {
+        "variant": "standard",
+        "seed": 2,
+        "scene": [
+          0,
+          1,
+          1,
+          5,
+          2,
+          4,
+          4,
+          9,
+          3,
+          9
+        ],
+        "score": 19,
+        "solvable": true,
+        "status": "won"
+      },
+      {
+        "variant": "stress",
+        "seed": 0,
+        "scene": [
+          6,
+          9,
+          0,
+          2,
+          4,
+          3,
+          5,
+          1,
+          8,
+          7
+        ],
+        "score": 11,
+        "solvable": true,
+        "status": "won"
+      },
+      {
+        "variant": "stress",
+        "seed": 1,
+        "scene": [
+          2,
+          1,
+          4,
+          0,
+          3,
+          5,
+          7,
+          9,
+          8,
+          6
+        ],
+        "score": 16,
+        "solvable": true,
+        "status": "won"
+      },
+      {
+        "variant": "stress",
+        "seed": 2,
+        "scene": [
+          0,
+          1,
+          8,
+          2,
+          7,
+          6,
+          4,
+          3,
+          9,
+          5
+        ],
+        "score": 15,
+        "solvable": true,
+        "status": "won"
+      }
+    ]
+  },
+  "K": {
+    "name": "play-shadow-stands",
+    "sha256": "6d3c53c26f670d52612c1af9a788c58438ff8f389c9dab59774ee37b45dd58e0",
+    "cases": [
+      {
+        "variant": "standard",
+        "seed": 0,
+        "scene": [
+          6,
+          6,
+          0,
+          4,
+          8,
+          7,
+          6,
+          4,
+          7,
+          5
+        ],
+        "score": 13,
+        "solvable": false,
+        "status": "lost"
+      },
+      {
+        "variant": "standard",
+        "seed": 1,
+        "scene": [
+          2,
+          9,
+          1,
+          4,
+          1,
+          7,
+          7,
+          7,
+          6,
+          3
+        ],
+        "score": 14,
+        "solvable": true,
+        "status": "won"
+      },
+      {
+        "variant": "standard",
+        "seed": 2,
+        "scene": [
+          0,
+          1,
+          1,
+          5,
+          2,
+          4,
+          4,
+          9,
+          3,
+          9
+        ],
+        "score": 13,
+        "solvable": true,
+        "status": "won"
+      },
+      {
+        "variant": "stress",
+        "seed": 0,
+        "scene": [
+          6,
+          8,
+          0,
+          6,
+          9,
+          7,
+          5,
+          9,
+          6,
+          4
+        ],
+        "score": 14,
+        "solvable": false,
+        "status": "lost"
+      },
+      {
+        "variant": "stress",
+        "seed": 1,
+        "scene": [
+          2,
+          1,
+          5,
+          2,
+          9,
+          8,
+          9,
+          7,
+          4,
+          1
+        ],
+        "score": 11,
+        "solvable": true,
+        "status": "won"
+      },
+      {
+        "variant": "stress",
+        "seed": 2,
+        "scene": [
+          0,
+          2,
+          1,
+          7,
+          3,
+          5,
+          6,
+          4,
+          0,
+          3
+        ],
+        "score": 9,
+        "solvable": true,
+        "status": "won"
+      }
+    ]
+  },
+  "L": {
+    "name": "play-gutter-tabs",
+    "sha256": "5f8e791e9316b81f14660851b67a48c1d827cbdf84e13e60cdb57f687e54b05a",
+    "cases": [
+      {
+        "variant": "standard",
+        "seed": 0,
+        "scene": [
+          6,
+          6,
+          0,
+          4,
+          8,
+          7,
+          6,
+          4,
+          7,
+          5
+        ],
+        "score": 10,
+        "solvable": true,
+        "status": "won"
+      },
+      {
+        "variant": "standard",
+        "seed": 1,
+        "scene": [
+          2,
+          9,
+          1,
+          4,
+          1,
+          7,
+          7,
+          7,
+          6,
+          3
+        ],
+        "score": 10,
+        "solvable": true,
+        "status": "won"
+      },
+      {
+        "variant": "standard",
+        "seed": 2,
+        "scene": [
+          0,
+          1,
+          1,
+          5,
+          2,
+          4,
+          4,
+          9,
+          3,
+          9
+        ],
+        "score": 10,
+        "solvable": true,
+        "status": "won"
+      },
+      {
+        "variant": "stress",
+        "seed": 0,
+        "scene": [
+          0,
+          5,
+          6,
+          6,
+          6,
+          7,
+          7,
+          8,
+          4,
+          4
+        ],
+        "score": 10,
+        "solvable": true,
+        "status": "won"
+      },
+      {
+        "variant": "stress",
+        "seed": 1,
+        "scene": [
+          1,
+          1,
+          6,
+          2,
+          7,
+          7,
+          7,
+          3,
+          9,
+          4
+        ],
+        "score": 10,
+        "solvable": true,
+        "status": "won"
+      },
+      {
+        "variant": "stress",
+        "seed": 2,
+        "scene": [
+          0,
+          5,
+          1,
+          1,
+          2,
+          3,
+          4,
+          4,
+          9,
+          9
+        ],
+        "score": 10,
+        "solvable": true,
+        "status": "won"
+      }
+    ]
+  }
+}
