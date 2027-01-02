@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T44 · 什么时候验证？</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1e9;color:#152f39;font:15px/1.55 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1060px;margin:auto;padding:30px 24px 48px}
+header,nav,.row,.title,.seek{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:18px}
+h1,h2,p{margin:0}h1{font:700 clamp(28px,4vw,44px)/1.3 serif;letter-spacing:.08em}
+small,footer,.minor{font-size:13px;color:#486068}.cap{font:600 12px monospace;letter-spacing:.13em;color:#136961}
+button,select,input{font:inherit;color:inherit;min-width:0;accent-color:#006960}
+select,button{background:#fffdf7;border:1px solid #b9c6be;border-radius:7px;padding:7px 10px;cursor:pointer}
+button:hover,button:focus-visible{background:#e0f1e5;border-color:#006960}
+#desk{background:#fffdf7;border:1px solid #d9dad0;border-radius:14px;padding:16px 20px}
+nav{gap:8px}#case{max-width:150px}.seek{border-top:1px solid #e7e5dc;margin-top:14px;padding-top:14px}
+#example{margin-left:auto;color:#0e625c;font-size:14px}#play{background:#106960;color:white;border:none;min-width:75px}#step{flex:1;min-width:90px}#stepLabel{font-weight:650}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:15px 0}
+article{min-width:0;padding:20px;border:1px solid #d9dad0;border-radius:14px;background:#fffdf7}
+.title{justify-content:space-between}h2{font-size:19px}
+b{color:#006960}.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(118px,.54fr);gap:14px;margin:14px 0}
+.map{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;align-self:center}
+.cell{display:grid;place-items:center;aspect-ratio:1;border-radius:4px;position:relative;font-size:16px;line-height:1}
+.seen:before{position:absolute;content:"";width:5px;height:5px;border-radius:50%;top:3px;left:3px;background:currentColor}
+.next{outline:3px solid #be4c25;z-index:1}.wrong:after{content:"";position:absolute;border:4px solid transparent;border-right-color:#e44c30;border-bottom-color:#e44c30;bottom:0;right:0}
+.info{display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:6px 0}
+strong{display:block;font-size:26px;line-height:1.2}aside{border-top:1px solid #dcded8;padding-top:10px;font-size:14px}
+.track{display:flex;gap:3px;margin:6px 0 10px}
+.track button{flex:1;font:12px monospace;padding:6px 0;background:#efeee6;border:0}
+.track .now{background:#106960;color:white}.track .later{color:#778989;background:#f6f5ef}
+footer{max-width:900px}footer p{margin:.4em 0}#truth{width:16px;height:16px;vertical-align:middle}
+@media(max-width:860px){#grid{grid-template-columns:1fr}.cards{grid-template-columns:minmax(0,300px) minmax(96px,1fr)}}
+@media(max-width:510px){main{padding:18px 10px}article,#desk{padding:12px}.cards{gap:9px}.cell{font-size:14px}nav{gap:5px}select,button{font-size:14px;padding:7px}#step{order:4;flex-basis:100%}.track button{font-size:11px}.info{gap:6px}.row{gap:5px}strong{font-size:21px}}
+#quick{margin:16px 0 10px}
+#quick button{font-size:14px;color:#0c6056}
+#detail{font-size:14px;margin-top:7px;color:#476064}
+.state{color:#006960;font-weight:650}
+.state.changing{color:#ad411e}
+h2{font-size:18px}
+.track{align-items:flex-end;height:47px;gap:2px;margin-top:6px}
+.track button{background:#87bbb0;padding:0;border:0;border-radius:2px;color:transparent}
+.track button.err{background:#dd926a}.track button.current{outline:2px solid #163849;outline-offset:1px}
+.track button.mark{border-bottom:4px solid #153947}
+#desk{padding:14px 18px}aside{min-height:52px}.info strong{font-size:22px}
+@media(max-width:520px){#quick button{padding:5px 7px}.info strong{font-size:18px}.seek{gap:7px}#desk{padding:10px}.track{gap:3px}.track button{min-width:0}}
+#reading{margin-top:12px;font-size:14px;line-height:1.9}
+#reading em{white-space:nowrap;background:#e3efe7;padding:4px 7px;border-radius:4px;font-style:normal;color:#165344}
+#reading em.bad{background:#f9e0cb;color:#90341c}
+#stepLabel{font-size:14px}
+.track button{height:34px}.track button.err{background:#e09a70}
+.track button:not(.in){background:#dfdfd6}.track button:not(.in).err{background:#eed3c3}
+#quick .active{background:#106960;color:white}
+#caption{padding:0 0 12px;color:#425b60;font-size:14px}
+@media(max-width:510px){#filter{max-width:100%}h2{font-size:16px}.cards{grid-template-columns:minmax(0,1fr) 102px}}
+#timings{margin-top:12px;display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+#timings button{font-size:13px;padding:5px 9px;min-width:66px;line-height:1.5;border-radius:6px}
+#timings .active{color:#fff;background:#106960}
+#timings .late{border-style:dashed}
+#timings .active b{color:white}
+#detail{font-size:14px}#info{margin:9px 0 0;color:#486068;font-size:14px}
+#caption{min-height:32px}#extra{flex:1;min-width:5px}#grid aside{min-height:76px}
+#switcher{margin-top:10px;border-top:1px solid #e4e7df;padding-top:10px}
+#switcher b{font-size:14px}
+@media(max-width:520px){#timings button{font-size:12px;min-width:52px;padding:4px 7px}#timings{gap:4px}#detail,#info{font-size:13px}}
+</style>
+<main>
+<header><div><div class="cap">T44　 /　 纸镇夜灯</div><h1>什么时候验证？</h1></div>
+<div><p>改测一次，比较不同的时机</p><small>400 台 · 6 种情形 · 4,395 条时机对照路径</small></div></header>
+<nav id="quick">
+<button data-ex="0">等待修好提案</button><button data-ex="1">好提案用晚了</button>
+<button data-ex="2">等不到稳定</button><button data-ex="3">稳定但仍有错</button><button data-ex="4">等到传感器恢复</button>
+</nav>
+<p id="caption"></p>
+<section id="desk">
+<nav>
+<select id="mode" aria-label="情形"><option value="X">X　新形状</option><option value="K">K　光带平移</option><option value="B">B　间歇错报</option><option value="E2">E2　连续错报两次</option><option value="E1">E1　错报一次</option><option value="N">N　正常</option></select>
+<select id="arm" aria-label="左侧对照"><option value="T">T　首次机会</option><option value="W">W　随机等待</option><option value="V">V　不换点</option><option value="I">I　立即采用</option></select>
+<select id="filter" aria-label="筛选"></select>
+<select id="case" aria-label="设备"></select><button id="prev" aria-label="上一台">←</button><button id="next" aria-label="下一台">→</button>
+<span id="extra"></span><select id="display" aria-label="显示表"><option value="0">采用表</option><option value="1">后台提案</option></select>
+</nav>
+<div id="detail"></div>
+<div class="seek">
+<button id="play">播放</button><button id="less" aria-label="上一步">−</button>
+<input id="step" type="range" min="0" max="28" step="1" value="0" aria-label="测量进度">
+<button id="more" aria-label="下一步">+</button><span id="stepLabel"></span>
+<button id="jump">首次机会</button><button data-jump="11">第 12 次</button><button data-jump="15">第 16 次</button>
+</div>
+<div id="switcher"><b>改测步数与 16 次累计分</b>　<small>选择时机可切换右侧路径，虚线框表示已过计分窗。</small>
+<div id="timings"></div>
+<p id="info"></p></div>
+</section>
+<section id="grid"></section>
+<footer>橙框是当前测点，橙角是与真值不符的格。下方柱子越高表示错格越多，深色为计分窗。切换到后台提案可看程序想用的版本，分数始终按实际采用表计算。累计分差以保留旧表为零。</footer>
+<footer><p>上方按钮列出走原路线时每一个可改测时刻。T 在首次机会改测，S 等候选表在两个新位置上保持不变，W 按历史等待概率抽签，V 不换点。若都选在同一刻，则沿相同路径继续。右侧默认回放 S。筛选和案例说明始终以 S 对左侧原对照为准。</p></footer>
+<footer><p>每格读数均来自归档。控制在每行选最接近目标的刻度，按真实亮度计分。位置的行列从 1 起，控制刻度从 0 起。设备的起点、真值和其他路径的成绩仅供事后分析。</p></footer>
+</main>
+<script>
+const packed="/*DATA*/"
+const $=id=>document.getElementById(id)
+const names={I:"I　立即采用",V:"V　不换点",W:"W　随机等待",T:"T　首次机会",S:"S　等待稳定",C:"所选时机"}
+let right="S",selected
+const events={old:"原标定",now:"采用当前提案",wait:"等待验证",validated:"验证通过",revoke:"矛盾，撤回",keep:"保留已验证版"}
+const examples=[
+ ["X",21,"#021　第一次机会时提案还错了 4 格。稳定组第 18 步用上正确版本，多得 144 分。在第 16 步改测还可以再多 58 分。"],
+ ["X",111,"#111　第 23 步提案已正确。多等两步才采用，结果同样全对，却少得 86 分。"],
+ ["X",45,"#045　第一份可供验证的提案已经正确，剩余测量不足以等到两次稳定。原本能在计分窗最后一步拿到的 72 分增益丢了。"],
+ ["X",118,"#118　同一张表连续两次没变，仍有 3 格错。第 19 步通过验证，晚用两步少得 116 分。"],
+ ["B",119,"#119　第 18 步错报恰好支持错误提案。多等四步，同一个位置读数已恢复，稳定组避免损失 150 分。"]
+]
+const signed=v=>(v>0?"+":"")+v
+const pos=k=>(Math.floor(k/7)+1)+" 行 "+(k%7+1)+" 列"
+const label=n=>"#"+String(n).padStart(3,"0")
+let group,mode,arm,t=0,timer,field=0
+const current=()=>group[+$("case").value-1]
+const truth=(d,n)=>n>=d.start&&["X","K"].includes(mode)?d[mode]:d.old
+function category(d){
+ const r=d.runs[mode],diff=r.runS[28][7]-r["run"+arm][28][7]
+ return diff>0?1:diff<0?2:3
+}
+function setup(){
+ mode=$("mode").value;arm=$("arm").value
+ $("filter").innerHTML=["全部","S 更高","S 更低","同分"].map((s,k)=>{
+  const n=group.filter(d=>!k||category(d)===k).length
+  return '<option value="'+k+'" '+(n?'':'disabled')+'>'+s+' · '+n+'</option>'
+ }).join("")
+ pick()
+}
+function pick(){
+ const k=+$("filter").value
+ $("case").innerHTML=group.filter(d=>!k||category(d)===k).map(d=>'<option value="'+d.id+'">'+label(d.id)+'</option>').join("")
+ selectCase()
+}
+function move(n){
+ const e=$("case")
+ e.selectedIndex=(e.selectedIndex+n+e.length)%e.length
+ selectCase()
+}
+function example(k){
+ const [m,id]=examples[k]
+ $("mode").value=m;$("arm").value="T";$("display").value="0";setup()
+ $("case").value=id;selectCase()
+}
+function selectCase(){
+ stop()
+ const d=current(),r=d.runs[mode],o=r.options[0]
+ const k=examples.findIndex(([m,id])=>id===d.id&&m===mode&&arm==="T")
+ document.querySelectorAll("[data-ex]").forEach((b,i)=>b.classList.toggle("active",i===k))
+ $("caption").textContent=k<0?"比较同一设备的两条路径。选不同改测时刻，查看后续读数和整表变化。":examples[k][2]
+ const kind=mode==="X"?(d.kind==="echo"?"叠加第二峰":"局部缺口"):mode==="B"?"错报、恢复、再错报各 "+d.burst.join(" / ")+" 次":$("mode").selectedOptions[0].textContent
+ $("detail").textContent=kind+"　 ·　计分窗 "+d.start+"–"+(d.start+15)+"　 ·　累计分　"+arm+" "+(r.base+r["run"+arm][28][7])+"　S "+(r.base+r.runS[28][7])+"　 ·　随机期望 "+r.expected.score.toFixed(1)
+ $("jump").disabled=o.t===null
+ showOptions()
+}
+function count(d,n,a){
+ const p=d.runs[mode]["run"+a][n][field],tr=truth(d,n)
+ return [...p].filter((z,k)=>z!==tr[k]).length
+}
+function card(d,a){
+ const r=d.runs[mode],tr=truth(d,t),row=r["run"+a][t],p=row[field],k=row[4]
+ const cells=[...p].map((z,j)=>'<span class="cell '+(k===j?'next ':'')+(z===tr[j]?'':'wrong')+'" title="'+pos(j)+'　真值 '+tr[j]+'　旧表 '+d.old[j]+'　提案 '+row[1][j]+'" style="background:hsl(172 36% '+(95-7.2*z)+'%);color:'+(z>6?'white':'#102f36')+'">'+z+'</span>').join("")
+ const track=r["run"+a].slice(1).map((v,i)=>{
+  const n=i+1,e=count(d,n,a)
+  return '<button class="'+(e?'err ':'')+(t===n?'current ':'')+(n>=d.start&&n<d.start+16?'in':'')+'" style="height:'+(e?10+e*.75:6)+'px" data-t="'+n+'" title="第 '+n+' 步 · '+e+' 错格" aria-label="第 '+n+' 步"></button>'
+ }).join("")
+ const reading=t?pos(k)+'　 ·　旧表 '+d.old[k]+'　 ·　上步提案 '+r["run"+a][t-1][1][k]+'<br><b>读数 '+row[5]+'</b>　真值 '+tr[k]:'开始时显示完整标定表<br>'
+ return '<article><div class="title"><h2>'+names[a]+'</h2><span class="state '+(row[2]==="revoke"?'changing':'')+'">'+events[row[2]]+'</span></div>'+
+ '<div class="cards"><div class="map">'+cells+'</div><div class="info"><small>累计分差<strong style="color:'+(row[7]<0?'#ae4020':'#086258')+'">'+signed(row[7])+'</strong></small><small>'+(field?'提案':'采用表')+'正确<strong>'+(49-count(d,t,a))+' / 49</strong></small><small>本步得分<strong>'+row[6]+'</strong></small></div></div>'+
+ '<aside>'+reading+'　 ·　'+(row[3]?'采用第 '+row[3]+' 步版本':'采用旧表')+'<br>控制刻度　'+[...row[8]].join('　')+'</aside>'+
+ '<div class="track">'+track+'</div><small>每步错格数　 ·　点柱子跳转</small></article>'
+}
+function seek(n){
+ t=Math.max(0,Math.min(28,n));field=+$("display").value;$("step").value=t
+ const d=current(),u=t-d.start+1
+ $("stepLabel").textContent=t+" / 28　"+(u<1?"窗前":u>16?"窗外":"窗内第 "+u+" 次")
+ $("grid").innerHTML=card(d,arm)+card(d,right)
+}
+function choose(o){
+ const d=current(),r=d.runs[mode]
+ selected=o
+ if(o.wait===r.S)right="S"
+ else{
+  right="C"
+  r.runC=o.t===null?r.runV:r.runV.slice(0,o.t+1).concat(r.branches[o.t])
+  names.C=o.t===null?"不换点":"第 "+(o.t+1)+" 步改测"
+ }
+ for(const [i,b] of [...$("timings").children].entries()){
+  b.classList.toggle("active",r.options[i]===o)
+  b.setAttribute("aria-pressed",r.options[i]===o?"true":"false")
+ }
+ const msg=o.t===null?"保留原路线":("等待 "+o.wait+" 步　 ·　提案连续 "+o.stable+" 个新位置未变　 ·　改测 "+pos(o.k))
+ $("info").textContent=msg+"　 ·　窗末采用表"+(o.correct16?"全对":"有误")+"　 ·　W 选中概率 "+(100*o.p).toFixed(1)+"%"
+ manual(o.t===null?(r.options[0].t===null?d.start+15:r.options[0].t+1):o.t+1)
+}
+function showOptions(){
+ const d=current(),r=d.runs[mode]
+ $("timings").replaceChildren()
+ for(const o of r.options){
+  const b=document.createElement("button")
+  const key=["T","S","W"].filter(a=>r[a]===o.wait).join("/")
+  const label=o.t===null?"不改测":"第 "+(o.t+1)+" 步"
+  b.innerHTML=label+"<br><b>"+o.score+"</b>"+(key?" "+key:"")
+  b.title=label+"，累计 "+o.score+" 分"
+  b.classList.toggle("late",o.t!==null&&o.t+1>d.start+15)
+  b.onclick=()=>choose(o)
+  $("timings").appendChild(b)
+ }
+ choose(r.options.find(o=>o.wait===r.S))
+}
+function stop(){clearInterval(timer);timer=null;$("play").textContent="播放"}
+function manual(n){stop();seek(n)}
+async function init(){
+ const bytes=Uint8Array.from(atob(packed),c=>c.charCodeAt(0))
+ group=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"))).json()
+ $("mode").onchange=setup;$("arm").onchange=setup;$("display").onchange=()=>manual(t)
+ $("case").onchange=selectCase;$("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1)
+ $("filter").onchange=pick;$("step").oninput=()=>manual(+$("step").value)
+ $("less").onclick=()=>manual(t-1);$("more").onclick=()=>manual(t+1)
+ $("jump").onclick=()=>manual(current().runs[mode].options[0].t+1)
+ document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>manual(current().start+Number(b.dataset.jump)))
+ document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>example(Number(b.dataset.ex)))
+ $("grid").onclick=e=>{if(e.target.dataset.t)manual(+e.target.dataset.t)}
+ $("play").onclick=()=>{
+  if(timer)return stop()
+  if(t===28)seek(0)
+  $("play").textContent="暂停"
+  timer=setInterval(()=>{seek(t+1);if(t===28)stop()},730)
+ }
+ example(0)
+}
+init().catch(e=>{$("caption").textContent="请用支持 DecompressionStream 的浏览器打开。";console.error(e)})
+</script>
+</html>
