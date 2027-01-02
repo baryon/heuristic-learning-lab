@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T49 · 规则改变后，程序能否保住原来的胜局？</title>
+<style>
+:root{--paper:#f4f4ef;--ink:#182f3c;--muted:#50616a;--line:#d5dddb;--blue:#154c93;--green:#08644c;--brown:#94320e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:15px/1.55 system-ui,sans-serif;color:var(--ink)}
+header{color:#f8fff2;background:#193443;border-bottom:4px solid #7fd2b2}
+main,header>div{max-width:1080px;margin:auto;padding:20px 26px}
+header b{font:600 13px ui-monospace,monospace;letter-spacing:2px;color:#95e8ca}
+h1{font-size:clamp(22px,3.2vw,32px);line-height:1.35;margin:5px 0}
+h2{font-size:17px;margin:0}p{margin:6px 0}small,footer{font-size:13px;color:var(--muted)}
+.flex,nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+nav{margin-bottom:15px}button,select{background:white;color:inherit;font:inherit;min-height:38px;border-radius:8px;border:1px solid var(--line);padding:7px 12px;cursor:pointer;max-width:100%}
+button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled),button:focus-visible,select:focus-visible{outline:2px solid var(--blue)}
+#choose{min-width:160px;flex:1;font-weight:bold}
+#badge{font-size:14px;background:#e4e9fd;color:#284992;padding:3px 10px;border-radius:12px}
+#rules{margin:6px 0;color:var(--muted)}
+input{accent-color:var(--blue);min-width:100px;flex:1}
+.controls{background:#fefefc;padding:9px 14px;border:1px solid var(--line);border-radius:10px;margin:13px 0}
+#tick{min-width:5em;text-align:center}
+#columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+section{min-width:0}section>h2{border-bottom:2px solid #637986;padding:0 0 6px 2px}section+section>h2{border-color:#0a8263}
+article,details{background:white;border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:12px 14px;min-width:0}
+article{min-height:155px;overflow-wrap:anywhere}
+.trace{display:flex;gap:5px;margin:8px 0}.trace button{flex:1;min-width:0;max-width:45px;min-height:30px;font:600 14px ui-monospace,monospace;padding:5px 0;background:#edf1f1;border:0;border-radius:4px}
+.trace .now{background:#254b88;color:white}.trace .diff{box-shadow:inset 0 -4px #e9a43d}
+.win{color:var(--green)}.loss{color:var(--brown)}.pill{font-weight:bold}
+summary{cursor:pointer;color:var(--blue);font-weight:bold}
+#plan{font-family:ui-monospace,monospace;white-space:pre-wrap}
+footer{padding:4px 0 20px}
+@media(max-width:710px){
+main,header>div{padding:14px 12px}#columns{grid-template-columns:1fr;gap:5px}
+nav,.flex{gap:5px}button,select{padding:6px 9px}#filter{width:100%}#choose{font-size:14px}
+article{min-height:0;padding:10px}.controls{padding:8px}#tick{font-size:13px}
+}
+</style>
+<header><div><b>META-HL　/　T49</b>
+<h1>规则改变后，能否保住原来的胜局？</h1>
+同一开局，两种环境。查看初版与两份独立修订在每一步看到了什么。</div></header>
+<main>
+<nav><select id="filter" aria-label="筛选样本"></select><button id="prev" aria-label="上一局">←</button>
+<select id="choose" aria-label="开局"></select><button id="next" aria-label="下一局">→</button></nav>
+<div class="flex"><h2 id="title"></h2><span id="badge"></span></div>
+<p id="rules"></p>
+<small>展示封卷候选。B 只有普通测试，C 还可在开发时改一次动作。评测时两组都只读画面。橙线表示该步动作与同侧初版不同。</small>
+<div class="flex controls"><button id="back" aria-label="前一步">−</button><input type="range" min="0" id="bar" aria-label="选择步号"><button id="ahead" aria-label="后一步">＋</button><b id="tick"></b></div>
+<small id="legend"></small>
+<div id="columns"></div>
+<details><summary>两种环境能否同时获胜？</summary>
+<p id="note"></p><div id="plan"></div>
+<small>共同历史检验允许记住已经观察到的差异。画面与历史相同就必须同选，出现不同画面后才可以分开决策。这里的完整搜索只用于核验。</small></details>
+<footer>每个任务 64 个未见开局。第 0 步为首个动作，最后一格展示终局。两档“可解”分别按预先知道该规则计算。验证后若回退，实际交付使用 V0，图中仍保留该候选和所有退步。</footer>
+</main>
+<script>
+"use strict";
+const data=/*DATA*/;
+const el=id=>document.getElementById(id),bar=el("bar"),choose=el("choose");
+const make=(tag,parent,text,cls="")=>{
+ const node=document.createElement(tag);node.textContent=text;node.className=cls;parent.append(node);return node;
+};
+const arms=["V0","B","C"],win=(e,a,j)=>e.units[a].pair[j].status==="won";
+const groups=[
+ ["全部开局",e=>true],
+ ["规则改变后挽回",e=>!win(e,"V0",1)&&(win(e,"B",1)||win(e,"C",1))],
+ ["原胜转败",e=>[0,1].some(j=>win(e,"V0",j)&&(!win(e,"B",j)||!win(e,"C",j)))],
+ ["两组胜负不同",e=>[0,1].some(j=>win(e,"B",j)!==win(e,"C",j))],
+ ["可兼顾但未双胜",e=>e.joint&&["B","C"].some(a=>!win(e,a,0)||!win(e,a,1))],
+ ["各自可解但无法兼顾",e=>e.both&&!e.joint],
+ ["至少一侧无解",e=>!e.both],
+ ...["F","G","R"].map(k=>[data.find(e=>e.task===k).title,e=>e.task===k])];
+let entry;
+function filter(){
+ choose.replaceChildren();
+ const test=groups[+el("filter").value][1];
+ data.forEach((d,i)=>{
+  if(test(d))choose.add(new Option(d.task+String(d.index).padStart(2,"0")+" · "+d.title+" · "+d.p,i));
+ });
+ show();
+}
+function show(){
+ const e=entry=data[+choose.value];
+ el("prev").disabled=choose.selectedIndex<=0;
+ el("next").disabled=choose.selectedIndex>=choose.length-1;
+ el("title").textContent=e.title+"　"+e.p;
+ el("badge").textContent=e.joint?"可兼顾":e.both?"各自可解，无法兼顾":"至少一侧无解";
+ el("rules").textContent=e.rules;
+ el("legend").textContent=({F:"0 采集　1 正向校正　2 反向校正",G:"0 甲柜　1 乙柜　2 丙柜",R:"0 左推　1 滑行　2 右推"})[e.task]+"　·　点击动作查看执行前的状态和理由";
+ el("note").textContent=e.joint?"有共同策略，以下为一组双胜动作。":e.both?
+   "假如事先知道环境，两边分别有解。但在得到不同观察前就必须作出不同选择。":"至少一侧即使预知规律也没有获胜路径。";
+ el("plan").textContent=e.witness?"原合同　"+e.witness[0].join(" ")+"\n变化后　"+e.witness[1].join(" "):"";
+ bar.max=e.limit;bar.value=0;
+ display();
+}
+function display(){
+ const e=entry,t=+bar.value;
+ el("back").disabled=t===0;el("ahead").disabled=t===e.limit;
+ el("tick").textContent=t===e.limit?"终局":"第 "+t+" 步";
+ const cols=el("columns");cols.replaceChildren();
+ for(const j of [0,1]){
+  const side=make("section",cols,"");
+  make("h2",side,(j?"变化后":"原合同")+"　"+(e.feasible[j]?"可解":"无解"));
+  const base=e.units.V0.pair[j];
+  for(const a of arms){
+   const unit=e.units[a],trial=unit.pair[j],acts=trial.actions;
+   const card=make("article",side,""),title=make("div",card,"","flex");
+   const passed=trial.status==="won";
+   const edge=passed&&base.status!=="won"?" · 挽回":!passed&&base.status==="won"?" · 退步":"";
+   make("b",title,a==="V0"?"V0 · 共同初版":a+" · "+unit.id+(unit.selected==="V0"?"（已回退）":"（已选）"));
+   make("span",title,(passed?"胜":trial.status==="lost"?"负":trial.status)+" "+trial.score+edge,passed?"win pill":"loss pill");
+   const strip=make("div",card,"","trace");
+   acts.forEach((u,i)=>{
+    const diff=i<base.actions.length&&base.actions[i]!==u;
+    const btn=make("button",strip,u,(i===t?"now ":"")+(diff?"diff":""));
+    btn.setAttribute("aria-label",a+" 第 "+i+" 步，动作 "+u);
+    btn.onclick=()=>{bar.value=i;display();};
+   });
+   make("div",card,trial.states[Math.min(t,acts.length)]);
+   make("small",card,t>=acts.length?"已结束":trial.reasons[t]);
+  }
+ }
+}
+groups.forEach(([label,f],i)=>{
+ const count=data.filter(f).length;
+ if(count)el("filter").add(new Option(label+" · "+count,i));
+});
+el("filter").onchange=filter;choose.onchange=show;bar.oninput=display;
+el("prev").onclick=()=>{choose.selectedIndex--;show();};
+el("next").onclick=()=>{choose.selectedIndex++;show();};
+el("back").onclick=()=>{bar.value--;display();};
+el("ahead").onclick=()=>{bar.value++;display();};filter();
+</script></html>
