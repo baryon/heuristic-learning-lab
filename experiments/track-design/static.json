@@ -1,0 +1,35 @@
+{
+  "generated": 24000,
+  "failures": [],
+  "streams": {
+    "GFalse": "780039b8f40c49ff0bd9d826c64cff2586c1ba3c23184c1223db916572b0715a",
+    "GTrue": "46d9f49e54395218de82019f6e93c439aa1d73289d0d4854a0b836ba328e4554",
+    "VFalse": "06ec7569fc24bcc8880c8e30201044cea508eb6c0b2c4aa092b3c623d580ecc3",
+    "VTrue": "ec5d293a12795134202b540ef88297b41f24e9310d3b67b1b6ce12c730b7bd1d"
+  },
+  "rejects": {
+    "key": "schema",
+    "boolean": "number",
+    "nan": "number",
+    "total": "number",
+    "short": "number",
+    "turn": "number",
+    "heading": "heading",
+    "first": "number",
+    "touch": "posts intersect",
+    "outside": "number",
+    "blocked": "corridor",
+    "color": "number",
+    "width": "number",
+    "paint": "paint overlap",
+    "interval": "paint length",
+    "duplicate": "duplicate",
+    "G": "family",
+    "V": "family"
+  },
+  "bulk": [
+    20,
+    57
+  ],
+  "judge": true
+}
