@@ -32,13 +32,14 @@ python3 -ISB verify47.py --replay
 python3 -ISB probe.py --replay
 python3 -ISB summary.py
 python3 -ISB once.py
+python3 -ISB features.py
 python3 -ISB viewer.py
 python3 -ISB export.py
 python3 -ISB delivery.py --new "$(mktemp -d)/kit"
 ```
 
 - 省略两个 `--replay` 会跳过大批策略和筛选前缀的重跑。verify47.py 仍检查角色账本、材料与封存、工作预算、抽样、门槛、裁决、预检的独立可行性和 18 局打包结果。重放比较图像、动作、解释和终局，耗时按原账本保留。程序验证评审输入和计数，成因解释需结合正文和轨迹复查。
-- probe.py 比较交件后的全量干预及开发时同一输入的实际结果。once.py 从同一批干预读出固定选点规则的表现，未用额外回放。viewer.py 用原裁判生成每步状态并核对网页。已安装 Playwright 与 Chromium 时可另用相应解释器运行 `python -IB browser.py` 遍历两个宽度下的每个可选动作。
+- probe.py 比较交件后的全量干预及开发时同一输入的实际结果。once.py 从同一批干预读出固定选点规则的表现，未用额外回放。features.py 按原裁判重建指定时刻各备选动作的排序依据。viewer.py 用原裁判生成每步状态并核对网页。已安装 Playwright 与 Chromium 时可另用相应解释器运行 `python -IB browser.py` 遍历两个宽度下的每个可选动作。
 - export.py 在空目录解压检查三个 ZIP 的文件、运行结果及可行性。delivery.py 使用冻结摘要在新目录打包并与原始程序核对。研究工具不会写入默认 Skill。
 - 创建类命令用于实验当时，勿在归档目录运行创建、抽样或写入模式。另开目录，重新独立设题后才能测新的开放发现。
 
