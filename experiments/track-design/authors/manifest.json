@@ -1,0 +1,37 @@
+{
+  "G": {
+    "agent": "juniper",
+    "calls": 7,
+    "begin": 1798867965.9631934,
+    "end": 1798868270.0845404,
+    "seconds": 304.121346950531,
+    "fork_turns": "none",
+    "reply": "sealed",
+    "raw": "229318e4014d846cc4b5a65d15c16e633c7a40d4a073b74cc609dfbcdb3e09cd",
+    "files": {
+      "contract.md": "5aa0ba9310629df013ca2dbecb648afcaf7eaf8978ee0281fcf2ea005c129149",
+      "family.py": "14a27c8abb784298bb3db80ca2fcb999dee606b096f9ea212985504ee1b7d7e3",
+      "notes.md": "381567d21211a11cc65efb070b13925a54bf58b918e7ebd551d6ad811d59ad2c"
+    }
+  },
+  "V": {
+    "agent": "mistral",
+    "calls": 7,
+    "begin": 1798867976.4781985,
+    "end": 1798868262.446579,
+    "seconds": 285.9683804512024,
+    "fork_turns": "none",
+    "reply": "sealed",
+    "raw": "6ac07ce4e5b06de137c9042054e13561f205c695d51f396c8e45e9ca01719564",
+    "files": {
+      "contract.md": "9b41ec485feca63bf740539401fac5f048435d17a371cf06e4430b246449882f",
+      "family.py": "00fa17b255910de9875c6023ca82e587d97333df96b3b56c66a8f44cd9d7149c",
+      "notes.md": "94e1cbdcf9db614f132925c89dd18ae54515faddef0e427820de7ec327d9bc16"
+    }
+  },
+  "runtime": {
+    "base.cpio": "2a838f2e921ea111751d3277cbdae186390933cb10e7798d2cd19d880276262f",
+    "vmlinuz-7.0.0-56-generic": "63bd303c089e039b6719fc9f675a633cd3e1cace2a1a405907291f626046012d",
+    "qemu-system-x86_64": "0d87c85c1048193d224f8ae51b108fda7451ee7d702f3167e421eb357d8061ed"
+  }
+}
