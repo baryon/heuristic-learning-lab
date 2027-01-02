@@ -1,0 +1,87 @@
+{
+  "commit": "a3221527030f01614720f0ba94da8bd1d80275fc",
+  "history": {
+    "block": {
+      "max_angle_rad": 0.000809634,
+      "max_xy_m": 8.337998360517832e-05,
+      "new_bgr": "03e4745fbc74f8f02dd2b495c11c70247b6d88ee7a5b5a35e42ca079b5d0ab41",
+      "new_result": "pass",
+      "old_bgr": "99f85dbd863ba569762918cb49b5d119591dbea96ca1716fedc8895612503ff4",
+      "old_result": "pass"
+    },
+    "double": {
+      "max_angle_rad": 0.000809634,
+      "max_xy_m": 8.463596422916052e-05,
+      "new_bgr": "03e4745fbc74f8f02dd2b495c11c70247b6d88ee7a5b5a35e42ca079b5d0ab41",
+      "new_result": "contact",
+      "old_bgr": "99f85dbd863ba569762918cb49b5d119591dbea96ca1716fedc8895612503ff4",
+      "old_result": "contact"
+    }
+  },
+  "inputs": {
+    "check.py": {
+      "blob": "4e4a953cb1f2fa8274ed3d9331c1433f603a1f72",
+      "sha256": "18b38fee544edba8cab61f160e900de651dbba9325354859dd29d788490f9fe0"
+    },
+    "data/05-06/rows.csv": {
+      "blob": "3b0a12060733c5ad0a700eef95041c00ba2bd48d",
+      "sha256": "ab29ba3cdacd42cd9272171c7bfdb37e1e430342203d2f593fbd0ca84e294e36"
+    },
+    "data/Z00/block.csv": {
+      "blob": "8367fe4e5f273b355ac1ed42eb2b1b33589b2d19",
+      "sha256": "b079c06bf8d2ce75d1b6e76ad9581741464125a2b79f2feedbd12258cfa31464"
+    },
+    "data/Z00/double.csv": {
+      "blob": "3567d31335471fe3f112d1caa20a4ea130911b56",
+      "sha256": "703d84aebe06dca5f674c3eb6ec58b4a3fdefbc95518aca48ab31858d6f308b6"
+    },
+    "drivers/hl6.py": {
+      "blob": "82ee001a739e0452d146a89d6f39f28fec2a06f4",
+      "sha256": "d0821d970d5935ab38275d4070bc86fed3ced2c8d918eac7a668793c5e2abd51"
+    },
+    "requirements.txt": {
+      "blob": "c257def9cd998b9c685aa6ff02aacecf5c12b341",
+      "sha256": "5708141bb7fb19f9612e8fbfbc61975d85c133442f427abef7919389ba83a070"
+    },
+    "run.py": {
+      "blob": "eede59682405be5f8b34633d25f795e28d509ff9",
+      "sha256": "dee0ec660f03c9ead16c6affdd1bee5cb77ad3be29e7d35a074db663acffd664"
+    },
+    "sim/bench.py": {
+      "blob": "30c864b907f0d3cb40cef1bf18258dd8e81d30f7",
+      "sha256": "d48614f1bbf372e21e644dea19067f0f591fb3c4c2b748085441b04db36821fe"
+    },
+    "sim/execute.py": {
+      "blob": "275da2ea27feae1a4e3f3152b40fdd4053780a92",
+      "sha256": "a73aca429fc6e3622f85189b164d8f4fac0b3c648beed490599cb4a1ceab1fbf"
+    },
+    "sim/judge.py": {
+      "blob": "672a4108d462f5dfe120b47a2ff704ef50a5d01f",
+      "sha256": "9e71b5ac2198aea76a20c6f6affa6201461452d7d74db05dc51c74ca4402d151"
+    },
+    "sim/plans/block.json": {
+      "blob": "c535fffcd337fcfae1cd4ec188765f1636929470",
+      "sha256": "6fb15da263c04c276b7683e401558c17c9612c7ebbe750d0fa3724b30d0ae667"
+    },
+    "sim/plans/double.json": {
+      "blob": "647d9daec7cc9b611d78a3d3d09fb5e36504a666",
+      "sha256": "5a6fa2fe54abd3b8e22e5c5d6efe233fc1c0c600683ac6d2a9b802ce806af354"
+    },
+    "sim/worlds/stock.wbt": {
+      "blob": "b483061ba5492f11c0290ae23eae5ae801cc1bee",
+      "sha256": "01d3668e747024ece8e3c1af3baea3a17fdae130397a44c8c375d21ab2bdde33"
+    }
+  },
+  "pair": {
+    "different_commands": [
+      189,
+      190,
+      191
+    ],
+    "different_frames": 175,
+    "first_different_rgb": 2,
+    "frames_compared": 192,
+    "max_xy_m": 3.5984003557136126e-05
+  },
+  "zip_sha256": "18c39b38ad08b594fe962cd99f0195b2388828068ac464ce66c54c6c8d809148"
+}

@@ -1,0 +1,38 @@
+{
+  "added_bytes": 30222,
+  "archive_s": 0.003977729007601738,
+  "compressed_bytes": 33887,
+  "deployed": {
+    "controllers/bench/bench.py": "d48614f1bbf372e21e644dea19067f0f591fb3c4c2b748085441b04db36821fe",
+    "data/hl6/driver.py": "d0821d970d5935ab38275d4070bc86fed3ced2c8d918eac7a668793c5e2abd51",
+    "execute.py": "a73aca429fc6e3622f85189b164d8f4fac0b3c648beed490599cb4a1ceab1fbf",
+    "plan.json": "edaeaaf37f291d70c96c7873a9e75282c86aa05fa52f31e3b05d07e702c19a27",
+    "worlds/road.wbt": "01d3668e747024ece8e3c1af3baea3a17fdae130397a44c8c375d21ab2bdde33"
+  },
+  "files": {
+    "000.png": "0573e03b1f2d821496ad8b1d5e29432517bf865bb0021935cfc96f214d24b2d9",
+    "actions.csv": "f15c00f6eae7b2c7dd0709078656da8c98c5d96e0478acfa676f8c6aa45a5adf",
+    "driver.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scores.jsonl": "9ec625c85c649883c0bd93dcc12de1a5f73d73254c4f33f89a1496a724bd9edf",
+    "trajectory.csv": "c903d82e80e3aa727b4b0ff5cf24a0735f5d9e2791733193d948a2c54d225b1a",
+    "webots.log": "70fe9c9b6d55876d9685fc204f69e26c66d226ffea385fcdb77f474bf5f7209d"
+  },
+  "output": "Z00 contact 6.47549 m",
+  "raw_bytes": 268200,
+  "rep": 0,
+  "returncode": 0,
+  "route": "double",
+  "score": {
+    "best": 6.47549,
+    "first": "03e4745fbc74f8f02dd2b495c11c70247b6d88ee7a5b5a35e42ca079b5d0ab41",
+    "frames": 192,
+    "p95_ms": 0.5938,
+    "progress": 6.47549,
+    "seconds": 19.12,
+    "status": "contact",
+    "track": "Z00"
+  },
+  "setup_s": 0.0048406790010631084,
+  "utc": "2027-01-02T04:37:32.233142+00:00",
+  "wall_s": 1.8912608181126416
+}

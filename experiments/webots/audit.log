@@ -1,0 +1,3 @@
+block {'label': 'pass', 'post': None, 'steps': 1168, 'seconds': 23.36, 'x': 8.00188627, 'min_gap_m': [0.12221745611632005], 'identical_reference': True, 'offset_m': 0.0} {'000.png': 1, 'trajectory.csv': 1, 'rgb.raw': 1, 'ticks.jsonl': 1} 0 ms
+double {'label': 'contact', 'post': 2, 'steps': 956, 'seconds': 19.12, 'x': 6.475486258, 'min_gap_m': [0.12221745611632005, -0.000938703707385885], 'identical_reference': True, 'offset_m': 0.0} {'000.png': 1, 'trajectory.csv': 1, 'rgb.raw': 1, 'ticks.jsonl': 1} 0 ms
+2130 frames 10620 physics steps; RGB replay True
