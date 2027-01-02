@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/lilong/Works/learning/heuristic-learning-lab/experiments/track-pilot/verify.py", line 239, in <module>
+    main(args.src,None if args.control_only else args.base)
+  File "/home/lilong/Works/learning/heuristic-learning-lab/experiments/track-pilot/verify.py", line 214, in main
+    acceptance()
+  File "/home/lilong/Works/learning/heuristic-learning-lab/experiments/track-pilot/verify.py", line 36, in acceptance
+    assert read(checks/"audit.json")==other
+AssertionError
