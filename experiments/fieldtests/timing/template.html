@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T45 · 终局和过程</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:5vh 4vw;max-width:1120px;background:#f6f5ef;color:#193237;font:16px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(24px,4.3vw,42px);line-height:1.2;letter-spacing:-.04em;margin:.3em 0}
+small,a,summary{color:#385961}nav,section{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin:1.2em 0}
+button,select,input{font:inherit;accent-color:#176862}
+button,select{background:white;color:inherit;padding:.32em .8em;border:1px solid #b1c2ba;border-radius:5px;cursor:pointer}
+button:hover,button:focus-visible,select:focus-visible{border-color:#166862;outline:1px solid #166862}
+article{padding:clamp(10px,2.6vw,30px);background:#fff;border:1px solid #d2dcd4;border-radius:10px;margin:1.3em 0}
+#title{font-size:1.18em;font-weight:650}#change{margin-left:auto;font-size:1.35em;font-weight:750}
+#many{display:grid;grid-template-columns:repeat(40,1fr);gap:3px}
+#many button{padding:0;min-width:0;border:none;border-radius:2px;height:15px;background:#dce3de}
+#many .up{background:#13766f}#many .down{background:#bc4825}
+#many [aria-pressed=true]{outline:2px solid #183234;outline-offset:1px}
+#time{display:grid;grid-template-columns:repeat(28,1fr);text-align:center;font-size:clamp(10px,1.4vw,15px);gap:2px}
+#time button{position:relative;min-width:0;border:0;background:#f4f6f4;padding:0;font-size:inherit}
+#time .in{background:#f6eac5}#time .sel{outline:2px solid #20383d;z-index:1}
+#time b{display:block;height:94px;position:relative;font-weight:500}
+#time i{position:absolute;bottom:0;left:12%;width:76%;background:var(--ink);opacity:.7;border-radius:2px}
+#time span{position:relative;color:var(--ink);font-weight:bold}#step{width:100%;margin:18px 0 0}
+#explain{min-height:4em;font-size:.96em}#explain div{border-left:4px solid var(--ink);padding-left:.7em;margin:.45em 0}
+.p{--ink:#096a67}.t{--ink:#5756a1}.p,.t{color:var(--ink)}
+@media(max-width:640px){#many{grid-template-columns:repeat(20,1fr)}#time{gap:1px}#time button:nth-child(odd){font-size:0}#time span{font-size:11px}body{font-size:14px;padding:16px 12px}}
+</style>
+<small>HEURISTIC LEARNING LAB　 /　 T45 B　 ·　 400 台 × 3 种情形</small>
+<h1>验证晚了，终局反而更好？</h1>
+<p>第 286 台直到第 25 次测量才从延后的验证中受益。那时 16 步计分已结束。换一台设备，看看早用一次机会的代价。</p>
+<nav>
+<select id="mode" aria-label="情形"><option value="X">X　新形状</option><option value="K">K　平移</option><option value="B">B　间歇错报</option></select>
+<button id="worst">最大退步</button><button id="best">最大改善</button><button id="shift">平移 209</button><button id="example">新形状 286</button>
+</nav>
+<article>
+<section><span id="title"></span><span id="change"></span></section>
+<section id="total"></section>
+<div id="time"></div>
+<input id="step" aria-label="测量步" type="range" min="1" max="28" value="24">
+<div id="explain" aria-live="polite"></div>
+<small>上排为候选 P，下排为首次机会 T。柱高表示命中 0–7 行，底色浅黄的 16 步计分。! 表示下次改测，+ 表示验证通过，− 表示撤回。标记优先显示改测。</small>
+</article>
+<section><strong>选取设备</strong><small id="legend"></small></section>
+<div id="many"></div>
+<p><small>编号按抽样顺序从左至右。绿色为累计改善，橙色为退步，灰色为持平。每次最多 100 分，单台上限 1,600 分。命中数由裁判事后核算。<a href="47-fieldtests.zh-CN.md">阅读研究报告</a></small></p>
+<script>
+const data=/*ROWS*/;
+const el=id=>document.getElementById(id), modes=el("mode"), step=el("step");
+let ix=285;
+const delta=row=>row[2][0]-row[3][0], signed=n=>(n>0?"+":"")+n;
+function steps(){
+ const [start,kind,p,t]=data[modes.value][ix], a=Number(step.value);
+ let total=0, time="";
+ for(let j=1;j<=28;j++){
+  const counted=j>=start&&j<start+16;
+  if(counted&&j<=a)total+=Math.floor(+p[1][j]*100/7)-Math.floor(+t[1][j]*100/7);
+  const bar=(r,c)=>'<b class="'+c+'"><i style="height:'+r[1][j]*10+'px"></i><span>'+r[2][j].replace("."," ")+'</span></b>';
+  time+='<button aria-label="第'+j+'步" class="'+(counted?"in ":"")+(a===j?"sel":"")+'" onclick="choose('+j+')">'+bar(p,"p")+j+bar(t,"t")+'</button>';
+ }
+ el("time").innerHTML=time;
+ const line=(r,c,title)=>'<div class="'+c+'">'+title+'　格 '+r[3][a-1]+'　命中 '+r[1][a]+' 行　'+({"!":"下次改测格 "+r[3][a],"+":"验证通过","-":"撤回",".":""})[r[2][a]]+'</div>';
+ el("explain").innerHTML='第 '+a+' 次测量　截至此步累计差 '+signed(total)+' 分'+line(p,"p","候选 P")+line(t,"t","首次 T");
+}
+function choose(j){step.value=j;steps()}
+function selectCase(i,mode=modes.value){
+ ix=i;modes.value=mode;
+ const all=data[mode],row=all[i],[start,kind,p,t]=row;
+ el("title").textContent=mode+'　'+String(i+1).padStart(3,"0")+'　'+({notch:"缺口",echo:"第二峰"})[kind||"none"]?.toString();
+ if(!kind)el("title").textContent=mode+'　'+String(i+1).padStart(3,"0");
+ el("change").textContent="P − T　"+signed(delta(row))+" 分";
+ el("total").innerHTML='<strong class="p">候选 P　'+p[0]+'</strong>　<strong class="t">首次 T　'+t[0]+'</strong>　终局命中 '+p[1][28]+' / '+t[1][28]+' 行';
+ el("many").innerHTML=all.map((r,k)=>'<button title="'+(k+1)+'　'+signed(delta(r))+' 分" aria-label="设备 '+(k+1)+'" aria-pressed="'+(k===ix)+'" class="'+(delta(r)>0?"up":delta(r)<0?"down":"")+'" onclick="selectCase('+k+')"></button>').join("");
+ el("legend").textContent="改善 "+all.filter(r=>delta(r)>0).length+"　退步 "+all.filter(r=>delta(r)<0).length+"　持平 "+all.filter(r=>delta(r)===0).length;
+ choose(start+15);
+}
+function extreme(sign){
+ const all=data[modes.value];
+ selectCase(all.reduce((k,r,i)=>sign*delta(r)>sign*delta(all[k])?i:k,0));
+}
+modes.onchange=()=>selectCase(ix);
+step.oninput=steps;
+el("worst").onclick=()=>extreme(-1);
+el("best").onclick=()=>extreme(1);
+el("shift").onclick=()=>selectCase(208,"K");
+el("example").onclick=()=>selectCase(285,"X");
+selectCase(ix,"X");
+</script>
+</html>

@@ -2,6 +2,8 @@
 
 [预注册](protocol.md) · [任务书](../../prompts/Codex_T45.md) · [研究报告](../../docs/47-fieldtests.zh-CN.md)
 
+B 的复核见 [验证时机实验](timing/README.md)。[干净副本执行日志](clean.log) 同时覆盖 A 和 B。
+
 ## 离线复核 A
 
 从仓库根进入本目录。用 Python 3.14 标准库。默认逐局执行冻结程序与裁判，核对摘要、计费、受限入口记录、评审触发的复核、已交卷生成器和随机分派。加 --generators 会在 Linux x86-64、Landlock ABI ≥3、libseccomp.so.2 和系统 Python 下另外执行归档生成器，要求本机沙箱可用。原始输入不经 shell 执行。

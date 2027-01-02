@@ -1,0 +1,27 @@
+coverage Counter({1: 82}) peak 0.094
+first {'n': 82, 'delay': 0, 'yes': 50, 'gain': 1987.0, 'up': 2.0, 'down': 0.0, 'worst': 1987, 'loss': 9, 'no': 32, 'seen': 37, 'ok': 12}
+second {'n': 75, 'delay': 75, 'yes': 55, 'gain': 2399.0, 'up': 4.0, 'down': 1.0, 'worst': 2399, 'loss': 7, 'seen': 30, 'ok': 12, 'no': 20}
+unique {'n': 17, 'delay': 2, 'no': 15, 'gain': 105.0, 'up': 0.0, 'down': 0.0, 'worst': 105, 'loss': 1, 'seen': 10, 'ok': 0, 'yes': 2}
+implied {'n': 77, 'delay': 33, 'yes': 77, 'gain': 3285.0, 'up': 6.0, 'down': 0.0, 'worst': 3285, 'loss': 11, 'seen': 15, 'ok': 15}
+250 {'n': 48, 'delay': 33, 'yes': 48, 'gain': 5978.0, 'up': 13.0, 'down': 0.0, 'worst': 5978, 'loss': 0, 'seen': 10, 'ok': 10}
+0 {'n': 50, 'delay': 33, 'yes': 49, 'gain': 6122.0, 'up': 12.0, 'down': 0.0, 'worst': 6122, 'loss': 0, 'seen': 12, 'ok': 11, 'no': 1}
+coverage Counter({1: 78, 5: 1, 2: 1}) peak 0.075
+first {'n': 80, 'delay': 0, 'yes': 52, 'gain': 3625.0, 'up': 2.0, 'down': 0.4, 'worst': 3625, 'loss': 11, 'seen': 40, 'ok': 22, 'no': 22}
+second {'n': 73, 'delay': 73, 'yes': 61, 'gain': 4487.0, 'up': 3.0, 'down': 0.4, 'worst': 4487, 'loss': 6, 'seen': 35, 'ok': 27, 'no': 9}
+unique {'n': 5, 'delay': 1, 'seen': 4, 'ok': 0, 'no': 4, 'gain': 13.0, 'up': 1.0, 'down': 0.0, 'worst': 13, 'loss': 1, 'yes': 1}
+implied {'n': 71, 'delay': 24, 'yes': 71, 'gain': 5217.0, 'up': 3.0, 'down': 0.4, 'worst': 5217, 'loss': 12, 'seen': 25, 'ok': 25}
+250 {'n': 53, 'delay': 30, 'yes': 51, 'gain': 8260.0, 'up': 9.0, 'down': 0.0, 'worst': 8260, 'loss': 0, 'seen': 21, 'ok': 20, 'no': 1}
+0 {'n': 53, 'delay': 30, 'yes': 51, 'gain': 8260.0, 'up': 9.0, 'down': 0.0, 'worst': 8260, 'loss': 0, 'seen': 21, 'ok': 20, 'no': 1}
+coverage Counter({1: 70}) peak 0.1
+first {'n': 70, 'delay': 0, 'seen': 30, 'ok': 17, 'no': 20, 'gain': 2733.0, 'up': 2.0, 'down': 3.0, 'worst': 2733, 'loss': 14, 'yes': 49}
+second {'n': 66, 'delay': 66, 'yes': 58, 'gain': 3069.0, 'up': 2.0, 'down': 2.0, 'worst': 3069, 'loss': 10, 'seen': 26, 'ok': 19, 'no': 7}
+unique {'n': 10, 'delay': 2, 'yes': 4, 'gain': -185.0, 'up': 0.0, 'down': 1.0, 'worst': -185, 'loss': 3, 'no': 6, 'seen': 3, 'ok': 1}
+implied {'n': 65, 'delay': 21, 'yes': 65, 'gain': 3313.0, 'up': 2.0, 'down': 2.0, 'worst': 3313, 'loss': 11, 'seen': 19, 'ok': 19}
+250 {'n': 44, 'delay': 29, 'seen': 19, 'ok': 17, 'no': 2, 'gain': 7003.0, 'up': 8.0, 'down': 0.0, 'worst': 7003, 'loss': 0, 'yes': 42}
+0 {'n': 44, 'delay': 29, 'seen': 19, 'ok': 17, 'no': 2, 'gain': 7003.0, 'up': 8.0, 'down': 0.0, 'worst': 7003, 'loss': 0, 'yes': 42}
+coverage Counter({1: 84}) peak 0.126
+first {'n': 84, 'delay': 0, 'yes': 58, 'gain': 2798.0, 'up': 5.0, 'down': 2.0, 'worst': 2798, 'loss': 11, 'no': 25, 'seen': 33, 'ok': 14}
+second {'n': 80, 'delay': 80, 'yes': 70, 'gain': 4065.0, 'up': 6.0, 'down': 1.0, 'worst': 4065, 'loss': 9, 'seen': 25, 'ok': 18, 'no': 9}
+unique {'n': 13, 'delay': 4, 'seen': 9, 'ok': 0, 'no': 10, 'gain': 129.0, 'up': 1.0, 'down': 0.0, 'worst': 129, 'loss': 1, 'yes': 3}
+implied {'n': 81, 'delay': 28, 'yes': 81, 'gain': 4617.0, 'up': 7.0, 'down': 2.0, 'worst': 4617, 'loss': 8, 'seen': 17, 'ok': 17}
+250 {'n': 57, 'delay': 38, 'yes': 55, 'gain': 7820.0, 'up': 15.0, 'down': 0.0, 'worst': 7820, 'loss': 0, 'seen': 11, 'ok': 10, 'no': 2}
