@@ -26,6 +26,8 @@ python3 -ISB qualify.py confirm > "$D/confirm.json"
 cmp repeats.json "$D/confirm.json"
 python3 -ISB cross.py > "$D/cross.json"
 cmp cross.json "$D/cross.json"
+python3 -ISB sensitivity.py > "$D/sensitivity.json"
+cmp sensitivity.json "$D/sensitivity.json"
 echo "Paired entries, traces, timing, evidence and confirmation gates OK"
 python3 -ISB review_check.py
 if [[ $# -gt 0 ]]; then
