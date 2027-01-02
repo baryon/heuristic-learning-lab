@@ -1,0 +1,3054 @@
+{
+  "G": {
+    "pairs": {
+      "1": {
+        "a": {
+          "frames": 184,
+          "geometry": "952fc5856eddb7a36fd6762a32f14332329c28beb435e4cad7846f7d6e56ef3e",
+          "longest": 6,
+          "missing": 30,
+          "peak_mm_step": [
+            18.778,
+            555
+          ],
+          "post_gap_mm": 101.2209,
+          "result": "pass",
+          "rgb": "7e4de54f301946b7b11fec33d1816fbb8911cab52d5295a533784a955284e49f",
+          "scene": "7f957607e2dd8b13a5fc65b3442c539422f753945da7b733d0ea6fe163b4fc20",
+          "step": 918,
+          "tag": "G01a",
+          "wheels": "fadc7b838f66fbf45867588bb2982e6feacbb924ccd5ad886b45516aabc6be47"
+        },
+        "b": {
+          "frames": 184,
+          "geometry": "952fc5856eddb7a36fd6762a32f14332329c28beb435e4cad7846f7d6e56ef3e",
+          "longest": 6,
+          "missing": 30,
+          "peak_mm_step": [
+            18.778,
+            555
+          ],
+          "post_gap_mm": 101.2209,
+          "result": "pass",
+          "rgb": "5ede60d2f69a9c93ba10f9a755114f6f0d15bc7578aa318db36c4c0555073fed",
+          "scene": "275f12f93f4dd4a228902429bdab7ead38e3ddbd8983e1fa3359a545b971a842",
+          "step": 918,
+          "tag": "G01b",
+          "wheels": "fadc7b838f66fbf45867588bb2982e6feacbb924ccd5ad886b45516aabc6be47"
+        },
+        "diff": {
+          "common": 184,
+          "counts": {
+            "edges": 0,
+            "image": 184,
+            "mask": 0,
+            "row55": 184,
+            "sum": 0,
+            "wheels": 0
+          },
+          "first": {
+            "edges": null,
+            "image": 0,
+            "mask": null,
+            "row55": 0,
+            "sum": null,
+            "wheels": null
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "10": {
+        "a": {
+          "frames": 174,
+          "geometry": "52eec49f383de1fde6ee2fd9c526d22f6ab978119527948b0bd7c69bdd94b57a",
+          "longest": 14,
+          "missing": 49,
+          "peak_mm_step": [
+            60.0,
+            0
+          ],
+          "post_gap_mm": 51.0613,
+          "result": "pass",
+          "rgb": "945e611d138e1aa5d38461411bd65c7b794aaa3cfdf2599f527bbdc320186635",
+          "scene": "0144f25515f52b82a481ba005b2797a54ed105c13990e661565846d781154282",
+          "step": 870,
+          "tag": "G10a",
+          "wheels": "18ebade8f94964397af731cb14fb525dca2d560e2e6c42f520f45475afb2639e"
+        },
+        "b": {
+          "frames": 174,
+          "geometry": "52eec49f383de1fde6ee2fd9c526d22f6ab978119527948b0bd7c69bdd94b57a",
+          "longest": 14,
+          "missing": 49,
+          "peak_mm_step": [
+            60.0,
+            0
+          ],
+          "post_gap_mm": 51.0613,
+          "result": "pass",
+          "rgb": "845dfd660301870d67cba1045f90e117239adf646e838db84fa279cd1ef667e9",
+          "scene": "60447154ece1e190b997da856014ba7d710b5c65d7b249ef6961a1fe64b76b6d",
+          "step": 870,
+          "tag": "G10b",
+          "wheels": "18ebade8f94964397af731cb14fb525dca2d560e2e6c42f520f45475afb2639e"
+        },
+        "diff": {
+          "common": 174,
+          "counts": {
+            "edges": 0,
+            "image": 174,
+            "mask": 0,
+            "row55": 174,
+            "sum": 0,
+            "wheels": 0
+          },
+          "first": {
+            "edges": null,
+            "image": 0,
+            "mask": null,
+            "row55": 0,
+            "sum": null,
+            "wheels": null
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "11": {
+        "a": {
+          "frames": 170,
+          "geometry": "a569f5fe1eacf93b99a59ac4609e93896cd48a4d46180a6aa377402980c3d435",
+          "longest": 18,
+          "missing": 48,
+          "peak_mm_step": [
+            66.166,
+            28
+          ],
+          "post_gap_mm": 58.8365,
+          "result": "pass",
+          "rgb": "3a3ac1415f3f279f9f1722784f11d07b94c5c3e3d7d7866bdc4d887b6fd818b7",
+          "scene": "7dfc8cc63ae09901c61543e2eb0440b44760da48cb71819578772185b346cdc2",
+          "step": 846,
+          "tag": "G11a",
+          "wheels": "d1745f766dc5d391e64ca81e2d7f097d88f94788e7cbf55e5d806257f30afcaa"
+        },
+        "b": {
+          "frames": 170,
+          "geometry": "98bb57dd4f90b498300873ae758e617f04998c9b720abf3447ec2cfbfbe5dbde",
+          "longest": 19,
+          "missing": 55,
+          "peak_mm_step": [
+            66.166,
+            28
+          ],
+          "post_gap_mm": 55.4618,
+          "result": "pass",
+          "rgb": "06c634699951122221bf392ee48fb28f24d5c3d0a432701db71964d930458a45",
+          "scene": "740fee9da885748981e4bbe3748aa3512adb4c6dc0c361ea56505072ea214018",
+          "step": 847,
+          "tag": "G11b",
+          "wheels": "f253d0a13017109c0e9fb142de0a278d1884d16cbd48d6fdd3dc35d41eafceb9"
+        },
+        "diff": {
+          "common": 170,
+          "counts": {
+            "edges": 151,
+            "image": 170,
+            "mask": 156,
+            "row55": 163,
+            "sum": 72,
+            "wheels": 158
+          },
+          "first": {
+            "edges": 12,
+            "image": 0,
+            "mask": 12,
+            "row55": 7,
+            "sum": 12,
+            "wheels": 12
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "12": {
+        "a": {
+          "frames": 172,
+          "geometry": "86696e478168098327bdbcc98795fbcea03e6ffb4c7710754f9c7e033b50747b",
+          "longest": 18,
+          "missing": 48,
+          "peak_mm_step": [
+            66.166,
+            28
+          ],
+          "post_gap_mm": 58.165,
+          "result": "pass",
+          "rgb": "473bcb757e69b82999a74f3854c4d3ebc606b3752aaf4556bc9f2f31ec3bd26a",
+          "scene": "3935c0748503d64f2bc34a70266e2e9beed5ae3a70935e79aa60ccc3d3dc1dd0",
+          "step": 860,
+          "tag": "G12a",
+          "wheels": "acf902fff4cbcdcc418725a6783e4bf51c80c557bb182dc6c25b439561711632"
+        },
+        "b": {
+          "frames": 173,
+          "geometry": "fa0fdf3373c70413dd6ed0cdb9e5c39d66746f0ca85bd3f17d09704b227cfec0",
+          "longest": 18,
+          "missing": 54,
+          "peak_mm_step": [
+            66.166,
+            28
+          ],
+          "post_gap_mm": 59.7679,
+          "result": "pass",
+          "rgb": "6fccc499b7b1ba091abf6a2da70b24ff1fe857e95c353e1c18291bd8aaae0b68",
+          "scene": "c1b48f77912b35aa36d2b9f21ca3160c60a490ee96fce5c2a357eb1d34f03da8",
+          "step": 862,
+          "tag": "G12b",
+          "wheels": "c20a114d4fe36f9dfac5c40fe9725ea983dedc3bd3e98369259a1ecd1aab9bff"
+        },
+        "diff": {
+          "common": 172,
+          "counts": {
+            "edges": 123,
+            "image": 172,
+            "mask": 138,
+            "row55": 162,
+            "sum": 71,
+            "wheels": 162
+          },
+          "first": {
+            "edges": 10,
+            "image": 0,
+            "mask": 10,
+            "row55": 7,
+            "sum": 10,
+            "wheels": 10
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "13": {
+        "a": {
+          "frames": 175,
+          "geometry": "eb26b93af4c38bbc21e7e7f47169f455490e7bcf60e88073678a8d97f3ee7c2a",
+          "longest": 18,
+          "missing": 49,
+          "peak_mm_step": [
+            66.149,
+            27
+          ],
+          "post_gap_mm": 62.8473,
+          "result": "pass",
+          "rgb": "5153f2f188c1ca0fb64b78c104ecfdfac4a547dbd092c2649ab4a81593f52a11",
+          "scene": "dd73f8197b5cc8e17510c3684ba9c9af59a3fd21a63325415e8ac2512f88c858",
+          "step": 873,
+          "tag": "G13a",
+          "wheels": "8481ed33132835e595301ca21916290c427a0bcd99b8e2d48ed107cf68d14b12"
+        },
+        "b": {
+          "frames": 175,
+          "geometry": "90d0ae2ab31adf13d9b3d34b64dc8f68b767a45b522fcc48f588543bbc4b0e60",
+          "longest": 18,
+          "missing": 53,
+          "peak_mm_step": [
+            66.149,
+            27
+          ],
+          "post_gap_mm": 62.4332,
+          "result": "pass",
+          "rgb": "5248c3c6e8a55083d3659388bff15a50f23a117725ccf92ae8fb36daa86e8597",
+          "scene": "b415938e83d568df88f0a9d032f57b1f340746d3c50d58d0bb98084052538b8d",
+          "step": 873,
+          "tag": "G13b",
+          "wheels": "003a46540803066cbb8e52b9e44bf7630dff5e0fade5eab1ee1d26a59a2efcdb"
+        },
+        "diff": {
+          "common": 175,
+          "counts": {
+            "edges": 121,
+            "image": 175,
+            "mask": 132,
+            "row55": 163,
+            "sum": 63,
+            "wheels": 164
+          },
+          "first": {
+            "edges": 11,
+            "image": 0,
+            "mask": 11,
+            "row55": 8,
+            "sum": 11,
+            "wheels": 11
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "14": {
+        "a": {
+          "frames": 195,
+          "geometry": "a3e25b68d8eee790baee7dc61c88223eb2b1593b7727953f66a62e3b17935043",
+          "longest": 15,
+          "missing": 53,
+          "peak_mm_step": [
+            25.976,
+            556
+          ],
+          "post_gap_mm": 65.2061,
+          "result": "pass",
+          "rgb": "71c4bf1b80139f000ea38a366e5adbc1bde37dc4022631cd091178b46c8a080a",
+          "scene": "ea24bc8929d885c61911ac654663eb65e5f0f467b769e481a4a3cd4c3486b6d8",
+          "step": 972,
+          "tag": "G14a",
+          "wheels": "2f3904de1c219001a7906af1ba3ff38ece07574484f2eadc6479d3044a218b1a"
+        },
+        "b": {
+          "frames": 195,
+          "geometry": "0a8fb314a37b1ecb6b2d82a9dfc02af5a88b503b50dcd6a43ef0570c568ee570",
+          "longest": 15,
+          "missing": 51,
+          "peak_mm_step": [
+            24.551,
+            553
+          ],
+          "post_gap_mm": 62.7671,
+          "result": "pass",
+          "rgb": "fac4402c8303dfde674fab44364dee9b334f1cdc62b0a80c14f9a0ce085cb3aa",
+          "scene": "1856822bc421a3a4a8c8f857bad2ebaf22aece6afb6b2ed995b05de54dcc2499",
+          "step": 972,
+          "tag": "G14b",
+          "wheels": "d3c048386d0255d4b90273c45229672155e62883cf365e15a9af703ffea07c6f"
+        },
+        "diff": {
+          "common": 195,
+          "counts": {
+            "edges": 67,
+            "image": 195,
+            "mask": 81,
+            "row55": 116,
+            "sum": 44,
+            "wheels": 126
+          },
+          "first": {
+            "edges": 69,
+            "image": 0,
+            "mask": 69,
+            "row55": 63,
+            "sum": 69,
+            "wheels": 69
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "15": {
+        "a": {
+          "frames": 195,
+          "geometry": "ee8077c245ba3c215ada9d1990f90fd7c55518db1c29d4a9fa5fde36411dcf40",
+          "longest": 19,
+          "missing": 54,
+          "peak_mm_step": [
+            31.474,
+            633
+          ],
+          "post_gap_mm": 58.5578,
+          "result": "pass",
+          "rgb": "652b35e1960cc3a76f489dd183fc2ddbff0b0adaaf105def63771c396062f4b0",
+          "scene": "3121386ee6ea8e5dc86ce295b13e555b414945ed1e3bce6b923adce431fa8341",
+          "step": 971,
+          "tag": "G15a",
+          "wheels": "f52bcf95937199200919ce71d6b5b8c765ed3a313a48d9a0913c14c17bd44b9c"
+        },
+        "b": {
+          "frames": 195,
+          "geometry": "71219cc37ddd6faa3a9fc83de537bf49167ef135682aaea29532db1329595474",
+          "longest": 15,
+          "missing": 52,
+          "peak_mm_step": [
+            24.728,
+            594
+          ],
+          "post_gap_mm": 72.887,
+          "result": "pass",
+          "rgb": "55a936b5168978d06e013134794c3b7773324783d4cc597a42d3d9d7760e7d83",
+          "scene": "0942692289c1dcfdb230de4c736e2ab613c7aefda4580e3d987d5b8f4e08525c",
+          "step": 973,
+          "tag": "G15b",
+          "wheels": "c1d9988d5546888366b46399027a53c72c8b9e36d3743c0891e24c68d07f6081"
+        },
+        "diff": {
+          "common": 195,
+          "counts": {
+            "edges": 68,
+            "image": 195,
+            "mask": 88,
+            "row55": 121,
+            "sum": 60,
+            "wheels": 123
+          },
+          "first": {
+            "edges": 72,
+            "image": 0,
+            "mask": 72,
+            "row55": 67,
+            "sum": 72,
+            "wheels": 72
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "16": {
+        "a": {
+          "frames": 191,
+          "geometry": "bab1eb14b88c9f9c9b73d1d6964aa0e6a39f8f7ad10209327e42577b9ea2d915",
+          "longest": 14,
+          "missing": 41,
+          "peak_mm_step": [
+            60.0,
+            0
+          ],
+          "post_gap_mm": 64.0287,
+          "result": "pass",
+          "rgb": "15fd1f77f3f2e37be7442fa916d2a1a784591f5e9c41ee05fa98b760e086e599",
+          "scene": "cb7e47c3674a34bfc9ca720cab6cc09ce887ec3136bae438455d235ebc7d424a",
+          "step": 951,
+          "tag": "G16a",
+          "wheels": "1251735c28d7ed79d35633d773a8191011bf24a9713f5defe9dc12c79cd09b19"
+        },
+        "b": {
+          "frames": 191,
+          "geometry": "42453143e2e0d8987374e1639dad8563bb491ffde42c8625ffebf291c0a77e03",
+          "longest": 14,
+          "missing": 42,
+          "peak_mm_step": [
+            66.473,
+            29
+          ],
+          "post_gap_mm": 42.3239,
+          "result": "pass",
+          "rgb": "ce11e83942ad2127b07f69a14511bddb1b3d8116052c64520827b5168f88ab76",
+          "scene": "51691ed8a8f67237c7264731ce4d0c924fe26ecdffd671740974d164edbfc4d8",
+          "step": 954,
+          "tag": "G16b",
+          "wheels": "6396e2b2552e56dfa72b0b3464db593bdde96ab64a6d4dad38c41a483de0822f"
+        },
+        "diff": {
+          "common": 191,
+          "counts": {
+            "edges": 120,
+            "image": 191,
+            "mask": 126,
+            "row55": 148,
+            "sum": 87,
+            "wheels": 191
+          },
+          "first": {
+            "edges": 0,
+            "image": 0,
+            "mask": 0,
+            "row55": 0,
+            "sum": 0,
+            "wheels": 0
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "17": {
+        "a": {
+          "frames": 190,
+          "geometry": "b053d5fa6933e676ebd9118ec313bd3c6728268dfd3fc607c61e2be206015eec",
+          "longest": 4,
+          "missing": 21,
+          "peak_mm_step": [
+            60.0,
+            0
+          ],
+          "post_gap_mm": 61.5881,
+          "result": "pass",
+          "rgb": "928f714a4446168cb7d89f8364006049815d6c7c991de64802ae02b4a794aaf0",
+          "scene": "52eacd94c1f19f19532d51cf903405028c1457a8c24d8978b9ab208568593f98",
+          "step": 949,
+          "tag": "G17a",
+          "wheels": "0e6b7923bcd91c8c6a14b88bd14ba8eca420385d9b7cfd37cfae58601e2774ce"
+        },
+        "b": {
+          "frames": 190,
+          "geometry": "47e8b1fcce43b0d60f4c9e57ab989636019ae44642a9941ae97015c5440ac343",
+          "longest": 4,
+          "missing": 21,
+          "peak_mm_step": [
+            66.473,
+            29
+          ],
+          "post_gap_mm": 38.0639,
+          "result": "pass",
+          "rgb": "7b577848ece984b18d966528a011116fc474d688c2ec615f1a681d2e8c85defe",
+          "scene": "b8d3320f6accecbca0d0b2fd86e375e3c6ad54d7d065ece596f0e4e291dd1368",
+          "step": 950,
+          "tag": "G17b",
+          "wheels": "517f4890e8a3db7134151ec294c3d14e473bbe63cba4aa9a67445de79bb5c826"
+        },
+        "diff": {
+          "common": 190,
+          "counts": {
+            "edges": 101,
+            "image": 190,
+            "mask": 115,
+            "row55": 135,
+            "sum": 82,
+            "wheels": 170
+          },
+          "first": {
+            "edges": 0,
+            "image": 0,
+            "mask": 0,
+            "row55": 0,
+            "sum": 0,
+            "wheels": 0
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "18": {
+        "a": {
+          "frames": 209,
+          "geometry": "936222a9c89b268f78bb1456cacb1140a5509810679b9ed4da63088e0a71ac04",
+          "longest": 5,
+          "missing": 30,
+          "peak_mm_step": [
+            66.149,
+            27
+          ],
+          "post_gap_mm": 49.6121,
+          "result": "pass",
+          "rgb": "bdfd523e75e106062f68b69d12c22a3b051e1810402eb5c60e676d927a83112c",
+          "scene": "a07689d934ccf387793f759e94c722ca5ed03d16ec087ce5fdfe067f6eaa264f",
+          "step": 1044,
+          "tag": "G18a",
+          "wheels": "4026d3237f7933f6e2b40322a11311127d7ac42e1f25cd575aaca2fe1f199112"
+        },
+        "b": {
+          "frames": 210,
+          "geometry": "5d05afea7e9ffd5b5574015280e401e211a7934a0e840fb1c6fd05284af00bba",
+          "longest": 18,
+          "missing": 69,
+          "peak_mm_step": [
+            66.149,
+            27
+          ],
+          "post_gap_mm": 58.0391,
+          "result": "pass",
+          "rgb": "61735e3522a77ccadc28570cb370c4aae2d1cf2c79823a43a861488f2ffbc828",
+          "scene": "38271357c5b26c13c0db3e80edafbbf5544b4917b75e05f9c9121d6dc24c8d87",
+          "step": 1047,
+          "tag": "G18b",
+          "wheels": "03f96d2b3a46e8ac02ab9d3868947aba6446869c7d766b4e64c3d14529e90516"
+        },
+        "diff": {
+          "common": 209,
+          "counts": {
+            "edges": 146,
+            "image": 209,
+            "mask": 157,
+            "row55": 194,
+            "sum": 125,
+            "wheels": 195
+          },
+          "first": {
+            "edges": 14,
+            "image": 0,
+            "mask": 14,
+            "row55": 9,
+            "sum": 14,
+            "wheels": 14
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "19": {
+        "a": {
+          "frames": 209,
+          "geometry": "30a7dbd11b6ed32ec2be416bfa21f387c3da47b5268b7970c01343f822f99404",
+          "longest": 4,
+          "missing": 28,
+          "peak_mm_step": [
+            66.285,
+            28
+          ],
+          "post_gap_mm": 45.0181,
+          "result": "pass",
+          "rgb": "d8561a177f64c458683a6e63a276ce7ec4bf00e0c6229bd316010da316f0a46a",
+          "scene": "5aa34d6e32d6ac584ba2da4be5db2b5d2c43f481b90ad72836c47d314e0b4ff9",
+          "step": 1044,
+          "tag": "G19a",
+          "wheels": "d250b5f87dd7d323a90f72b5d2d060b6ef3dfe24bdab18f08bf257eb669858a4"
+        },
+        "b": {
+          "frames": 209,
+          "geometry": "ffba74b1abbdf0b0d9c15ea399e8236a63dc4f17585e778cd199b28d73c1265a",
+          "longest": 16,
+          "missing": 65,
+          "peak_mm_step": [
+            66.285,
+            28
+          ],
+          "post_gap_mm": 51.9126,
+          "result": "pass",
+          "rgb": "ae81f32a6deb2ad2a659639eee6f64bffedc17901a4841f17b8150459c74efeb",
+          "scene": "81a224d7f26c1ef7acf92d29eae5a8d78eb3b2936c27a618e6005f3f420ca4de",
+          "step": 1044,
+          "tag": "G19b",
+          "wheels": "5d619ec068543ee622572d73563bb5e6341de47936285a47068d918946480c5d"
+        },
+        "diff": {
+          "common": 209,
+          "counts": {
+            "edges": 154,
+            "image": 209,
+            "mask": 159,
+            "row55": 183,
+            "sum": 122,
+            "wheels": 192
+          },
+          "first": {
+            "edges": 17,
+            "image": 0,
+            "mask": 17,
+            "row55": 8,
+            "sum": 17,
+            "wheels": 17
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "2": {
+        "a": {
+          "frames": 184,
+          "geometry": "8d60c2c18b718dbe4fbc75baa55c7943c7fd4ab6182050545ed73b807a14786e",
+          "longest": 6,
+          "missing": 31,
+          "peak_mm_step": [
+            17.043,
+            532
+          ],
+          "post_gap_mm": 103.096,
+          "result": "pass",
+          "rgb": "a9266ea6ad94ad8054e98e91657b11ae60eaa83e9509e5b7ff129ec1413c8e54",
+          "scene": "0a0c3c0de680079bae71f5b670c993efeb1b2be9434307b353f3058d275e4c32",
+          "step": 918,
+          "tag": "G02a",
+          "wheels": "790420d800029eb4f57fea1c40759d3364d82466c114f5f872aa7b42f031f87c"
+        },
+        "b": {
+          "frames": 184,
+          "geometry": "8d60c2c18b718dbe4fbc75baa55c7943c7fd4ab6182050545ed73b807a14786e",
+          "longest": 6,
+          "missing": 31,
+          "peak_mm_step": [
+            17.043,
+            532
+          ],
+          "post_gap_mm": 103.096,
+          "result": "pass",
+          "rgb": "a24be5b76fc878bf3f930b1fa6075bda8005d67bb45f3066dc3f96f2f26b98a5",
+          "scene": "7ed5a93b62ba342c9a4d0bdfb481fa4b721c654dd80133c57f07aaec461b4727",
+          "step": 918,
+          "tag": "G02b",
+          "wheels": "790420d800029eb4f57fea1c40759d3364d82466c114f5f872aa7b42f031f87c"
+        },
+        "diff": {
+          "common": 184,
+          "counts": {
+            "edges": 0,
+            "image": 184,
+            "mask": 0,
+            "row55": 184,
+            "sum": 0,
+            "wheels": 0
+          },
+          "first": {
+            "edges": null,
+            "image": 0,
+            "mask": null,
+            "row55": 0,
+            "sum": null,
+            "wheels": null
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "20": {
+        "a": {
+          "frames": 212,
+          "geometry": "928c8b76735984147df9b38695932fc7e33f13cfb57a5a80f18831d4ce5eb092",
+          "longest": 4,
+          "missing": 29,
+          "peak_mm_step": [
+            66.305,
+            28
+          ],
+          "post_gap_mm": 36.8317,
+          "result": "pass",
+          "rgb": "0c3be40122dc868a63b1dd52d1b21eebf4c2a196a73ff5f7d2e0eacd1ed23d58",
+          "scene": "0b513210435a7f6a26f1af7d62f0501d19acbad0d3ccfea73b698d16e7d617a2",
+          "step": 1060,
+          "tag": "G20a",
+          "wheels": "e8c9c8936ccfd0dba5ab7a9f0cfd8123bcdb22e65f5617fea8ec04d3c85b664c"
+        },
+        "b": {
+          "frames": 213,
+          "geometry": "f6c6856667197ef078e0604d3f1c39f0123f3f52ddf0715222c0e40f26e21b85",
+          "longest": 17,
+          "missing": 69,
+          "peak_mm_step": [
+            66.305,
+            28
+          ],
+          "post_gap_mm": 48.047,
+          "result": "pass",
+          "rgb": "c8d33fa4f193aa3660f7629c26a31af2f24aec41683dcbea4761bec8efc36a07",
+          "scene": "beb88ce232857284d60149cd0fc00821f0f9dd9efc69cdc747bc7ba0df0ebdee",
+          "step": 1063,
+          "tag": "G20b",
+          "wheels": "bb29485e43a38e0efa2e2575d4cc018b692fe4c0fde5406fe5a080abc4871471"
+        },
+        "diff": {
+          "common": 212,
+          "counts": {
+            "edges": 136,
+            "image": 212,
+            "mask": 153,
+            "row55": 185,
+            "sum": 120,
+            "wheels": 198
+          },
+          "first": {
+            "edges": 14,
+            "image": 0,
+            "mask": 14,
+            "row55": 7,
+            "sum": 14,
+            "wheels": 14
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "21": {
+        "a": {
+          "frames": 166,
+          "geometry": "350514163f20a752d4033e51cc0af9f1cc21db8e805c9bfaeed3ba1ecafaffc0",
+          "longest": 12,
+          "missing": 36,
+          "peak_mm_step": [
+            88.224,
+            28
+          ],
+          "post_gap_mm": 53.7323,
+          "result": "pass",
+          "rgb": "695076f3661803aad672a1102c8e5a6fab6d911f74c914449160362f9c747140",
+          "scene": "0a9acb18148bab4141248f71d36e906414da57f26f1d19829d012c8c1bd4e554",
+          "step": 828,
+          "tag": "G21a",
+          "wheels": "d63f74d424a4a2a9bbfbd30bcd42120af91149672728d1e5a79eb08b4ccfeae8"
+        },
+        "b": {
+          "frames": 34,
+          "geometry": "5e0ea638eb6cfc092cb0faa7be3838f5a274b5564e25646b61a9e9c6946e0bf9",
+          "longest": 23,
+          "missing": 23,
+          "peak_mm_step": [
+            88.412,
+            28
+          ],
+          "post_gap_mm": -5.5617,
+          "result": "contact",
+          "rgb": "2d2477c040aec43d99f38e71090ca0ac2339572a097a65a7bb748ece55ef0902",
+          "scene": "037f8482c286299193ef564ffa890386ed0eff667635d8a7c6843a45e2ca60d3",
+          "step": 167,
+          "tag": "G21b",
+          "wheels": "6f19208eb4e4b9fb3afd93d40dc5de31a8cbb4790a59549d16e0ecbc223793fe"
+        },
+        "diff": {
+          "common": 34,
+          "counts": {
+            "edges": 29,
+            "image": 34,
+            "mask": 31,
+            "row55": 33,
+            "sum": 17,
+            "wheels": 33
+          },
+          "first": {
+            "edges": 1,
+            "image": 0,
+            "mask": 1,
+            "row55": 1,
+            "sum": 1,
+            "wheels": 1
+          }
+        },
+        "state": "done",
+        "tier": "extra",
+        "trigger": true
+      },
+      "22": {
+        "a": {
+          "frames": 167,
+          "geometry": "f10f9e35eeaa327d99746633adef012bb018077b7ed2de69a6b8c68f4a56f9e5",
+          "longest": 12,
+          "missing": 31,
+          "peak_mm_step": [
+            80.0,
+            0
+          ],
+          "post_gap_mm": 24.6001,
+          "result": "pass",
+          "rgb": "d8569876f8d2cd5af1cfa4065b56f4df9dfc8b5a77bcfd795493665bbf6077f3",
+          "scene": "43b2b2b2208679af09a798ea0a85efe7fa7ea121fd3160b00db06e9d4bf94616",
+          "step": 832,
+          "tag": "G22a",
+          "wheels": "38fbbeca4c48d339a5bd1ef42741fa74c3c0fbe6d524e48ea89e7b44cecfc019"
+        },
+        "b": {
+          "frames": 25,
+          "geometry": "85ce792bf775c13a9f06c8222bd0cc2aafa934d5d45c17811a61cf2f86b7e6fc",
+          "longest": 8,
+          "missing": 8,
+          "peak_mm_step": [
+            89.876,
+            36
+          ],
+          "post_gap_mm": -0.9858,
+          "result": "contact",
+          "rgb": "8abf2a42ca62955e46c09bc7117a07e9c82e7aa6c4f503f06ec4cc145fb7e35e",
+          "scene": "6f33a75c67e020b440662c5c31028cda28a12a020763f91e6363a19a8641f489",
+          "step": 121,
+          "tag": "G22b",
+          "wheels": "6cc6ef2e9133215e649603271ab389022b9d9584f14d4639aede3d983438617c"
+        },
+        "diff": {
+          "common": 25,
+          "counts": {
+            "edges": 22,
+            "image": 25,
+            "mask": 22,
+            "row55": 25,
+            "sum": 16,
+            "wheels": 25
+          },
+          "first": {
+            "edges": 0,
+            "image": 0,
+            "mask": 0,
+            "row55": 0,
+            "sum": 0,
+            "wheels": 0
+          }
+        },
+        "state": "done",
+        "tier": "extra",
+        "trigger": true
+      },
+      "23": {
+        "a": {
+          "frames": 170,
+          "geometry": "69c666d14945ebcb66a37c3663c7d04a9e23943b331ae79d4606bbb76b206da2",
+          "longest": 11,
+          "missing": 35,
+          "peak_mm_step": [
+            87.977,
+            27
+          ],
+          "post_gap_mm": 66.9372,
+          "result": "pass",
+          "rgb": "b59a81535695c40b129e4f1502dd07d86a72fbd01a9d5e0deec3ac36e8ce1c76",
+          "scene": "1e95a1af6c1463f238f749d940a716b5c0eca8dfa3d74876c1f208181c73c008",
+          "step": 846,
+          "tag": "G23a",
+          "wheels": "1cf6f26c263cfaf148b8b02974115a7a90d7e63c37454d526520374b3362f3ad"
+        },
+        "b": {
+          "frames": 34,
+          "geometry": "f951a5ab87d0985dfda2dbdbb6f782edbe30aeb21bc8ff108ed8bb3da855b010",
+          "longest": 28,
+          "missing": 28,
+          "peak_mm_step": [
+            102.903,
+            167
+          ],
+          "post_gap_mm": -3.7421,
+          "result": "contact",
+          "rgb": "787d22e3981dbef7032741d02782dcc8385f419392a7d175bd5fafdfe253186d",
+          "scene": "5d2bdf3eb34f9faafb53c43646531b4253d98ca727141b2a74de2a67ace75a12",
+          "step": 167,
+          "tag": "G23b",
+          "wheels": "10692aec8eb414454cd32c2bbbb3206ad854c81865a820e115ae0eaca5e2f39c"
+        },
+        "diff": {
+          "common": 34,
+          "counts": {
+            "edges": 30,
+            "image": 34,
+            "mask": 31,
+            "row55": 32,
+            "sum": 19,
+            "wheels": 33
+          },
+          "first": {
+            "edges": 1,
+            "image": 0,
+            "mask": 1,
+            "row55": 1,
+            "sum": 1,
+            "wheels": 1
+          }
+        },
+        "state": "done",
+        "tier": "extra",
+        "trigger": true
+      },
+      "24": {
+        "a": {
+          "frames": 167,
+          "geometry": "63382498539a8d5c6b970376900dc0a5ceaa579ebe169def7126d4b651e1fc1c",
+          "longest": 8,
+          "missing": 26,
+          "peak_mm_step": [
+            80.0,
+            0
+          ],
+          "post_gap_mm": 22.494,
+          "result": "pass",
+          "rgb": "86a3473cca607a8f569970eb8d41a39063cb610d68aaf0bfce7ad6f7efb7a3c7",
+          "scene": "64e967262e85e7a8376116bcfa6ab3fa6575cb3f5c12439dedf760444e85fa4f",
+          "step": 832,
+          "tag": "G24a",
+          "wheels": "b443af1501d4684988ead6211ceb44e829fe6d1d81b826e33fc3f6cc4c6111e7"
+        },
+        "b": {
+          "frames": 26,
+          "geometry": "80553f034f917d8c3ec4e71baa88f654710b2465a64cdbebe44ce3fa43c8394d",
+          "longest": 5,
+          "missing": 5,
+          "peak_mm_step": [
+            88.8,
+            34
+          ],
+          "post_gap_mm": -0.0382,
+          "result": "contact",
+          "rgb": "234c3438018af0df7b93bcb675bcb977af85665005f24fd4dd32686650c3fa8f",
+          "scene": "db387e4607a99dfcd3fe45e9aafb0861d9685628aecd6d893d46760aa027a76e",
+          "step": 127,
+          "tag": "G24b",
+          "wheels": "177c1bf19b0d3b6bc56f633ff72b79e2b0c0467e6ceb43961a39e2a277c1b089"
+        },
+        "diff": {
+          "common": 26,
+          "counts": {
+            "edges": 24,
+            "image": 26,
+            "mask": 24,
+            "row55": 26,
+            "sum": 21,
+            "wheels": 26
+          },
+          "first": {
+            "edges": 0,
+            "image": 0,
+            "mask": 0,
+            "row55": 0,
+            "sum": 0,
+            "wheels": 0
+          }
+        },
+        "state": "done",
+        "tier": "extra",
+        "trigger": true
+      },
+      "3": {
+        "a": {
+          "frames": 178,
+          "geometry": "f2571a54d748f51897bdeb6113f65f1ad5df27e493ec343a2afcc67e402303b8",
+          "longest": 5,
+          "missing": 26,
+          "peak_mm_step": [
+            32.941,
+            457
+          ],
+          "post_gap_mm": 56.4194,
+          "result": "pass",
+          "rgb": "4315eedef745959726c63f87e5dbdfa0d27eda3282074d332a546f359d11bdb9",
+          "scene": "54ed8897e4b3f9806c7774d9901e128fcf5a19d38168b09b5e13522050e8cea3",
+          "step": 889,
+          "tag": "G03a",
+          "wheels": "8f6d0bd9f9a9763b05b682b3b5a41d1330821336d0821a1f050f61c30b986c92"
+        },
+        "b": {
+          "frames": 179,
+          "geometry": "eed294102ca1b5cfc454f352c12a095b376c662bbb2b7492f5b2bebd122398cf",
+          "longest": 15,
+          "missing": 32,
+          "peak_mm_step": [
+            27.91,
+            201
+          ],
+          "post_gap_mm": 75.0078,
+          "result": "pass",
+          "rgb": "765c1abeb17cb40611c2881b89a483ea9977c89979467956a1d98a1fd02f5445",
+          "scene": "cda1436abeba27856068db2e1494a84277d06b869c2c2f971a155e8e41c6ce30",
+          "step": 892,
+          "tag": "G03b",
+          "wheels": "ada477107fb80b1171525e99b8d7529eed7bff429289c660b89fd64ac117c279"
+        },
+        "diff": {
+          "common": 178,
+          "counts": {
+            "edges": 77,
+            "image": 178,
+            "mask": 86,
+            "row55": 112,
+            "sum": 60,
+            "wheels": 115
+          },
+          "first": {
+            "edges": 63,
+            "image": 0,
+            "mask": 63,
+            "row55": 57,
+            "sum": 63,
+            "wheels": 63
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "4": {
+        "a": {
+          "frames": 178,
+          "geometry": "abba81e61b86ea44c5e5782b858068f5915c851ae39f4a9386b3a4fc5609134f",
+          "longest": 5,
+          "missing": 27,
+          "peak_mm_step": [
+            30.762,
+            461
+          ],
+          "post_gap_mm": 52.6397,
+          "result": "pass",
+          "rgb": "c4d674583a206203caa9274503d3ef7ad60424d0d38532722831628ce60fad63",
+          "scene": "7637c187a228e76c176dc0e80e5402d62136c08c72d7cce9c3c8b34d54a5b3f8",
+          "step": 889,
+          "tag": "G04a",
+          "wheels": "8c00e0ea8f6e1ede17a8e07ae8b4430f151c5808c3a48f49006ab0741da2e3c1"
+        },
+        "b": {
+          "frames": 179,
+          "geometry": "423b4cc6f9ca676798705dc1361f8ca75118d70a0efa41444560027f5a6efd95",
+          "longest": 8,
+          "missing": 33,
+          "peak_mm_step": [
+            27.472,
+            208
+          ],
+          "post_gap_mm": 70.7586,
+          "result": "pass",
+          "rgb": "f793b84357936eab21aaebc40b346b57bdbd7e884d7626cb93fb7b6d4f98b408",
+          "scene": "920339abdafd1d0bdc9eece92612c34e114474ea83d022224976f951a469b87c",
+          "step": 891,
+          "tag": "G04b",
+          "wheels": "2f9b5c6b60b425417d9baa643476a7e98ef4e9c44fcf2ef08e38ad0eaa58e4c4"
+        },
+        "diff": {
+          "common": 178,
+          "counts": {
+            "edges": 60,
+            "image": 178,
+            "mask": 76,
+            "row55": 101,
+            "sum": 48,
+            "wheels": 116
+          },
+          "first": {
+            "edges": 62,
+            "image": 0,
+            "mask": 62,
+            "row55": 56,
+            "sum": 62,
+            "wheels": 62
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "5": {
+        "a": {
+          "frames": 162,
+          "geometry": "f4697554b4d149d82d5a58126a391b66dcd08305e2b7b860b3fc7989fe3b1599",
+          "longest": 17,
+          "missing": 49,
+          "peak_mm_step": [
+            24.362,
+            141
+          ],
+          "post_gap_mm": 59.2061,
+          "result": "pass",
+          "rgb": "594a32b52a7ed6e8170e8bde5e224c6151ec5adedab6d3d492f955896740a215",
+          "scene": "affa53ac70062bcada1c55a995d20dada9336b151cc026fbb863d15458cf0f2b",
+          "step": 806,
+          "tag": "G05a",
+          "wheels": "040caee723eddf558af4a9fa698885cbd71746af5cc8083a6f1cf3e95c44392e"
+        },
+        "b": {
+          "frames": 162,
+          "geometry": "f075ae19b9e95cbb3fe29a0c7c4c9091ce8d368fda356b04720ad28f96a0f739",
+          "longest": 16,
+          "missing": 47,
+          "peak_mm_step": [
+            61.875,
+            17
+          ],
+          "post_gap_mm": 41.6596,
+          "result": "pass",
+          "rgb": "8979267a7b6120c8d10fc333a5328f3bf07c60f0781c7b423860b647871a0c23",
+          "scene": "13ea014b8d86b5a4ea0299d282d8385c26719400e26e2d85ca999eacaee4f14f",
+          "step": 807,
+          "tag": "G05b",
+          "wheels": "869910a4f97b1ab2bc492b69be9b8a95abeca9edcb23ca049021ab8dd70e33b0"
+        },
+        "diff": {
+          "common": 162,
+          "counts": {
+            "edges": 77,
+            "image": 162,
+            "mask": 157,
+            "row55": 162,
+            "sum": 55,
+            "wheels": 162
+          },
+          "first": {
+            "edges": 0,
+            "image": 0,
+            "mask": 0,
+            "row55": 0,
+            "sum": 0,
+            "wheels": 0
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "6": {
+        "a": {
+          "frames": 169,
+          "geometry": "8bcd99e84437e528ab8b079b58d77b150baf8616a3227578f0851695e9045da0",
+          "longest": 15,
+          "missing": 44,
+          "peak_mm_step": [
+            34.21,
+            386
+          ],
+          "post_gap_mm": 54.5102,
+          "result": "pass",
+          "rgb": "0de6b1373f39ed795dc0d7ed9150f6f6ff21cfceb1d6fb546f517d82f7359bd4",
+          "scene": "87d25c4a3185410d3ab250cff9ae619063d47bc9b07d426f52615c7b670a242b",
+          "step": 841,
+          "tag": "G06a",
+          "wheels": "02986b65187383ad96312cd46dccbc3957b48cc330eee6adb45798251e18b33a"
+        },
+        "b": {
+          "frames": 169,
+          "geometry": "497ef0cea92c43522c4fbe4c199d820e3e3e1a2c5b2c37babd23392435842915",
+          "longest": 14,
+          "missing": 43,
+          "peak_mm_step": [
+            66.473,
+            29
+          ],
+          "post_gap_mm": 41.3452,
+          "result": "pass",
+          "rgb": "62ae2a0ec9714bee4323de0cf3c7c20ed101890b36dcd8f08938eb5e0ba034c1",
+          "scene": "6897fd46ad05fc14771be4ec881b1d61bf1b57012af57b0521d8f6729c5aed15",
+          "step": 842,
+          "tag": "G06b",
+          "wheels": "4fed896a2b0a275caa23f7e968d51e23420d8e17b86ebb23f798724e1bfae262"
+        },
+        "diff": {
+          "common": 169,
+          "counts": {
+            "edges": 80,
+            "image": 169,
+            "mask": 123,
+            "row55": 163,
+            "sum": 58,
+            "wheels": 167
+          },
+          "first": {
+            "edges": 0,
+            "image": 0,
+            "mask": 0,
+            "row55": 0,
+            "sum": 0,
+            "wheels": 0
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "7": {
+        "a": {
+          "frames": 162,
+          "geometry": "e2da0fa96d77184492ad5015ab03ac41c4bd8d248f0f5f9cd37b04a425bdb0e3",
+          "longest": 16,
+          "missing": 48,
+          "peak_mm_step": [
+            34.376,
+            328
+          ],
+          "post_gap_mm": 55.471,
+          "result": "pass",
+          "rgb": "fe244f3ba8f42b47d91181590fef581a132210729d7109acc6a3d27cd0847c0e",
+          "scene": "2c47c7d9c775de36eac5ca11d90699ecd78c234214cb78afc207d1d2b7a503d9",
+          "step": 810,
+          "tag": "G07a",
+          "wheels": "b6c8f621d42ce86e867bdfa6459f700db0f360d5d3999509648a4120f9d2dda4"
+        },
+        "b": {
+          "frames": 163,
+          "geometry": "653c8c9e46fd798bab13d5f80f312be916539309c0cf383eff063fa8b6ee375a",
+          "longest": 16,
+          "missing": 46,
+          "peak_mm_step": [
+            66.182,
+            27
+          ],
+          "post_gap_mm": 51.1166,
+          "result": "pass",
+          "rgb": "c4b8a764ed86dc9df2362011401994c88670cc6135351913230b41088b4a42aa",
+          "scene": "b6d22e1294f3db400e03c35cc786fb219425e8b4528a54365f1f89a5172b92d0",
+          "step": 812,
+          "tag": "G07b",
+          "wheels": "27d80cde779c77f8fed2305265fb9ab7ee63b37689afd6e82244956f7da7fdb6"
+        },
+        "diff": {
+          "common": 162,
+          "counts": {
+            "edges": 109,
+            "image": 162,
+            "mask": 123,
+            "row55": 156,
+            "sum": 64,
+            "wheels": 162
+          },
+          "first": {
+            "edges": 0,
+            "image": 0,
+            "mask": 0,
+            "row55": 0,
+            "sum": 0,
+            "wheels": 0
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "8": {
+        "a": {
+          "frames": 163,
+          "geometry": "3fdaebf8297fa25c19d9790718d037e71f033a6ca3682d5f808069dcc4094df6",
+          "longest": 17,
+          "missing": 44,
+          "peak_mm_step": [
+            39.707,
+            304
+          ],
+          "post_gap_mm": 49.9429,
+          "result": "pass",
+          "rgb": "9281797d96eb7528148fcc446908d5d202da16b00bbd09a2e17a7a5f84071339",
+          "scene": "6c501605c2523993792332b68bdfbd8b6adfcc530f7361565e494db4fa430cb1",
+          "step": 811,
+          "tag": "G08a",
+          "wheels": "4db6e1306fe33ecb776943cfab9d3bfab9fde7bee760b4ed3506cad48c8823bf"
+        },
+        "b": {
+          "frames": 163,
+          "geometry": "fcab0f5d1da3684d676327e8ce7207fe1264841e859aa206cd1bfed1317a5668",
+          "longest": 17,
+          "missing": 44,
+          "peak_mm_step": [
+            61.918,
+            17
+          ],
+          "post_gap_mm": 49.9821,
+          "result": "pass",
+          "rgb": "4876b1f40397ba75470d0d1e12c99027b45f285b70deee3e25abff4599c77cb9",
+          "scene": "db4bd5e6f9021359e7581ba7b63a39cce44eddf48b011cc3ccf9944f32726578",
+          "step": 812,
+          "tag": "G08b",
+          "wheels": "70356dac5b6226738c8f7ea206c39bb8640dc0e82777d016df746bb82e8bca8f"
+        },
+        "diff": {
+          "common": 163,
+          "counts": {
+            "edges": 137,
+            "image": 163,
+            "mask": 147,
+            "row55": 162,
+            "sum": 63,
+            "wheels": 157
+          },
+          "first": {
+            "edges": 0,
+            "image": 0,
+            "mask": 0,
+            "row55": 0,
+            "sum": 0,
+            "wheels": 0
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "9": {
+        "a": {
+          "frames": 181,
+          "geometry": "36d337f2cdec213f570b9801582e963292931ac0682a9ea857be081f8d7496ff",
+          "longest": 15,
+          "missing": 44,
+          "peak_mm_step": [
+            66.285,
+            28
+          ],
+          "post_gap_mm": 54.4092,
+          "result": "pass",
+          "rgb": "b830019b615e3d2aa91a76cf2c992f203eafc9efc9cd606d07963f640b0e7ea8",
+          "scene": "aa2d8631e8c4b7efc51d30b5e3f90698d8a31a48dc46673ef88f76680acd0b03",
+          "step": 901,
+          "tag": "G09a",
+          "wheels": "29ea53ed5955c73b8333df7f8ffbd6ea4e89ce62b83253350497a4cda15756ec"
+        },
+        "b": {
+          "frames": 181,
+          "geometry": "36d337f2cdec213f570b9801582e963292931ac0682a9ea857be081f8d7496ff",
+          "longest": 15,
+          "missing": 44,
+          "peak_mm_step": [
+            66.285,
+            28
+          ],
+          "post_gap_mm": 54.4092,
+          "result": "pass",
+          "rgb": "0e3469a69a2ffe81fedee70f609806c19579e0611f7da06ac46833a15bb5e7ef",
+          "scene": "15cfd81dc2dc90033f9abdeb7ef4a4289a3873e6492c8e3088f80d0ba7c5d1cc",
+          "step": 901,
+          "tag": "G09b",
+          "wheels": "29ea53ed5955c73b8333df7f8ffbd6ea4e89ce62b83253350497a4cda15756ec"
+        },
+        "diff": {
+          "common": 181,
+          "counts": {
+            "edges": 0,
+            "image": 181,
+            "mask": 0,
+            "row55": 181,
+            "sum": 0,
+            "wheels": 0
+          },
+          "first": {
+            "edges": null,
+            "image": 0,
+            "mask": null,
+            "row55": 0,
+            "sum": null,
+            "wheels": null
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      }
+    },
+    "summary": {
+      "calls": 33,
+      "claims": [
+        21,
+        22
+      ],
+      "core": {
+        "attempts": 20,
+        "complete": 20,
+        "different_edges": 16,
+        "different_image": 20,
+        "different_mask": 16,
+        "different_row55": 20,
+        "different_sum": 16,
+        "different_wheels": 16,
+        "pass": 40,
+        "runs": 40,
+        "triggers": 0
+      },
+      "cost": {
+        "archive": 3.5585,
+        "compressed": 22494405,
+        "frames": 8101,
+        "median_p95": [
+          1.825783,
+          1.930393
+        ],
+        "raw": 473588899,
+        "runs": 48,
+        "seconds": 87.4047,
+        "setup": 0.542,
+        "steps": 40391
+      },
+      "elapsed": 877.04,
+      "extra": {
+        "attempts": 4,
+        "complete": 4,
+        "contact": 4,
+        "different_edges": 4,
+        "different_image": 4,
+        "different_mask": 4,
+        "different_row55": 4,
+        "different_sum": 4,
+        "different_wheels": 4,
+        "pass": 4,
+        "runs": 8,
+        "triggers": 4
+      },
+      "groups": {
+        "geometry": [
+          [
+            "G01a",
+            "G01b"
+          ],
+          [
+            "G02a",
+            "G02b"
+          ],
+          [
+            "G09a",
+            "G09b"
+          ],
+          [
+            "G10a",
+            "G10b"
+          ]
+        ],
+        "rgb": [],
+        "scene": [],
+        "wheels": [
+          [
+            "G01a",
+            "G01b"
+          ],
+          [
+            "G02a",
+            "G02b"
+          ],
+          [
+            "G09a",
+            "G09b"
+          ],
+          [
+            "G10a",
+            "G10b"
+          ]
+        ]
+      },
+      "guest_errors": [
+        13,
+        19
+      ],
+      "incidents": []
+    }
+  },
+  "V": {
+    "pairs": {
+      "1": {
+        "a": {
+          "frames": 230,
+          "geometry": "f16bde980e1453bbf5365a34073414bd2b0afb4f508e14da8af4f10fa92a5285",
+          "longest": 14,
+          "missing": 14,
+          "peak_mm_step": [
+            108.804,
+            651
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "5c3e8f9d1bf6b8f9bdf92e46efeb60cf47f0cb0cb83ef9d44c4e9d686c3a1af2",
+          "scene": "2bbfcc3f853786c948f105127b76c54c8bee2e8df6b91df2b77393b3bb65a742",
+          "step": 1149,
+          "tag": "V01a",
+          "wheels": "57a45a24f8bc03bf3f647694377cff898c9ba50c2aafd92a89eb4352bb5bb844"
+        },
+        "b": {
+          "frames": 220,
+          "geometry": "0154bf8ef5f2dead3f70775fdf3a4ce84571a0299b88c23edefd0296bae35189",
+          "longest": 22,
+          "missing": 60,
+          "peak_mm_step": [
+            413.612,
+            629
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "ab7bb8717203891d56b34d734d010e67b3f14e810f5ef1f3332ad3faef3b40a4",
+          "scene": "ef88928bf1a73b874620028beb7748d0172fb89fe3b0a0c7a539a68831ae3582",
+          "step": 1096,
+          "tag": "V01b",
+          "wheels": "5d528243c4c4a03eb5f9d7f9ee27d996353b0a6465b135837e9d7cffca79fa36"
+        },
+        "diff": {
+          "common": 220,
+          "counts": {
+            "edges": 220,
+            "image": 220,
+            "mask": 220,
+            "row55": 220,
+            "sum": 196,
+            "wheels": 219
+          },
+          "first": {
+            "edges": 0,
+            "image": 0,
+            "mask": 0,
+            "row55": 0,
+            "sum": 1,
+            "wheels": 1
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "10": {
+        "a": {
+          "frames": 136,
+          "geometry": "ce0d41ac6dac6d157dc966bff3178891ee5d70864072b006b0313cc1e659e7d6",
+          "longest": 20,
+          "missing": 71,
+          "peak_mm_step": [
+            440.261,
+            676
+          ],
+          "post_gap_mm": null,
+          "result": "outside",
+          "rgb": "1b440946d3269f1379497658dae3572966136efe1137dfcdf7048c295ce6569e",
+          "scene": "5ba96a7e24266d552b36185774c0e67c04727f82defd938851de73ada9ae0027",
+          "step": 676,
+          "tag": "V10a",
+          "wheels": "8084d7ba4bff89fcec5b8e87e1d95151228fb17516f045048c6edd5b3d970ca3"
+        },
+        "b": {
+          "frames": 75,
+          "geometry": "ce0d41ac6dac6d157dc966bff3178891ee5d70864072b006b0313cc1e659e7d6",
+          "longest": 28,
+          "missing": 38,
+          "peak_mm_step": [
+            453.096,
+            374
+          ],
+          "post_gap_mm": null,
+          "result": "outside",
+          "rgb": "cdc958f0449fd28872281575e48d3137ffad1d63afeedcae84626c64336b426c",
+          "scene": "e498e6687a7bb125c07bc0779eb3e20c99e6f0d41e94e51ba5294c54db9fb8cd",
+          "step": 374,
+          "tag": "V10b",
+          "wheels": "bbaba7c4a4c12bd4265303b715e87203d439a0687b2fa31d68ae18b952f4ed16"
+        },
+        "diff": {
+          "common": 75,
+          "counts": {
+            "edges": 21,
+            "image": 68,
+            "mask": 21,
+            "row55": 21,
+            "sum": 13,
+            "wheels": 21
+          },
+          "first": {
+            "edges": 54,
+            "image": 0,
+            "mask": 54,
+            "row55": 54,
+            "sum": 54,
+            "wheels": 54
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "11": {
+        "a": {
+          "frames": 206,
+          "geometry": "093ed83b2871d154ddffc91ddd087f56a3ae5be3bc15e9d34166ecc83aa19dbf",
+          "longest": 17,
+          "missing": 33,
+          "peak_mm_step": [
+            378.555,
+            413
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "300413ac526fea8193341e326e957534a742c7408a6a2c2c8595918f6bb62954",
+          "scene": "ca52c778b284baa8df14c893cb16a17a486dfeef88440042d38dedddf797e2ce",
+          "step": 1027,
+          "tag": "V11a",
+          "wheels": "ce0dcb1005713f16c7ff51d0b2c29678dbd551c4297bb57caecb97658b9ff4e0"
+        },
+        "b": {
+          "frames": 205,
+          "geometry": "093ed83b2871d154ddffc91ddd087f56a3ae5be3bc15e9d34166ecc83aa19dbf",
+          "longest": 26,
+          "missing": 37,
+          "peak_mm_step": [
+            418.437,
+            427
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "0fffd6f71d04875cda31a684b805d6cd379fd70a61125cc845725c5cdc787850",
+          "scene": "d5329eac7b0135b1e060e021fc81fb4f98df1445711944c570a87490b7f388cb",
+          "step": 1023,
+          "tag": "V11b",
+          "wheels": "4413bfe81f2278717cf2c8ab3ef284c54063f6e425cd9f9ee0e02788ad711ed5"
+        },
+        "diff": {
+          "common": 205,
+          "counts": {
+            "edges": 120,
+            "image": 199,
+            "mask": 139,
+            "row55": 147,
+            "sum": 111,
+            "wheels": 151
+          },
+          "first": {
+            "edges": 54,
+            "image": 0,
+            "mask": 54,
+            "row55": 54,
+            "sum": 54,
+            "wheels": 54
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "12": {
+        "a": {
+          "frames": 209,
+          "geometry": "1b6fe837c20c63d8628b17dac75fb47817a217f5067a139abd5dd1b0a74f0e7e",
+          "longest": 15,
+          "missing": 29,
+          "peak_mm_step": [
+            375.214,
+            409
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "765f50a720e0c3a409320a4ff2aa1ab98380b053b12e15287c35ec4ae1d0d87e",
+          "scene": "25ec3730d853852313195c02a3ed95122b09a341578a1809a9ad272493fb4675",
+          "step": 1042,
+          "tag": "V12a",
+          "wheels": "5b6e6c923eabbf888b5d5dc3a1c6e0c049968b5fe1326d0a243bc65743adba09"
+        },
+        "b": {
+          "frames": 208,
+          "geometry": "1b6fe837c20c63d8628b17dac75fb47817a217f5067a139abd5dd1b0a74f0e7e",
+          "longest": 23,
+          "missing": 44,
+          "peak_mm_step": [
+            421.022,
+            427
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "cfc88e63fc1085c9ef99e70034e0aa4e7e66b8fc8ccaf8f8912f39a763eac61e",
+          "scene": "8aa5b0f40b03f1f48bf92f471bc37bbd2a6e0522c96f5a5e1a5ec2dc00565a7b",
+          "step": 1038,
+          "tag": "V12b",
+          "wheels": "f2053ead95e84db8066e9deb38f2d352deb8a04f00522c3acb97b92bcb219d48"
+        },
+        "diff": {
+          "common": 208,
+          "counts": {
+            "edges": 136,
+            "image": 202,
+            "mask": 144,
+            "row55": 149,
+            "sum": 125,
+            "wheels": 155
+          },
+          "first": {
+            "edges": 53,
+            "image": 0,
+            "mask": 53,
+            "row55": 53,
+            "sum": 53,
+            "wheels": 53
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "13": {
+        "a": {
+          "frames": 211,
+          "geometry": "baf1eefe2999bc54536c9efaa5e57d9a674aecec8faabeec6d6cbe377420e149",
+          "longest": 16,
+          "missing": 28,
+          "peak_mm_step": [
+            397.451,
+            416
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "a470c6a494aa1edb405c8387e36f87702ed49e3cb1ce3205991f35bb5ca8c1d2",
+          "scene": "7626613bb9e80facdea35f70dbd8185c84750eb4844c40b72fad1ff128607f8a",
+          "step": 1055,
+          "tag": "V13a",
+          "wheels": "877cd346feab9640bd9ee55c860f53838c4756910cce5cfe7f08cddb175f738c"
+        },
+        "b": {
+          "frames": 210,
+          "geometry": "baf1eefe2999bc54536c9efaa5e57d9a674aecec8faabeec6d6cbe377420e149",
+          "longest": 25,
+          "missing": 36,
+          "peak_mm_step": [
+            432.421,
+            443
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "d3bbfd244a1efcdaf8e88f96b4d3f4d93e272a6b9ec5dae8fcbea816f6b7406a",
+          "scene": "c978ecb4813bf91a84057dcdc89d474afe33c107e558f466d4606544680abe9c",
+          "step": 1046,
+          "tag": "V13b",
+          "wheels": "3da8430186ca31743ce00560ac4ac3b419fd00c6a02f05eeb6f7bbe0949ef97a"
+        },
+        "diff": {
+          "common": 210,
+          "counts": {
+            "edges": 117,
+            "image": 200,
+            "mask": 136,
+            "row55": 152,
+            "sum": 113,
+            "wheels": 160
+          },
+          "first": {
+            "edges": 50,
+            "image": 2,
+            "mask": 50,
+            "row55": 50,
+            "sum": 50,
+            "wheels": 50
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "14": {
+        "a": {
+          "frames": 215,
+          "geometry": "de6be5edc0b9ce4d611b83f4d5cfefb5431ebfe5f8fcae3fd104721a37572daf",
+          "longest": 15,
+          "missing": 28,
+          "peak_mm_step": [
+            383.772,
+            413
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "502b5388c013923f476db259e6cdf52bcc64cb14e54dc072e0e441b2cbae0d23",
+          "scene": "9316322624460ecbf955a6301c43eafb7d6a53530936bc75e04b2ed52dd20f68",
+          "step": 1073,
+          "tag": "V14a",
+          "wheels": "a367eca48c885f28bdfed634dced46fbf73f74f66c6abdfaf62fe582503fc2cb"
+        },
+        "b": {
+          "frames": 214,
+          "geometry": "de6be5edc0b9ce4d611b83f4d5cfefb5431ebfe5f8fcae3fd104721a37572daf",
+          "longest": 24,
+          "missing": 34,
+          "peak_mm_step": [
+            419.491,
+            436
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "92584d45c44b4b0e5afe29a8382772ddb92517f1733dea2c43f2e86a13556eb1",
+          "scene": "53a52c6269a309f13d48f4133877443fd24845641816c3dc23be6755a04171fd",
+          "step": 1066,
+          "tag": "V14b",
+          "wheels": "956ad881ae6f24a7c0557417f97f776887e844c13bb568ded9cc1284c0ae62a1"
+        },
+        "diff": {
+          "common": 214,
+          "counts": {
+            "edges": 133,
+            "image": 205,
+            "mask": 151,
+            "row55": 158,
+            "sum": 126,
+            "wheels": 162
+          },
+          "first": {
+            "edges": 52,
+            "image": 0,
+            "mask": 52,
+            "row55": 52,
+            "sum": 52,
+            "wheels": 52
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "15": {
+        "a": {
+          "frames": 142,
+          "geometry": "0154bf8ef5f2dead3f70775fdf3a4ce84571a0299b88c23edefd0296bae35189",
+          "longest": 21,
+          "missing": 73,
+          "peak_mm_step": [
+            446.728,
+            706
+          ],
+          "post_gap_mm": null,
+          "result": "outside",
+          "rgb": "cb898e484a20e63f04a129002dd0b86ffd83467cab778c78fdd88cfeebe0ebdd",
+          "scene": "91efc91354e66183e1b8602a18188ce890f03178056e9f5ff2b6852d97eb7b39",
+          "step": 706,
+          "tag": "V15a",
+          "wheels": "049d69f5869374cbf8f37b80fbe5f0a45eb96570995a444e1a7b9c3b4db0ab86"
+        },
+        "b": {
+          "frames": 75,
+          "geometry": "0154bf8ef5f2dead3f70775fdf3a4ce84571a0299b88c23edefd0296bae35189",
+          "longest": 28,
+          "missing": 38,
+          "peak_mm_step": [
+            453.096,
+            374
+          ],
+          "post_gap_mm": null,
+          "result": "outside",
+          "rgb": "7bc28e5d7dbd04287a37033bbbf6e5848e9f856c62d9464d305f025f83049d27",
+          "scene": "2cb47c17be5f27f1d59bbef5885bc7eef3348811d642c32cd67c70e64ca33a21",
+          "step": 374,
+          "tag": "V15b",
+          "wheels": "bbaba7c4a4c12bd4265303b715e87203d439a0687b2fa31d68ae18b952f4ed16"
+        },
+        "diff": {
+          "common": 75,
+          "counts": {
+            "edges": 21,
+            "image": 68,
+            "mask": 21,
+            "row55": 21,
+            "sum": 13,
+            "wheels": 21
+          },
+          "first": {
+            "edges": 54,
+            "image": 0,
+            "mask": 54,
+            "row55": 54,
+            "sum": 54,
+            "wheels": 54
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "16": {
+        "a": {
+          "frames": 132,
+          "geometry": "c1700c69cfb2d0e4065c4cb100a67e6acdd218968b4d4aec5e027da0b41ae39f",
+          "longest": 24,
+          "missing": 66,
+          "peak_mm_step": [
+            444.419,
+            656
+          ],
+          "post_gap_mm": null,
+          "result": "outside",
+          "rgb": "f816688df0bd859c1fbacd19419789a4a84211ffdd922800eb295ec8d83f1240",
+          "scene": "058929c38cb57d86aed4a35caeb6cba497ed4e32c022782071e592d3a3b725ef",
+          "step": 656,
+          "tag": "V16a",
+          "wheels": "1b3b8bcdbd4e217814195af4ab3e1a1fe8e1c0df49efa53effdc6c8b2181d92d"
+        },
+        "b": {
+          "frames": 75,
+          "geometry": "c1700c69cfb2d0e4065c4cb100a67e6acdd218968b4d4aec5e027da0b41ae39f",
+          "longest": 28,
+          "missing": 38,
+          "peak_mm_step": [
+            453.096,
+            374
+          ],
+          "post_gap_mm": null,
+          "result": "outside",
+          "rgb": "98aec8c24bdc6847760ff808571ef4932ac11a067c50063622d2d1a73a3d4847",
+          "scene": "4a0b434b2f422534db5fd85aaad5741ce4cf88c66e13198c5d277a714b8266b9",
+          "step": 374,
+          "tag": "V16b",
+          "wheels": "bbaba7c4a4c12bd4265303b715e87203d439a0687b2fa31d68ae18b952f4ed16"
+        },
+        "diff": {
+          "common": 75,
+          "counts": {
+            "edges": 20,
+            "image": 65,
+            "mask": 20,
+            "row55": 20,
+            "sum": 14,
+            "wheels": 20
+          },
+          "first": {
+            "edges": 55,
+            "image": 0,
+            "mask": 55,
+            "row55": 55,
+            "sum": 55,
+            "wheels": 55
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "17": {
+        "a": {
+          "frames": 174,
+          "geometry": "01dc06a4a8dd808995fca0b4571d3a7c0cf509bfdac539e206e7b62538c18263",
+          "longest": 33,
+          "missing": 95,
+          "peak_mm_step": [
+            470.71,
+            868
+          ],
+          "post_gap_mm": null,
+          "result": "outside",
+          "rgb": "18fafd9815ccda1150aae33ff99970afd7f99ac4c097267130f87010165dc500",
+          "scene": "d652bb6012f7a0c8e7efc05c800f353916097d526d5ba46bf4b219366b5a846e",
+          "step": 868,
+          "tag": "V17a",
+          "wheels": "9d963230846476740d0778c69b32763a1c9d38138c90dc229433d13bb2f6f4df"
+        },
+        "b": {
+          "frames": 75,
+          "geometry": "01dc06a4a8dd808995fca0b4571d3a7c0cf509bfdac539e206e7b62538c18263",
+          "longest": 28,
+          "missing": 38,
+          "peak_mm_step": [
+            453.096,
+            374
+          ],
+          "post_gap_mm": null,
+          "result": "outside",
+          "rgb": "13aa73e896066ac28146da8af5c0126dd9a7ad55d0a8731994d22a3cca234aae",
+          "scene": "92968d796dd78a9476a9057574750cfab85335a0ed3f5b20028bfc38e02d1a76",
+          "step": 374,
+          "tag": "V17b",
+          "wheels": "bbaba7c4a4c12bd4265303b715e87203d439a0687b2fa31d68ae18b952f4ed16"
+        },
+        "diff": {
+          "common": 75,
+          "counts": {
+            "edges": 18,
+            "image": 61,
+            "mask": 18,
+            "row55": 18,
+            "sum": 14,
+            "wheels": 18
+          },
+          "first": {
+            "edges": 57,
+            "image": 0,
+            "mask": 57,
+            "row55": 57,
+            "sum": 57,
+            "wheels": 57
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "18": {
+        "a": {
+          "frames": 207,
+          "geometry": "66c8bdb7d20c7d7cbb8c63ebad5fffbcfbfae0aec268b3d33f546d9fe9118cce",
+          "longest": 24,
+          "missing": 36,
+          "peak_mm_step": [
+            410.023,
+            413
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "26439a48616835be5a67dd37fb8f70bdf31c69bc40da8b71042413d2f38640e0",
+          "scene": "af4557463fd4360f47637e1cf0a11cc118a2b3122acede3897b9600dfaba78b4",
+          "step": 1034,
+          "tag": "V18a",
+          "wheels": "b72323da503011b4b2177d8af096b4424ba067cb35ff839b73f7f0a474321b9f"
+        },
+        "b": {
+          "frames": 75,
+          "geometry": "66c8bdb7d20c7d7cbb8c63ebad5fffbcfbfae0aec268b3d33f546d9fe9118cce",
+          "longest": 28,
+          "missing": 38,
+          "peak_mm_step": [
+            453.096,
+            374
+          ],
+          "post_gap_mm": null,
+          "result": "outside",
+          "rgb": "3205864a224dad4e4d9e2944ee085fa3ef9e965d93719681be642b5a70dc915d",
+          "scene": "ecd5ce55450dc9ad51dc4aef0f0cac70bcbd76b94e75aa42ad57af696612a72f",
+          "step": 374,
+          "tag": "V18b",
+          "wheels": "bbaba7c4a4c12bd4265303b715e87203d439a0687b2fa31d68ae18b952f4ed16"
+        },
+        "diff": {
+          "common": 75,
+          "counts": {
+            "edges": 17,
+            "image": 57,
+            "mask": 17,
+            "row55": 17,
+            "sum": 14,
+            "wheels": 17
+          },
+          "first": {
+            "edges": 58,
+            "image": 0,
+            "mask": 58,
+            "row55": 58,
+            "sum": 58,
+            "wheels": 58
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": true
+      },
+      "19": {
+        "a": {
+          "frames": 212,
+          "geometry": "e83890b103ce8bf692809c1858a6d24178fd1f4f9e73aec4add588979dd6a0da",
+          "longest": 24,
+          "missing": 36,
+          "peak_mm_step": [
+            410.023,
+            413
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "2dd616017cf99bae5b4b248a8faf273b8827aeb6a779ac9052078733e45d2e61",
+          "scene": "7b7a905f137609c578561de50d8f267623f2c8cb9c0b6e117b19638e61377748",
+          "step": 1059,
+          "tag": "V19a",
+          "wheels": "7ed1efb8b8fb923d9ef9b08629bd89e822eed6bf663e632b9906a60726df8bf3"
+        },
+        "b": {
+          "frames": 75,
+          "geometry": "e83890b103ce8bf692809c1858a6d24178fd1f4f9e73aec4add588979dd6a0da",
+          "longest": 28,
+          "missing": 38,
+          "peak_mm_step": [
+            453.096,
+            374
+          ],
+          "post_gap_mm": null,
+          "result": "outside",
+          "rgb": "2505e5d7daf0527b6e2c202b48820b1ec67a7195ba4e260dcd8fb48099041386",
+          "scene": "52b9e7dc48b32c3ad08782b3ab9e24172bec3a5c561e8054f0074e8951eea3a9",
+          "step": 374,
+          "tag": "V19b",
+          "wheels": "aefe2ddae6502182d3f1d8d0cd626efc1b2e7bb7aa51d4515f02b215af3897bc"
+        },
+        "diff": {
+          "common": 75,
+          "counts": {
+            "edges": 17,
+            "image": 56,
+            "mask": 17,
+            "row55": 17,
+            "sum": 14,
+            "wheels": 17
+          },
+          "first": {
+            "edges": 58,
+            "image": 0,
+            "mask": 58,
+            "row55": 58,
+            "sum": 58,
+            "wheels": 58
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": true
+      },
+      "2": {
+        "a": {
+          "frames": 231,
+          "geometry": "f16bde980e1453bbf5365a34073414bd2b0afb4f508e14da8af4f10fa92a5285",
+          "longest": 18,
+          "missing": 18,
+          "peak_mm_step": [
+            139.954,
+            569
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "7f6af4840f654a072387aa3275b79f715ac4082d9bf44a2ade14f3101c0d443d",
+          "scene": "88532de5372eec24f55e2c20974712a68a7309ee94d283486a56a2381610d550",
+          "step": 1155,
+          "tag": "V02a",
+          "wheels": "63bb2325bd8561860845dec13c63f38b6aa0fa5bcf2dbf71ca3152240e9ad879"
+        },
+        "b": {
+          "frames": 215,
+          "geometry": "0154bf8ef5f2dead3f70775fdf3a4ce84571a0299b88c23edefd0296bae35189",
+          "longest": 43,
+          "missing": 115,
+          "peak_mm_step": [
+            465.171,
+            1074
+          ],
+          "post_gap_mm": null,
+          "result": "outside",
+          "rgb": "d0c057b90775e901ff2714a1c00983773f0615b8acb79ccad801c9cec6e0d19f",
+          "scene": "893213ee3219de4b553eda267124b9d1ec6e64804625c314f2caee764ac7d12e",
+          "step": 1074,
+          "tag": "V02b",
+          "wheels": "7945a4417760ff8695095966b87f63c84715c9a097361e7beb00a7ed8b375de6"
+        },
+        "diff": {
+          "common": 215,
+          "counts": {
+            "edges": 215,
+            "image": 215,
+            "mask": 215,
+            "row55": 215,
+            "sum": 198,
+            "wheels": 214
+          },
+          "first": {
+            "edges": 0,
+            "image": 0,
+            "mask": 0,
+            "row55": 0,
+            "sum": 1,
+            "wheels": 1
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": true
+      },
+      "20": {
+        "a": {
+          "frames": 234,
+          "geometry": "100254c9741d6772742d8d2301baf7c47aaa0e4a584f07740b00f2cd7b1a4d50",
+          "longest": 18,
+          "missing": 18,
+          "peak_mm_step": [
+            139.954,
+            569
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "760622a3fc661b85bf7938b7b1cf6cfc16e0000590ed76dc2d7264a88ce2772f",
+          "scene": "5df8d7f81aaa867eb83338d171d99826798ca48882ae0fbee57a5f15c53a592b",
+          "step": 1167,
+          "tag": "V20a",
+          "wheels": "5b6571810a4f7dd12887d0e411a63632c8d768b2151b6520a9c76f4b595e3209"
+        },
+        "b": {
+          "frames": 215,
+          "geometry": "17b2119de5a961cf4384c1c41ba16ee7d75f3f7700b69f1cdd8ae79ec8c3787f",
+          "longest": 43,
+          "missing": 115,
+          "peak_mm_step": [
+            465.171,
+            1074
+          ],
+          "post_gap_mm": null,
+          "result": "outside",
+          "rgb": "ab369d408d462af66cd0e0bcb937cf0be3a880acf8d6732a315c4a5fac8c2b88",
+          "scene": "c103a5f06e56234f9a28873a098e5cd5e84a13e7d8251f8af4a0583f45cbcf18",
+          "step": 1074,
+          "tag": "V20b",
+          "wheels": "cf0bd3ede31f4a2fbce8148cd75758e6510316c3f11f7f0e325228423903522e"
+        },
+        "diff": {
+          "common": 215,
+          "counts": {
+            "edges": 215,
+            "image": 215,
+            "mask": 215,
+            "row55": 215,
+            "sum": 198,
+            "wheels": 214
+          },
+          "first": {
+            "edges": 0,
+            "image": 0,
+            "mask": 0,
+            "row55": 0,
+            "sum": 1,
+            "wheels": 1
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": true
+      },
+      "21": {
+        "a": {
+          "frames": 207,
+          "geometry": "66c8bdb7d20c7d7cbb8c63ebad5fffbcfbfae0aec268b3d33f546d9fe9118cce",
+          "longest": 24,
+          "missing": 36,
+          "peak_mm_step": [
+            410.023,
+            413
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "ff01624bd54669c56e6c45fbf54b7f182b6ebf77864ab66910f25ae42fcb3d2a",
+          "scene": "fb99c0f824d494e878163f5c8f77482e896155d73a3498b347494e0a34092426",
+          "step": 1034,
+          "tag": "V21a",
+          "wheels": "b72323da503011b4b2177d8af096b4424ba067cb35ff839b73f7f0a474321b9f"
+        },
+        "b": {
+          "frames": 75,
+          "geometry": "66c8bdb7d20c7d7cbb8c63ebad5fffbcfbfae0aec268b3d33f546d9fe9118cce",
+          "longest": 28,
+          "missing": 38,
+          "peak_mm_step": [
+            453.096,
+            374
+          ],
+          "post_gap_mm": null,
+          "result": "outside",
+          "rgb": "abf40fc753f34258f42311f8a383a29597e4c220e39021346b7981d795caceb9",
+          "scene": "f412cadf59482d50a338cb4f98f5b47593a1d26f23010a373744d921f27f0252",
+          "step": 374,
+          "tag": "V21b",
+          "wheels": "bbaba7c4a4c12bd4265303b715e87203d439a0687b2fa31d68ae18b952f4ed16"
+        },
+        "diff": {
+          "common": 75,
+          "counts": {
+            "edges": 17,
+            "image": 57,
+            "mask": 17,
+            "row55": 17,
+            "sum": 14,
+            "wheels": 17
+          },
+          "first": {
+            "edges": 58,
+            "image": 0,
+            "mask": 58,
+            "row55": 58,
+            "sum": 58,
+            "wheels": 58
+          }
+        },
+        "state": "done",
+        "tier": "extra",
+        "trigger": true
+      },
+      "22": {
+        "a": {
+          "frames": 231,
+          "geometry": "f16bde980e1453bbf5365a34073414bd2b0afb4f508e14da8af4f10fa92a5285",
+          "longest": 18,
+          "missing": 18,
+          "peak_mm_step": [
+            139.954,
+            569
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "91d48a631afe516bc7cc7f84f8f796fbc1f824b1ca856caad78e2115b4cdfdc7",
+          "scene": "779cde8d2a43e9e90e4c2721fd4f7961d572533101021cdf89f0ef78a9499513",
+          "step": 1155,
+          "tag": "V22a",
+          "wheels": "63bb2325bd8561860845dec13c63f38b6aa0fa5bcf2dbf71ca3152240e9ad879"
+        },
+        "b": {
+          "frames": 215,
+          "geometry": "0154bf8ef5f2dead3f70775fdf3a4ce84571a0299b88c23edefd0296bae35189",
+          "longest": 43,
+          "missing": 115,
+          "peak_mm_step": [
+            465.171,
+            1074
+          ],
+          "post_gap_mm": null,
+          "result": "outside",
+          "rgb": "2d9663a7ae5ee190369a30dce3fa4305b7a2053a9e1d25b38fb2a3b7a62c413b",
+          "scene": "152ba8418001d16b451f859ffd76f2a8b37dc0dfaf54f3cf20587584e4b8aca2",
+          "step": 1074,
+          "tag": "V22b",
+          "wheels": "7945a4417760ff8695095966b87f63c84715c9a097361e7beb00a7ed8b375de6"
+        },
+        "diff": {
+          "common": 215,
+          "counts": {
+            "edges": 215,
+            "image": 215,
+            "mask": 215,
+            "row55": 215,
+            "sum": 198,
+            "wheels": 214
+          },
+          "first": {
+            "edges": 0,
+            "image": 0,
+            "mask": 0,
+            "row55": 0,
+            "sum": 1,
+            "wheels": 1
+          }
+        },
+        "state": "done",
+        "tier": "extra",
+        "trigger": true
+      },
+      "23": {
+        "a": {
+          "frames": 208,
+          "geometry": "66c8bdb7d20c7d7cbb8c63ebad5fffbcfbfae0aec268b3d33f546d9fe9118cce",
+          "longest": 24,
+          "missing": 36,
+          "peak_mm_step": [
+            410.023,
+            413
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "a98c15e16406c850b69af608f1237ae787275ae1927b3c38ca1f5107e6481813",
+          "scene": "4e0442490fddeecfd7fbd948da8ee1b4ebd6c5a028ce7cfc16e2cafc87019b48",
+          "step": 1036,
+          "tag": "V23a",
+          "wheels": "d372c6280bc86c16dcedde6618ef49c5abb1d2659f5f167e81434be779ec5efc"
+        },
+        "b": {
+          "frames": 75,
+          "geometry": "66c8bdb7d20c7d7cbb8c63ebad5fffbcfbfae0aec268b3d33f546d9fe9118cce",
+          "longest": 28,
+          "missing": 38,
+          "peak_mm_step": [
+            453.096,
+            374
+          ],
+          "post_gap_mm": null,
+          "result": "outside",
+          "rgb": "16431775adeccf092d8bff8779ce990b2d311c2429490709d1dfc9dbecaf625f",
+          "scene": "0da4f2cfeb8fef7a5470ff9c8b79c5a34654a3a24b351eae2fd4b29b463301a1",
+          "step": 374,
+          "tag": "V23b",
+          "wheels": "bbaba7c4a4c12bd4265303b715e87203d439a0687b2fa31d68ae18b952f4ed16"
+        },
+        "diff": {
+          "common": 75,
+          "counts": {
+            "edges": 17,
+            "image": 57,
+            "mask": 17,
+            "row55": 17,
+            "sum": 14,
+            "wheels": 17
+          },
+          "first": {
+            "edges": 58,
+            "image": 0,
+            "mask": 58,
+            "row55": 58,
+            "sum": 58,
+            "wheels": 58
+          }
+        },
+        "state": "done",
+        "tier": "extra",
+        "trigger": true
+      },
+      "24": {
+        "a": {
+          "frames": 231,
+          "geometry": "f16bde980e1453bbf5365a34073414bd2b0afb4f508e14da8af4f10fa92a5285",
+          "longest": 18,
+          "missing": 18,
+          "peak_mm_step": [
+            139.954,
+            569
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "d2ade729c42853e328a9fa98f02978e7b0ce2221e907fc58a9b967b55e91b135",
+          "scene": "f1969270b7407143de76a1555cfb139e92d35cd98eceb5c5f2cd1be1f7146acf",
+          "step": 1153,
+          "tag": "V24a",
+          "wheels": "c69a982f5e92895383ec4aa922bea6de2aae7eaac32c261bdb0161fdda117397"
+        },
+        "b": {
+          "frames": 225,
+          "geometry": "0154bf8ef5f2dead3f70775fdf3a4ce84571a0299b88c23edefd0296bae35189",
+          "longest": 21,
+          "missing": 72,
+          "peak_mm_step": [
+            418.999,
+            446
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "b5755214eabc9b9685059116d9fe21e3cce2e96ea51a8fc200133d11c79baef4",
+          "scene": "14542fe14cd6673089b1063d21881bc734f2e3b6ac0593b87b201fcf57afd543",
+          "step": 1122,
+          "tag": "V24b",
+          "wheels": "7ad7d2a8330190260319e3292455fc8c660724a55af72163547ec5e577f8e33d"
+        },
+        "diff": {
+          "common": 225,
+          "counts": {
+            "edges": 225,
+            "image": 225,
+            "mask": 225,
+            "row55": 225,
+            "sum": 208,
+            "wheels": 224
+          },
+          "first": {
+            "edges": 0,
+            "image": 0,
+            "mask": 0,
+            "row55": 0,
+            "sum": 1,
+            "wheels": 1
+          }
+        },
+        "state": "done",
+        "tier": "extra",
+        "trigger": false
+      },
+      "3": {
+        "a": {
+          "frames": 221,
+          "geometry": "f16bde980e1453bbf5365a34073414bd2b0afb4f508e14da8af4f10fa92a5285",
+          "longest": 0,
+          "missing": 0,
+          "peak_mm_step": [
+            146.688,
+            607
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "43d0679b81994d5dcad109f85b28fc162e6d20b65a5e306bd566cbcdc2919a2b",
+          "scene": "4ff2c1be9d01a93d38023f707375c4442eae730760aeca01c802dd7f333f89ea",
+          "step": 1102,
+          "tag": "V03a",
+          "wheels": "446319a1e6a50659df7859cd75e092c3c2e1e9c1b6b48222b6ffd27e05b17aa7"
+        },
+        "b": {
+          "frames": 221,
+          "geometry": "0154bf8ef5f2dead3f70775fdf3a4ce84571a0299b88c23edefd0296bae35189",
+          "longest": 0,
+          "missing": 0,
+          "peak_mm_step": [
+            179.884,
+            606
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "d9a98c819e286d66b4ec538397db6f3a82efe3baf96556c5f6adb6c6f67b8096",
+          "scene": "b9a6182e10fe2b6196698f8142d51b62e3b87e5b2bb3d34dae8a4cf25ea71daa",
+          "step": 1104,
+          "tag": "V03b",
+          "wheels": "2eeecc6116fe7cf7910ec627d2a4ed85d082e9da9669cddb91e70776869004e7"
+        },
+        "diff": {
+          "common": 221,
+          "counts": {
+            "edges": 221,
+            "image": 221,
+            "mask": 221,
+            "row55": 221,
+            "sum": 182,
+            "wheels": 220
+          },
+          "first": {
+            "edges": 0,
+            "image": 0,
+            "mask": 0,
+            "row55": 0,
+            "sum": 1,
+            "wheels": 1
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "4": {
+        "a": {
+          "frames": 225,
+          "geometry": "f16bde980e1453bbf5365a34073414bd2b0afb4f508e14da8af4f10fa92a5285",
+          "longest": 0,
+          "missing": 0,
+          "peak_mm_step": [
+            135.765,
+            852
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "6b1bb3fc018a7ac023f3890cabc4d58d181c6df9870e25465153f2d2e35a10eb",
+          "scene": "f51b67b3a4635a3cd7d9ee71f859edd80a85e3377ed06d901d57bb21c1beca93",
+          "step": 1122,
+          "tag": "V04a",
+          "wheels": "2e50e2324439d14c2eca65ace9afc45b116371411687ac6927e059f7e294b035"
+        },
+        "b": {
+          "frames": 221,
+          "geometry": "0154bf8ef5f2dead3f70775fdf3a4ce84571a0299b88c23edefd0296bae35189",
+          "longest": 17,
+          "missing": 52,
+          "peak_mm_step": [
+            400.419,
+            459
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "0cfb03ea996befe61a2b6e8a8b6f23605514307b1f560ff5015e00e746a64f59",
+          "scene": "0d8743b2f0124f87bd2666c879787e403e76477bbb8177aaa94013cb117af727",
+          "step": 1101,
+          "tag": "V04b",
+          "wheels": "9e57b5fdfc4873235708ff9b0942a23fc8ef33575821828025445a01477fe485"
+        },
+        "diff": {
+          "common": 221,
+          "counts": {
+            "edges": 221,
+            "image": 221,
+            "mask": 221,
+            "row55": 221,
+            "sum": 198,
+            "wheels": 220
+          },
+          "first": {
+            "edges": 0,
+            "image": 0,
+            "mask": 0,
+            "row55": 0,
+            "sum": 1,
+            "wheels": 1
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "5": {
+        "a": {
+          "frames": 236,
+          "geometry": "cc10033727f83c3ef4acf805342b13a98e50016edaf506d9e36a2f7dae2bb01c",
+          "longest": 18,
+          "missing": 18,
+          "peak_mm_step": [
+            139.954,
+            569
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "63d4f41ed0d19312b73a191fc130cf7cd01ca8c607949158975b741d54cb6ed6",
+          "scene": "810168070747bc537c8185eb201cc63a7164480bfa8ce0f68ca45f2650be4a9d",
+          "step": 1178,
+          "tag": "V05a",
+          "wheels": "5945b995a3e33e8efe305f837b96cdb3b5abadff57acced21868d3d97c3c26d9"
+        },
+        "b": {
+          "frames": 215,
+          "geometry": "497dba63a74a7c3767cd92c2da77f182f8ab355a484d327c9df15a01bd440f98",
+          "longest": 43,
+          "missing": 115,
+          "peak_mm_step": [
+            465.171,
+            1074
+          ],
+          "post_gap_mm": null,
+          "result": "outside",
+          "rgb": "f5fee50819bf5cfc6c29b4d6ca9a7671f0cad609e7c5bee5aa90ef7ea4ed07f2",
+          "scene": "ffbb2173dde454ac40851049466225c9dfa98766263e887c61f8c9eda8be50e3",
+          "step": 1074,
+          "tag": "V05b",
+          "wheels": "cf0bd3ede31f4a2fbce8148cd75758e6510316c3f11f7f0e325228423903522e"
+        },
+        "diff": {
+          "common": 215,
+          "counts": {
+            "edges": 215,
+            "image": 215,
+            "mask": 215,
+            "row55": 215,
+            "sum": 198,
+            "wheels": 214
+          },
+          "first": {
+            "edges": 0,
+            "image": 0,
+            "mask": 0,
+            "row55": 0,
+            "sum": 1,
+            "wheels": 1
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": true
+      },
+      "6": {
+        "a": {
+          "frames": 234,
+          "geometry": "97cc1c7243aa52fcbfbccba559397f0edb67773b466536dc023ef5fd87e43fe3",
+          "longest": 17,
+          "missing": 17,
+          "peak_mm_step": [
+            135.279,
+            584
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "4849c2570c87106f9716241030eebe62a7c98125c1ed7fb71b9fbebf1308156f",
+          "scene": "fd4ffc7f49b7a20986b6b50e5be8bb5520f530c97bed1a00ab3474e7c08dbc66",
+          "step": 1169,
+          "tag": "V06a",
+          "wheels": "45e2d7f3f0d2bd65f3bbe73b309df59fd45e767336546e7fd8fd4e1901bccf34"
+        },
+        "b": {
+          "frames": 205,
+          "geometry": "b230c4fce68453d9c28140bbcb5c64a0f76116e77a11bc93f39a9f56fd7cedd7",
+          "longest": 31,
+          "missing": 104,
+          "peak_mm_step": [
+            465.111,
+            1023
+          ],
+          "post_gap_mm": null,
+          "result": "outside",
+          "rgb": "c24bf0d2ca3a2e2c689fad0742ad7c67c9195d812817004e70a1013f5ee63778",
+          "scene": "b5b096d40956dd2e1cffbc425ab95e98071e95cf6fa8db779475b70279f21d88",
+          "step": 1023,
+          "tag": "V06b",
+          "wheels": "86c3f42cd870f2d9dd43e6e71facbd5bb5715448c2da365efe802addcbe067ce"
+        },
+        "diff": {
+          "common": 205,
+          "counts": {
+            "edges": 205,
+            "image": 205,
+            "mask": 205,
+            "row55": 205,
+            "sum": 179,
+            "wheels": 197
+          },
+          "first": {
+            "edges": 0,
+            "image": 0,
+            "mask": 0,
+            "row55": 0,
+            "sum": 8,
+            "wheels": 8
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": true
+      },
+      "7": {
+        "a": {
+          "frames": 229,
+          "geometry": "f16bde980e1453bbf5365a34073414bd2b0afb4f508e14da8af4f10fa92a5285",
+          "longest": 4,
+          "missing": 4,
+          "peak_mm_step": [
+            79.843,
+            659
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "e9f12f059b7bf0e829a1422baf1060fcec603f51c60401451e7e07a9f3611179",
+          "scene": "2d4330ef16b444e54d412bf6e9d8f55b7dfe87b72e8aa0082cd83cce0c4e0c8a",
+          "step": 1144,
+          "tag": "V07a",
+          "wheels": "5d70f65bb629bc719c380b3beb3075fc07c0f121fb41b4f82ae4ee2b84cf8788"
+        },
+        "b": {
+          "frames": 195,
+          "geometry": "0154bf8ef5f2dead3f70775fdf3a4ce84571a0299b88c23edefd0296bae35189",
+          "longest": 20,
+          "missing": 99,
+          "peak_mm_step": [
+            446.838,
+            972
+          ],
+          "post_gap_mm": null,
+          "result": "outside",
+          "rgb": "2c566b988f78923f086416716ef733a65efb614b3291629a52e96a807a6a82d7",
+          "scene": "191c11fb4295ca499b14f2815896ed0b7be2924abc663da993753ce6a4bdd297",
+          "step": 972,
+          "tag": "V07b",
+          "wheels": "6dd2a35b71e3c0e9d91cf47aa6aea830cf278291206c28b25c3e49f735f14807"
+        },
+        "diff": {
+          "common": 195,
+          "counts": {
+            "edges": 195,
+            "image": 195,
+            "mask": 195,
+            "row55": 195,
+            "sum": 186,
+            "wheels": 194
+          },
+          "first": {
+            "edges": 0,
+            "image": 0,
+            "mask": 0,
+            "row55": 0,
+            "sum": 1,
+            "wheels": 1
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": true
+      },
+      "8": {
+        "a": {
+          "frames": 236,
+          "geometry": "3557f62354c2f1df45fb9569d8129323ef2aee206c559597c84eed886c1b46fd",
+          "longest": 18,
+          "missing": 18,
+          "peak_mm_step": [
+            138.552,
+            583
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "4655b95485116f36a4fff4c61c754515aa994ea465edc33b2ac4ab283978f404",
+          "scene": "81b0a273f4505cd90ac010bd94c321a60cb38a4ebd72f9cfbad4d17bd458ba3c",
+          "step": 1176,
+          "tag": "V08a",
+          "wheels": "aa5daaaf6a5da1836198f737542eb13582e7070129d828421f093e46a6215140"
+        },
+        "b": {
+          "frames": 226,
+          "geometry": "f96dd01cfc1e63e70a4e54ad79441fc39a10379d916bdf493412ada92546fc46",
+          "longest": 50,
+          "missing": 123,
+          "peak_mm_step": [
+            453.578,
+            1129
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "8aaac02853c4b8a85c2625a6232b52a0fefbe686632e14e9681778a8288c4b0a",
+          "scene": "1397933357b81b336fdcb4776a9fd1338c87752ac82ceda1a715c6088b4e15ec",
+          "step": 1129,
+          "tag": "V08b",
+          "wheels": "307f5969f5aa3ba84bc4d6c0b5c87ea805a36094428601def9b255195a93a5e1"
+        },
+        "diff": {
+          "common": 226,
+          "counts": {
+            "edges": 226,
+            "image": 226,
+            "mask": 226,
+            "row55": 226,
+            "sum": 206,
+            "wheels": 225
+          },
+          "first": {
+            "edges": 0,
+            "image": 0,
+            "mask": 0,
+            "row55": 0,
+            "sum": 1,
+            "wheels": 1
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": false
+      },
+      "9": {
+        "a": {
+          "frames": 231,
+          "geometry": "19329daaaf89889bac871367766dfb9da62d2975d52afba889f36784868334c9",
+          "longest": 18,
+          "missing": 18,
+          "peak_mm_step": [
+            136.611,
+            574
+          ],
+          "post_gap_mm": null,
+          "result": "pass",
+          "rgb": "1e3d87ec1080d331076d6742914330bd0d791a3b2b814b236f3e92e1d8becc26",
+          "scene": "bc2502f04c66172e9fadce78d8c1f59ca26df0ade27806b797f22974f0788288",
+          "step": 1155,
+          "tag": "V09a",
+          "wheels": "31ed9f2c6eff695c6183eec1a7d99172a88cbfe37a24029ab01180c557b86f58"
+        },
+        "b": {
+          "frames": 215,
+          "geometry": "0db5ef8297a6a1ebd1dee4357214a6762d8d75208287cd65981bf94e0fbf74cb",
+          "longest": 43,
+          "missing": 115,
+          "peak_mm_step": [
+            464.475,
+            1073
+          ],
+          "post_gap_mm": null,
+          "result": "outside",
+          "rgb": "1810257e300d055311aec520da78903cddbf6144037b7dc23ad8ab02481ea033",
+          "scene": "38fccc93bd74ca6ef01cba16c8a78931bacb014240bb083c4f6624474f3460d5",
+          "step": 1073,
+          "tag": "V09b",
+          "wheels": "20adbbe0ef8a9ef5e196464095c6f60ac6fbd099918ac254e34b3e408b7377db"
+        },
+        "diff": {
+          "common": 215,
+          "counts": {
+            "edges": 215,
+            "image": 215,
+            "mask": 215,
+            "row55": 215,
+            "sum": 197,
+            "wheels": 215
+          },
+          "first": {
+            "edges": 0,
+            "image": 0,
+            "mask": 0,
+            "row55": 0,
+            "sum": 0,
+            "wheels": 0
+          }
+        },
+        "state": "done",
+        "tier": "core",
+        "trigger": true
+      }
+    },
+    "summary": {
+      "calls": 33,
+      "claims": [
+        2,
+        18
+      ],
+      "core": {
+        "attempts": 20,
+        "complete": 20,
+        "different_edges": 20,
+        "different_image": 20,
+        "different_mask": 20,
+        "different_row55": 20,
+        "different_sum": 20,
+        "different_wheels": 20,
+        "outside": 16,
+        "pass": 24,
+        "runs": 40,
+        "triggers": 8
+      },
+      "cost": {
+        "archive": 3.7164,
+        "compressed": 16459065,
+        "frames": 9053,
+        "median_p95": [
+          1.821118,
+          1.911936
+        ],
+        "raw": 529244045,
+        "runs": 48,
+        "seconds": 86.5226,
+        "setup": 0.6403,
+        "steps": 45172
+      },
+      "elapsed": 715.53,
+      "extra": {
+        "attempts": 4,
+        "complete": 4,
+        "different_edges": 4,
+        "different_image": 4,
+        "different_mask": 4,
+        "different_row55": 4,
+        "different_sum": 4,
+        "different_wheels": 4,
+        "outside": 3,
+        "pass": 5,
+        "runs": 8,
+        "triggers": 3
+      },
+      "groups": {
+        "geometry": [
+          [
+            "V01a",
+            "V02a",
+            "V03a",
+            "V04a",
+            "V07a",
+            "V22a",
+            "V24a"
+          ],
+          [
+            "V01b",
+            "V02b",
+            "V03b",
+            "V04b",
+            "V07b",
+            "V15a",
+            "V15b",
+            "V22b",
+            "V24b"
+          ],
+          [
+            "V10a",
+            "V10b"
+          ],
+          [
+            "V11a",
+            "V11b"
+          ],
+          [
+            "V12a",
+            "V12b"
+          ],
+          [
+            "V13a",
+            "V13b"
+          ],
+          [
+            "V14a",
+            "V14b"
+          ],
+          [
+            "V16a",
+            "V16b"
+          ],
+          [
+            "V17a",
+            "V17b"
+          ],
+          [
+            "V18a",
+            "V18b",
+            "V21a",
+            "V21b",
+            "V23a",
+            "V23b"
+          ],
+          [
+            "V19a",
+            "V19b"
+          ]
+        ],
+        "rgb": [],
+        "scene": [],
+        "wheels": [
+          [
+            "V02a",
+            "V22a"
+          ],
+          [
+            "V02b",
+            "V22b"
+          ],
+          [
+            "V05b",
+            "V20b"
+          ],
+          [
+            "V10b",
+            "V15b",
+            "V16b",
+            "V17b",
+            "V18b",
+            "V21b",
+            "V23b"
+          ],
+          [
+            "V18a",
+            "V21a"
+          ]
+        ]
+      },
+      "guest_errors": [
+        8
+      ],
+      "incidents": [
+        [
+          14,
+          "RuntimeError"
+        ]
+      ]
+    }
+  },
+  "controls": {
+    "archive": 0.3266,
+    "compressed": 1385111,
+    "frames": 820,
+    "median_p95": [
+      1.679269,
+      2.214136
+    ],
+    "raw": 47921104,
+    "runs": 4,
+    "seconds": 7.0908,
+    "setup": 0.0375,
+    "steps": 4093
+  }
+}
