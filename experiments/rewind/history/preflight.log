@@ -1,0 +1,10 @@
+setL.json 12 calls 318.4 s
+L Counter({('won', 'won'): 33, ('lost', 'won'): 27, ('lost', 'lost'): 4})
+setK.json 9 calls 261.6 s
+K Counter({('won', 'won'): 42, ('lost', 'lost'): 12, ('lost', 'won'): 10})
+setA.json 11 calls 294.5 s
+A Counter({('won', 'won'): 39, ('lost', 'won'): 19, ('lost', 'lost'): 6})
+A play-rivet-shuttle [3, 3] 6/6 matched
+K play-shadow-stands [2, 2] 6/6 matched
+L play-gutter-tabs [3, 3] 6/6 matched
+checked {'witnesses': 31, 'episodes': 384, 'steps': 3831, 'entry_errors': 1}
