@@ -1,0 +1,8 @@
+24000 static OK
+OK 3 VM records, 2 packets, mirrored run, 10 rejections, receipt and failure
+host audit OK
+isolated wheel replay and pinned worlds OK
+tracking.json: OK
+../../docs/webots-tracks.html: OK
+1100 OK
+390 OK
