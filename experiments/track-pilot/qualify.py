@@ -60,7 +60,7 @@ def compare(base,s,observations):
     return dict(delta=delta,observations=brief,inputs={v:s[v] for v in "ab"})
 
 
-def summarize(out,project=None,template=None):
+def summarize(out,project=None,template=None,task=None):
     frozen()
     assert all((out/(n+".json")).exists() for n,_,_ in entries())
     assert (out/"inputs.json").is_file()
@@ -80,6 +80,9 @@ def summarize(out,project=None,template=None):
     prior=read(ROOT/"results.json")
     rgb={v[s]["rgb"] for k in "GV" for v in prior[k]["pairs"].values() for s in "ab" if s in v}
     rgb.update(read(p)["files"]["rgb.raw"] for p in (DESIGN/"public").glob("*-candidate-1.json"))
+    if task:
+        data={k:v for k,v in data.items() if k.startswith(task)}
+        charges={k:v for k,v in charges.items() if k.startswith(task)}
     expected=list(jobs(data))
     assert set(charges)=={key for key,_,_ in expected} and len(expected)<=192
     records={}
@@ -95,6 +98,8 @@ def summarize(out,project=None,template=None):
     reports={}
     for name,receipt,m in entries():
         k=name[0]
+        if task and k!=task:
+            continue
         trigger=prior[k]["pairs"][str(m["id"])]
         assert trigger["trigger"]
         claim=receipt["body"]["claims"][int(name[1])-1]
@@ -147,6 +152,7 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("out",type=Path)
     parser.add_argument("--src",type=Path)
+    parser.add_argument("--task",choices=["G","V"])
     args=parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         project=template=None
@@ -157,4 +163,4 @@ if __name__=="__main__":
             project.mkdir()
             shutil.copyfile(pin/"sim/execute.py",project/"execute.py")
             template=(args.src/"sim/worlds/stock.wbt").read_text()
-        print(json.dumps(summarize(args.out,project,template),ensure_ascii=False,indent=2,sort_keys=True))
+        print(json.dumps(summarize(args.out,project,template,args.task),ensure_ascii=False,indent=2,sort_keys=True))
