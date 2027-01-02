@@ -1,0 +1,15 @@
+0559dbb28c2e34e01243fdaf19797165fbf577e613c420d207e31246152f24f0  Package: libglu1-mesa Version: 9.0.2-1.1build2
+ccdcf477a19c1f51c20aa7569e953dbb5bc9456b57e2d3e325f8fda2650106ca  Package: libopengl0 Version: 1.7.0-3
+64a89ce28e11f55c02cdae8e959e9bf84c97128d2c04a2881675b76058d6dddb  Package: libsndio7.0 Version: 1.10.0-0.2
+3e5a4ae404eb05b8592cd42502e1379de8d51c810aa1e2450ec0d0b32fb6f038  Package: libxcb-cursor0 Version: 0.1.6-1
+4a3ad09974233ecf1fe0fc220fb53261e8de617a2b1ee03b35d93279ea7ca6ef  Package: libxcb-icccm4 Version: 0.4.2-1build1
+075b7eabd209f8a80a55668d1b623e7ea19951e56c89a5544c4d186055c6e261  Package: libxcb-image0 Version: 0.4.0-2build2
+de24aefed6890d3ffa936aa8cbe64a7c118452c4287d2a465d4813c620490fd4  Package: libxcb-keysyms1 Version: 0.4.1-1build1
+33ea371d2cf31c577c628c7d980555f83c1f43b7d02e88c329b311d2b1303c44  Package: libxcb-render-util0 Version: 0.3.10-1build1
+cf20c1093b223f82dc970cf38c3907ba0f4b70607820ff1c13d64ef51c0d1656  Package: libxcb-util1 Version: 0.4.1-1build1
+ff8866651bd3ef8af42b97fe58f37fccefbe7fd54179128ed9fcc63009e23d26  Package: libxcb-xkb1 Version: 1.17.0-2ubuntu1
+eeca46a661876466a8f96469054427f0b18a10a758c4c69d2c5f20b290f6f056  Package: libxfont2 Version: 1:2.0.6-2ubuntu0.2
+231f44bf451c6263bbd69c23620018aad94297581391f9094b924912ca77a8a8  Package: libxkbcommon-x11-0 Version: 1.13.1-1
+4e42fc1a66d99522d50fbcade6c01ec66da7afce8931c4870fcd44c835bd4377  Package: mesa-utils-bin Version: 9.0.0-2build1
+d4ea6392708347a8e89c3cb0421820ae0fbf45d47e78c49876e119db3225aa07  Package: xserver-common Version: 2:21.1.22-1ubuntu1.3
+e46d389ef552dfd557df22a49a1071fef2ab499951633e9857ebb763d7ae7d24  Package: xvfb Version: 2:21.1.22-1ubuntu1.3
